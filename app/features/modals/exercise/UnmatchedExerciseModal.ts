@@ -78,12 +78,12 @@ export class UnmatchedExerciseModal extends ModalBase {
       });
     }
 
-    Button.createModalActions(contentEl, {
+    const { primary } = Button.createModalActions(contentEl, {
       primary: {
         text: t("unmatchedExercise.addAlias"),
-        disabled: !pick,
+        disabled: !pick?.page(),
         onClick: () => {
-          const page = pick?.();
+          const page = pick?.page();
           if (page) this.answer({ action: "alias", page });
         },
       },
@@ -101,6 +101,9 @@ export class UnmatchedExerciseModal extends ModalBase {
           ],
       onCancel: () => this.answer(null),
     });
+    pick?.select.addEventListener("change", () => {
+      if (primary) primary.disabled = !pick.page();
+    });
   }
 
   onClose(): void {
@@ -110,14 +113,19 @@ export class UnmatchedExerciseModal extends ModalBase {
 
   /**
    * A select of every page: the similar ones first, in their own group, the
-   * closest picked. Returns the picked page.
+   * closest picked. With no similar page none is picked (a placeholder), so
+   * the alias never goes to an unrelated page by accident. Returns the select
+   * and the picked page.
    */
   private createPagePicker(
     parent: HTMLElement,
     pages: ExercisePage[],
-  ): () => ExercisePage | undefined {
+  ): { select: HTMLSelectElement; page: () => ExercisePage | undefined } {
     const select = this.createSelectField(parent, t("unmatchedExercise.page"), []);
     const similar = similarPages(this.library, this.name);
+    if (similar.length === 0) {
+      select.createEl("option", { text: t("unmatchedExercise.choosePage") }).value = "";
+    }
     const rest = pages
       .filter((page) => !similar.includes(page))
       .sort((a, b) => a.file.basename.localeCompare(b.file.basename));
@@ -130,8 +138,8 @@ export class UnmatchedExerciseModal extends ModalBase {
     };
     addGroup(similar.length > 0 ? t("unmatchedExercise.similar") : undefined, similar);
     addGroup(similar.length > 0 ? t("unmatchedExercise.page") : undefined, rest);
-    select.value = (similar[0] ?? rest[0]).file.path;
-    return () => pages.find((page) => page.file.path === select.value);
+    select.value = similar[0]?.file.path ?? "";
+    return { select, page: () => pages.find((page) => page.file.path === select.value) };
   }
 
   private answer(choice: UnmatchedChoice | null): void {

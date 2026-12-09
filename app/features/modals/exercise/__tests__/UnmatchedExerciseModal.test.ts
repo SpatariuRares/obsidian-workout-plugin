@@ -44,6 +44,31 @@ describe("UnmatchedExerciseModal", () => {
     expect(select.selectedOptions[0].text).toBe("Bench Press");
   });
 
+  it("picks no page when none is similar, and can't add the alias until one is picked", () => {
+    const { select, button, choices } = open(notes, "Panca");
+    const addAlias = button(t("unmatchedExercise.addAlias"));
+
+    expect(select.value).toBe("");
+    expect(select.selectedOptions[0].text).toBe(t("unmatchedExercise.choosePage"));
+    expect(addAlias.disabled).toBe(true);
+    addAlias.click();
+    expect(choices).toEqual([]);
+
+    select.value = "Exercises/Squat.md";
+    select.dispatchEvent(new Event("change"));
+    expect(addAlias.disabled).toBe(false);
+    addAlias.click();
+
+    expect(choices).toHaveLength(1);
+    expect(choices[0]?.action === "alias" && choices[0].page.file.basename).toBe("Squat");
+  });
+
+  it("can add the closest page at once when one is similar", () => {
+    const { button } = open(notes, "Bench pres");
+
+    expect(button(t("unmatchedExercise.addAlias")).disabled).toBe(false);
+  });
+
   it("adds the name as an alias of the picked page", () => {
     const { select, button, choices } = open(notes, "Bench pres");
     select.value = "Exercises/Squat.md";

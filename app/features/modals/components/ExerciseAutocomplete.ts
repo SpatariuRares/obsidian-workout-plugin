@@ -43,6 +43,8 @@ function bestPerPage(matches: ExerciseMatch[]): ExerciseMatch[] {
 
 export class ExerciseAutocomplete {
   private availableExercises: ExerciseName[] = [];
+  /** The same names, each once with the pages answering to it (for typo matches) */
+  private exercisesByName = new Map<string, ExerciseName[]>();
   private exerciseExists: boolean = false;
   private selectedIndex: number = -1;
 
@@ -186,25 +188,17 @@ export class ExerciseAutocomplete {
 
       // Fuzzy matching: Handle typos using Levenshtein distance
       // Max distance of 3 allows for reasonable typos (e.g., "squatt" -> "squat")
+      const semanticNames = new Set(semanticMatches.map((match) => match.name));
       const fuzzyMatches: ExerciseMatch[] =
-        StringUtils.findSimilar(
-          query,
-          instance.availableExercises.map((exercise) => exercise.name),
-          { max: 3 },
-        )
-          .map(({ value }) => value)
-          .filter((name) => {
-            // Exclude if already found in semantic matches
-            return !semanticMatches.some((sm) => sm.name === name);
-          })
-          .flatMap((name) =>
-            instance.availableExercises
-              .filter((exercise) => exercise.name === name)
-              .map((exercise) => ({
-                ...exercise,
-                score: 40, // Lower score than semantic matches
-                matchType: "fuzzy" as const,
-              })),
+        StringUtils.findSimilar(query, [...instance.exercisesByName.keys()], { max: 3 })
+          // Exclude if already found in semantic matches
+          .filter(({ value }) => !semanticNames.has(value))
+          .flatMap(({ value }) =>
+            (instance.exercisesByName.get(value) ?? []).map((exercise) => ({
+              ...exercise,
+              score: 40, // Lower score than semantic matches
+              matchType: "fuzzy" as const,
+            })),
           );
 
       // One per page, sorted by score (highest first)
@@ -489,5 +483,10 @@ export class ExerciseAutocomplete {
         page.names.map((name) => ({ name, page: page.file.basename })),
       )
       .sort((a, b) => a.name.localeCompare(b.name));
+    this.exercisesByName = new Map();
+    for (const exercise of this.availableExercises) {
+      const same = this.exercisesByName.get(exercise.name) ?? [];
+      this.exercisesByName.set(exercise.name, [...same, exercise]);
+    }
   }
 }

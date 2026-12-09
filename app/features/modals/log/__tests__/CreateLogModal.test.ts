@@ -395,6 +395,16 @@ describe("CreateLogModal with exercise aliases", () => {
     expect(exerciseInput.value).toBe("Seated Cable Row");
   });
 
+  it("suggests an alias's page for a name typed with a typo", async () => {
+    const { type, suggestions } = await openWithPages();
+
+    type("Sqaut");
+
+    expect(
+      suggestions().map((s) => s.querySelector(".workout-autocomplete-text")!.textContent),
+    ).toContain("Squat");
+  });
+
   it("suggests a page once when its name and an alias both match", async () => {
     const { type, suggestions } = await openWithPages();
 

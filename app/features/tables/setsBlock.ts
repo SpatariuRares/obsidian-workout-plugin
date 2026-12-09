@@ -69,6 +69,23 @@ export function blockExercises(params: EmbeddedSetsParams): string[] {
 }
 
 /**
+ * A block's (or a session step's) `exercise` and `exercises` under their
+ * exercise pages' names, the names its sets are logged and found under: an
+ * alias stands for its page's name, any other name stays as written
+ */
+export function canonicalExercises<P extends { exercise?: string; exercises?: string[] }>(
+  params: P,
+  pages: Pick<ExerciseLibrary, "canonicalName">,
+): P {
+  const page = (name: string) => pages.canonicalName(name);
+  return {
+    ...params,
+    ...(params.exercise !== undefined && { exercise: page(params.exercise) }),
+    ...(params.exercises && { exercises: params.exercises.map(page) }),
+  };
+}
+
+/**
  * The log changes a `workout-sets` block redraws on: sets of its exercises,
  * each under the name the sheet logs it with (the page's name for an alias)
  */
@@ -76,10 +93,10 @@ export function setsRefreshFilter(
   params: EmbeddedSetsParams,
   pages: Pick<ExerciseLibrary, "canonicalName">,
 ): { exercise?: string; exercises?: string[]; exactMatch: true } {
-  const page = (name: string) => pages.canonicalName(name);
-  return isSupersetBlock(params)
-    ? { exercises: blockExercises(params).map(page), exactMatch: true }
-    : { exercise: params.exercise && page(params.exercise), exactMatch: true };
+  const named = canonicalExercises(params, pages);
+  return isSupersetBlock(named)
+    ? { exercises: blockExercises(named), exactMatch: true }
+    : { exercise: named.exercise, exactMatch: true };
 }
 
 /** Whether a `workout-sets` block defines a multi-exercise superset */

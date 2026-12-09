@@ -31,7 +31,7 @@ import {
   type SupersetRound,
   type SupersetSlot,
 } from "@app/features/tables/business/setSheet";
-import { betweenRest, blockExercises, isSupersetBlock, setsBlock, slotLetter, type EmbeddedSetsParams } from "@app/features/tables/setsBlock";
+import { betweenRest, blockExercises, canonicalExercises, isSupersetBlock, setsBlock, slotLetter, type EmbeddedSetsParams } from "@app/features/tables/setsBlock";
 import {
   TrainingHistory,
   localDay,
@@ -288,7 +288,7 @@ export class SetSheet extends MarkdownRenderChild {
         return;
       }
 
-      const exercise = this.exerciseName(this.params.exercise);
+      const { exercise } = this.named();
       if (!exercise) {
         this.renderCard();
         return;
@@ -396,13 +396,9 @@ export class SetSheet extends MarkdownRenderChild {
     }
   }
 
-  /**
-   * The exercise the block's name stands for: the page's name when the block
-   * names a page by one of its aliases, so its sets are logged and found
-   * under the page's name
-   */
-  private exerciseName(name: string | undefined): string | undefined {
-    return name && this.plugin.getExerciseLibrary().canonicalName(name);
+  /** The block's exercises under their pages' names (see `canonicalExercises`) */
+  private named(): EmbeddedSetsParams {
+    return canonicalExercises(this.params, this.plugin.getExerciseLibrary());
   }
 
   /**
@@ -420,7 +416,7 @@ export class SetSheet extends MarkdownRenderChild {
   }
 
   private async renderSuperset(render: number): Promise<void> {
-    const exercises = blockExercises(this.params).map((name) => this.exerciseName(name) ?? name);
+    const exercises = blockExercises(this.named());
     const [logs, parameterLists, note] = await Promise.all([
       this.plugin.getWorkoutLogData(),
       Promise.all(exercises.map((ex) => parametersOrNone(this.plugin, ex))),
@@ -1215,7 +1211,7 @@ export class SetSheet extends MarkdownRenderChild {
     el: HTMLElement,
     fields: RowField[],
   ): Promise<void> {
-    const exercise = this.exerciseName(this.params.exercise);
+    const { exercise } = this.named();
     if (!exercise || this.saving !== undefined) return;
     const key = rowKey(row);
     const group = rowGroup(row);

@@ -40,6 +40,7 @@ import {
 import { StringUtils } from "@app/utils/StringUtils";
 import { t } from "@app/i18n";
 import { programWeekBadge } from "@app/features/common/ui/programWeekBadge";
+import { canonicalExercises } from "@app/features/tables/setsBlock";
 
 /**
  * The `workout-session` block: walks through the plan its note describes
@@ -218,13 +219,7 @@ class SessionRenderChild extends MarkdownRenderChild {
     const steps = await readNotePlan(this.plugin.app.vault, this.sourcePath);
     if (!steps) return steps;
     const library = this.plugin.getExerciseLibrary();
-    return steps.map((step) => ({
-      ...step,
-      exercise: library.canonicalName(step.exercise),
-      ...(step.exercises && {
-        exercises: step.exercises.map((name) => library.canonicalName(name)),
-      }),
-    }));
+    return steps.map((step) => canonicalExercises(step, library));
   }
 
   /**

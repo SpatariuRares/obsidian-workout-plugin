@@ -3,12 +3,46 @@ import {
   blockExercises,
   blockProtocol,
   blockRest,
+  canonicalExercises,
   isSupersetBlock,
   restParams,
   setsBlock,
+  setsRefreshFilter,
   slotLetter,
 } from "@app/features/tables/setsBlock";
 import { tableBlock } from "@app/features/tables/tableBlock";
+
+describe("canonicalExercises", () => {
+  // "Low row" is an alias of the "Seated Cable Row" page
+  const pages = {
+    canonicalName: (name: string) => (name.toLowerCase() === "low row" ? "Seated Cable Row" : name),
+  };
+
+  it("puts the exercise and every superset exercise under its page's name, other names as written", () => {
+    expect(canonicalExercises({ exercise: "Low row", sets: 3 }, pages)).toEqual({
+      exercise: "Seated Cable Row",
+      sets: 3,
+    });
+    expect(canonicalExercises({ exercises: ["Low row", "Squat"] }, pages)).toEqual({
+      exercises: ["Seated Cable Row", "Squat"],
+    });
+  });
+
+  it("adds no exercise the block does not name", () => {
+    expect(canonicalExercises({ sets: 3 }, pages)).toEqual({ sets: 3 });
+  });
+
+  it("is what the block redraws on", () => {
+    expect(setsRefreshFilter({ exercise: "Low row" }, pages)).toEqual({
+      exercise: "Seated Cable Row",
+      exactMatch: true,
+    });
+    expect(setsRefreshFilter({ exercises: ["Low row", "Squat"] }, pages)).toEqual({
+      exercises: ["Seated Cable Row", "Squat"],
+      exactMatch: true,
+    });
+  });
+});
 
 describe("the rest timer written in a workout-sets block", () => {
   it("reads rest and timer.* back as the timer they write", () => {

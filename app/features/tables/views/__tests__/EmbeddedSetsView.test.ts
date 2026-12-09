@@ -5,7 +5,7 @@ import { WorkoutEventBus } from "@app/services/events/WorkoutEventBus";
 import { EventAwareRenderChild } from "@app/services/core/EventAwareRenderChild";
 import { localDay } from "@app/services/history/TrainingHistory";
 import { createObsidianContainer } from "@app/components/__tests__/obsidianDomMocks";
-import { blockExercises, isSupersetBlock, type EmbeddedSetsParams } from "@app/features/tables/setsBlock";
+import { setsRefreshFilter, type EmbeddedSetsParams } from "@app/features/tables/setsBlock";
 import type { ParameterDefinition } from "@app/types/ExerciseTypes";
 import type { LogEntryInput, WorkoutLogData } from "@app/types/WorkoutLogData";
 import { logRow } from "@app/types/__tests__/logRow";
@@ -161,10 +161,9 @@ function setup(
   child.load();
   // As CodeBlockProcessorService: one draw, then one on every log change
   void child.render();
-  const filter = isSupersetBlock(params)
-    ? { exercises: blockExercises(params), exactMatch: true }
-    : { exercise: params.exercise, exactMatch: true };
-  new EventAwareRenderChild(el, eventBus, filter, () => child.render()).load();
+  new EventAwareRenderChild(el, eventBus, setsRefreshFilter(params, library), () =>
+    child.render(),
+  ).load();
   return { el, view, child, plugin, added, updated, deleted, eventBus, reads };
 }
 
@@ -249,6 +248,7 @@ describe("EmbeddedSetsView", () => {
     await flush();
 
     expect(added).toEqual([expect.objectContaining({ exercise: "Seated Cable Row" })]);
+    expect(rowsOf(el)[0].classList.contains("is-logged")).toBe(true);
   });
 
   it("draws once per logged set, on the log's event", async () => {

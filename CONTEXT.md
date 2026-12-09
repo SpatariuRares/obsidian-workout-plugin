@@ -312,8 +312,8 @@ _Avoid_: last set (for the whole day)
 The direction of a series of training-day values (for weight: the heaviest set of each training day), read from its linear regression line: up, down or stable (within 5% of the mean). For pace, lower is better.
 _Avoid_: progress, variation (for the direction itself)
 
-**Week**:
-The program week a workout note says it is in: its `week` property (a whole number, 1 or more), shown as "Week N" on the note's set sheets and session card (setting **Week on workout cards**, on by default). The user changes it by hand when a new week starts; nothing is computed from dates or the log, and nothing is stored. There is still no weekly schedule: what to do that week is in the note's own text.
+**Program week**:
+How many calendar weeks (Monday to Sunday) a workout was trained before this one, plus this one: "Week N" on its set sheets and session card (setting **Week on workout cards**, on by default). Read from the log (`TrainingHistory.programWeek`), never stored; weeks skipped don't count, so after a break the workout goes on where it was left. There is still no weekly schedule: what to do that week is in the note's own text.
 _Avoid_: phase, program start
 
 **Streak**:

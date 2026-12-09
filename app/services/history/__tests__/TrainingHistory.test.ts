@@ -380,6 +380,47 @@ describe("TrainingHistory.perDay", () => {
   });
 });
 
+describe("TrainingHistory.programWeek", () => {
+  // Wednesday 9 Dec 2026; its week starts on Monday 7 Dec
+  const today = new Date(2026, 11, 9, 18, 0);
+
+  it("is week 1 for a workout never trained", () => {
+    expect(new TrainingHistory([set("2026-12-01T10:00:00Z", "Push")]).programWeek("Legs", today)).toBe(1);
+  });
+
+  it("counts the past weeks the workout was trained, plus this one", () => {
+    const history = new TrainingHistory([
+      set("2026-09-26T10:00:00Z", "Lower Body A"),
+      // Two days of one week count once
+      set("2026-09-29T10:00:00Z", "Lower Body A"),
+      set("2026-10-03T10:00:00Z", "Lower Body A"),
+      set("2026-10-06T10:00:00Z", "[[Lower Body A]]"),
+      // Another workout doesn't count
+      set("2026-10-13T10:00:00Z", "Upper Body A"),
+    ]);
+
+    // Weeks skipped since 6 Oct don't count: back where it was left
+    expect(history.programWeek("lower body a", today)).toBe(4);
+  });
+
+  it("stays on this week's number once trained today", () => {
+    const history = new TrainingHistory([
+      set("2026-11-30T10:00:00Z", "Legs"),
+      set("2026-12-07T10:00:00Z", "Legs"),
+      set("2026-12-09T09:00:00Z", "Legs"),
+    ]);
+
+    expect(history.programWeek("Legs", today)).toBe(2);
+  });
+
+  it("counts weeks by local training day, not by UTC date", () => {
+    // Sunday 6 Dec 23:30 in Rome is still the week before
+    const history = new TrainingHistory([set("2026-12-06T22:30:00Z", "Legs")]);
+
+    expect(history.programWeek("Legs", today)).toBe(2);
+  });
+});
+
 describe("TrainingHistory.streak", () => {
   // Wednesday 17 January 2024, local time
   const today = new Date(2024, 0, 17, 12, 0);

@@ -313,7 +313,7 @@ rest: 180
 
 The plan is the note itself: each `workout-log` or `workout-sets` block with an `exercise` is a step, in the order they appear, with its `sets`, `targetReps` and `targetWeight`. The rest comes from the `workout-sets` block's own `rest`, else from the `workout-timer` in the same `##` section (the default preset without one). The session and the sets card share one countdown. The session counts the sets you logged today in this workout, so it picks up where you left off when you reopen the note. An exercise without `sets` stays current until you log a set of a later one; **Previous** and **Next** move freely.
 
-Following a program that changes week by week? Write the week in the note's properties (`week: 3`): the session and every sets card of the note show "Week 3", so you know which week's instructions to follow. Change the number yourself when a new week starts (or turn **Week on workout cards** off in Settings).
+Following a program that changes week by week? The session and every sets card show "Week N": how many weeks (Monday to Sunday) you trained this workout, this one included, read from your log. Weeks you skip don't count, so after a break you go on where you left. Turn **Week on workout cards** off in Settings if you don't need it.
 
 ## Workout duration
 

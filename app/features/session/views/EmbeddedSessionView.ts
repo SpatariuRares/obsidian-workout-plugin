@@ -39,7 +39,7 @@ import {
 } from "@app/services/protocols/ProtocolCatalog";
 import { StringUtils } from "@app/utils/StringUtils";
 import { t } from "@app/i18n";
-import { NoteWeekLabel } from "@app/services/notes/noteWeek";
+import { programWeekBadge } from "@app/features/common/ui/programWeekBadge";
 
 /**
  * The `workout-session` block: walks through the plan its note describes
@@ -85,8 +85,6 @@ class SessionRenderChild extends MarkdownRenderChild {
   private renders = 0;
   /** The plan last drawn, to skip redraws when the note changes elsewhere */
   private drawnPlan?: string;
-  /** The note's week on the card */
-  private weekLabel: NoteWeekLabel;
 
   constructor(
     containerEl: HTMLElement,
@@ -97,7 +95,6 @@ class SessionRenderChild extends MarkdownRenderChild {
   ) {
     super(containerEl);
     this.workout = PathUtils.noteName(sourcePath);
-    this.weekLabel = new NoteWeekLabel(plugin, sourcePath);
     this.restTimer = new RestTimer(plugin, activeTimers);
   }
 
@@ -116,7 +113,6 @@ class SessionRenderChild extends MarkdownRenderChild {
         if (file.path === this.sourcePath) void this.planChanged();
       }),
     );
-    this.weekLabel.watch(this, refresh);
     refresh();
   }
 
@@ -233,6 +229,7 @@ class SessionRenderChild extends MarkdownRenderChild {
 
       const today = localDay(new Date());
       const history = new TrainingHistory(logs);
+      const badge = programWeekBadge(this.plugin.settings, history, this.workout);
       const todaysSets =
         history
           .sessions({ workout: this.workout })
@@ -257,7 +254,7 @@ class SessionRenderChild extends MarkdownRenderChild {
       this.containerEl.empty();
       if (!step) {
         const card = BlockCard.create(this.containerEl, {
-          badge: this.weekLabel.badge(),
+          badge,
           className: "workout-session",
         }).el;
         if (steps.length === 0) {
@@ -270,7 +267,7 @@ class SessionRenderChild extends MarkdownRenderChild {
 
       const { el: card, header } = BlockCard.create(this.containerEl, {
         title: step.exercise,
-        badge: this.weekLabel.badge(),
+        badge,
         titleLink: superset
           ? undefined
           : exerciseTitleLink({

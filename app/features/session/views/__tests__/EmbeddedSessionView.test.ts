@@ -104,11 +104,9 @@ function setup(
   rows: WorkoutLogData[],
   content = NOTE,
   activeTimers = new Map<string, EmbeddedTimerView>(),
-  frontmatter?: Record<string, unknown>,
+  settings: { showProgramWeek?: boolean } = {},
 ) {
   const file = Object.assign(new TFile(), { path: NOTE_PATH });
-  const meta = { frontmatter };
-  let onMetadata: ((f: { path: string }) => void) | undefined;
   let onModify: ((f: unknown) => void) | undefined;
   const note = { content };
   const eventBus = new WorkoutEventBus();
@@ -123,16 +121,8 @@ function setup(
           return {};
         },
       },
-      metadataCache: {
-        getCache: (path: string) =>
-          path === NOTE_PATH ? { frontmatter: meta.frontmatter } : null,
-        on: (_name: string, handler: (f: { path: string }) => void) => {
-          onMetadata = handler;
-          return {};
-        },
-      },
     },
-    settings: { weightUnit: "kg", timerPresets: {}, defaultTimerPreset: null },
+    settings: { ...settings, weightUnit: "kg", timerPresets: {}, defaultTimerPreset: null },
     eventBus,
     getWorkoutLogData: async () => rows,
     getExerciseDefinitionService: () => ({
@@ -144,11 +134,7 @@ function setup(
   const view = new EmbeddedSessionView(plugin, activeTimers);
   const child = view.createSession(el, NOTE_PATH);
   child.load();
-  const setFrontmatter = (next: Record<string, unknown> | undefined) => {
-    meta.frontmatter = next;
-    onMetadata?.(file);
-  };
-  return { el, view, child, eventBus, file, note, modify: () => onModify?.(file), setFrontmatter };
+  return { el, view, child, eventBus, file, note, modify: () => onModify?.(file) };
 }
 
 const flush = async () => {
@@ -660,33 +646,33 @@ describe("EmbeddedSessionView with a composite superset step", () => {
   });
 });
 
-describe("EmbeddedSessionView week label", () => {
+describe("EmbeddedSessionView program week", () => {
   const badge = (el: HTMLElement) => el.querySelector(".workout-block-badge")?.textContent;
+  const weeksAgo = (weeks: number) => {
+    const d = new Date();
+    d.setDate(d.getDate() - weeks * 7);
+    return localDay(d);
+  };
 
-  it("shows the note's week on the session card and follows its changes", async () => {
-    const { el, setFrontmatter } = setup([], NOTE, undefined, { week: 2 });
+  it("shows the weeks this workout was trained, plus this one", async () => {
+    const { el } = setup([set("Squat", 100, weeksAgo(2)), set("Squat", 100, weeksAgo(1))]);
     await flush();
-    expect(badge(el)).toBe(t("common.programWeek", { week: 2 }));
 
-    setFrontmatter({ week: 3 });
-    await flush();
     expect(badge(el)).toBe(t("common.programWeek", { week: 3 }));
-  });
-
-  it("shows nothing without a week or with an invalid one", async () => {
-    for (const frontmatter of [undefined, { week: "abc" }]) {
-      const { el } = setup([], NOTE, undefined, frontmatter);
-      await flush();
-
-      expect(badge(el)).toBeUndefined();
-    }
   });
 
   it("keeps the week on the card once the plan is done", async () => {
     const rows = [set("Squat", 100), set("Squat", 100), ...[1, 2, 3].map(() => set("Leg Press", 80))];
-    const { el } = setup(rows, NOTE, undefined, { week: 5 });
+    const { el } = setup(rows);
     await flush();
 
-    expect(badge(el)).toBe(t("common.programWeek", { week: 5 }));
+    expect(badge(el)).toBe(t("common.programWeek", { week: 1 }));
+  });
+
+  it("shows nothing once the setting is turned off", async () => {
+    const { el } = setup([], NOTE, undefined, { showProgramWeek: false });
+    await flush();
+
+    expect(badge(el)).toBeUndefined();
   });
 });

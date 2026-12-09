@@ -76,27 +76,17 @@ function setup(
   params: EmbeddedSetsParams = { exercise: "Bench Press", sets: 3 },
   editBlock?: () => void,
   parameters: ParameterDefinition[] | ((exercise: string) => ParameterDefinition[]) = STRENGTH,
-  note: { frontmatter?: Record<string, unknown> } = {},
+  settings: { showProgramWeek?: boolean } = {},
 ) {
   const eventBus = new WorkoutEventBus();
-  const metadataChanged: Array<(file: { path: string }) => void> = [];
   const added: LogEntryInput[] = [];
   const updated: LogEntryInput[] = [];
   const deleted: WorkoutLogData[] = [];
   const reads = { count: 0 };
   const plugin = {
-    app: {
-      vault: { getAbstractFileByPath: () => null },
-      metadataCache: {
-        getCache: (path: string) =>
-          path === NOTE_PATH ? { frontmatter: note.frontmatter } : null,
-        on: (_name: string, cb: (file: { path: string }) => void) => {
-          metadataChanged.push(cb);
-          return {};
-        },
-      },
-    },
+    app: { vault: { getAbstractFileByPath: () => null } },
     settings: {
+      ...settings,
       weightUnit: "kg",
       weightIncrement: 2.5,
       achievedTargets: {},
@@ -162,12 +152,7 @@ function setup(
     ? { exercises: blockExercises(params), exactMatch: true }
     : { exercise: params.exercise, exactMatch: true };
   new EventAwareRenderChild(el, eventBus, filter, () => child.render()).load();
-  /** Obsidian's metadataCache after the note's frontmatter was edited */
-  const setFrontmatter = (frontmatter: Record<string, unknown> | undefined) => {
-    note.frontmatter = frontmatter;
-    for (const cb of metadataChanged) cb({ path: NOTE_PATH });
-  };
-  return { el, view, child, plugin, added, updated, deleted, eventBus, reads, setFrontmatter };
+  return { el, view, child, plugin, added, updated, deleted, eventBus, reads };
 }
 
 const flush = async () => {
@@ -1335,37 +1320,33 @@ describe("EmbeddedSetsView", () => {
   });
 });
 
-describe("EmbeddedSetsView week label", () => {
+describe("EmbeddedSetsView program week", () => {
   const badge = (el: HTMLElement) => el.querySelector(".workout-block-badge")?.textContent;
+  const daysAgo = (days: number) => {
+    const d = new Date();
+    d.setDate(d.getDate() - days);
+    return localDay(d);
+  };
 
-  it("shows the note's week on the card", async () => {
-    const { el } = setup([], undefined, undefined, undefined, { frontmatter: { week: 3 } });
+  it("shows the weeks this workout was trained, plus this one", async () => {
+    // Three and five weeks ago: two past weeks, whatever weekday today is
+    const { el } = setup([set(80, 8, daysAgo(35)), set(80, 8, daysAgo(21))]);
     await flush();
 
     expect(badge(el)).toBe(t("common.programWeek", { week: 3 }));
   });
 
-  it("shows nothing without a week or with an invalid one", async () => {
-    for (const note of [{}, { frontmatter: { week: "abc" } }]) {
-      const { el } = setup([], undefined, undefined, undefined, note);
-      await flush();
+  it("shows week 1 for a workout never trained", async () => {
+    const { el } = setup([]);
+    await flush();
 
-      expect(badge(el)).toBeUndefined();
-    }
+    expect(badge(el)).toBe(t("common.programWeek", { week: 1 }));
   });
 
-  it("follows the week when the note's frontmatter changes", async () => {
-    const { el, setFrontmatter } = setup([], undefined, undefined, undefined, {
-      frontmatter: { week: 3 },
-    });
+  it("shows nothing once the setting is turned off", async () => {
+    const { el } = setup([], undefined, undefined, undefined, { showProgramWeek: false });
     await flush();
 
-    setFrontmatter({ week: 4 });
-    await flush();
-    expect(badge(el)).toBe(t("common.programWeek", { week: 4 }));
-
-    setFrontmatter(undefined);
-    await flush();
     expect(badge(el)).toBeUndefined();
   });
 });

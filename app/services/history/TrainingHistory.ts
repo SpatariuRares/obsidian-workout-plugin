@@ -356,6 +356,23 @@ export class TrainingHistory {
   }
 
   /**
+   * The program week a workout is in: the calendar weeks (Monday to Sunday)
+   * it was trained before this one, plus this one. Weeks skipped don't count,
+   * so after a break it goes on where it was left. See "Program week" in
+   * CONTEXT.md.
+   */
+  programWeek(workout: string, today: Date = new Date()): number {
+    const current = weekStart(today);
+    const weeks = new Set<string>();
+    for (const { day } of this.sessions({ workout })) {
+      const [y, m, d] = day.split("-").map(Number);
+      const week = weekStart(new Date(y, m - 1, d));
+      if (week < current) weeks.add(week);
+    }
+    return weeks.size + 1;
+  }
+
+  /**
    * Consecutive calendar weeks (Monday to Sunday) with at least
    * `weeklyGoal` training days, counting back from `today`'s week; that
    * week only breaks the streak once over.

@@ -1,6 +1,6 @@
 import { MarkdownRenderChild, Notice } from "obsidian";
 import { BaseView } from "@app/features/common/views/BaseView";
-import { NoteWeekLabel } from "@app/services/notes/noteWeek";
+import { programWeekBadge } from "@app/features/common/ui/programWeekBadge";
 import { describeLastTime } from "@app/features/modals/log/LogHistory";
 import { TableColumnResolver } from "@app/features/tables/business/TableColumnResolver";
 import { TableRowProcessor } from "@app/features/tables/business/TableRowProcessor";
@@ -243,8 +243,6 @@ export class SetSheet extends MarkdownRenderChild {
   private focusAfterRender: string[] = [];
   /** Say the progress after the next draw (a set was logged or taken back) */
   private announceAfterRender = false;
-  /** The note's week on the card */
-  private weekLabel: NoteWeekLabel;
 
   constructor(
     containerEl: HTMLElement,
@@ -258,11 +256,6 @@ export class SetSheet extends MarkdownRenderChild {
   ) {
     super(containerEl);
     this.workout = params.workout || PathUtils.noteName(sourcePath);
-    this.weekLabel = new NoteWeekLabel(plugin, sourcePath);
-  }
-
-  onload(): void {
-    this.weekLabel.watch(this, () => void this.render());
   }
 
   onunload(): void {
@@ -349,6 +342,7 @@ export class SetSheet extends MarkdownRenderChild {
       const sheet = this.renderCard({
         title: exercise,
         exerciseForLink: exercise,
+        badge: programWeekBadge(this.plugin.settings, history, this.workout),
         progress,
         rest: drawn.rest,
       });
@@ -479,6 +473,7 @@ export class SetSheet extends MarkdownRenderChild {
     const progress = t("sets.supersetProgress", { done: doneRounds, rounds: plannedWorking });
     const sheet = this.renderCard({
       title: exercises.join(" + "),
+      badge: programWeekBadge(this.plugin.settings, history, this.workout),
       progress,
       rest: roundRest,
     });
@@ -535,17 +530,20 @@ export class SetSheet extends MarkdownRenderChild {
   private renderCard({
     title,
     exerciseForLink,
+    badge,
     progress,
     rest,
   }: {
     title?: string;
     exerciseForLink?: string;
+    /** The workout's program week ("Week 3") */
+    badge?: string;
     progress?: string;
     rest?: EmbeddedTimerParams;
   } = {}): HTMLElement {
     const { el, header } = BlockCard.create(this.body(), {
       title: title ?? t("sets.noExercise"),
-      badge: this.weekLabel.badge(),
+      badge,
       titleLink: exerciseForLink
         ? exerciseTitleLink({
             plugin: this.plugin,

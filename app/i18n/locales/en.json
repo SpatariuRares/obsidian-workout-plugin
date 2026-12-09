@@ -947,7 +947,7 @@
       "weightUnit": "Unit for charts, totals and new logs. Each log keeps the unit it was entered in.",
       "welcomeWindow": "Show the welcome window again to start with example data or from scratch.",
       "weeklyGoal": "Training days a week that keep your streak going, in the dashboard summary and training calendar.",
-      "showProgramWeek": "Show a workout note's `week` property (for example `week: 3`) as \"Week 3\" on its sets and session cards. Change the number yourself when a new week starts.",
+      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted.",
       "showWhatsNew": "See what changed in each version of the plugin."
     },
     "labels": {

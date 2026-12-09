@@ -928,7 +928,8 @@
       "savePreset": "Save",
       "saveProtocol": "Save",
       "showWelcome": "Show welcome",
-      "showWhatsNew": "Show changelog"
+      "showWhatsNew": "Show changelog",
+      "downloadMcpServer": "Download"
     },
     "descriptions": {
       "confirmOverwriteMuscleTags": "A muscle tags CSV file already exists. Do you want to overwrite it with default values? This will remove any custom tags.",
@@ -961,6 +962,10 @@
       "weeklyGoal": "Training days a week that keep your streak going, in the dashboard summary and training calendar.",
       "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted.",
       "showWhatsNew": "See what changed in each version of the plugin."
+    },
+    "mcpServer": {
+      "name": "MCP server for AI agents",
+      "desc": "An optional program that lets AI agents such as Claude Code read your workout log with the plugin's own rules, so their figures match your dashboard. It is a separate download, for computers only: this opens its page with the setup steps."
     },
     "labels": {
       "csvPath": "CSV log file path",

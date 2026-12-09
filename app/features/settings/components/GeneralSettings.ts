@@ -23,6 +23,7 @@ import { announceDataPathChange } from "@app/features/settings/business/announce
 
 /** Wait for typing to stop before views reload from a new path */
 const PATH_CHANGE_DELAY_MS = 600;
+const MCP_SERVER_URL = "https://github.com/SpatariuRares/workout-planner-mcp";
 
 export class GeneralSettings {
   private csvPathValidationTimer: number | null = null;
@@ -95,6 +96,11 @@ export class GeneralSettings {
             name: t("commands.showWhatsNew"),
             desc: t("settings.descriptions.showWhatsNew"),
             render: (setting) => this.renderWhatsNew(setting),
+          },
+          {
+            name: t("settings.mcpServer.name"),
+            desc: t("settings.mcpServer.desc"),
+            render: (setting) => this.renderMcpServer(setting),
           },
         ],
       },
@@ -239,6 +245,18 @@ export class GeneralSettings {
         .setButtonText(t("settings.buttons.showWhatsNew"))
         .onClick(() => {
           new WhatsNewModal(this.app, allReleaseNotes()).open();
+        }),
+    );
+  }
+
+  /** The MCP server is its own repository, downloaded only by who wants it */
+  private renderMcpServer(setting: Setting): void {
+    setting.addButton((button) =>
+      button
+        .setButtonText(t("settings.buttons.downloadMcpServer"))
+        .onClick(() => {
+          // eslint-disable-next-line i18next/no-literal-string -- Browser target and flags, not UI text.
+          window.open(MCP_SERVER_URL, "_blank", "noopener,noreferrer");
         }),
     );
   }

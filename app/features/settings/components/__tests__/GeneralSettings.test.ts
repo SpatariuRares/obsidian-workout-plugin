@@ -162,6 +162,21 @@ describe("GeneralSettings getting started", () => {
     );
   });
 
+  it("opens the MCP server's repository from its own row", async () => {
+    const open = jest.spyOn(window, "open").mockImplementation(() => null);
+    const { container, click } = draw();
+
+    expect(mockSettingNamed(container, t("settings.mcpServer.name"))).toBeTruthy();
+    await click(t("settings.mcpServer.name"));
+
+    expect(open).toHaveBeenCalledWith(
+      "https://github.com/SpatariuRares/workout-planner-mcp",
+      "_blank",
+      "noopener,noreferrer",
+    );
+    open.mockRestore();
+  });
+
   it("opens the getting-started guide without changing welcomeShown", async () => {
     const { plugin, click } = draw();
 

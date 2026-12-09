@@ -398,6 +398,8 @@ If you edit the file by hand, keep the header row, and wrap any value that conta
 
 Everything stays in your vault. The plugin writes to the clipboard only when you click a copy badge (a muscle tag in the dashboard), and never reads it.
 
+AI agents such as Claude Code can read your log with the plugin's own rules through the [Workout Planner MCP server](https://github.com/SpatariuRares/workout-planner-mcp), an optional separate download for computers that runs locally and never changes your vault. Settings → Getting started has a link to it.
+
 ### Dataview and Templater
 
 The plugin exposes `WorkoutPlannerAPI` (also `window.WorkoutPlannerAPI`) once it has loaded.

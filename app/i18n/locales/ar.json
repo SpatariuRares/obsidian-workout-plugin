@@ -69,7 +69,8 @@
     "sec": "ثانية",
     "undo": "تراجع",
     "unknown": "غير معروف",
-    "workout": "تدريب"
+    "workout": "تدريب",
+    "programWeek": "الأسبوع {week}"
   },
   "convert": {
     "currentType": "النوع الحالي",
@@ -946,7 +947,8 @@
       "weeklyGoal": "أيام التدريب في الأسبوع التي تحافظ على استمرار سلسلتك، في ملخص لوحة التحكم وتقويم التدريب.",
       "showWhatsNew": "اطّلع على ما تغيّر في كل إصدار من الإضافة.",
       "templateFolder": "المسار إلى المجلد الذي يحتوي على ملفات القوالب (مثل: exercise-page.md). القيمة الافتراضية هي 'قوالب التمرين' عند تركها فارغة.",
-      "generateDefaultTemplates": "إنشاء قالب صفحة التمرين الافتراضي ومراجع العلامات في مجلد القوالب المحددة. يمكنك تخصيص هذه الملفات لتغيير اللغة والهيكل."
+      "generateDefaultTemplates": "إنشاء قالب صفحة التمرين الافتراضي ومراجع العلامات في مجلد القوالب المحددة. يمكنك تخصيص هذه الملفات لتغيير اللغة والهيكل.",
+      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
     },
     "labels": {
       "csvPath": "مسار ملف سجل CSV",
@@ -975,7 +977,8 @@
       "vibrateOnCompletion": "الاهتزاز عند انتهاء المؤقت",
       "presetRest": "الراحة",
       "weeklyGoal": "الهدف الأسبوعي",
-      "templateFolder": "مسار مجلد القوالب"
+      "templateFolder": "مسار مجلد القوالب",
+      "showProgramWeek": "عرض أيام التدريب على البطاقات"
     },
     "messages": {
       "confirmDeletePreset": "هل أنت متأكد من حذف هذا الإعداد المسبق؟",

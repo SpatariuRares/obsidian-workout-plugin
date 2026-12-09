@@ -69,7 +69,8 @@
     "sec": "seg",
     "undo": "Desfazer",
     "unknown": "Desconhecido",
-    "workout": "Treino"
+    "workout": "Treino",
+    "programWeek": "Semana {week}"
   },
   "convert": {
     "currentType": "Tipo atual",
@@ -946,7 +947,8 @@
       "noCustomProtocols": "Ainda não existem protocolos definidos. Clique em \"Adicionar protocolo\" para criar um.",
       "showWhatsNew": "Veja o que mudou em cada versão do plugin.",
       "templateFolder": "Caminho para a pasta que contém os arquivos de modelo (por exemplo, exercise-page.md). O valor padrão é 'Modelos de Treino' quando deixado em branco.",
-      "generateDefaultTemplates": "Gere o modelo padrão da página de exercícios e a referência de etiquetas na pasta de modelos configurada. Você pode personalizar estes arquivos para alterar o idioma e a estrutura."
+      "generateDefaultTemplates": "Gere o modelo padrão da página de exercícios e a referência de etiquetas na pasta de modelos configurada. Você pode personalizar estes arquivos para alterar o idioma e a estrutura.",
+      "showProgramWeek": "Exibir \"Semana N\" nas cartas de treino e sessões: o número de semanas (de segunda a domingo) em que você treinou, incluindo esta. As semanas em que você não treinou não são contadas."
     },
     "labels": {
       "csvPath": "Caminho do ficheiro de registo CSV",
@@ -975,7 +977,8 @@
       "keepScreenAwake": "Manter o ecrã ativo enquanto o temporizador estiver em execução",
       "vibrateOnCompletion": "Vibrar ao terminar um temporizador",
       "presetRest": "Descanso",
-      "templateFolder": "Caminho da pasta de modelos"
+      "templateFolder": "Caminho da pasta de modelos",
+      "showProgramWeek": "Exibir a semana nos cartões de treino"
     },
     "messages": {
       "confirmDeletePreset": "Tem a certeza de que pretende eliminar esta predefinição?",

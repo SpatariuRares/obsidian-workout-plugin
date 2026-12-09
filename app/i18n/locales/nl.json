@@ -69,7 +69,8 @@
     "sec": "sec",
     "undo": "Ongedaan maken",
     "unknown": "Onbekend",
-    "workout": "Training"
+    "workout": "Training",
+    "programWeek": "Week {week}"
   },
   "convert": {
     "currentType": "Huidig type",
@@ -946,7 +947,8 @@
       "noCustomProtocols": "Er zijn nog geen protocollen. Klik op 'Protocol toevoegen' om er een aan te maken.",
       "showWhatsNew": "Bekijk wat er per versie van de plugin is veranderd.",
       "templateFolder": "Pad naar de map met de templatebestanden (bijvoorbeeld: exercise-page.md). Standaardwaarde is 'Workout Templates' als deze leeg wordt gelaten.",
-      "generateDefaultTemplates": "Genereer een standaard sjabloon voor de oefenpagina en een referentie voor tags in de geconfigureerde map met sjablonen. U kunt deze bestanden aanpassen om de taal en structuur te wijzigen."
+      "generateDefaultTemplates": "Genereer een standaard sjabloon voor de oefenpagina en een referentie voor tags in de geconfigureerde map met sjablonen. U kunt deze bestanden aanpassen om de taal en structuur te wijzigen.",
+      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
     },
     "labels": {
       "csvPath": "Pad naar het CSV-logbestand",
@@ -975,7 +977,8 @@
       "keepScreenAwake": "Houd het scherm actief terwijl een timer loopt",
       "vibrateOnCompletion": "Tril als een timer is voltooid",
       "presetRest": "Rust",
-      "templateFolder": "Pad naar de map met sjablonen"
+      "templateFolder": "Pad naar de map met sjablonen",
+      "showProgramWeek": "Week op trainingskaarten"
     },
     "messages": {
       "confirmDeletePreset": "Weet je zeker dat je deze voorinstelling wilt verwijderen?",

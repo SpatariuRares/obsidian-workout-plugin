@@ -69,7 +69,8 @@
     "sec": "detik",
     "undo": "Urungkan",
     "unknown": "Tidak diketahui",
-    "workout": "Latihan"
+    "workout": "Latihan",
+    "programWeek": "Minggu {week}"
   },
   "convert": {
     "currentType": "Jenis saat ini",
@@ -946,7 +947,8 @@
       "weeklyGoal": "Jumlah hari latihan per minggu agar streak Anda tetap berjalan, di ringkasan dasbor dan kalender latihan.",
       "showWhatsNew": "Lihat apa yang berubah di setiap versi plugin.",
       "templateFolder": "Jalur ke folder yang berisi file templat (misalnya, exercise-page.md). Secara default, akan menggunakan 'Template Latihan' jika kolom ini dibiarkan kosong.",
-      "generateDefaultTemplates": "Buat templat halaman latihan default dan referensi tag di folder templat yang telah dikonfigurasi. Anda dapat menyesuaikan file-file ini untuk mengubah bahasa dan struktur."
+      "generateDefaultTemplates": "Buat templat halaman latihan default dan referensi tag di folder templat yang telah dikonfigurasi. Anda dapat menyesuaikan file-file ini untuk mengubah bahasa dan struktur.",
+      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
     },
     "labels": {
       "csvPath": "Jalur file log CSV",
@@ -975,7 +977,8 @@
       "vibrateOnCompletion": "Bergetar saat timer selesai",
       "presetRest": "Istirahat",
       "weeklyGoal": "Target mingguan",
-      "templateFolder": "Lokasi folder templat"
+      "templateFolder": "Lokasi folder templat",
+      "showProgramWeek": "Menampilkan minggu pada kartu latihan"
     },
     "messages": {
       "confirmDeletePreset": "Apakah Anda yakin ingin menghapus preset ini?",

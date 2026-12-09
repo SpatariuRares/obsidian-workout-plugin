@@ -69,7 +69,8 @@
     "sec": "sek",
     "undo": "Cofnij",
     "unknown": "Nieznane",
-    "workout": "Trening"
+    "workout": "Trening",
+    "programWeek": "Tydzień {week}"
   },
   "convert": {
     "currentType": "Obecny typ",
@@ -946,7 +947,8 @@
       "noCustomProtocols": "Obecnie nie zdefiniowano żadnych protokołów. Kliknij przycisk „Dodaj protokół”, aby go utworzyć.",
       "showWhatsNew": "Zobacz, co zmieniło się w każdej wersji wtyczki.",
       "templateFolder": "Ścieżka do folderu zawierającego pliki szablonów (np. exercise-page.md). Domyślnie ustawia się na 'Szablony treningowe', jeśli pozostawione puste.",
-      "generateDefaultTemplates": "Utwórz domyślny szablon strony ćwiczeń i odwołanie do tagów w skonfigurowanym folderze szablonów. Możesz dostosować te pliki, aby zmienić język i strukturę."
+      "generateDefaultTemplates": "Utwórz domyślny szablon strony ćwiczeń i odwołanie do tagów w skonfigurowanym folderze szablonów. Możesz dostosować te pliki, aby zmienić język i strukturę.",
+      "showProgramWeek": "Wyświetl \"Tydzień N\" na kartach treningowych i sesyjnych: ile tygodni (od poniedziałku do niedzieli) trenowałeś/trenowałaś, w tym tygodniu. Tygodnie, które pominiete, nie są liczone."
     },
     "labels": {
       "csvPath": "Ścieżka do pliku dziennika CSV",
@@ -975,7 +977,8 @@
       "keepScreenAwake": "Utrzymaj ekran włączony, gdy działa timer",
       "vibrateOnCompletion": "Wibracja po zakończeniu timera",
       "presetRest": "Odpoczynek",
-      "templateFolder": "Ścieżka do folderu szablonów"
+      "templateFolder": "Ścieżka do folderu szablonów",
+      "showProgramWeek": "Wyświetlanie tygodni w kartach treningowych"
     },
     "messages": {
       "confirmDeletePreset": "Czy na pewno chcesz usunąć to ustawienie?",

@@ -69,7 +69,8 @@
     "sec": "sek",
     "undo": "Angre",
     "unknown": "Ukjent",
-    "workout": "Trening"
+    "workout": "Trening",
+    "programWeek": "Uke {week}"
   },
   "convert": {
     "currentType": "Nåværende type",
@@ -946,7 +947,8 @@
       "noCustomProtocols": "Ingen protokoller er opprettet ennå. Klikk på «Legg til protokoll» for å opprette en.",
       "showWhatsNew": "Se hva som er endret i hver versjon av pluginen.",
       "templateFolder": "Sti til mappen som inneholder malfilene (f.eks. exercise-page.md). Standardverdien er 'Treningsmaler' når feltet er tomt.",
-      "generateDefaultTemplates": "Generer mal for standard treningsside og referanse for tagger i den konfigurerte malmappen. Du kan tilpasse disse filene for å endre språk og struktur."
+      "generateDefaultTemplates": "Generer mal for standard treningsside og referanse for tagger i den konfigurerte malmappen. Du kan tilpasse disse filene for å endre språk og struktur.",
+      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
     },
     "labels": {
       "csvPath": "Sti til CSV-loggfil",
@@ -975,7 +977,8 @@
       "keepScreenAwake": "Hold skjermen aktiv mens en timer kjører",
       "vibrateOnCompletion": "Vibrer når en timer er ferdig",
       "presetRest": "Hvile",
-      "templateFolder": "Sti til malmapp"
+      "templateFolder": "Sti til malmapp",
+      "showProgramWeek": "Vis treningsplan for uken"
     },
     "messages": {
       "confirmDeletePreset": "Er du sikker på at du vil slette denne forhåndsinnstillingen?",

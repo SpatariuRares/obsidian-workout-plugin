@@ -1,0 +1,85 @@
+/** @jest-environment jsdom */
+import { UnmatchedExerciseModal } from "@app/features/modals/exercise/UnmatchedExerciseModal";
+import type { UnmatchedChoice } from "@app/features/modals/exercise/logic/unmatchedExerciseName";
+import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
+import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
+import { t } from "@app/i18n";
+
+function open(notes: ConstructorParameters<typeof FakeVault>[0], name: string) {
+  const vault = new FakeVault(notes);
+  const library = new ExerciseLibrary(vault.app as never, { exerciseFolderPath: "Exercises" });
+  const choices: Array<UnmatchedChoice | null> = [];
+  const modal = new UnmatchedExerciseModal(vault.app as never, library, name, (choice) =>
+    choices.push(choice),
+  );
+  modal.onOpen();
+  const el = modal.contentEl;
+  const button = (text: string) =>
+    Array.from(el.querySelectorAll("button")).find((b) => b.textContent === text)!;
+  const select = el.querySelector("select")!;
+  return { modal, el, choices, button, select };
+}
+
+describe("UnmatchedExerciseModal", () => {
+  const notes = {
+    "Exercises/Bench Press.md": {},
+    "Exercises/Squat.md": {},
+    "Exercises/Bench Dip.md": {},
+  };
+
+  it("names the typed exercise", () => {
+    const { el } = open(notes, "Bench pres");
+
+    expect(el.textContent).toContain(t("unmatchedExercise.intro", { name: "Bench pres" }));
+  });
+
+  it("lists every page, the similar ones first with the closest picked", () => {
+    const { select } = open(notes, "Bench pres");
+
+    expect(Array.from(select.options).map((o) => o.text)).toEqual([
+      "Bench Press",
+      "Bench Dip",
+      "Squat",
+    ]);
+    expect(select.selectedOptions[0].text).toBe("Bench Press");
+  });
+
+  it("adds the name as an alias of the picked page", () => {
+    const { select, button, choices } = open(notes, "Bench pres");
+    select.value = "Exercises/Squat.md";
+
+    button(t("unmatchedExercise.addAlias")).click();
+
+    expect(choices).toHaveLength(1);
+    const [choice] = choices;
+    expect(choice?.action).toBe("alias");
+    expect(choice?.action === "alias" && choice.page.file.basename).toBe("Squat");
+  });
+
+  it("offers to create a page or keep the name", () => {
+    const create = open(notes, "Panca");
+    create.button(t("unmatchedExercise.createPage")).click();
+    const keep = open(notes, "Panca");
+    keep.button(t("unmatchedExercise.keep")).click();
+
+    expect(create.choices).toEqual([{ action: "create" }]);
+    expect(keep.choices).toEqual([{ action: "keep" }]);
+  });
+
+  it("answers null once when cancelled or closed without a choice", () => {
+    const { modal, button, choices } = open(notes, "Panca");
+
+    button(t("modal.buttons.cancel")).click();
+    modal.onClose();
+
+    expect(choices).toEqual([null]);
+  });
+
+  it("can't add an alias when there are no exercise pages", () => {
+    const { el, button } = open({}, "Panca");
+
+    expect(el.textContent).toContain(t("unmatchedExercise.noPages"));
+    expect(el.querySelector("select")).toBeNull();
+    expect(button(t("unmatchedExercise.addAlias")).disabled).toBe(true);
+  });
+});

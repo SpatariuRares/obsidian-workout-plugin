@@ -1,0 +1,127 @@
+import type { App, TFile } from "obsidian";
+import type {
+  ExerciseLibrary,
+  ExercisePage,
+} from "@app/services/exercise/ExerciseLibrary";
+import { StringUtils } from "@app/utils/StringUtils";
+
+/** How many similar pages the unmatched-name prompt suggests */
+const SUGGESTIONS = 5;
+
+/**
+ * Whether a typed exercise name finds no page: none of the exercise pages
+ * answers to it by file name, frontmatter name or alias. An empty name is
+ * never unmatched (the form asks for a name first).
+ */
+export function isUnmatchedName(
+  library: Pick<ExerciseLibrary, "find">,
+  name: string,
+): boolean {
+  return name.trim() !== "" && library.find(name) === undefined;
+}
+
+/**
+ * The exercise pages with a name close to the typed one (a few edits away,
+ * more for a longer name), closest first, each page once
+ */
+export function similarPages(
+  library: Pick<ExerciseLibrary, "pages">,
+  name: string,
+  max: number = SUGGESTIONS,
+): ExercisePage[] {
+  const needle = name.trim();
+  const distance = Math.max(2, Math.ceil(needle.length * 0.4));
+  return library
+    .pages()
+    .map((page) => {
+      const [closest] = StringUtils.findSimilar(needle, page.names, { max: distance });
+      return { page, closest };
+    })
+    .filter(({ closest }) => closest !== undefined)
+    .sort(
+      (a, b) =>
+        a.closest.distance - b.closest.distance ||
+        a.page.file.basename.localeCompare(b.page.file.basename),
+    )
+    .slice(0, max)
+    .map(({ page }) => page);
+}
+
+/** What the user picked for a name that finds no page */
+export type UnmatchedChoice =
+  | { action: "alias"; page: ExercisePage }
+  | { action: "create" }
+  | { action: "keep" };
+
+export interface ResolveTypedExerciseOptions {
+  app: Pick<App, "fileManager">;
+  library: Pick<ExerciseLibrary, "find">;
+  /** The beta is on: otherwise the name is always logged as typed */
+  enabled: boolean;
+  /** The name the form opened with (a block's exercise): never asked about */
+  openedWith?: string;
+  /** Asks what to do with the name; null when the user cancels */
+  ask: (name: string) => Promise<UnmatchedChoice | null>;
+  /** Opens the new exercise page form with the name filled in */
+  createPage: (name: string) => void;
+}
+
+/**
+ * The name to log a set under when the user typed `name`. A name that finds
+ * a page, or the one the form opened with, is logged as is; otherwise the
+ * user picks: add it as an alias of a page (logged under that page's name),
+ * create a page for it, or keep it as typed. Null when the user cancels, so
+ * nothing is saved.
+ */
+export async function resolveTypedExercise(
+  name: string,
+  options: ResolveTypedExerciseOptions,
+): Promise<string | null> {
+  const { library, openedWith } = options;
+  if (!options.enabled || !isUnmatchedName(library, name)) return name;
+  if (
+    openedWith !== undefined &&
+    StringUtils.normalize(openedWith) === StringUtils.normalize(name)
+  ) {
+    return name;
+  }
+
+  const choice = await options.ask(name);
+  if (!choice) return null;
+  switch (choice.action) {
+    case "alias":
+      await addAliasToPage(options.app, choice.page.file, name);
+      return choice.page.file.basename;
+    case "create":
+      options.createPage(name);
+      return name;
+    case "keep":
+      return name;
+  }
+}
+
+/**
+ * Adds `alias` to the page's `aliases` frontmatter, keeping the aliases it
+ * has (a single string becomes a list). Nothing changes when the page
+ * already has that alias, ignoring case and spacing.
+ */
+export async function addAliasToPage(
+  app: Pick<App, "fileManager">,
+  file: TFile,
+  alias: string,
+): Promise<void> {
+  const name = alias.trim();
+  await app.fileManager.processFrontMatter(
+    file,
+    (frontmatter: Record<string, unknown>) => {
+      const raw: unknown = frontmatter.aliases;
+      const current: unknown[] =
+        raw === undefined || raw === null ? [] : Array.isArray(raw) ? raw : [raw];
+      const known = current
+        .filter((item): item is string => typeof item === "string")
+        .map((item) => StringUtils.normalize(item));
+      if (known.includes(StringUtils.normalize(name))) return;
+      frontmatter.aliases = [...current, name];
+    },
+  );
+}

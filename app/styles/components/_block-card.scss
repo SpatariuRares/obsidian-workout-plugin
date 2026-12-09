@@ -82,6 +82,18 @@ body.is-mobile .workout-block-title .workout-block-title-link {
   min-height: var(--workout-touch-target-min);
 }
 
+.workout-block-badge {
+  flex-shrink: 0;
+  padding: var(--workout-space-2xs) var(--workout-space-sm);
+  border-radius: var(--workout-radius-full);
+  background-color: var(--workout-accent-fill);
+  color: var(--text-on-accent);
+  font-size: var(--workout-font-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .workout-block-meta {
   font-size: var(--workout-font-sm);
   color: var(--text-muted);

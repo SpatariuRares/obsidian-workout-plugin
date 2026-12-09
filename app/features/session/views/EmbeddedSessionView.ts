@@ -39,6 +39,7 @@ import {
 } from "@app/services/protocols/ProtocolCatalog";
 import { StringUtils } from "@app/utils/StringUtils";
 import { t } from "@app/i18n";
+import { weekOfNote } from "@app/services/notes/noteWeek";
 
 /**
  * The `workout-session` block: walks through the plan its note describes
@@ -84,6 +85,8 @@ class SessionRenderChild extends MarkdownRenderChild {
   private renders = 0;
   /** The plan last drawn, to skip redraws when the note changes elsewhere */
   private drawnPlan?: string;
+  /** The week on the card as last drawn */
+  private drawnWeek: number | undefined;
 
   constructor(
     containerEl: HTMLElement,
@@ -112,11 +115,23 @@ class SessionRenderChild extends MarkdownRenderChild {
         if (file.path === this.sourcePath) void this.planChanged();
       }),
     );
+    // The note's `week` shows on the card: draw again when it changes
+    this.registerEvent(
+      app.metadataCache.on("changed", (file) => {
+        if (file.path !== this.sourcePath || this.week() === this.drawnWeek) return;
+        refresh();
+      }),
+    );
     refresh();
   }
 
   onunload(): void {
     this.restTimer.destroy();
+  }
+
+  /** The week the note says it is in (beta `weekLabel`) */
+  private week(): number | undefined {
+    return weekOfNote(this.plugin.app, this.plugin.settings, this.sourcePath);
   }
 
   /**
@@ -259,8 +274,13 @@ class SessionRenderChild extends MarkdownRenderChild {
         return false;
       }
 
+      this.drawnWeek = this.week();
       const { el: card, header } = BlockCard.create(this.containerEl, {
         title: step.exercise,
+        badge:
+          this.drawnWeek === undefined
+            ? undefined
+            : t("common.programWeek", { week: this.drawnWeek }),
         titleLink: superset
           ? undefined
           : exerciseTitleLink({

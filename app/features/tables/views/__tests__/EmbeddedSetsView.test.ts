@@ -76,15 +76,28 @@ function setup(
   params: EmbeddedSetsParams = { exercise: "Bench Press", sets: 3 },
   editBlock?: () => void,
   parameters: ParameterDefinition[] | ((exercise: string) => ParameterDefinition[]) = STRENGTH,
+  note: { frontmatter?: Record<string, unknown>; beta?: boolean } = {},
 ) {
   const eventBus = new WorkoutEventBus();
+  const metadataChanged: Array<(file: { path: string }) => void> = [];
   const added: LogEntryInput[] = [];
   const updated: LogEntryInput[] = [];
   const deleted: WorkoutLogData[] = [];
   const reads = { count: 0 };
   const plugin = {
-    app: { vault: { getAbstractFileByPath: () => null } },
+    app: {
+      vault: { getAbstractFileByPath: () => null },
+      metadataCache: {
+        getCache: (path: string) =>
+          path === NOTE_PATH ? { frontmatter: note.frontmatter } : null,
+        on: (_name: string, cb: (file: { path: string }) => void) => {
+          metadataChanged.push(cb);
+          return {};
+        },
+      },
+    },
     settings: {
+      betaFeatures: { weekLabel: note.beta ?? true },
       weightUnit: "kg",
       weightIncrement: 2.5,
       achievedTargets: {},
@@ -150,7 +163,12 @@ function setup(
     ? { exercises: blockExercises(params), exactMatch: true }
     : { exercise: params.exercise, exactMatch: true };
   new EventAwareRenderChild(el, eventBus, filter, () => child.render()).load();
-  return { el, view, child, plugin, added, updated, deleted, eventBus, reads };
+  /** Obsidian's metadataCache after the note's frontmatter was edited */
+  const setFrontmatter = (frontmatter: Record<string, unknown> | undefined) => {
+    note.frontmatter = frontmatter;
+    for (const cb of metadataChanged) cb({ path: NOTE_PATH });
+  };
+  return { el, view, child, plugin, added, updated, deleted, eventBus, reads, setFrontmatter };
 }
 
 const flush = async () => {
@@ -1315,5 +1333,40 @@ describe("EmbeddedSetsView", () => {
       expect(timer.startCalls).toBe(1);
       expect(timer.started).toBe(0);
     });
+  });
+});
+
+describe("EmbeddedSetsView week label", () => {
+  const badge = (el: HTMLElement) => el.querySelector(".workout-block-badge")?.textContent;
+
+  it("shows the note's week on the card", async () => {
+    const { el } = setup([], undefined, undefined, undefined, { frontmatter: { week: 3 } });
+    await flush();
+
+    expect(badge(el)).toBe(t("common.programWeek", { week: 3 }));
+  });
+
+  it("shows nothing without a week, with an invalid one or with the beta off", async () => {
+    for (const note of [{}, { frontmatter: { week: "abc" } }, { frontmatter: { week: 3 }, beta: false }]) {
+      const { el } = setup([], undefined, undefined, undefined, note);
+      await flush();
+
+      expect(badge(el)).toBeUndefined();
+    }
+  });
+
+  it("follows the week when the note's frontmatter changes", async () => {
+    const { el, setFrontmatter } = setup([], undefined, undefined, undefined, {
+      frontmatter: { week: 3 },
+    });
+    await flush();
+
+    setFrontmatter({ week: 4 });
+    await flush();
+    expect(badge(el)).toBe(t("common.programWeek", { week: 4 }));
+
+    setFrontmatter(undefined);
+    await flush();
+    expect(badge(el)).toBeUndefined();
   });
 });

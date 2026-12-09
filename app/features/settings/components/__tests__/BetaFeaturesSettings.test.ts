@@ -1,4 +1,5 @@
 /** @jest-environment jsdom */
+import { mockSettingNamed } from "obsidian";
 import { BetaFeaturesSettings } from "@app/features/settings/components/BetaFeaturesSettings";
 import { renderSettingDefinitions } from "@app/features/settings/renderSettingDefinitions";
 import { WorkoutEventBus } from "@app/services/events/WorkoutEventBus";
@@ -23,9 +24,18 @@ function setup(betaFeatures: Record<string, boolean> = {}) {
 }
 
 describe("BetaFeaturesSettings", () => {
-  it("shows no section while no feature is in beta", () => {
-    const { container } = setup();
+  it("turns the week label on, saves it and tells the blocks", async () => {
+    const { plugin, container, events } = setup();
 
-    expect(container.textContent).not.toContain(t("settings.sections.beta"));
+    expect(container.textContent).toContain(t("settings.sections.beta"));
+    await mockSettingNamed(container, t("settings.beta.weekLabel.name"))
+      .component("toggle")
+      .change(true as never);
+
+    expect(plugin.settings.betaFeatures).toEqual({ weekLabel: true });
+    expect(plugin.saveSettings).toHaveBeenCalled();
+    expect(events).toEqual([
+      { key: "betaFeatures", previousValue: {}, newValue: { weekLabel: true } },
+    ]);
   });
 });

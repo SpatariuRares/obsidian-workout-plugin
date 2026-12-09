@@ -104,8 +104,11 @@ function setup(
   rows: WorkoutLogData[],
   content = NOTE,
   activeTimers = new Map<string, EmbeddedTimerView>(),
+  frontmatter?: Record<string, unknown>,
 ) {
   const file = Object.assign(new TFile(), { path: NOTE_PATH });
+  const meta = { frontmatter };
+  let onMetadata: ((f: { path: string }) => void) | undefined;
   let onModify: ((f: unknown) => void) | undefined;
   const note = { content };
   const eventBus = new WorkoutEventBus();
@@ -120,8 +123,16 @@ function setup(
           return {};
         },
       },
+      metadataCache: {
+        getCache: (path: string) =>
+          path === NOTE_PATH ? { frontmatter: meta.frontmatter } : null,
+        on: (_name: string, handler: (f: { path: string }) => void) => {
+          onMetadata = handler;
+          return {};
+        },
+      },
     },
-    settings: { weightUnit: "kg", timerPresets: {}, defaultTimerPreset: null },
+    settings: { betaFeatures: { weekLabel: true }, weightUnit: "kg", timerPresets: {}, defaultTimerPreset: null },
     eventBus,
     getWorkoutLogData: async () => rows,
     getExerciseDefinitionService: () => ({
@@ -133,7 +144,11 @@ function setup(
   const view = new EmbeddedSessionView(plugin, activeTimers);
   const child = view.createSession(el, NOTE_PATH);
   child.load();
-  return { el, view, child, eventBus, file, note, modify: () => onModify?.(file) };
+  const setFrontmatter = (next: Record<string, unknown> | undefined) => {
+    meta.frontmatter = next;
+    onMetadata?.(file);
+  };
+  return { el, view, child, eventBus, file, note, modify: () => onModify?.(file), setFrontmatter };
 }
 
 const flush = async () => {
@@ -642,5 +657,26 @@ describe("EmbeddedSessionView with a composite superset step", () => {
     expect(text(el)).toContain(t("session.roundOf", { round: 2, rounds: 2 }));
     expect(timer.started).toBe(1);
     expect(timer.running).toBe(false);
+  });
+});
+
+describe("EmbeddedSessionView week label", () => {
+  const badge = (el: HTMLElement) => el.querySelector(".workout-block-badge")?.textContent;
+
+  it("shows the note's week on the session card and follows its changes", async () => {
+    const { el, setFrontmatter } = setup([], NOTE, undefined, { week: 2 });
+    await flush();
+    expect(badge(el)).toBe(t("common.programWeek", { week: 2 }));
+
+    setFrontmatter({ week: 3 });
+    await flush();
+    expect(badge(el)).toBe(t("common.programWeek", { week: 3 }));
+  });
+
+  it("shows nothing without a week", async () => {
+    const { el } = setup([]);
+    await flush();
+
+    expect(badge(el)).toBeUndefined();
   });
 });

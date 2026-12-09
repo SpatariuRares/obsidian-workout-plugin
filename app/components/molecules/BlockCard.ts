@@ -26,6 +26,8 @@ export interface BlockCardProps {
   titleLink?: BlockCardTitleLink;
   /** The title says what is missing ("Choose an exercise"): muted, not accent */
   titleIsMessage?: boolean;
+  /** A short label in a pill after the title ("Week 3") */
+  badge?: string;
   /** Text before the menu ("2/4 sets") */
   meta?: string;
   /** The block's own classes (space-separated), for its layout */
@@ -54,6 +56,7 @@ export class BlockCard {
         BlockCard.renderTitleLink(title, props.title, props.titleLink);
       }
     }
+    if (props.badge) header.createSpan({ cls: "workout-block-badge", text: props.badge });
     if (props.meta) header.createDiv({ cls: "workout-block-meta", text: props.meta });
     return { el, header };
   }

@@ -1,3 +1,4 @@
+import { weekOfNote } from "@app/services/notes/noteWeek";
 import { MarkdownRenderChild, Notice } from "obsidian";
 import { BaseView } from "@app/features/common/views/BaseView";
 import { describeLastTime } from "@app/features/modals/log/LogHistory";
@@ -242,6 +243,8 @@ export class SetSheet extends MarkdownRenderChild {
   private focusAfterRender: string[] = [];
   /** Say the progress after the next draw (a set was logged or taken back) */
   private announceAfterRender = false;
+  /** The week on the card as last drawn */
+  private drawnWeek: number | undefined;
 
   constructor(
     containerEl: HTMLElement,
@@ -257,8 +260,24 @@ export class SetSheet extends MarkdownRenderChild {
     this.workout = params.workout || PathUtils.noteName(sourcePath);
   }
 
+  onload(): void {
+    // The note's `week` shows on the card: draw again when it changes
+    this.drawnWeek = this.week();
+    this.registerEvent(
+      this.plugin.app.metadataCache.on("changed", (file) => {
+        if (file.path !== this.sourcePath || this.week() === this.drawnWeek) return;
+        void this.render();
+      }),
+    );
+  }
+
   onunload(): void {
     this.restTimer.destroy();
+  }
+
+  /** The week the note says it is in (beta `weekLabel`) */
+  private week(): number | undefined {
+    return weekOfNote(this.plugin.app, this.plugin.settings, this.sourcePath);
   }
 
   /** How to find this block in its note: its id, else where it is written */
@@ -535,8 +554,13 @@ export class SetSheet extends MarkdownRenderChild {
     progress?: string;
     rest?: EmbeddedTimerParams;
   } = {}): HTMLElement {
+    this.drawnWeek = this.week();
     const { el, header } = BlockCard.create(this.body(), {
       title: title ?? t("sets.noExercise"),
+      badge:
+        this.drawnWeek === undefined
+          ? undefined
+          : t("common.programWeek", { week: this.drawnWeek }),
       titleLink: exerciseForLink
         ? exerciseTitleLink({
             plugin: this.plugin,

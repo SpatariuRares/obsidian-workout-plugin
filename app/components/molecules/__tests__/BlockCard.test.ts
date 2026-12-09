@@ -22,6 +22,21 @@ describe("BlockCard molecule", () => {
     expect(header.textContent).toBe("Bench Press2/4 sets");
   });
 
+  it("puts a badge between the title and the meta", () => {
+    const { header } = BlockCard.create(createObsidianContainer(), {
+      title: "Leg Press",
+      badge: "Week 3",
+      meta: "3 sets",
+    });
+
+    expect(Array.from(header.children).map((child) => child.className)).toEqual([
+      "workout-block-title",
+      "workout-block-badge",
+      "workout-block-meta",
+    ]);
+    expect(header.textContent).toBe("Leg PressWeek 33 sets");
+  });
+
   it("keeps what the caller adds to the top row after the title and meta", () => {
     const { header } = BlockCard.create(createObsidianContainer(), { title: "Squat" });
     const menu = header.createDiv({ cls: "menu" });

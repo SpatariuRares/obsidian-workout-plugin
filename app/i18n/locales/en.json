@@ -69,7 +69,8 @@
     "sec": "sec",
     "undo": "Undo",
     "unknown": "Unknown",
-    "workout": "Workout"
+    "workout": "Workout",
+    "programWeek": "Week {week}"
   },
   "convert": {
     "currentType": "Current type",
@@ -1045,7 +1046,11 @@
     },
     "beta": {
       "intro": "New features to try before they are ready for everyone. They are off until you turn them on, and may still change.",
-      "disabledBlock": "{feature} is a beta feature. Turn it on in Settings → Beta features to use this block."
+      "disabledBlock": "{feature} is a beta feature. Turn it on in Settings → Beta features to use this block.",
+      "weekLabel": {
+        "name": "Week on workout cards",
+        "desc": "Show the `week` property of a workout note (for example `week: 3`) as \"Week 3\" on its workout-sets and workout-session cards. Change the number yourself when a new week starts."
+      }
     },
     "exerciseTypes": {
       "heading": "Exercise types",

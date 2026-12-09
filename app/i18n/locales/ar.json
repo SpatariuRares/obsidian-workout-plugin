@@ -978,7 +978,7 @@
       "presetRest": "الراحة",
       "weeklyGoal": "الهدف الأسبوعي",
       "templateFolder": "مسار مجلد القوالب",
-      "showProgramWeek": "عرض أيام التدريب على البطاقات"
+      "showProgramWeek": "عرض أيام التدريب في البطاقات"
     },
     "messages": {
       "confirmDeletePreset": "هل أنت متأكد من حذف هذا الإعداد المسبق؟",

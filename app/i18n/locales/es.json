@@ -948,7 +948,7 @@
       "showWhatsNew": "Consulta qué ha cambiado en cada versión del plugin.",
       "templateFolder": "Ruta al directorio que contiene los archivos de plantilla (por ejemplo, exercise-page.md). Por defecto, se establece en 'Plantillas de Ejercicios' si se deja vacío.",
       "generateDefaultTemplates": "Genera la plantilla predeterminada de página de ejercicios y la referencia de etiquetas en la carpeta de plantillas configurada. Puedes personalizar estos archivos para cambiar el idioma y la estructura.",
-      "showProgramWeek": "Mostrar \"Semana N\" en las tarjetas de entrenamiento y sesiones: indica cuántas semanas (de lunes a domingo) has entrenado, incluyendo esta. Las semanas que no se hayan realizado no se cuentan."
+      "showProgramWeek": "Mostrar \"Semana N\" en las tarjetas de entrenamiento y sesiones: indicar cuántas semanas (de lunes a domingo) has entrenado, incluyendo esta. Las semanas que no se hayan realizado no se cuentan."
     },
     "labels": {
       "csvPath": "Ruta del archivo de registro CSV",

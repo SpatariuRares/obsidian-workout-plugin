@@ -948,7 +948,7 @@
       "showWhatsNew": "Scopri cosa è cambiato in ogni versione del plugin.",
       "templateFolder": "Percorso alla cartella contenente i file del modello (ad esempio, exercise-page.md). Di default, utilizza \"Modelli di allenamento\" se lasciato vuoto.",
       "generateDefaultTemplates": "Genera il modello predefinito per la pagina degli esercizi e la sezione di riferimento dei tag nella cartella dei modelli configurata. È possibile personalizzare questi file per modificare la lingua e la struttura.",
-      "showProgramWeek": "Mostra \"Settimana N\" sulle schede degli allenamenti e delle sessioni: indica quante settimane (da lunedì a domenica) hai dedicato a questo allenamento. Le settimane non svolte non vengono conteggiate."
+      "showProgramWeek": "Mostra \"Settimana N\" sulle schede degli allenamenti e delle sessioni: indica quante settimane (da lunedì a domenica) hai allenato, inclusa questa. Le settimane non svolte non vengono conteggiate."
     },
     "labels": {
       "csvPath": "Percorso file CSV registro",

@@ -948,7 +948,7 @@
       "showWhatsNew": "Eklentinin her sürümünde neyin değiştiğini görün.",
       "templateFolder": "Şablon dosyalarının bulunduğu klasörün yolu (örneğin, exercise-page.md). Boş bırakıldığında varsayılan değer \"Egzersiz Şablonları\"dır.",
       "generateDefaultTemplates": "Yapılandırılmış şablon klasöründe varsayılan egzersiz sayfa şablonunu ve etiket referansını oluşturun. Bu dosyaları, dil ve yapıyı değiştirmek için özelleştirebilirsiniz.",
-      "showProgramWeek": "Egzersiz programınızdaki antrenman setleri ve seans kartlarında \"N. Hafta\"yı göster: Bu, antrenman yaptığınız haftaların (Pazartesi'den Pazar'a kadar) sayısını gösterir. Atladığınız haftalar sayılmaz."
+      "showProgramWeek": "Egzersiz programının set ve seans kartlarında \"N. Hafta\"yı görüntüle: Bu programda (Pazartesi'den Pazar'a) kaç hafta antrenman yaptığınızı gösterir. Atladığınız haftalar sayılmaz."
     },
     "labels": {
       "csvPath": "CSV kayıt dosyası yolu",

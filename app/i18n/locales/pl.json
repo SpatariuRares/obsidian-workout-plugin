@@ -948,7 +948,7 @@
       "showWhatsNew": "Zobacz, co zmieniło się w każdej wersji wtyczki.",
       "templateFolder": "Ścieżka do folderu zawierającego pliki szablonów (np. exercise-page.md). Domyślnie ustawia się na 'Szablony treningowe', jeśli pozostawione puste.",
       "generateDefaultTemplates": "Utwórz domyślny szablon strony ćwiczeń i odwołanie do tagów w skonfigurowanym folderze szablonów. Możesz dostosować te pliki, aby zmienić język i strukturę.",
-      "showProgramWeek": "Wyświetl \"Tydzień N\" na kartach treningowych i sesyjnych: ile tygodni (od poniedziałku do niedzieli) trenowałeś/trenowałaś, w tym tygodniu. Tygodnie, które pominiete, nie są liczone."
+      "showProgramWeek": "Wyświetl \"Tydzień N\" na kartach treningowych i sesyjnych: ile tygodni (od poniedziałku do niedzieli) trenowałeś, w tym tygodniu. Tygodnie, które pominiłeś, nie są liczone."
     },
     "labels": {
       "csvPath": "Ścieżka do pliku dziennika CSV",

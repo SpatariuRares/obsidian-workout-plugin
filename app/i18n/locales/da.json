@@ -948,7 +948,7 @@
       "showWhatsNew": "Se, hvad der er ændret i hver version af pluginet.",
       "templateFolder": "Sti til mappen, der indeholder skabelonfiler (f.eks. exercise-page.md). Standardværdien er 'Træningsskabeloner', når den er tom.",
       "generateDefaultTemplates": "Generer en standardmal for træningssider og henvisning til tags i den konfigurerede mappe med skabeloner. Du kan tilpasse disse filer for at ændre sprog og struktur.",
-      "showProgramWeek": "Vis \"Uge N\" på træningsplanernes og sessionernes kort: hvor mange uger (fra mandag til søndag) du har trænet, inklusive denne. Uger, hvor du ikke har trænet, tælles ikke med."
+      "showProgramWeek": "Vis \"Uge N\" på træningsplanerne og session-kortene: hvor mange uger (fra mandag til søndag) du har trænet, inklusive denne. Uger, hvor du ikke har trænet, tælles ikke med."
     },
     "labels": {
       "csvPath": "Sti til CSV-logfil",
@@ -978,7 +978,7 @@
       "vibrateOnCompletion": "Vibrer når en timer er færdig",
       "presetRest": "Hvile",
       "templateFolder": "Sti til mappen med skabeloner",
-      "showProgramWeek": "Vis uge i træningskort"
+      "showProgramWeek": "Vis ugeplan på træningskort"
     },
     "messages": {
       "confirmDeletePreset": "Er du sikker på, at du vil slette denne forudindstilling?",

@@ -948,7 +948,7 @@
       "showWhatsNew": "Podívejte se, co se změnilo v jednotlivých verzích pluginu.",
       "templateFolder": "Cesta k složce obsahující soubory šablon (např. exercise-page.md). Ve výchozím stavu se nastaví na 'Šablony cvičení', pokud je ponecháno prázdné.",
       "generateDefaultTemplates": "Vytvořte šablonu stránky pro cvičení a odkaz na referenční tag v adresáři konfigurovaných šablon. Tyto soubory můžete upravit, abyste změnili jazyk a strukturu.",
-      "showProgramWeek": "Zobrazte \"Týden N\" na kartách tréninku a na kartách jednotlivých tréninkových relací: zobrazte, kolik týdnů (od pondělí do neděle) jste tento trénink absolvovali, včetně tohoto. Týdny, které jste vynechali, se nepočítají."
+      "showProgramWeek": "Zobrazte \"Týden N\" na kartách tréninku a na kartách jednotlivých tréninků: zobrazte, kolik týdnů (od pondělí do neděle) jste tento trénink absolvovali, včetně tohoto. Týdny, které jste vynechali, se nepočítají."
     },
     "labels": {
       "csvPath": "Cesta k souboru záznamů CSV",

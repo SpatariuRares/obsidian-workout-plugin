@@ -1,6 +1,5 @@
 import type { App, Component } from "obsidian";
 import { t } from "@app/i18n";
-import { betaEnabled } from "@app/services/features/BetaFeatures";
 import type { WorkoutChartsSettings } from "@app/types/WorkoutLogData";
 
 /**
@@ -21,17 +20,24 @@ export function noteWeek(
 
 interface WeekContext {
   app: { metadataCache: Pick<App["metadataCache"], "getCache" | "on"> };
-  settings: Pick<WorkoutChartsSettings, "betaFeatures">;
+  settings?: Partial<Pick<WorkoutChartsSettings, "showProgramWeek">>;
 }
 
-/** The week to show on the blocks of the note at `path` (beta `weekLabel`) */
+/**
+ * The week to show on the blocks of the note at `path`, unless the user
+ * turned the setting `showProgramWeek` off (on by default)
+ */
 export function weekOfNote(
-  { app, settings }: Pick<WeekContext, "settings"> & {
+  {
+    app,
+    settings,
+  }: {
     app: { metadataCache: Pick<App["metadataCache"], "getCache"> };
+    settings?: WeekContext["settings"];
   },
   path: string,
 ): number | undefined {
-  if (!betaEnabled(settings, "weekLabel")) return undefined;
+  if (settings?.showProgramWeek === false) return undefined;
   return noteWeek(app.metadataCache.getCache(path)?.frontmatter);
 }
 

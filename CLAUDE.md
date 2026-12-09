@@ -621,7 +621,7 @@ A new user-facing feature ships off, behind a toggle in Settings → Beta featur
 - The list is `BETA_FEATURES` in `app/services/features/BetaFeatures.ts`; `settings.betaFeatures` (`Record<id, boolean>`, missing = off) holds the user's choice; a new install (`loadData()` null) starts with all on (`newInstallBetaFeatures`, in `loadSettings`), updates keep them off; `betaEnabled(settings, id)` is the only check.
 - To add one: its id in `BETA_FEATURES`, `settings.beta.<id>.name`/`.desc` in `en.json` (the settings section draws a toggle per id), then gate where it shows up: its block draws `settings.beta.disabledBlock` (with its ⋮ menu) instead of its content, its commands use `checkCallback` returning false. The toggle emits `settings:changed` (`betaFeatures`), so blocks redraw at once through `EventAwareRenderChild`.
 - To release it for everyone: remove the id, its checks and its `settings.beta.<id>` keys (from every locale too).
-- Current: `weekLabel` (a note's `week` frontmatter shown as a "Week N" `BlockCard` badge on `workout-sets` and `workout-session`; `weekOfNote` in `app/services/notes/noteWeek.ts`). With no feature in beta the settings section is not drawn.
+- Current: none (`workout-sets` was released in 3.1.0). With no feature in beta the settings section is not drawn.
 
 ### Adding New Dashboard Widgets
 

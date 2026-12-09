@@ -173,7 +173,7 @@ Estimates how long the note's workout takes from its plan, section by section: e
 
 ### Beta features
 
-New features ship as **beta features**: each has a toggle in Settings → Beta features, off after an update, so updating the plugin never changes how someone trains until they choose to try something. A new install (nothing saved by the plugin yet) starts with every beta feature on, since there is no habit to keep. A beta feature that is off shows nothing new (a block of it explains where to turn it on). When a feature is ready for everyone, its toggle goes away and it is simply on. In beta now: the **week label** (see **Week**).
+New features ship as **beta features**: each has a toggle in Settings → Beta features, off after an update, so updating the plugin never changes how someone trains until they choose to try something. A new install (nothing saved by the plugin yet) starts with every beta feature on, since there is no habit to keep. A beta feature that is off shows nothing new (a block of it explains where to turn it on). When a feature is ready for everyone, its toggle goes away and it is simply on. There is none in beta right now (`workout-sets` was released in 3.1.0), so the section is not shown.
 
 ---
 
@@ -313,7 +313,7 @@ The direction of a series of training-day values (for weight: the heaviest set o
 _Avoid_: progress, variation (for the direction itself)
 
 **Week**:
-The program week a workout note says it is in: its `week` property (a whole number, 1 or more), shown as "Week N" on the note's set sheets and session card (beta feature `weekLabel`). The user changes it by hand when a new week starts; nothing is computed from dates or the log, and nothing is stored. There is still no weekly schedule: what to do that week is in the note's own text.
+The program week a workout note says it is in: its `week` property (a whole number, 1 or more), shown as "Week N" on the note's set sheets and session card (setting **Week on workout cards**, on by default). The user changes it by hand when a new week starts; nothing is computed from dates or the log, and nothing is stored. There is still no weekly schedule: what to do that week is in the note's own text.
 _Avoid_: phase, program start
 
 **Streak**:

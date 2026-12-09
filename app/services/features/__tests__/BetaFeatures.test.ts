@@ -7,7 +7,7 @@ import {
 import { DEFAULT_SETTINGS } from "@app/constants/defaults.constants";
 import en from "@app/i18n/locales/en.json";
 
-/** The checks are tested on a made-up id, so they keep working when the list changes */
+/** No feature is in beta right now: the checks are tested on a made-up id */
 const feature = "someFeature" as BetaFeature;
 
 describe("betaEnabled", () => {

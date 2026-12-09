@@ -64,6 +64,11 @@ export class GeneralSettings {
             desc: t("settings.descriptions.weeklyGoal"),
             render: (setting) => this.renderWeeklyGoal(setting),
           },
+          {
+            name: t("settings.labels.showProgramWeek"),
+            desc: t("settings.descriptions.showProgramWeek"),
+            render: (setting) => this.renderShowProgramWeek(setting),
+          },
         ],
       },
       {
@@ -183,6 +188,23 @@ export class GeneralSettings {
           });
         });
     });
+  }
+
+  private renderShowProgramWeek(setting: Setting): void {
+    setting.addToggle((toggle) =>
+      toggle
+        .setValue(this.plugin.settings.showProgramWeek)
+        .onChange(async (value) => {
+          const previousValue = this.plugin.settings.showProgramWeek;
+          this.plugin.settings.showProgramWeek = value;
+          await this.plugin.saveSettings();
+          // Sets and session cards draw again, with or without the week
+          this.plugin.eventBus.emit({
+            type: "settings:changed",
+            payload: { key: "showProgramWeek", previousValue, newValue: value },
+          });
+        }),
+    );
   }
 
   private renderSetupCsv(setting: Setting): void {

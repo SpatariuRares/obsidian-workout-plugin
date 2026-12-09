@@ -105,7 +105,6 @@ function setup(
   content = NOTE,
   activeTimers = new Map<string, EmbeddedTimerView>(),
   frontmatter?: Record<string, unknown>,
-  beta = true,
 ) {
   const file = Object.assign(new TFile(), { path: NOTE_PATH });
   const meta = { frontmatter };
@@ -133,7 +132,7 @@ function setup(
         },
       },
     },
-    settings: { betaFeatures: { weekLabel: beta }, weightUnit: "kg", timerPresets: {}, defaultTimerPreset: null },
+    settings: { weightUnit: "kg", timerPresets: {}, defaultTimerPreset: null },
     eventBus,
     getWorkoutLogData: async () => rows,
     getExerciseDefinitionService: () => ({
@@ -674,13 +673,9 @@ describe("EmbeddedSessionView week label", () => {
     expect(badge(el)).toBe(t("common.programWeek", { week: 3 }));
   });
 
-  it("shows nothing without a week, with an invalid one or with the beta off", async () => {
-    for (const [frontmatter, beta] of [
-      [undefined, true],
-      [{ week: "abc" }, true],
-      [{ week: 3 }, false],
-    ] as const) {
-      const { el } = setup([], NOTE, undefined, frontmatter, beta);
+  it("shows nothing without a week or with an invalid one", async () => {
+    for (const frontmatter of [undefined, { week: "abc" }]) {
+      const { el } = setup([], NOTE, undefined, frontmatter);
       await flush();
 
       expect(badge(el)).toBeUndefined();

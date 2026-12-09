@@ -60,6 +60,8 @@ export const DEFAULT_SETTINGS: WorkoutChartsSettings = {
   showRibbonIcon: true,
   /** Any week with a session keeps the streak */
   weeklyGoal: 1,
+  /** A note's `week` shows on its cards */
+  showProgramWeek: true,
   /** The welcome modal was shown */
   welcomeShown: false,
   /** Set on the first load; the notes of later versions show once after an update */

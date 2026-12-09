@@ -10,9 +10,11 @@ import type { WorkoutChartsSettings } from "@app/types/WorkoutLogData";
  * en.json, and a `betaEnabled(settings, id)` check where it shows up (its
  * block, its command). To release it: remove the id and the checks.
  */
-export const BETA_FEATURES = ["weekLabel"] as const;
+// None right now. Write the next one as `["id"] as const` and BetaFeature as
+// `(typeof BETA_FEATURES)[number]`, so a check can only name a listed id
+export const BETA_FEATURES: readonly string[] = [];
 
-export type BetaFeature = (typeof BETA_FEATURES)[number];
+export type BetaFeature = string;
 
 /** Whether the user turned the beta feature on */
 export function betaEnabled(
@@ -23,7 +25,7 @@ export function betaEnabled(
 }
 
 /** A new install has no habits to keep, so it starts with every beta on */
-export function newInstallBetaFeatures(): Record<string, boolean> {
+export function newInstallBetaFeatures(): Record<BetaFeature, boolean> {
   return Object.fromEntries(
     BETA_FEATURES.map((feature) => [feature, true]),
   );

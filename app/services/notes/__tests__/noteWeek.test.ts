@@ -3,9 +3,9 @@ import { MarkdownRenderChild } from "obsidian";
 import { NoteWeekLabel, noteWeek, weekOfNote } from "@app/services/notes/noteWeek";
 import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
 import { t } from "@app/i18n";
+import { DEFAULT_SETTINGS } from "@app/constants/defaults.constants";
 
 const NOTE = "Workouts/Lower Body A.md";
-const on = { betaFeatures: { weekLabel: true } };
 
 describe("noteWeek", () => {
   it("reads a whole number of 1 or more", () => {
@@ -24,19 +24,25 @@ describe("noteWeek", () => {
 });
 
 describe("weekOfNote", () => {
-  it("gives the note's week with the beta on, nothing with it off or for another note", () => {
+  it("gives the note's week, nothing for another note", () => {
     const { app } = new FakeVault({ [NOTE]: { week: 4 } });
 
-    expect(weekOfNote({ app, settings: on }, NOTE)).toBe(4);
-    expect(weekOfNote({ app, settings: { betaFeatures: {} } }, NOTE)).toBeUndefined();
-    expect(weekOfNote({ app, settings: on }, "Other.md")).toBeUndefined();
+    expect(weekOfNote({ app }, NOTE)).toBe(4);
+    expect(weekOfNote({ app }, "Other.md")).toBeUndefined();
+  });
+
+  it("is on by default and gives nothing once the setting is turned off", () => {
+    const { app } = new FakeVault({ [NOTE]: { week: 4 } });
+
+    expect(weekOfNote({ app, settings: DEFAULT_SETTINGS }, NOTE)).toBe(4);
+    expect(weekOfNote({ app, settings: { showProgramWeek: false } }, NOTE)).toBeUndefined();
   });
 });
 
 describe("NoteWeekLabel", () => {
   function setup(frontmatter: Record<string, unknown> | undefined) {
     const vault = new FakeVault({ [NOTE]: frontmatter, "Other.md": {} });
-    const label = new NoteWeekLabel({ app: vault.app, settings: on }, NOTE);
+    const label = new NoteWeekLabel({ app: vault.app }, NOTE);
     const child = new MarkdownRenderChild(document.createElement("div"));
     const redraw = jest.fn();
     label.watch(child, redraw);

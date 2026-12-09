@@ -141,6 +141,8 @@ export interface WorkoutChartsSettings {
   showRibbonIcon: boolean;
   /** Training days a week counts towards the streak (1 = any session) */
   weeklyGoal: number;
+  /** Show a note's `week` property as "Week N" on its sets and session cards */
+  showProgramWeek: boolean;
   /** The welcome modal was shown (set the first time, whatever the user picks) */
   welcomeShown: boolean;
   /** Plugin version whose release notes were shown ("" = none recorded yet) */

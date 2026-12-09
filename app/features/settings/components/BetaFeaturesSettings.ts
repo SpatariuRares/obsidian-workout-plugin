@@ -13,8 +13,7 @@ export class BetaFeaturesSettings {
   constructor(private plugin: WorkoutPluginContext & EventBusPort) {}
 
   definitions(): DefinitionItem[] {
-    // Drawn only while a feature is in beta
-    if ((BETA_FEATURES as readonly string[]).length === 0) return [];
+    if (BETA_FEATURES.length === 0) return [];
     return [
       {
         type: "group",

@@ -76,7 +76,7 @@ function setup(
   params: EmbeddedSetsParams = { exercise: "Bench Press", sets: 3 },
   editBlock?: () => void,
   parameters: ParameterDefinition[] | ((exercise: string) => ParameterDefinition[]) = STRENGTH,
-  note: { frontmatter?: Record<string, unknown>; beta?: boolean } = {},
+  note: { frontmatter?: Record<string, unknown> } = {},
 ) {
   const eventBus = new WorkoutEventBus();
   const metadataChanged: Array<(file: { path: string }) => void> = [];
@@ -97,7 +97,6 @@ function setup(
       },
     },
     settings: {
-      betaFeatures: { weekLabel: note.beta ?? true },
       weightUnit: "kg",
       weightIncrement: 2.5,
       achievedTargets: {},
@@ -1346,8 +1345,8 @@ describe("EmbeddedSetsView week label", () => {
     expect(badge(el)).toBe(t("common.programWeek", { week: 3 }));
   });
 
-  it("shows nothing without a week, with an invalid one or with the beta off", async () => {
-    for (const note of [{}, { frontmatter: { week: "abc" } }, { frontmatter: { week: 3 }, beta: false }]) {
+  it("shows nothing without a week or with an invalid one", async () => {
+    for (const note of [{}, { frontmatter: { week: "abc" } }]) {
       const { el } = setup([], undefined, undefined, undefined, note);
       await flush();
 

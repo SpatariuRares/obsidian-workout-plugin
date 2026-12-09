@@ -57,8 +57,24 @@ describe("GeneralSettings data paths", () => {
       mockSettingNamed(container, name)
         .component("text")
         .change(value as never);
-    return { plugin, typeInto };
+    return { plugin, typeInto, container };
   }
+
+  it("turns the week on workout cards off and tells the cards", async () => {
+    const { plugin, container } = setup();
+    (plugin.settings as Record<string, unknown>).showProgramWeek = true;
+
+    await mockSettingNamed(container, t("settings.labels.showProgramWeek"))
+      .component("toggle")
+      .change(false as never);
+
+    expect((plugin.settings as Record<string, unknown>).showProgramWeek).toBe(false);
+    expect(plugin.saveSettings).toHaveBeenCalled();
+    expect(plugin.eventBus.emit).toHaveBeenCalledWith({
+      type: "settings:changed",
+      payload: { key: "showProgramWeek", previousValue: true, newValue: false },
+    });
+  });
 
   it("saves each keystroke but reloads views once, after typing stops", async () => {
     const { plugin, typeInto } = setup();

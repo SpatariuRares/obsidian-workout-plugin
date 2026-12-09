@@ -4,7 +4,10 @@ import { UnmatchedExerciseModal } from "@app/features/modals/exercise/UnmatchedE
 import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
 import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
 import { logRow } from "@app/types/__tests__/logRow";
-import { t } from "@app/i18n";
+import { LocalizationService, t } from "@app/i18n";
+
+// Real English text, so a sentence built from a key is checked as a sentence
+beforeAll(() => LocalizationService.initialize({} as never));
 
 async function open(
   notes: ConstructorParameters<typeof FakeVault>[0],
@@ -41,7 +44,13 @@ describe("AuditExerciseNamesModal", () => {
       t("modal.notices.auditConflictCount", { count: 1 }),
     );
     const item = section?.querySelector("li");
-    expect(item?.textContent).toContain("Low row");
+    // One sentence from one key, the pages as links where {pages} goes
+    expect(item?.textContent).toBe(
+      t("modal.notices.auditConflictItem", {
+        name: "Low row",
+        pages: "Machine Row, Seated Cable Row",
+      }),
+    );
     const links = Array.from(item?.querySelectorAll("a") ?? []);
     expect(links.map((a) => a.textContent)).toEqual([
       "Machine Row",
@@ -80,7 +89,7 @@ describe("AuditExerciseNamesModal", () => {
     afterEach(() => jest.restoreAllMocks());
 
     const orphanNames = (el: HTMLElement) =>
-      Array.from(el.querySelectorAll(".workout-audit-orphans li strong")).map(
+      Array.from(el.querySelectorAll(".workout-audit-orphans table.workout-card-table tbody td:first-child")).map(
         (s) => s.textContent,
       );
 
@@ -130,7 +139,7 @@ describe("AuditExerciseNamesModal", () => {
         }));
 
       const button = Array.from(
-        contentEl.querySelectorAll<HTMLButtonElement>(".workout-audit-orphans li button"),
+        contentEl.querySelectorAll<HTMLButtonElement>(".workout-audit-orphans tbody button"),
       )[0];
       expect(button.textContent).toBe(t("unmatchedExercise.addAlias"));
       button.click();
@@ -149,7 +158,7 @@ describe("AuditExerciseNamesModal", () => {
       const { contentEl, vault } = await open(notes, ["Bench Press", "Low row", "Panca"]);
       jest.spyOn(UnmatchedExerciseModal, "ask").mockResolvedValue(null);
 
-      contentEl.querySelector<HTMLButtonElement>(".workout-audit-orphans li button")!.click();
+      contentEl.querySelector<HTMLButtonElement>(".workout-audit-orphans tbody button")!.click();
       await new Promise((r) => setTimeout(r, 0));
 
       expect(vault.frontmatter("Exercises/Bench Press.md")?.aliases).toBeUndefined();

@@ -1,3 +1,5 @@
+@use "../dashboard/table-mixins";
+
 /* Audit modal */
 .workout-audit-success {
   color: var(--workout-text-success);
@@ -73,7 +75,8 @@
   font-weight: var(--workout-font-weight-medium);
 }
 
-.workout-audit-conflicts {
+/* A box of findings above the mismatch table (conflicts, names with no page) */
+.workout-audit-section {
   margin-bottom: var(--workout-space-lg);
   padding: var(--workout-space-md) var(--workout-space-lg);
   border: var(--workout-border-thin) solid var(--workout-border-color);
@@ -86,22 +89,15 @@
   font-weight: var(--workout-font-weight-semibold);
 }
 
-.workout-audit-orphans {
-  margin-bottom: var(--workout-space-lg);
-  padding: var(--workout-space-md) var(--workout-space-lg);
-  border: var(--workout-border-thin) solid var(--workout-border-color);
-  border-radius: var(--workout-radius-md);
-  background: var(--background-secondary);
-}
-
 .workout-audit-orphans-title {
   font-weight: var(--workout-font-weight-semibold);
 }
 
-.workout-audit-orphan {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--workout-space-sm);
-  margin-bottom: var(--workout-space-xs);
+/* The names with no page: a CardTable with the dashboard table's look */
+.workout-audit-orphans table.workout-card-table {
+  @include table-mixins.dashboard-table;
+
+  td {
+    vertical-align: middle;
+  }
 }

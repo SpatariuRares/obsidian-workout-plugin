@@ -17,6 +17,10 @@ import { addAliasToPage } from "@app/services/exercise/ExercisePageAliases";
 import { UnmatchedExerciseModal } from "@app/features/modals/exercise/UnmatchedExerciseModal";
 import { ConfirmModal } from "@app/features/modals/common/ConfirmModal";
 import { t } from "@app/i18n";
+import { CardTable } from "@app/components/molecules";
+
+/** Stands for {pages} in a translation, split out to put links there */
+const PAGES_SLOT = "\u0000";
 
 /**
  * Modal for auditing exercise file names against CSV entries
@@ -223,7 +227,9 @@ export class AuditExerciseNamesModal extends ModalBase {
   private renderConflicts(parent: HTMLElement): void {
     if (this.conflicts.length === 0) return;
 
-    const section = parent.createDiv({ cls: "workout-audit-conflicts" });
+    const section = parent.createDiv({
+      cls: "workout-audit-section workout-audit-conflicts",
+    });
     section.createEl("p", {
       text: t("modal.notices.auditConflictCount", {
         count: this.conflicts.length,
@@ -233,12 +239,17 @@ export class AuditExerciseNamesModal extends ModalBase {
     const list = section.createEl("ul");
     for (const conflict of this.conflicts) {
       const item = list.createEl("li");
-      item.createEl("strong", { text: conflict.name });
-      item.appendText(` ${t("modal.notices.auditConflictPages")} `);
+      // One sentence, the page links where the translation puts {pages}
+      const [before, after = ""] = t("modal.notices.auditConflictItem", {
+        name: conflict.name,
+        pages: PAGES_SLOT,
+      }).split(PAGES_SLOT);
+      item.appendText(before);
       conflict.pages.forEach((page, i) => {
         if (i > 0) item.appendText(", ");
         this.fileLink(item, page.file);
       });
+      item.appendText(after);
     }
   }
 
@@ -249,32 +260,45 @@ export class AuditExerciseNamesModal extends ModalBase {
   private renderOrphans(parent: HTMLElement): void {
     if (this.orphans.length === 0) return;
 
-    const section = parent.createDiv({ cls: "workout-audit-orphans" });
+    const section = parent.createDiv({
+      cls: "workout-audit-section workout-audit-orphans",
+    });
     section.createEl("p", {
       text: t("modal.notices.auditOrphanCount", { count: this.orphans.length }),
       cls: "workout-audit-orphans-title",
     });
-    const list = section.createEl("ul");
-    for (const orphan of this.orphans) {
-      const item = list.createEl("li", { cls: "workout-audit-orphan" });
-      item.createEl("strong", { text: orphan.name });
-      item.createSpan({
-        text: ` ${
-          orphan.sets === 1
-            ? t("modal.notices.auditOrphanSetOne")
-            : t("modal.notices.auditOrphanSets", { count: orphan.sets })
-        }`,
-        cls: "workout-text-muted",
-      });
-      const button = Button.create(item, {
-        text: t("unmatchedExercise.addAlias"),
-        ariaLabel: t("unmatchedExercise.addAlias"),
-        variant: BUTTONVARIANT.SECONDARY,
-      });
-      Button.onClick(button, () => {
-        void this.addOrphanAsAlias(orphan);
-      });
-    }
+    CardTable.create<OrphanLogName>(section, {
+      columns: [
+        {
+          label: t("modal.auditOrphanName"),
+          render: (cell, orphan) => cell.setText(orphan.name),
+        },
+        {
+          label: t("modal.auditOrphanSetCount"),
+          className: "workout-text-muted",
+          render: (cell, orphan) =>
+            cell.setText(
+              orphan.sets === 1
+                ? t("modal.notices.auditOrphanSetOne")
+                : t("modal.notices.auditOrphanSets", { count: orphan.sets }),
+            ),
+        },
+        {
+          label: t("modal.labels.actions"),
+          render: (cell, orphan) => {
+            const button = Button.create(cell, {
+              text: t("unmatchedExercise.addAlias"),
+              ariaLabel: t("unmatchedExercise.addAlias"),
+              variant: BUTTONVARIANT.SECONDARY,
+            });
+            Button.onClick(button, () => {
+              void this.addOrphanAsAlias(orphan);
+            });
+          },
+        },
+      ],
+      rows: this.orphans,
+    });
   }
 
   /**

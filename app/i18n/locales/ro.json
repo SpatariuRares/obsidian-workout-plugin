@@ -69,7 +69,8 @@
     "sec": "sec",
     "undo": "Anulează",
     "unknown": "Necunoscut",
-    "workout": "Antrenament"
+    "workout": "Antrenament",
+    "programWeek": "Săptămâna {week}"
   },
   "convert": {
     "currentType": "Tip actual",
@@ -946,7 +947,8 @@
       "noCustomProtocols": "Nu există protocoale definite. Apasă pe „Adaugă protocol” ca să creezi unul.",
       "showWhatsNew": "Vezi ce s-a schimbat în fiecare versiune a pluginului.",
       "templateFolder": "Calea către folderul care conține fișierele șabloanelor (de exemplu, exercise-page.md). Implicit, este setat la 'Șabloane de antrenament' atunci când este lăsat gol.",
-      "generateDefaultTemplates": "Generează șablonul implicit pentru pagina de exerciții și referința pentru etichete în folderul de șabloane configurat. Puteți personaliza aceste fișiere pentru a modifica limba și structura."
+      "generateDefaultTemplates": "Generează șablonul implicit pentru pagina de exerciții și referința pentru etichete în folderul de șabloane configurat. Puteți personaliza aceste fișiere pentru a modifica limba și structura.",
+      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
     },
     "labels": {
       "csvPath": "Cale către fișierul de jurnal CSV",
@@ -975,7 +977,8 @@
       "keepScreenAwake": "Păstrează ecranul activ cât timp funcționează un temporizator",
       "vibrateOnCompletion": "Vibrează la finalizarea unui temporizator",
       "presetRest": "Pauză",
-      "templateFolder": "Cale către folderul cu șabloane"
+      "templateFolder": "Cale către folderul cu șabloane",
+      "showProgramWeek": "Afișarea programului săptămânal pe cardurile de antrenament"
     },
     "messages": {
       "confirmDeletePreset": "Ești sigur(ă) că vrei să ștergi acest preset?",

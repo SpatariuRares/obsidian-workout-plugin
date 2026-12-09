@@ -69,7 +69,8 @@
     "sec": "초",
     "undo": "실행 취소",
     "unknown": "알 수 없음",
-    "workout": "운동 루틴"
+    "workout": "운동 루틴",
+    "programWeek": "{week} 주"
   },
   "convert": {
     "currentType": "현재 유형",
@@ -946,7 +947,8 @@
       "noCustomProtocols": "현재 프로토콜이 설정되지 않았습니다. '프로토콜 추가'를 클릭하여 새 프로토콜을 생성하세요.",
       "showWhatsNew": "플러그인의 각 버전에서 무엇이 바뀌었는지 확인하세요.",
       "templateFolder": "템플릿 파일이 포함된 폴더의 경로 (예: exercise-page.md). 비워두면 기본값으로 '운동 템플릿'으로 설정됩니다.",
-      "generateDefaultTemplates": "구성된 템플릿 폴더에 기본 운동 페이지 템플릿 및 태그 참조를 생성합니다. 이 파일을 수정하여 언어와 구조를 변경할 수 있습니다."
+      "generateDefaultTemplates": "구성된 템플릿 폴더에 기본 운동 페이지 템플릿 및 태그 참조를 생성합니다. 이 파일을 수정하여 언어와 구조를 변경할 수 있습니다.",
+      "showProgramWeek": "운동 세트 및 세션 카드에 \"N번째 주\"를 표시합니다: 이 운동을 포함하여, 월요일부터 일요일까지 며칠 동안 운동했는지 보여줍니다. 빠진 주(들)는 계산되지 않습니다."
     },
     "labels": {
       "csvPath": "CSV 로그 파일 경로",
@@ -975,7 +977,8 @@
       "keepScreenAwake": "타이머가 실행되는 동안 화면을 켜두기",
       "vibrateOnCompletion": "타이머가 완료될 때 진동",
       "presetRest": "휴식",
-      "templateFolder": "템플릿 폴더 경로"
+      "templateFolder": "템플릿 폴더 경로",
+      "showProgramWeek": "운동 카드에 표시할 주"
     },
     "messages": {
       "confirmDeletePreset": "이 프리셋을 삭제하시겠습니까?",

@@ -69,7 +69,8 @@
     "sec": "s",
     "undo": "Vrátit",
     "unknown": "Neznámé",
-    "workout": "Trénink"
+    "workout": "Trénink",
+    "programWeek": "Týden {week}"
   },
   "convert": {
     "currentType": "Aktuální typ",
@@ -946,7 +947,8 @@
       "noCustomProtocols": "Zatím nejsou žádné protokoly. Klikněte na „Přidat protokol“ a vytvořte první.",
       "showWhatsNew": "Podívejte se, co se změnilo v jednotlivých verzích pluginu.",
       "templateFolder": "Cesta k složce obsahující soubory šablon (např. exercise-page.md). Ve výchozím stavu se nastaví na 'Šablony cvičení', pokud je ponecháno prázdné.",
-      "generateDefaultTemplates": "Vytvořte šablonu stránky pro cvičení a odkaz na referenční tag v adresáři konfigurovaných šablon. Tyto soubory můžete upravit, abyste změnili jazyk a strukturu."
+      "generateDefaultTemplates": "Vytvořte šablonu stránky pro cvičení a odkaz na referenční tag v adresáři konfigurovaných šablon. Tyto soubory můžete upravit, abyste změnili jazyk a strukturu.",
+      "showProgramWeek": "Zobrazte \"Týden N\" na kartách tréninku a na kartách jednotlivých tréninků: zobrazte, kolik týdnů (od pondělí do neděle) jste tento trénink absolvovali, včetně tohoto. Týdny, které jste vynechali, se nepočítají."
     },
     "labels": {
       "csvPath": "Cesta k souboru záznamů CSV",
@@ -975,7 +977,8 @@
       "keepScreenAwake": "Udržet obrazovku aktivní, zatímco běží časovač",
       "vibrateOnCompletion": "Vibrovat, když časovač skončí",
       "presetRest": "Odpočinek",
-      "templateFolder": "Cesta k adresáři šablon"
+      "templateFolder": "Cesta k adresáři šablon",
+      "showProgramWeek": "Zobrazení týdne na kartách cvičení"
     },
     "messages": {
       "confirmDeletePreset": "Opravdu chcete tuto předvolbu smazat?",

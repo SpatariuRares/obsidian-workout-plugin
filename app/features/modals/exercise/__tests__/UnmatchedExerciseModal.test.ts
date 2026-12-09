@@ -82,4 +82,23 @@ describe("UnmatchedExerciseModal", () => {
     expect(el.querySelector("select")).toBeNull();
     expect(button(t("unmatchedExercise.addAlias")).disabled).toBe(true);
   });
+
+  it("only offers the alias when asked for a name already in the log", () => {
+    const vault = new FakeVault(notes);
+    const library = new ExerciseLibrary(vault.app as never, { exerciseFolderPath: "Exercises" });
+    const modal = new UnmatchedExerciseModal(vault.app as never, library, "Panca", () => {}, {
+      aliasOnly: true,
+    });
+    modal.onOpen();
+    const labels = Array.from(modal.contentEl.querySelectorAll("button")).map(
+      (b) => b.textContent,
+    );
+
+    expect(labels).toContain(t("unmatchedExercise.addAlias"));
+    expect(labels).not.toContain(t("unmatchedExercise.createPage"));
+    expect(labels).not.toContain(t("unmatchedExercise.keep"));
+    expect(modal.contentEl.textContent).toContain(
+      t("unmatchedExercise.aliasIntro", { name: "Panca" }),
+    );
+  });
 });

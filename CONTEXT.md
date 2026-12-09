@@ -240,6 +240,9 @@ _Avoid_: synonym, nickname
 **Unmatched name** (beta, `unmatchedExerciseNames`):
 A name typed in the log form that finds no exercise page by name or alias. With the beta on, saving the set first asks what it should be: an alias of a page (similar pages listed first; the alias is added to the page's `aliases`, keeping the ones it has, and the set is logged under the page's name), a new exercise page (the create form, name filled in), or kept as typed. The name the form was opened with (a block's exercise) is never asked about; cancelling saves nothing.
 
+**Orphan name**:
+A name sets are already logged under that finds no exercise page, by name or alias. The audit ("Audit exercise names", not a beta) lists each once with its number of sets and offers to add it as an alias of a page, so past sets count for that page; the sets keep the name they were logged under (nothing in the log is renamed). A name an alias resolves is not an orphan.
+
 **Field**:
 One value a set records: reps, weight, duration, distance, heart rate, or a field of the exercise's type or page. The exercise's type decides which fields it has and their unit (a `duration` is seconds for a timed exercise, minutes for cardio and distance). Reps, heart rate and durations in seconds are whole numbers; any filled-in field must respect its minimum and maximum. A field's column is found however it is written (`HR`, `Duration (s)`).
 _Avoid_: parameter (for the value itself), column

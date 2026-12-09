@@ -730,6 +730,10 @@
       "auditConflictCount": "Names used by more than one exercise page ({count}). They find no page until each is kept on one page only:",
       "auditConflictPages": "is a name of",
       "auditMismatchCount": "Found {count} potential mismatches:",
+      "auditOrphanAliasAdded": "\"{name}\" is now an alias of {page}",
+      "auditOrphanAliasError": "Could not add the alias: {error}",
+      "auditOrphanCount": "Names in the log that match no exercise page ({count}). Add each as an alias of its page:",
+      "auditOrphanSets": "{count} sets",
       "auditNoMatchFound": "No match found",
       "auditNoMismatches": "Every exercise file matches its name in the log.",
       "auditRenameError": "Could not rename: {error}",
@@ -1311,6 +1315,7 @@
   "unmatchedExercise": {
     "title": "Unknown exercise name",
     "intro": "No exercise page is named \"{name}\". What should this name be?",
+    "aliasIntro": "Sets are logged as \"{name}\", but no exercise page has that name. Pick the page it is another name for: the sets keep their name and count for that page.",
     "similar": "Similar pages",
     "page": "Exercise page",
     "noPages": "There are no exercise pages yet.",

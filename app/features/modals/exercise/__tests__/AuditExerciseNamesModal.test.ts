@@ -1,9 +1,13 @@
 /** @jest-environment jsdom */
 import { AuditExerciseNamesModal } from "@app/features/modals/exercise/AuditExerciseNamesModal";
+import { UnmatchedExerciseModal } from "@app/features/modals/exercise/UnmatchedExerciseModal";
 import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
 import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
 import { logRow } from "@app/types/__tests__/logRow";
 import { t } from "@app/i18n";
+
+// jsdom has no structuredClone, which FakeVault's processFrontMatter uses
+globalThis.structuredClone ??= <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
 async function open(
   notes: ConstructorParameters<typeof FakeVault>[0],
@@ -14,14 +18,15 @@ async function open(
     exerciseFolderPath: "Exercises",
   });
   const openLinkText = jest.fn().mockResolvedValue(undefined);
-  const app = { workspace: { openLinkText } };
+  const app = { ...vault.app, workspace: { openLinkText } };
   const plugin = {
     getWorkoutLogData: async () => logNames.map((exercise) => logRow({ exercise })),
     getExerciseLibrary: () => library,
+    renameExercise: jest.fn(),
   };
   const modal = new AuditExerciseNamesModal(app as never, plugin as never);
   await modal.onOpen();
-  return { contentEl: modal.contentEl, openLinkText };
+  return { contentEl: modal.contentEl, openLinkText, vault, plugin };
 }
 
 describe("AuditExerciseNamesModal", () => {
@@ -67,5 +72,81 @@ describe("AuditExerciseNamesModal", () => {
 
     expect(contentEl.querySelector(".workout-audit-conflicts")).toBeNull();
     expect(contentEl.textContent).toContain(t("modal.notices.auditNoMismatches"));
+  });
+
+  describe("log names with no page", () => {
+    const notes = {
+      "Exercises/Seated Cable Row.md": { aliases: ["Low row"] },
+      "Exercises/Bench Press.md": {},
+    };
+
+    afterEach(() => jest.restoreAllMocks());
+
+    const orphanNames = (el: HTMLElement) =>
+      Array.from(el.querySelectorAll(".workout-audit-orphans li strong")).map(
+        (s) => s.textContent,
+      );
+
+    it("lists each name that finds no page, but not one an alias resolves", async () => {
+      const { contentEl } = await open(notes, [
+        "Bench Press",
+        "Low row",
+        "Panca",
+        "panca",
+        "Squat bulgaro",
+      ]);
+
+      const section = contentEl.querySelector(".workout-audit-orphans");
+      expect(section?.textContent).toContain(t("modal.notices.auditOrphanCount", { count: 2 }));
+      expect(orphanNames(contentEl)).toEqual(["Panca", "Squat bulgaro"]);
+      expect(section?.textContent).toContain(t("modal.notices.auditOrphanSets", { count: 2 }));
+    });
+
+    it("shows no section when every log name finds a page", async () => {
+      const { contentEl } = await open(notes, ["Bench Press", "Low row"]);
+
+      expect(contentEl.querySelector(".workout-audit-orphans")).toBeNull();
+    });
+
+    it("adds a name as an alias of the picked page and takes it off the list", async () => {
+      const { contentEl, vault, plugin } = await open(notes, [
+        "Bench Press",
+        "Low row",
+        "Panca",
+        "Squat",
+      ]);
+      const ask = jest
+        .spyOn(UnmatchedExerciseModal, "ask")
+        .mockImplementation(async (_app, library) => ({
+          action: "alias",
+          page: library.pages().find((p) => p.file.basename === "Bench Press")!,
+        }));
+
+      const button = Array.from(
+        contentEl.querySelectorAll<HTMLButtonElement>(".workout-audit-orphans li button"),
+      )[0];
+      expect(button.textContent).toBe(t("unmatchedExercise.addAlias"));
+      button.click();
+      await new Promise((r) => setTimeout(r, 0));
+
+      expect(ask).toHaveBeenCalledWith(expect.anything(), expect.anything(), "Panca", {
+        aliasOnly: true,
+      });
+      expect(vault.frontmatter("Exercises/Bench Press.md")?.aliases).toEqual(["Panca"]);
+      expect(orphanNames(contentEl)).toEqual(["Squat"]);
+      // The sets keep the name they were logged under
+      expect(plugin.renameExercise).not.toHaveBeenCalled();
+    });
+
+    it("changes nothing when the picker is cancelled", async () => {
+      const { contentEl, vault } = await open(notes, ["Bench Press", "Low row", "Panca"]);
+      jest.spyOn(UnmatchedExerciseModal, "ask").mockResolvedValue(null);
+
+      contentEl.querySelector<HTMLButtonElement>(".workout-audit-orphans li button")!.click();
+      await new Promise((r) => setTimeout(r, 0));
+
+      expect(vault.frontmatter("Exercises/Bench Press.md")?.aliases).toBeUndefined();
+      expect(orphanNames(contentEl)).toEqual(["Panca"]);
+    });
   });
 });

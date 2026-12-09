@@ -9,6 +9,12 @@ import {
   findNameMismatches,
   type MismatchEntry,
 } from "@app/features/modals/exercise/logic/findNameMismatches";
+import {
+  addAliasToPage,
+  orphanLogNames,
+  type OrphanLogName,
+} from "@app/features/modals/exercise/logic/unmatchedExerciseName";
+import { UnmatchedExerciseModal } from "@app/features/modals/exercise/UnmatchedExerciseModal";
 import { ConfirmModal } from "@app/features/modals/common/ConfirmModal";
 import { t } from "@app/i18n";
 
@@ -20,6 +26,7 @@ export class AuditExerciseNamesModal extends ModalBase {
   private plugin: WorkoutPluginContext;
   private mismatches: MismatchEntry[] = [];
   private conflicts: NameConflict[] = [];
+  private orphans: OrphanLogName[] = [];
   private contentContainer: HTMLElement | null = null;
 
   constructor(app: App, plugin: WorkoutPluginContext) {
@@ -65,15 +72,15 @@ export class AuditExerciseNamesModal extends ModalBase {
   private async scanExerciseFiles(): Promise<void> {
     this.mismatches = [];
     this.conflicts = [];
+    this.orphans = [];
 
     try {
       const library = this.plugin.getExerciseLibrary();
       this.conflicts = library.conflicts();
       const logData = await this.plugin.getWorkoutLogData();
-      this.mismatches = findNameMismatches(
-        library.pages(),
-        logData.map((log) => log.exercise),
-      );
+      const logNames = logData.map((log) => log.exercise);
+      this.mismatches = findNameMismatches(library.pages(), logNames);
+      this.orphans = orphanLogNames(library, logNames);
     } catch (error) {
       const errorMessage = ErrorUtils.getErrorMessage(error);
       new Notice(
@@ -90,6 +97,7 @@ export class AuditExerciseNamesModal extends ModalBase {
 
     this.contentContainer.empty();
     this.renderConflicts(this.contentContainer);
+    this.renderOrphans(this.contentContainer);
 
     // If no mismatches, show success message
     if (this.mismatches.length === 0) {
@@ -231,6 +239,66 @@ export class AuditExerciseNamesModal extends ModalBase {
         if (i > 0) item.appendText(", ");
         this.fileLink(item, page.file);
       });
+    }
+  }
+
+  /**
+   * Lists the names sets are logged under that find no page (not even by
+   * alias), each with the action to add it as an alias of a page
+   */
+  private renderOrphans(parent: HTMLElement): void {
+    if (this.orphans.length === 0) return;
+
+    const section = parent.createDiv({ cls: "workout-audit-orphans" });
+    section.createEl("p", {
+      text: t("modal.notices.auditOrphanCount", { count: this.orphans.length }),
+      cls: "workout-audit-orphans-title",
+    });
+    const list = section.createEl("ul");
+    for (const orphan of this.orphans) {
+      const item = list.createEl("li", { cls: "workout-audit-orphan" });
+      item.createEl("strong", { text: orphan.name });
+      item.createSpan({
+        text: ` ${t("modal.notices.auditOrphanSets", { count: orphan.sets })}`,
+        cls: "workout-text-muted",
+      });
+      const button = Button.create(item, {
+        text: t("unmatchedExercise.addAlias"),
+        ariaLabel: t("unmatchedExercise.addAlias"),
+        variant: BUTTONVARIANT.SECONDARY,
+      });
+      Button.onClick(button, () => {
+        void this.addOrphanAsAlias(orphan);
+      });
+    }
+  }
+
+  /**
+   * Asks which page the name is another name for and adds it as that page's
+   * alias. The logged sets keep their name; the name leaves the list.
+   */
+  private async addOrphanAsAlias(orphan: OrphanLogName): Promise<void> {
+    const library = this.plugin.getExerciseLibrary();
+    const choice = await UnmatchedExerciseModal.ask(this.app, library, orphan.name, {
+      aliasOnly: true,
+    });
+    if (choice?.action !== "alias") return;
+    try {
+      await addAliasToPage(this.app, choice.page.file, orphan.name);
+      new Notice(
+        t("modal.notices.auditOrphanAliasAdded", {
+          name: orphan.name,
+          page: choice.page.file.basename,
+        }),
+      );
+      this.orphans = this.orphans.filter((o) => o !== orphan);
+      this.renderResults();
+    } catch (error) {
+      new Notice(
+        t("modal.notices.auditOrphanAliasError", {
+          error: ErrorUtils.getErrorMessage(error),
+        }),
+      );
     }
   }
 

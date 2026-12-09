@@ -17,6 +17,14 @@ import {
   type UnmatchedChoice,
 } from "@app/features/modals/exercise/logic/unmatchedExerciseName";
 
+export interface UnmatchedExerciseModalOptions {
+  /**
+   * Only offer to add the name as an alias (the audit of names already in
+   * the log: creating a page or keeping the name means nothing there)
+   */
+  aliasOnly?: boolean;
+}
+
 /**
  * Asks what to do with a typed exercise name that finds no page: add it as
  * an alias of a page (the similar ones listed first, the closest picked),
@@ -31,6 +39,7 @@ export class UnmatchedExerciseModal extends ModalBase {
     private library: Pick<ExerciseLibrary, "pages">,
     private name: string,
     private onChoose: (choice: UnmatchedChoice | null) => void,
+    private options: UnmatchedExerciseModalOptions = {},
   ) {
     super(app);
   }
@@ -40,19 +49,23 @@ export class UnmatchedExerciseModal extends ModalBase {
     app: App,
     library: Pick<ExerciseLibrary, "pages">,
     name: string,
+    options: UnmatchedExerciseModalOptions = {},
   ): Promise<UnmatchedChoice | null> {
     return new Promise((resolve) => {
-      new UnmatchedExerciseModal(app, library, name, resolve).open();
+      new UnmatchedExerciseModal(app, library, name, resolve, options).open();
     });
   }
 
   onOpen(): void {
     const { contentEl } = this;
+    const aliasOnly = this.options.aliasOnly === true;
     contentEl.empty();
     contentEl.addClass("workout-modal", "workout-unmatched-exercise-modal");
     contentEl.createEl("h2", { text: t("unmatchedExercise.title") });
     contentEl.createEl("p", {
-      text: t("unmatchedExercise.intro", { name: this.name }),
+      text: t(aliasOnly ? "unmatchedExercise.aliasIntro" : "unmatchedExercise.intro", {
+        name: this.name,
+      }),
     });
 
     const pages = this.library.pages();
@@ -73,16 +86,18 @@ export class UnmatchedExerciseModal extends ModalBase {
           if (page) this.answer({ action: "alias", page });
         },
       },
-      others: [
-        {
-          text: t("unmatchedExercise.createPage"),
-          onClick: () => this.answer({ action: "create" }),
-        },
-        {
-          text: t("unmatchedExercise.keep"),
-          onClick: () => this.answer({ action: "keep" }),
-        },
-      ],
+      others: aliasOnly
+        ? []
+        : [
+            {
+              text: t("unmatchedExercise.createPage"),
+              onClick: () => this.answer({ action: "create" }),
+            },
+            {
+              text: t("unmatchedExercise.keep"),
+              onClick: () => this.answer({ action: "keep" }),
+            },
+          ],
       onCancel: () => this.answer(null),
     });
   }

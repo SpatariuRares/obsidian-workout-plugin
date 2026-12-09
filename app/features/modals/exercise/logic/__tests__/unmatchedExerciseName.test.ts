@@ -1,6 +1,7 @@
 import {
   addAliasToPage,
   isUnmatchedName,
+  orphanLogNames,
   resolveTypedExercise,
   similarPages,
   type UnmatchedChoice,
@@ -177,5 +178,24 @@ describe("resolveTypedExercise", () => {
     const { resolve } = setup(() => null);
 
     await expect(resolve("Panca")).resolves.toBeNull();
+  });
+});
+
+describe("orphanLogNames", () => {
+  const { library } = libraryOf({
+    "Exercises/Seated Cable Row.md": { aliases: ["Low row"] },
+  });
+
+  it("lists each log name that finds no page once, with its set count, by name", () => {
+    expect(orphanLogNames(library, ["Panca", "Squat bulgaro", "panca ", "Panca"])).toEqual([
+      { name: "Panca", sets: 3 },
+      { name: "Squat bulgaro", sets: 1 },
+    ]);
+  });
+
+  it("leaves out names a page answers to by name or alias, and empty names", () => {
+    expect(orphanLogNames(library, ["Seated cable row", "low  ROW", "", "Panca"])).toEqual([
+      { name: "Panca", sets: 1 },
+    ]);
   });
 });

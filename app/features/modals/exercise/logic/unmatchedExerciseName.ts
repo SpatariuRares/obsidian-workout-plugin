@@ -20,6 +20,35 @@ export function isUnmatchedName(
   return name.trim() !== "" && library.find(name) === undefined;
 }
 
+/** A name sets are logged under that finds no exercise page */
+export interface OrphanLogName {
+  /** The name as first written in the log */
+  name: string;
+  /** How many sets are logged under it (ignoring case and spacing) */
+  sets: number;
+}
+
+/**
+ * The exercise names in the log that no page answers to (by file name,
+ * frontmatter name or alias), each once with its number of sets, by name
+ */
+export function orphanLogNames(
+  library: Pick<ExerciseLibrary, "find">,
+  logNames: string[],
+): OrphanLogName[] {
+  const byKey = new Map<string, OrphanLogName>();
+  for (const raw of logNames) {
+    const key = StringUtils.normalize(raw);
+    const known = byKey.get(key);
+    if (known) {
+      known.sets++;
+    } else if (isUnmatchedName(library, raw)) {
+      byKey.set(key, { name: raw.trim(), sets: 1 });
+    }
+  }
+  return [...byKey.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
 /**
  * The exercise pages with a name close to the typed one (a few edits away,
  * more for a longer name), closest first, each page once

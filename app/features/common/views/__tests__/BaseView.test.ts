@@ -15,6 +15,10 @@ import { VIEW_TYPES } from "@app/types/ViewTypes";
 import { CHART_TYPE } from "@app/types/WorkoutConfigTypes";
 import type { WorkoutPluginContext } from "@app/types/PluginPorts";
 import { t } from "@app/i18n";
+import type { WorkoutLogData } from "@app/types/WorkoutLogData";
+import { logRow } from "@app/types/__tests__/logRow";
+import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
+import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
 
 class TestView extends BaseView {
   noFilteredData(titlePrefix: string, chartType?: CHART_TYPE) {
@@ -48,4 +52,31 @@ describe("BaseView.handleNoFilteredData", () => {
       }),
     );
   });
+});
+
+describe("BaseView.filterData", () => {
+  class FilteringView extends BaseView {
+    rows(logData: WorkoutLogData[], exercise: string, exactMatch: boolean) {
+      return this.filterData(logData, { exercise, exactMatch }).filteredData;
+    }
+  }
+
+  it.each([true, false])(
+    "shows the page's sets in a block naming an alias (exactMatch: %s)",
+    (exactMatch) => {
+      const library = new ExerciseLibrary(
+        new FakeVault({
+          "Exercises/Seated Cable Row.md": { aliases: ["Low row"] },
+        }).app as never,
+        { exerciseFolderPath: "Exercises" },
+      );
+      library.watch(() => {});
+      const view = new FilteringView({
+        getExerciseLibrary: () => library,
+      } as unknown as WorkoutPluginContext);
+      const logged = [logRow({ exercise: "Seated Cable Row" }), logRow({ exercise: "Squat" })];
+
+      expect(view.rows(logged, "Low row", exactMatch)).toEqual([logged[0]]);
+    },
+  );
 });

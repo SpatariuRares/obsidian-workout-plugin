@@ -223,7 +223,7 @@ export class CodeBlockProcessorService {
           );
         await render();
         // Also on an empty log: the chart fills in with the first set
-        this.refreshOnLogChange(ctx, body, params, () =>
+        this.refreshOnLogChange(ctx, body, this.byPageName(params), () =>
           render().finally(syncMenu),
         );
       },
@@ -251,7 +251,7 @@ export class CodeBlockProcessorService {
         const render = () =>
           this.embeddedTableView.refreshTable(body, params, ctx.sourcePath, editAction);
         await render();
-        this.refreshOnLogChange(ctx, body, params, () =>
+        this.refreshOnLogChange(ctx, body, this.byPageName(params), () =>
           render().finally(syncMenu),
         );
       },
@@ -433,6 +433,16 @@ export class CodeBlockProcessorService {
     } finally {
       syncMenu();
     }
+  }
+
+  /**
+   * A block's filter with its exercise under its page's name (an alias names
+   * the page), as its view filters the log and new sets are logged
+   */
+  private byPageName<P extends { exercise?: string }>(params: P): P {
+    if (!params.exercise) return params;
+    const exercise = this.plugin.getExerciseLibrary().canonicalName(params.exercise);
+    return { ...params, exercise };
   }
 
   // Re-draw a block when a set it shows is logged, changed or deleted

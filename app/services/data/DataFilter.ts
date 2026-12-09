@@ -13,6 +13,13 @@ import { normalizeExercise } from "@app/services/events/WorkoutEventTypes";
 import { DateUtils } from "@app/utils/DateUtils";
 import { t } from "@app/i18n";
 import { protocolId } from "@app/services/protocols/ProtocolCatalog";
+import type { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
+
+/**
+ * The exercise pages a filter resolves names with: a name or alias of a page
+ * stands for the page's name (`ExerciseLibrary.canonicalName`)
+ */
+export type ExerciseNames = Pick<ExerciseLibrary, "canonicalName">;
 
 /**
  * Common filter parameters used by DataFilter.
@@ -40,11 +47,15 @@ export class DataFilter {
    * Filters workout log data based on the provided parameters.
    * @param logData - Array of workout log data to filter
    * @param params - Filter parameters (exercise, workout, protocol, etc.)
+   * @param exercises - The exercise pages: when given, the block's exercise
+   *   and each set's are compared by their page's name, so a block naming an
+   *   alias shows the page's sets and the other way round
    * @returns Filtered data with information about the filtering method used
    */
   static filterData(
     logData: WorkoutLogData[],
     params: DataFilterParams,
+    exercises?: ExerciseNames,
   ): FilterResult {
     if (!logData || logData.length === 0) {
       return {
@@ -88,13 +99,14 @@ export class DataFilter {
       const exerciseResult = this.filterByExercise(
         workoutResult.filteredData,
         params,
+        exercises,
       );
 
       filteredData = exerciseResult.filteredData;
       filterMethodUsed = `${workoutResult.filterMethodUsed} + ${exerciseResult.filterMethodUsed}`;
       titlePrefix = `${exerciseResult.titlePrefix} + ${workoutResult.titlePrefix}`;
     } else if (hasExercise) {
-      const result = this.filterByExercise(logData, params);
+      const result = this.filterByExercise(logData, params, exercises);
       filteredData = result.filteredData;
       filterMethodUsed = result.filterMethodUsed;
       titlePrefix = result.titlePrefix;
@@ -142,8 +154,9 @@ export class DataFilter {
   static filterRows(
     logData: WorkoutLogData[],
     params: DataFilterParams,
+    exercises?: ExerciseNames,
   ): WorkoutLogData[] {
-    return this.filterData(logData, params).filteredData;
+    return this.filterData(logData, params, exercises).filteredData;
   }
 
   /**
@@ -248,9 +261,32 @@ export class DataFilter {
   }
 
   /**
-   * Optimized exercise filtering with improved matching
+   * Exercise filtering, exact or fuzzy. With the exercise pages, every name
+   * (the block's and each set's) is first replaced by its page's name; the
+   * rows kept are the original ones.
    */
   private static filterByExercise(
+    logData: WorkoutLogData[],
+    params: DataFilterParams,
+    exercises?: ExerciseNames,
+  ): FilterResult {
+    const typed = params.exercise?.trim();
+    if (!exercises || !typed) return this.filterByExerciseName(logData, params);
+    const pageName = memoized((name: string) => exercises.canonicalName(name));
+    const named = logData.map((log) => ({ ...log, exercise: pageName(log.exercise) }));
+    const result = this.filterByExerciseName(named, {
+      ...params,
+      exercise: pageName(typed),
+    });
+    const kept = new Set(result.filteredData);
+    return {
+      ...result,
+      filteredData: logData.filter((_, i) => kept.has(named[i])),
+      titlePrefix: typed,
+    };
+  }
+
+  private static filterByExerciseName(
     logData: WorkoutLogData[],
     params: DataFilterParams,
   ): FilterResult {
@@ -316,4 +352,17 @@ export class DataFilter {
     return "No match found";
   }
 
+}
+
+/** `fn` computed once per distinct argument */
+function memoized(fn: (name: string) => string): (name: string) => string {
+  const cache = new Map<string, string>();
+  return (name) => {
+    let value = cache.get(name);
+    if (value === undefined) {
+      value = fn(name);
+      cache.set(name, value);
+    }
+    return value;
+  };
 }

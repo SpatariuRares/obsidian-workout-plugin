@@ -487,6 +487,45 @@ describe("CodeBlockProcessorService", () => {
     });
   });
 
+  describe("workout-log and workout-chart named by an alias", () => {
+    /** Draws the block, then logs a set of the exercise page; the redraws it caused */
+    async function redrawsOnPageSet(handler: string, source: string, render: jest.Mock) {
+      const children: any[] = [];
+      const ctx = {
+        addChild: jest.fn((child) => children.push(child)),
+        sourcePath: "test/path.md",
+      } as unknown as MarkdownPostProcessorContext;
+      await (service as any)[handler](source, createObsidianContainer(), ctx);
+      children.find((c) => c instanceof EventAwareRenderChild).onload();
+      render.mockClear();
+      eventBus.emit({
+        type: "log:added",
+        payload: {
+          entry: { exercise: "Seated Cable Row", workout: "Pull Day" } as any,
+          context: { exercise: "Seated Cable Row", workout: "Pull Day" },
+        },
+      });
+      return render.mock.calls.length;
+    }
+
+    it.each([
+      ["handleWorkoutLog", "exercise: Low row\nexactMatch: true"],
+      ["handleWorkoutLog", "exercise: Low row"],
+      ["handleWorkoutChart", "exercise: Low row\nexactMatch: true"],
+    ])("%s redraws on a set of the alias's page (%s)", async (handler, source) => {
+      const render =
+        handler === "handleWorkoutLog" ? mockTableView.refreshTable : mockChartView.render;
+
+      await expect(redrawsOnPageSet(handler, source, render)).resolves.toBe(1);
+    });
+
+    it("still ignores a set of another exercise", async () => {
+      await expect(
+        redrawsOnPageSet("handleWorkoutLog", "exercise: Squat\nexactMatch: true", mockTableView.refreshTable),
+      ).resolves.toBe(0);
+    });
+  });
+
   describe("handleWorkoutSets", () => {
     it("refreshes superset blocks when any exercise in exercises: changes in the log", async () => {
       const sheetRender = jest.fn().mockResolvedValue(undefined);

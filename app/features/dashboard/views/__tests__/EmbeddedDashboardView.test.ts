@@ -93,6 +93,7 @@ const render = async (params: EmbeddedDashboardParams) => {
   const view = new EmbeddedDashboardView({
     settings: { weeklyGoal: 3 },
     getWorkoutLogData: async () => history,
+    getExerciseLibrary: () => ({ canonicalName: (name: string) => name }),
   } as unknown as WorkoutChartsPlugin);
   await view.createDashboard(createObsidianContainer(), logs, params);
 };
@@ -220,6 +221,7 @@ describe("EmbeddedDashboardView grid layout", () => {
     await new EmbeddedDashboardView({
       settings: {},
       getWorkoutLogData: async () => history,
+      getExerciseLibrary: () => ({ canonicalName: (name: string) => name }),
     } as unknown as WorkoutChartsPlugin).createDashboard(
       container,
       logs,
@@ -329,6 +331,7 @@ describe("EmbeddedDashboardView resize watching", () => {
     const view = new EmbeddedDashboardView({
       settings: {},
       getWorkoutLogData: async () => history,
+      getExerciseLibrary: () => ({ canonicalName: (name: string) => name }),
     } as unknown as WorkoutChartsPlugin);
 
     await view.createDashboard(createObsidianContainer(), logs, {});
@@ -353,6 +356,7 @@ describe("EmbeddedDashboardView view state", () => {
     const view = new EmbeddedDashboardView({
       settings: {},
       getWorkoutLogData: async () => history,
+      getExerciseLibrary: () => ({ canonicalName: (name: string) => name }),
     } as unknown as WorkoutChartsPlugin);
     const params: EmbeddedDashboardParams = { title: "Stats" };
     const editAction = { label: "Edit", icon: "pencil", edits: true, run: jest.fn() };
@@ -384,6 +388,7 @@ describe("EmbeddedDashboardView render", () => {
       settings: { weeklyGoal: 3, csvLogFilePath: "log.csv" },
       app: { vault: { getAbstractFileByPath: () => null } },
       getWorkoutLogData: async () => rows,
+      getExerciseLibrary: () => ({ canonicalName: (name: string) => name }),
     } as unknown as WorkoutChartsPlugin);
 
   it("explains an empty log instead of drawing widgets, without the loading spinner", async () => {

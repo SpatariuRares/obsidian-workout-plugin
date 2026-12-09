@@ -417,6 +417,7 @@ Views (Chart, Table, Dashboard) or Public API
 
 1. `exactMatch: true` → case/whitespace-insensitive equality on the exercise field
 2. Fuzzy (default) → pick the best-scoring exercise name (`StringUtils.getMatchScore`, threshold 70), then keep logs scoring ≥70 against it
+   - Aliases: `filterData(rows, params, exercises?)` takes the exercise pages (`ExerciseNames` = `Pick<ExerciseLibrary, "canonicalName">`); with them both 1 and 2 compare page names (the block's exercise and each set's), so a `workout-log`/`workout-chart` naming an alias shows the page's sets and sets logged under the alias. `BaseView.filterData` passes the library; the processor's refresh filter for those blocks uses the page's name too (`byPageName`). Without it (the API, exercise conversion) nothing changes
 3. `dateRange` is applied once, in `DataFilter.filterData`, and counts the whole boundary day (today and the previous N days). `TableDataProcessor` only sorts and limits, and `ChartDataUtils.processChartData` neither filters nor sorts (it gets the view's rows, filtered and in ascending order). "The last N days" anywhere (DataFilter, the dashboard's week/month/year from `PERIOD_DAYS` in `dashboard/types.ts`, protocol days) is `DateUtils.lastDays(rows, n)`: cut at local midnight by training day, never `now - N × 24h`
 
 ### Code Block Syntax

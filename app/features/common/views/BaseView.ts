@@ -156,13 +156,14 @@ export abstract class BaseView {
   }
 
   /**
-   * Common data filtering pattern
+   * The block's rows: its exercise and each set's compared by their exercise
+   * page's name, so a block naming an alias shows the page's sets
    */
   protected filterData(
     logData: WorkoutLogData[],
     params: EmbeddedViewParams,
   ) {
-    return DataFilter.filterData(logData, params);
+    return DataFilter.filterData(logData, params, this.plugin.getExerciseLibrary());
   }
 }
 

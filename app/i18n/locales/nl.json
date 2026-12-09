@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "Gedeeltelijke overeenkomst - Score: {score}",
       "wordBadge": "◆",
-      "wordTooltip": "Woordovereenkomst - Score: {score}"
+      "wordTooltip": "Woordovereenkomst - Score: {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "Voor het type 'oefening + training' moet je beide velden invullen!",
       "dashboardUpdated": "Dashboard succesvol bijgewerkt!",
       "dashboardUpdateFailed": "Dashboard bijwerken mislukt: het stond niet meer in de notitie, of een ander dashboard zonder ID heeft dezelfde instellingen. Open de notitie opnieuw en probeer het nog eens.",
-      "setsInserted": "Series zijn toegevoegd"
+      "setsInserted": "Series zijn toegevoegd",
+      "auditConflictCount": "Naam(en) die worden gebruikt op meer dan één oefenpagina ({count}). Ze vinden geen pagina meer, totdat elke naam op slechts één pagina staat:",
+      "auditConflictItem": "{name} is de naam van {pages}",
+      "auditOrphanAliasAdded": "\"{name}\" is nu een alias van {page}",
+      "auditOrphanAliasError": "Kon de alias niet toevoegen: {error}",
+      "auditOrphanCount": "Naam in het logboek die overeenkomen met geen oefenpagina ({count}). Voeg elk toe als een alias van de betreffende pagina:",
+      "auditOrphanSetOne": "1 set",
+      "auditOrphanSets": "{count} verzamelingen",
+      "exercisePageExists": "\"{name}\" is al een naam van \"{page}\": open deze pagina in plaats daarvan",
+      "exerciseNameConflict": "\"{name}\" is de naam van een of meerdere oefenpagina's: {pages}. Houd het beperkt tot één pagina."
     },
     "placeholders": {
       "customTitle": "Laat leeg voor een automatische titel",
@@ -898,7 +908,9 @@
       "rhythmLabel": "Frequentie van de timing",
       "rhythmNextRound": "volgende ronde",
       "rhythmNextRoundNoTimer": "volgende ronde (zonder timer)"
-    }
+    },
+    "auditOrphanName": "Naam in de log",
+    "auditOrphanSetCount": "Sets"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "Nieuwe functies om uit te proberen voordat ze voor iedereen beschikbaar zijn. Ze zijn tijdelijk uitgeschakeld en kunnen nog veranderen.",
-      "disabledBlock": "{feature} is een bèta-functie. Schakel deze in onder Instellingen → Bètafuncties om dit blok te gebruiken."
+      "disabledBlock": "{feature} is een bèta-functie. Schakel deze in onder Instellingen → Bètafuncties om dit blok te gebruiken.",
+      "unmatchedExerciseNames": {
+        "name": "Vraag naar onbekende oefeningennamen",
+        "desc": "Wanneer u een set onder een naam toevoegt die niet overeenkomt met een bestaande oefenpagina, kunt u ervoor kiezen om deze toe te voegen als een alias van een pagina, een nieuwe pagina te creëren, of deze gewoon ongewijzigd te laten staan."
+      }
     },
     "exerciseTypes": {
       "heading": "Oefeningstypen",
@@ -1342,5 +1358,18 @@
       "nameAndType": "Naam en type",
       "musclesAndFolder": "Spieren en map"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "Er zijn nog geen oefenpagina's beschikbaar.",
+    "choosePage": "Kies een pagina…",
+    "addAlias": "Voeg toe als alias",
+    "createPage": "Maak een nieuwe pagina voor een oefening",
+    "keep": "Behoud zoals getypt",
+    "title": "Onbekende oefening",
+    "intro": "Geen oefenpagina draagt de naam \"{name}\". Wat zou deze naam moeten zijn?",
+    "aliasIntro": "De sets worden gelogd als \"{name}\", maar er is geen oefenpagina met die naam. Kies de pagina waarop het een andere naam heeft: de sets behouden hun naam en aantal voor die pagina.",
+    "similar": "Vergelijkbare pagina's",
+    "page": "Pagina met oefeningen",
+    "otherPages": "Andere pagina's"
   }
 }

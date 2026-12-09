@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "部分一致 - スコア: {score}",
       "wordBadge": "◆",
-      "wordTooltip": "単語の一致 - スコア: {score}"
+      "wordTooltip": "単語の一致 - スコア: {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "「エクササイズ + ワークアウト」タイプの場合は、両方のフィールドを必ず入力してください！",
       "dashboardUpdated": "ダッシュボードを更新しました！",
       "dashboardUpdateFailed": "ダッシュボードを更新できませんでした。対象がメモ内に見つからないか、ID のない別のダッシュボードが同じ設定になっています。メモを開き直して、もう一度お試しください。",
-      "setsInserted": "セットを追加しました"
+      "setsInserted": "セットを追加しました",
+      "auditConflictCount": "複数のエクササイズページで使用されている名前 ({count})。それぞれの名前が1つのページにのみ存在するようにする必要があります。",
+      "auditConflictItem": "{name} は、{pages} の名前です。",
+      "auditOrphanAliasAdded": "「{name}」は現在、「{page}」のエイリアスです。",
+      "auditOrphanAliasError": "エイリアスを追加できませんでした: {error}",
+      "auditOrphanCount": "ログに記載されている名前のうち、{count}（エクササイズページ）に一致するものすべてを追加し、それぞれのページへのエイリアスとして登録します。",
+      "auditOrphanSetOne": "1 セット",
+      "auditOrphanSets": "{count} のセット",
+      "exercisePageExists": "「{name}」はすでに「{page}」の名前です：代わりにそのページを開きました",
+      "exerciseNameConflict": "「{name}」は、複数のエクササイズページの名称です：{pages}。 1つのページにのみ使用してください。"
     },
     "placeholders": {
       "customTitle": "自動でタイトルを設定する場合は、空欄にする。",
@@ -898,7 +908,9 @@
       "rhythmLabel": "ラウンドのタイミングパターン",
       "rhythmNextRound": "次のラウンド",
       "rhythmNextRoundNoTimer": "次のラウンド（タイマーなし）"
-    }
+    },
+    "auditOrphanName": "ログに表示される名前",
+    "auditOrphanSetCount": "設定"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "他のユーザー向けに準備が整っていない新機能をお試しいただけます。これらの機能は、設定を有効にするまで利用できません。また、今後変更される可能性があります。",
-      "disabledBlock": "{feature} はベータ機能です。この機能を有効にするには、「設定」→「ベータ機能」でオンにします。"
+      "disabledBlock": "{feature} はベータ機能です。この機能を有効にするには、「設定」→「ベータ機能」でオンにします。",
+      "unmatchedExerciseNames": {
+        "name": "不明なエクササイズの名前について問い合わせる",
+        "desc": "「特定のエクササイズページに該当しない名前でセットを登録した場合、そのセットを、該当するエクササイズページのエイリアスとして追加するか、新しいページを作成するか、またはそのまま登録したままにする、という選択肢があります。」"
+      }
     },
     "exerciseTypes": {
       "heading": "エクササイズの種類",
@@ -1342,5 +1358,18 @@
       "nameAndType": "名前と種類",
       "musclesAndFolder": "筋肉とフォルダ"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "エクササイズのページはまだありません。",
+    "choosePage": "ページを選択してください…",
+    "addAlias": "別名として追加する",
+    "createPage": "新しいエクササイズページを作成する",
+    "keep": "入力されたままにする",
+    "title": "不明なエクササイズの名前",
+    "intro": "「{name}」という名前のエクササイズページは存在しません。この名前は何にすべきでしょうか？",
+    "aliasIntro": "セットは「{name}」として記録されますが、その名前を持つエクササイズページは存在しません。代わりに、別の名前を持つページを選択してください。そのページでも、セットの名前と数は保持されます。",
+    "similar": "類似のページ",
+    "page": "エクササイズページ",
+    "otherPages": "その他のページ"
   }
 }

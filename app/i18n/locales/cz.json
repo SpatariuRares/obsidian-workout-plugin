@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "Částečná shoda - Skóre: {score}",
       "wordBadge": "◆",
-      "wordTooltip": "Shoda slova - Skóre: {score}"
+      "wordTooltip": "Shoda slova - Skóre: {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "Pro typ „cvičení + trénink“ musíte vyplnit obě pole!",
       "dashboardUpdated": "Dashboard byl úspěšně aktualizován!",
       "dashboardUpdateFailed": "Nepodařilo se aktualizovat dashboard: nebyl nalezen v poznámce, nebo jiný dashboard bez ID má stejná nastavení. Otevřete poznámku znovu a zkuste to znovu.",
-      "setsInserted": "Série byly přidány"
+      "setsInserted": "Série byly přidány",
+      "auditConflictCount": "Názvy používané na více stránkách cvičení ({count}). Pokud se název nachází na více stránkách, je nutné jej přesunout na jednu stránku.",
+      "auditConflictItem": "{name} je název {pages}",
+      "auditOrphanAliasAdded": "{name}\" je nyní alias pro \"{page}",
+      "auditOrphanAliasError": "Nemožno přidat alias: {error}",
+      "auditOrphanCount": "Názvy v protokolu, které odpovídají žádné stránce cvičení ({count}). Přidejte je jako alias ke své stránce:",
+      "auditOrphanSetOne": "1 sada",
+      "auditOrphanSets": "{count} sady",
+      "exercisePageExists": "\"{name}\" je již název \"{page}\": místo otevření této stránky",
+      "exerciseNameConflict": "\"{name}\" je název více stránek s cvičením: {pages}. Udržujte pouze na jedné stránce."
     },
     "placeholders": {
       "customTitle": "Ponechte prázdné pro automatický název",
@@ -898,7 +908,9 @@
       "rhythmLabel": "Rytmus běhu",
       "rhythmNextRound": "další kolo",
       "rhythmNextRoundNoTimer": "další kolo (bez časovače)"
-    }
+    },
+    "auditOrphanName": "Jméno v protokolu",
+    "auditOrphanSetCount": "Sady"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "Nové funkce, které si můžete vyzkoušet, než budou dostupné všem. Jsou zatím nedostupné a mohou se ještě změnit.",
-      "disabledBlock": "{feature} je funkce v beta verzi. Pro použití této funkce zapněte ji v Nastavení → Funkce pro testování (beta)."
+      "disabledBlock": "{feature} je funkce v beta verzi. Pro použití této funkce zapněte ji v Nastavení → Funkce pro testování (beta).",
+      "unmatchedExerciseNames": {
+        "name": "Zeptejte se na neznámé názvy cvičení",
+        "desc": "Když zadáte sérii pod název, který neodpovídá žádné stránce s cvičeními, vyberte možnost přidat ji jako alias stránky, vytvořit novou stránku nebo ponechat ji tak, jak je."
+      }
     },
     "exerciseTypes": {
       "add": "Přidat typ cvičení",
@@ -1342,5 +1358,18 @@
       "nameAndType": "Název a typ",
       "musclesAndFolder": "Svaly a složka"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "V tuto chvíli ještě nejsou k dispozici žádné stránky s cvičeními.",
+    "choosePage": "Vyberte stránku…",
+    "addAlias": "Přidat jako alias",
+    "createPage": "Vytvořte novou stránku pro cvičení.",
+    "keep": "Zachovat, jak je napsáno",
+    "title": "Neznámý název cvičení",
+    "intro": "Žádná stránka s cvičením nesou název \"{name}\". Jaký název by měl mít?",
+    "aliasIntro": "Sady jsou zaznamenávány jako \"{name}\", ale žádná stránka s cvičením nemá toto jméno. Vyberte stránku, pro kterou je toto jméno použito: sady si zachovají své jméno a počet pro tuto stránku.",
+    "similar": "Podobné stránky",
+    "page": "Stránka s cvičením",
+    "otherPages": "Ostatní stránky"
   }
 }

@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "Correspondance partielle - Score : {score}",
       "wordBadge": "◆",
-      "wordTooltip": "Correspondance de mots - Score : {score}"
+      "wordTooltip": "Correspondance de mots - Score : {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "tableUpdateFailed": "Échec de la mise à jour du tableau : il est introuvable dans sa note. Rouvrez la note et réessayez.",
       "timerUpdateFailed": "Échec de la mise à jour du minuteur : il est introuvable dans sa note. Rouvrez la note et réessayez.",
       "dashboardUpdateFailed": "Échec de la mise à jour du tableau de bord : il est introuvable dans sa note, ou un autre tableau de bord sans identifiant a les mêmes réglages. Rouvrez la note et réessayez.",
-      "setsInserted": "Séries ajoutées"
+      "setsInserted": "Séries ajoutées",
+      "auditConflictCount": "Noms utilisés sur plus d'une page d'exercice ({count}). Ils ne trouvent aucune page tant qu'ils ne sont pas présents sur une seule page.",
+      "auditConflictItem": "{name} est le nom de {pages}",
+      "auditOrphanAliasAdded": "\"{name}\" est désormais un alias de {page}",
+      "auditOrphanAliasError": "Impossible d'ajouter l'alias : {error}",
+      "auditOrphanCount": "Noms dans le journal qui correspondent à aucune page d'exercice ({count}). Ajoutez chacun en tant qu'alias de sa page :",
+      "auditOrphanSetOne": "1 ensemble",
+      "auditOrphanSets": "{count} ensembles",
+      "exercisePageExists": "\"{name}\" est déjà le nom de \"{page}\": ouvrez plutôt cette page.",
+      "exerciseNameConflict": "\"{name}\" est le nom d'une page d'exercice : {pages}. Assurez-vous qu'elle n'apparaisse que sur une seule page."
     },
     "protocol": "Protocole",
     "recentExercises": "Récents",
@@ -898,7 +908,9 @@
       "rhythmLabel": "Rythme de la répétition",
       "rhythmNextRound": "prochaine manche",
       "rhythmNextRoundNoTimer": "prochaine manche (sans minuteur)"
-    }
+    },
+    "auditOrphanName": "Nom dans le journal",
+    "auditOrphanSetCount": "Ensembles"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "Nouvelles fonctionnalités à tester avant leur lancement général. Elles sont temporairement désactivées et peuvent encore être modifiées.",
-      "disabledBlock": "{feature} est une fonctionnalité en version bêta. Activez-la dans Paramètres → Fonctionnalités bêta pour utiliser ce bloc."
+      "disabledBlock": "{feature} est une fonctionnalité en version bêta. Activez-la dans Paramètres → Fonctionnalités bêta pour utiliser ce bloc.",
+      "unmatchedExerciseNames": {
+        "name": "Demandez des informations sur les noms d'exercices inconnus.",
+        "desc": "Lorsque vous enregistrez un exercice sous un nom qui ne correspond à aucune page d'exercice, choisissez de l'ajouter comme alias d'une page, de créer une nouvelle page, ou de le conserver tel quel."
+      }
     },
     "exerciseTypes": {
       "add": "Ajouter un type d'exercice",
@@ -1342,5 +1358,18 @@
       "nameAndType": "Nom et type",
       "musclesAndFolder": "Muscles et dossier"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "Il n'y a pas encore de pages d'exercices.",
+    "choosePage": "Sélectionnez une page…",
+    "addAlias": "Ajouter comme alias",
+    "createPage": "Créer une nouvelle page d'exercice",
+    "keep": "Conserver tel que tapé",
+    "title": "Nom de l'exercice inconnu",
+    "intro": "Aucune page d'exercice n'est nommée \"{name}\". Quel nom devrait-elle avoir ?",
+    "aliasIntro": "Les séries sont enregistrées sous \"{name}\", mais aucune page d'exercice ne porte ce nom. Choisissez la page qui a un autre nom : les séries conserveront leur nom et leur nombre sur cette page.",
+    "similar": "Pages similaires",
+    "page": "Page d'exercices",
+    "otherPages": "Autres pages"
   }
 }

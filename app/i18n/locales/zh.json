@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "部分匹配 - 分数：{score}",
       "wordBadge": "◆",
-      "wordTooltip": "单词匹配 - 分数：{score}"
+      "wordTooltip": "单词匹配 - 分数：{score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "对于“训练动作 + 训练计划”类型，您必须同时填写这两个字段！",
       "dashboardUpdated": "仪表盘已成功更新！",
       "dashboardUpdateFailed": "更新仪表盘失败：在其所在笔记中找不到该仪表盘，或另一个没有 id 的仪表盘具有相同设置。请重新打开笔记后再试。",
-      "setsInserted": "已插入组"
+      "setsInserted": "已插入组",
+      "auditConflictCount": "在超过一个练习页面上使用的名称 ({count})。 他们发现，只有在一个页面上使用时，才能找到该页面。",
+      "auditConflictItem": "{name} 是 {pages} 的名称。",
+      "auditOrphanAliasAdded": "\"{name}\" 现在是 \"{page}\" 的别名。",
+      "auditOrphanAliasError": "未能添加别名：{error}",
+      "auditOrphanCount": "在日志中，如果找到与 {count}（即没有运动页）匹配的名称，则将它们作为该页的别名添加：",
+      "auditOrphanSetOne": "1 套",
+      "auditOrphanSets": "{count} 集合",
+      "exercisePageExists": "\"{name}\" 已经是 \"{page}\" 的名称：请打开该页面",
+      "exerciseNameConflict": "\"{name}\" 是一个包含多个锻炼页面的名称：{pages}。请将其限制在单个页面上。"
     },
     "placeholders": {
       "customTitle": "留空以自动生成标题",
@@ -898,7 +908,9 @@
       "rhythmLabel": "节奏间隔",
       "rhythmNextRound": "下一轮",
       "rhythmNextRoundNoTimer": "下一轮（不计时）"
-    }
+    },
+    "auditOrphanName": "日志中的名称",
+    "auditOrphanSetCount": "设置"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "提供一些新功能，供您在它们正式发布前体验。这些功能目前处于测试阶段，您需要手动开启，并且可能会在后续版本中进行修改。",
-      "disabledBlock": "{feature} 是测试版功能。要使用此代码块，请在“设置”→“测试版功能”中启用它。"
+      "disabledBlock": "{feature} 是测试版功能。要使用此代码块，请在“设置”→“测试版功能”中启用它。",
+      "unmatchedExerciseNames": {
+        "name": "询问未知的运动名称",
+        "desc": "当您在与任何运动页面不匹配的名称下记录一个训练，可以选择将其作为某个页面的别名，创建一个新的页面，或者保持原样。"
+      }
     },
     "exerciseTypes": {
       "heading": "训练动作类型",
@@ -1342,5 +1358,18 @@
       "nameAndType": "姓名和类型",
       "musclesAndFolder": "肌肉和文件夹"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "目前还没有相关的练习页面。",
+    "choosePage": "选择一个页面…",
+    "addAlias": "添加为别名",
+    "createPage": "创建一个新的锻炼页面",
+    "keep": "保留原文",
+    "title": "未知的运动名称",
+    "intro": "没有名为 \"{name}\" 的锻炼页面。这个页面应该命名为什么？",
+    "aliasIntro": "“训练计划”会被记录为“{name}”，但没有任何训练计划页面使用这个名称。请选择一个与该训练计划具有相同名称和计数的页面：训练计划会保留其名称和计数，用于该页面。",
+    "similar": "相似页面",
+    "page": "锻炼页面",
+    "otherPages": "其他页面"
   }
 }

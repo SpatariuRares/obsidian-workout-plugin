@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "Potrivire parțială - Scor: {score}",
       "wordBadge": "◆",
-      "wordTooltip": "Potrivire după cuvânt - Scor: {score}"
+      "wordTooltip": "Potrivire după cuvânt - Scor: {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "Pentru tipul „exercițiu + antrenament”, completează ambele câmpuri!",
       "dashboardUpdated": "Tabloul de bord a fost actualizat cu succes!",
       "dashboardUpdateFailed": "Nu s-a putut actualiza tabloul de bord: nu a fost găsit în nota lui sau un alt tablou de bord fără ID are aceleași setări. Redeschide nota și încearcă din nou.",
-      "setsInserted": "Serii adăugate"
+      "setsInserted": "Serii adăugate",
+      "auditConflictCount": "Numele utilizate pe mai multe pagini de exerciții ({count}). Nu găsesc pagina până când fiecare este menținută pe o singură pagină.",
+      "auditConflictItem": "{name} este numele pentru {pages}",
+      "auditOrphanAliasAdded": "\"{name}\" este acum un alias pentru {page}",
+      "auditOrphanAliasError": "Nu a fost posibil să adăugați aliasul: {error}",
+      "auditOrphanCount": "Numele din jurnal care corespund cu nicio pagină de exerciții ({count}). Adăugați fiecare ca alias al paginii sale:",
+      "auditOrphanSetOne": "1 set",
+      "auditOrphanSets": "{count} seturi",
+      "exercisePageExists": "\"{name}\" este deja un nume pentru \"{page}\": ați deschis pagina în schimb.",
+      "exerciseNameConflict": "\"{name}\" este numele unei pagini cu mai multe exerciții: {pages}. Păstrați-o pe o singură pagină."
     },
     "placeholders": {
       "customTitle": "Lasă gol pentru un titlu automat",
@@ -898,7 +908,9 @@
       "rhythmLabel": "Ritmul de execuție",
       "rhythmNextRound": "următorul tur",
       "rhythmNextRoundNoTimer": "următorul tur (fără cronometru)"
-    }
+    },
+    "auditOrphanName": "Nume în jurnal",
+    "auditOrphanSetCount": "Grupuri"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "Funcții noi pe care le poți încerca înainte să fie gata pentru toată lumea. Sunt dezactivate până le activezi și se pot schimba încă.",
-      "disabledBlock": "{feature} este o funcție beta. Activează-o în Setări → Funcții beta ca să folosești acest bloc."
+      "disabledBlock": "{feature} este o funcție beta. Activează-o în Setări → Funcții beta ca să folosești acest bloc.",
+      "unmatchedExerciseNames": {
+        "name": "Întrebați despre numele exercițiilor necunoscute.",
+        "desc": "Când adăugați un set sub un nume care nu corespunde cu nicio pagină de exerciții, alegeți să-l adăugați ca alias pentru o pagină, să creați o pagină nouă sau să-l păstrați așa cum este."
+      }
     },
     "exerciseTypes": {
       "add": "Adaugă tip de exercițiu",
@@ -1342,5 +1358,18 @@
       "nameAndType": "Nume și tip",
       "musclesAndFolder": "Mușchi și folder"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "Nu există încă pagini cu exerciții.",
+    "choosePage": "Alege o pagină…",
+    "addAlias": "Adaugă ca alias",
+    "createPage": "Creează o nouă pagină pentru exerciții",
+    "keep": "Păstrați așa cum este",
+    "title": "Numele exercițiului necunoscut",
+    "intro": "Nicio pagină de exerciții nu are numele \"{name}\". Care ar trebui să fie acest nume?",
+    "aliasIntro": "Seriile sunt înregistrate ca \"{name}\", dar nicio pagină de exerciții nu are acest nume. Alege pagina la care se referă: seriile își păstrează numele și numărul pentru acea pagină.",
+    "similar": "Pagini similare",
+    "page": "Pagina exercițiilor",
+    "otherPages": "Alte pagini"
   }
 }

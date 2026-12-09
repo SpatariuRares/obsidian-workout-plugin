@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "Correspondência parcial - Pontuação: {score}",
       "wordBadge": "◆",
-      "wordTooltip": "Correspondência de palavras - Pontuação: {score}"
+      "wordTooltip": "Correspondência de palavras - Pontuação: {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "Para o tipo 'exercício + treino', você deve preencher ambos os campos!",
       "dashboardUpdated": "Painel atualizado com sucesso!",
       "dashboardUpdateFailed": "Não foi possível atualizar o painel: ele não foi encontrado na sua nota, ou outro painel sem ID tem as mesmas configurações. Reabra a nota e tente novamente.",
-      "setsInserted": "Séries inseridas"
+      "setsInserted": "Séries inseridas",
+      "auditConflictCount": "Nomes utilizados em mais de uma página de exercício ({count}). Eles não encontram uma página até que cada uma esteja em apenas uma página:",
+      "auditConflictItem": "{name} é o nome de {pages}",
+      "auditOrphanAliasAdded": "\"{name}\" agora é um alias de {page}",
+      "auditOrphanAliasError": "Não foi possível adicionar o alias: {error}",
+      "auditOrphanCount": "Nomes no log que correspondem a nenhuma página de exercício ({count}). Adicione cada um como um alias da sua página:",
+      "auditOrphanSetOne": "1 conjunto",
+      "auditOrphanSets": "{count} conjuntos",
+      "exercisePageExists": "\"{name}\" já é o nome de \"{page}\": abra a página em vez disso",
+      "exerciseNameConflict": "\"{name}\" é o nome de mais de uma página de exercício: {pages}. Mantenha-o em apenas uma página."
     },
     "placeholders": {
       "customTitle": "Deixe em branco para um título gerado automaticamente",
@@ -898,7 +908,9 @@
       "rhythmLabel": "Ritmo da sequência de rodadas",
       "rhythmNextRound": "próxima rodada",
       "rhythmNextRoundNoTimer": "próxima rodada (sem cronômetro)"
-    }
+    },
+    "auditOrphanName": "Nome no log",
+    "auditOrphanSetCount": "Conjuntos"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "Novas funcionalidades para experimentar antes de estarem disponíveis para todos. Elas estão desativadas até serem ativadas, e ainda podem ser alteradas.",
-      "disabledBlock": "{feature} é um recurso beta. Ative-o nas Configurações → Recursos beta para usar este bloco."
+      "disabledBlock": "{feature} é um recurso beta. Ative-o nas Configurações → Recursos beta para usar este bloco.",
+      "unmatchedExerciseNames": {
+        "name": "Pergunte sobre nomes de exercícios desconhecidos",
+        "desc": "Quando você registra um conjunto de exercícios com um nome que não corresponde a nenhuma página de exercícios, escolha adicioná-lo como um alias de uma página, criar uma nova página ou mantê-lo como está."
+      }
     },
     "exerciseTypes": {
       "heading": "Tipos de exercício",
@@ -1342,5 +1358,18 @@
       "nameAndType": "Nome e tipo",
       "musclesAndFolder": "Músculos e pasta"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "Atualmente, não existem páginas de exercícios.",
+    "choosePage": "Selecione uma página…",
+    "addAlias": "Adicionar como alias",
+    "createPage": "Criar uma nova página de exercício",
+    "keep": "Manter conforme digitado",
+    "title": "Nome do exercício desconhecido",
+    "intro": "Nenhuma página de exercício tem o nome \"{name}\". Qual nome deve ser usado?",
+    "aliasIntro": "Os conjuntos são registrados como \"{name}\", mas nenhuma página de exercício tem esse nome. Escolha a página que tem outro nome: os conjuntos mantêm seu nome e contagem para essa página.",
+    "similar": "Páginas semelhantes",
+    "page": "Página de exercícios",
+    "otherPages": "Outras páginas"
   }
 }

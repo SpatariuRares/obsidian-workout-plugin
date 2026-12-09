@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "Përputhje e pjesshme - Pikë: {score}",
       "wordBadge": "◆",
-      "wordTooltip": "Përputhje e fjalës - Pikë: {score}"
+      "wordTooltip": "Përputhje e fjalës - Pikë: {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "Për tipin 'ushtrim + stërvitje' duhet të plotësoni të dyja fushat!",
       "dashboardUpdated": "Paneli u përditësua me sukses!",
       "dashboardUpdateFailed": "Përditësimi i panelit dështoi: ai nuk u gjet në shënimin e tij, ose një tjetër panel pa ID ka të njëjtat cilësime. Hapeni përsëri shënimin dhe provoni përsëri.",
-      "setsInserted": "Seritë u shtuan"
+      "setsInserted": "Seritë u shtuan",
+      "auditConflictCount": "Emrat të përdorur në më shumë se një faqe stërmë ({count}). Ata nuk gjetin asnjë faqe derisa çdo një prej tyre të mos jetë në një faqe vetëm:",
+      "auditConflictItem": "{name} është emri i {pages}",
+      "auditOrphanAliasAdded": "\"{name}\" tani është një alias i {page}",
+      "auditOrphanAliasError": "Nuk ishte e mundur të shtrydhjesin: {error}",
+      "auditOrphanCount": "Emrat në lojë që bashkohen me asnjë faqe stecimi ({count}). Shto secilin si një alias të faqes së tij:",
+      "auditOrphanSetOne": "1 set",
+      "auditOrphanSets": "{count} grupet",
+      "exercisePageExists": "\"{name}\" është tashmë emri i \"{page}\": hapeni faqen nëse është e mundur",
+      "exerciseNameConflict": "\"{name}\" është emri i një faqe me më shumë se një veprim: {pages}. Mëshirojeni të jetë vetëm në një faqe."
     },
     "placeholders": {
       "customTitle": "Lëreni bosh për titull automatik",
@@ -898,7 +908,9 @@
       "rhythmLabel": "Ritmizohet kohës",
       "rhythmNextRound": "ronda e ardhshme",
       "rhythmNextRoundNoTimer": "ronda e ardhshme (pa kohëzim)"
-    }
+    },
+    "auditOrphanName": "Emri në regjistër",
+    "auditOrphanSetCount": "Grupet"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "Funksione të reja për t'i provuar para se të jenë gati për të gjithë. Ato janë të fikura derisa t'i aktivizoni, dhe ende mund të ndryshojnë.",
-      "disabledBlock": "{feature} është një funksion beta. Aktivizojeni te Cilësimet → Funksionet beta për ta përdorur këtë bllok."
+      "disabledBlock": "{feature} është një funksion beta. Aktivizojeni te Cilësimet → Funksionet beta për ta përdorur këtë bllok.",
+      "unmatchedExerciseNames": {
+        "name": "Pyetni për emrat e ushtrimeve të panjohura",
+        "desc": "Kur regjistrohet një seritë nën një emër që nuk korrespondon me asnjë faqe të ushtrimeve, zgjidhni të e shtrydhni si një alias të një faqe, të krijoni një faqe të re, ose të e mbani si është."
+      }
     },
     "exerciseTypes": {
       "heading": "Llojet e ushtrimeve",
@@ -1342,5 +1358,18 @@
       "nameAndType": "Emër dhe tip",
       "musclesAndFolder": "Zorrë dhe folder"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "Aktualisht, nuk ka faqe me veprime.",
+    "choosePage": "Pëzgjidh një faqe…",
+    "addAlias": "Shto si emër alternativ",
+    "createPage": "Krijo një faqe të re për stërvitjen",
+    "keep": "Mos ndryshoj",
+    "title": "Emri i ushtrimit është i panjohur",
+    "intro": "Asnjë faqe stërtore nuk ka emrin \"{name}\". Çfarë emri duhet të ketë?",
+    "aliasIntro": "Seret regjistrohen si \"{name}\", por asnjë faqe e stacit nuk ka atë emër. Zgjeroni faqen, ajo ka një emër tjetër: seret e mbajtura ruajnë emrin dhe numrin e tyre për atë faqe.",
+    "similar": "Faqe të ngjashme",
+    "page": "Peshore",
+    "otherPages": "Tjetra faqe"
   }
 }

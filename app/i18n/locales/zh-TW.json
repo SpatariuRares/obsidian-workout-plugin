@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "部分符合 - 評分：{score}",
       "wordBadge": "◆",
-      "wordTooltip": "字詞符合 - 評分：{score}"
+      "wordTooltip": "字詞符合 - 評分：{score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "對於「動作 + 運動」類型，您必須填寫兩個欄位！",
       "dashboardUpdated": "儀表板已成功更新！",
       "dashboardUpdateFailed": "無法更新儀表板：在其所在筆記中找不到它，或另一個沒有 id 的儀表板有相同設定。請重新開啟筆記後再試一次。",
-      "setsInserted": "已新增組"
+      "setsInserted": "已新增組",
+      "auditConflictCount": "用於超過一個運動頁面的名稱 ({count})。他們發現，只有在每個名稱都只存在於一個頁面上時，才能找到該頁面。",
+      "auditConflictItem": "{name} 是 {pages} 的名稱。",
+      "auditOrphanAliasAdded": "\"{name}\" 現在是 \"{page}\" 的別名。",
+      "auditOrphanAliasError": "無法新增別名：{error}",
+      "auditOrphanCount": "記錄中，如果名稱與任何運動頁面 ({count}) 不符，則將其新增為該頁面的別名：",
+      "auditOrphanSetOne": "1 組",
+      "auditOrphanSets": "{count} 集合",
+      "exercisePageExists": "「{name}」已經是「{page}」的一個名稱：請打開該頁面。",
+      "exerciseNameConflict": "\"{name}\" 是一個包含多個運動頁面的名稱：{pages}。請僅在一個頁面上使用。"
     },
     "placeholders": {
       "customTitle": "若要使用自動標題，請留空。",
@@ -898,7 +908,9 @@
       "rhythmLabel": "調整節奏頻率",
       "rhythmNextRound": "下一個階段",
       "rhythmNextRoundNoTimer": "下一個階段 (無計時)"
-    }
+    },
+    "auditOrphanName": "記錄中的名稱",
+    "auditOrphanSetCount": "設定"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "新增功能，可在您準備好之前先嘗試。這些功能目前尚未正式推出，您需要自行開啟，並且可能在之後進行變更。",
-      "disabledBlock": "{feature} 是 β 版本功能。請在「設定」→「β 版本功能」中開啟後，才能使用此區塊。"
+      "disabledBlock": "{feature} 是 β 版本功能。請在「設定」→「β 版本功能」中開啟後，才能使用此區塊。",
+      "unmatchedExerciseNames": {
+        "name": "詢問未知的運動名稱",
+        "desc": "當您在一個與任何運動頁面不符的名稱下記錄一個組時，請選擇將其作為運動頁面的別名、建立一個新的頁面，或保持原樣。"
+      }
     },
     "exerciseTypes": {
       "heading": "動作類型",
@@ -1342,5 +1358,18 @@
       "nameAndType": "名稱和類型",
       "musclesAndFolder": "肌肉和資料夾"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "目前還沒有運動頁。",
+    "choosePage": "請選擇一個頁面…",
+    "addAlias": "新增作為別名",
+    "createPage": "建立新的運動頁",
+    "keep": "保留原樣",
+    "title": "運動名稱不明",
+    "intro": "沒有任何運動頁面被命名為「{name}」。這個名稱應該是什麼？",
+    "aliasIntro": "組別會被記錄為「{name}」，但沒有任何頁面使用這個名稱。請選擇該頁面的其他名稱：組別會保留該頁面的名稱和數量。",
+    "similar": "類似頁面",
+    "page": "運動頁",
+    "otherPages": "其他頁面"
   }
 }

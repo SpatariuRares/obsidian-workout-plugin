@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "Delvis match – Poeng: {score}",
       "wordBadge": "◆",
-      "wordTooltip": "Ordmatch – Poeng: {score}"
+      "wordTooltip": "Ordmatch – Poeng: {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "For type 'øvelse + trening' må du fylle ut begge feltene!",
       "dashboardUpdated": "Dashbordet ble oppdatert!",
       "dashboardUpdateFailed": "Kunne ikke oppdatere dashbordet: det ble ikke funnet i notatet, eller et annet dashbord uten ID har de samme innstillingene. Åpne notatet på nytt og prøv igjen.",
-      "setsInserted": "Sett lagt til"
+      "setsInserted": "Sett lagt til",
+      "auditConflictCount": "Navn som brukes på mer enn én treningsside ({count}). De finner ingen side før alle er på én side:",
+      "auditConflictItem": "{name} er et navn på {pages}",
+      "auditOrphanAliasAdded": "\"{name}\" er nå et alias for {page}",
+      "auditOrphanAliasError": "Kunne ikke legge til alias: {error}",
+      "auditOrphanCount": "Navn i loggen som samsvarer med ingen treningsside ({count}). Legg til hvert navn som et alias for sin side:",
+      "auditOrphanSetOne": "1 sett",
+      "auditOrphanSets": "{count} sett",
+      "exercisePageExists": "\"{name}\" er allerede et navn på \"{page}\": åpnet den siden i stedet",
+      "exerciseNameConflict": "\"{name}\" er navnet på en eller flere treningssider: {pages}. Hold det på én side."
     },
     "placeholders": {
       "customTitle": "La stå tomt for automatisk tittel",
@@ -898,7 +908,9 @@
       "rhythmLabel": "Tempo for hver runde",
       "rhythmNextRound": "neste runde",
       "rhythmNextRoundNoTimer": "neste runde (uten tidstopp)"
-    }
+    },
+    "auditOrphanName": "Navn i loggen",
+    "auditOrphanSetCount": "Grupper"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "Nye funksjoner du kan prøve før de er klare for alle. De er midlertidig deaktivert, og kan fortsatt endres.",
-      "disabledBlock": "{feature} er en beta-funksjon. Slå den på i Innstillinger → Beta-funksjoner for å bruke denne funksjonen."
+      "disabledBlock": "{feature} er en beta-funksjon. Slå den på i Innstillinger → Beta-funksjoner for å bruke denne funksjonen.",
+      "unmatchedExerciseNames": {
+        "name": "Spør om ukjente treningsnavn",
+        "desc": "Når du lagrer et sett under et navn som ikke samsvarer med noen treningsside, velger du å legge det til som en alias for en side, opprette en ny side, eller beholde det slik det er."
+      }
     },
     "exerciseTypes": {
       "heading": "Øvelsestyper",
@@ -1342,5 +1358,18 @@
       "nameAndType": "Navn og type",
       "musclesAndFolder": "Muskler og mappe"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "Det finnes ingen øvelsesider ennå.",
+    "choosePage": "Velg en side…",
+    "addAlias": "Legg til som alias",
+    "createPage": "Opprett en ny treningsside",
+    "keep": "Behold som skrevet",
+    "title": "Uidentifisert treningsnavn",
+    "intro": "Ingen treningsside har navnet \"{name}\". Hvilket navn bør den ha?",
+    "aliasIntro": "Settene logges som \"{name}\", men ingen treningsside har det navnet. Velg siden som har et annet navn: sett vil beholde sitt navn og antall for den siden.",
+    "similar": "Lignende sider",
+    "page": "Side for øvelser",
+    "otherPages": "Andre sider"
   }
 }

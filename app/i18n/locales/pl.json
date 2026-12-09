@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "Częściowe dopasowanie - Wynik: {score}",
       "wordBadge": "◆",
-      "wordTooltip": "Dopasowanie słowa - Wynik: {score}"
+      "wordTooltip": "Dopasowanie słowa - Wynik: {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "Dla typu 'ćwiczenia + trening' musisz wypełnić oba pola!",
       "dashboardUpdated": "Panel kontrolny został pomyślnie zaktualizowany!",
       "dashboardUpdateFailed": "Nie udało się zaktualizować panelu kontrolnego: nie znaleziono go w notatce albo inny panel bez identyfikatora ma takie same ustawienia. Otwórz notatkę ponownie i spróbuj jeszcze raz.",
-      "setsInserted": "Dodano serie"
+      "setsInserted": "Dodano serie",
+      "auditConflictCount": "Nazwy używane na więcej niż jednej stronie ćwiczeń ({count}). Nie znajdują żadnej strony, dopóki każda nie znajduje się tylko na jednej stronie.",
+      "auditConflictItem": "{name} to nazwa {pages}",
+      "auditOrphanAliasAdded": "\"{name}\" jest teraz aliasem dla {page}",
+      "auditOrphanAliasError": "Nie udało się dodać aliasu: {error}",
+      "auditOrphanCount": "Nazwy w dzienniku, które pasują do żadnej strony ćwiczeń ({count}). Dodaj każdą z nich jako alias dla swojej strony:",
+      "auditOrphanSetOne": "1 zestaw",
+      "auditOrphanSets": "{count} zbiory",
+      "exercisePageExists": "\"{name}\" to już nazwa \"{page}\": zamiast otworzyć tę stronę, otwórz inną.",
+      "exerciseNameConflict": "\"{name}\" to nazwa jednej ze stron z ćwiczeniami: {pages}. Utrzymuj ją tylko na jednej stronie."
     },
     "placeholders": {
       "customTitle": "Pozostaw puste, aby automatycznie ustawić tytuł",
@@ -898,7 +908,9 @@
       "rhythmLabel": "Rytm ćwiczeń",
       "rhythmNextRound": "następny runda",
       "rhythmNextRoundNoTimer": "następny runda (bez timera)"
-    }
+    },
+    "auditOrphanName": "Imię w dzienniku",
+    "auditOrphanSetCount": "Zestawy"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "Nowe funkcje, które można wypróbować przed ich oficjalnym udostępnieniem. Są one wyłączone domyślnie i mogą ulec zmianie.",
-      "disabledBlock": "{feature} to funkcja beta. Włącz ją w ustawieniach → Funkcje beta, aby używać tego bloku."
+      "disabledBlock": "{feature} to funkcja beta. Włącz ją w ustawieniach → Funkcje beta, aby używać tego bloku.",
+      "unmatchedExerciseNames": {
+        "name": "Zapytaj o nazwy ćwiczeń, których nie znasz.",
+        "desc": "Gdy dodajesz zestaw ćwiczeń pod nazwą, która nie pasuje do żadnej strony ćwiczeń, wybierz opcję dodania go jako alias strony, utworzenia nowej strony lub pozostawienie nazwy w oryginalnym formacie."
+      }
     },
     "exerciseTypes": {
       "heading": "Typy ćwiczeń",
@@ -1342,5 +1358,18 @@
       "nameAndType": "Nazwa i typ",
       "musclesAndFolder": "Męśnie i folder"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "Obecnie nie ma żadnych stron z ćwiczeniami.",
+    "choosePage": "Wybierz stronę…",
+    "addAlias": "Dodaj jako alias",
+    "createPage": "Utwórz nową stronę ćwiczeń",
+    "keep": "Zachowaj tak, jak jest",
+    "title": "Nieznane nazwy ćwiczeń",
+    "intro": "Żadna strona ćwiczeń nie ma nazwy \"{name}\". Jaką nazwę powinna mieć?",
+    "aliasIntro": "Zestaw jest zapisywany jako \"{name}\", ale żaden z zestawów ćwiczeń nie ma takiej nazwy. Wybierz zestaw, który ma inną nazwę: zestawy zachowują swoją nazwę i liczbę dla danego zestawu ćwiczeń.",
+    "similar": "Podobne strony",
+    "page": "Strona ćwiczeń",
+    "otherPages": "Inne strony"
   }
 }

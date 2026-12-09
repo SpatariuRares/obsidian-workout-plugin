@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "Kısmi eşleşme - Puan: {score}",
       "wordBadge": "◆",
-      "wordTooltip": "Kelime eşleşmesi - Puan: {score}"
+      "wordTooltip": "Kelime eşleşmesi - Puan: {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "'Egzersiz + antrenman' türü için her iki alanı da doldurun!",
       "dashboardUpdated": "Gösterge paneli başarıyla güncellendi!",
       "dashboardUpdateFailed": "Gösterge paneli güncellenemedi: not içinde bulunamadı veya kimliği olmayan başka bir gösterge panelinde aynı ayarlar var. Notu yeniden açıp tekrar deneyin.",
-      "setsInserted": "Setler eklendi"
+      "setsInserted": "Setler eklendi",
+      "auditConflictCount": "Tek bir egzersiz sayfasında kullanılan isimler ({count}). Her bir isim, yalnızca tek bir sayfa üzerinde bulunana kadar, başka bir sayfa bulamazlar:",
+      "auditConflictItem": "{name}, {pages} adlı bir şeyin adı.",
+      "auditOrphanAliasAdded": "\"{name}\" artık {page}'in bir kısaltmasıdır.",
+      "auditOrphanAliasError": "Alias eklenemedi: {error}",
+      "auditOrphanCount": "Günlükte, {count} ile eşleşen isimler. Her birini, ilgili sayfanın kısaltması olarak ekleyin:",
+      "auditOrphanSetOne": "1 küme",
+      "auditOrphanSets": "{count} kümesi",
+      "exercisePageExists": "\"{name}\" zaten \"{page}\" adında bir sayfadır: bunun yerine o sayfayı açın.",
+      "exerciseNameConflict": "\"{name}\", birden fazla egzersiz sayfasının adı: {pages}. Sadece tek bir sayfada kullanın."
     },
     "placeholders": {
       "customTitle": "Otomatik başlık için boş bırakın",
@@ -898,7 +908,9 @@
       "rhythmLabel": "Ritim döngüsü",
       "rhythmNextRound": "son tur",
       "rhythmNextRoundNoTimer": "son tur (zamanlayıcı yok)"
-    }
+    },
+    "auditOrphanName": "Log'da adı",
+    "auditOrphanSetCount": "Kümeler"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "Herkese açılmadan önce denemeniz için yeni özellikler. Siz etkinleştirene kadar kapalıdırlar ve hâlâ değişebilirler.",
-      "disabledBlock": "{feature}, beta sürümündeki bir özelliktir. Bu özelliği kullanmak için Ayarlar → Beta özellikleri bölümünden etkinleştirin."
+      "disabledBlock": "{feature}, beta sürümündeki bir özelliktir. Bu özelliği kullanmak için Ayarlar → Beta özellikleri bölümünden etkinleştirin.",
+      "unmatchedExerciseNames": {
+        "name": "Bilinmeyen egzersiz isimleri hakkında bilgi alın.",
+        "desc": "Bir egzersiz sayısını, hiçbir egzersiz sayfasında bulunmayan bir isim altında kaydettiğinizde, bu sayıyı bir sayfa adına kısaltma olarak eklemeyi, yeni bir sayfa oluşturmayı veya olduğu gibi bırakmayı seçebilirsiniz."
+      }
     },
     "exerciseTypes": {
       "newType": "Yeni egzersiz türü…",
@@ -1342,5 +1358,18 @@
       "nameAndType": "Ad ve tür",
       "musclesAndFolder": "Kaslar ve klasör"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "Şu anda egzersiz sayfaları mevcut değil.",
+    "choosePage": "Bir sayfa seçin…",
+    "addAlias": "Alias olarak ekle",
+    "createPage": "Yeni bir egzersiz sayfası oluşturun",
+    "keep": "Orijinal haliyle bırak",
+    "title": "Tanımlanmamış egzersiz adı",
+    "intro": "\"{name}\" adında bir egzersiz sayfası bulunmamaktadır. Bu sayfaya ne ad verilmelidir?",
+    "aliasIntro": "Setler \"{name}\" olarak kaydedilir, ancak bu isimde bir egzersiz sayfası bulunmamaktadır. Bu sayfayı seçin: Setlerin adı ve sayısı bu sayfada korunur.",
+    "similar": "Benzer sayfalar",
+    "page": "Egzersiz sayfası",
+    "otherPages": "Diğer sayfalar"
   }
 }

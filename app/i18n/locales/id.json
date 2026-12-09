@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "Cocok sebagian - Skor: {score}",
       "wordBadge": "◆",
-      "wordTooltip": "Pencocokan kata - Skor: {score}"
+      "wordTooltip": "Pencocokan kata - Skor: {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "dashboardUpdateFailed": "Gagal memperbarui dasbor: dasbor tidak ditemukan di catatannya, atau dasbor lain tanpa ID memiliki pengaturan yang sama. Buka kembali catatan lalu coba lagi.",
       "tableUpdateFailed": "Gagal memperbarui tabel: tabel tidak ditemukan di catatannya. Buka kembali catatan lalu coba lagi.",
       "timerUpdateFailed": "Gagal memperbarui timer: timer tidak ditemukan di catatannya. Buka kembali catatan lalu coba lagi.",
-      "setsInserted": "Set telah ditambahkan"
+      "setsInserted": "Set telah ditambahkan",
+      "auditConflictCount": "Nama-nama yang digunakan di lebih dari satu halaman latihan ({count}). Mereka tidak menemukan halaman sampai setiap nama hanya ada di satu halaman saja:",
+      "auditConflictItem": "{name} adalah nama dari {pages}",
+      "auditOrphanAliasAdded": "\"{name}\" sekarang menjadi alias dari {page}",
+      "auditOrphanAliasError": "Tidak dapat menambahkan alias: {error}",
+      "auditOrphanCount": "Nama-nama dalam log yang cocok dengan halaman latihan apa pun ({count}). Tambahkan masing-masing sebagai alias dari halaman tersebut:",
+      "auditOrphanSetOne": "1 set",
+      "auditOrphanSets": "{count} kumpulan",
+      "exercisePageExists": "\"{name}\" sudah merupakan nama dari \"{page}\": membuka halaman tersebut sebagai gantinya",
+      "exerciseNameConflict": "\"{name}\" adalah nama dari lebih dari satu halaman latihan: {pages}. Pastikan hanya ada pada satu halaman saja."
     },
     "placeholders": {
       "customTitle": "Biarkan kosong untuk judul otomatis",
@@ -898,7 +908,9 @@
       "rhythmLabel": "Jadwal waktu untuk setiap putaran",
       "rhythmNextRound": "bab berikutnya",
       "rhythmNextRoundNoTimer": "putaran berikutnya (tanpa timer)"
-    }
+    },
+    "auditOrphanName": "Nama dalam log",
+    "auditOrphanSetCount": "Kumpulan"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "Fitur baru yang bisa Anda coba sebelum siap untuk semua pengguna. Fitur ini nonaktif sampai Anda mengaktifkannya dan masih mungkin berubah.",
-      "disabledBlock": "{feature} adalah fitur beta. Aktifkan fitur ini di Pengaturan → Fitur Beta untuk menggunakan blok ini."
+      "disabledBlock": "{feature} adalah fitur beta. Aktifkan fitur ini di Pengaturan → Fitur Beta untuk menggunakan blok ini.",
+      "unmatchedExerciseNames": {
+        "name": "Tanyakan tentang nama-nama latihan yang tidak dikenal",
+        "desc": "Saat Anda mencatat set latihan dengan nama yang tidak sesuai dengan halaman latihan mana pun, pilih untuk menambahkannya sebagai alias halaman, membuat halaman baru, atau tetap seperti yang Anda ketik."
+      }
     },
     "exerciseTypes": {
       "heading": "Jenis latihan",
@@ -1342,5 +1358,18 @@
       "nameAndType": "Nama dan jenis",
       "musclesAndFolder": "Otot dan folder"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "Saat ini, belum ada halaman latihan yang tersedia.",
+    "choosePage": "Pilih halaman…",
+    "addAlias": "Tambahkan sebagai alias",
+    "createPage": "Buat halaman latihan baru",
+    "keep": "Simpan seperti yang tertulis",
+    "title": "Nama latihan yang tidak dikenal",
+    "intro": "Tidak ada halaman olahraga yang bernama \"{name}\". Apa nama yang seharusnya digunakan?",
+    "aliasIntro": "Set dicatat sebagai \"{name}\", tetapi tidak ada halaman latihan yang memiliki nama tersebut. Pilih halaman yang memiliki nama lain: set tetap mempertahankan nama dan jumlahnya untuk halaman tersebut.",
+    "similar": "Halaman serupa",
+    "page": "Halaman latihan",
+    "otherPages": "Halaman lain"
   }
 }

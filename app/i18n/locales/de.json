@@ -634,7 +634,8 @@
       "partialBadge": "•",
       "partialTooltip": "Teilweise Übereinstimmung - Punktzahl: {score}",
       "wordBadge": "◆",
-      "wordTooltip": "Wortübereinstimmung - Punktzahl: {score}"
+      "wordTooltip": "Wortübereinstimmung - Punktzahl: {score}",
+      "aliasOf": "{alias} → {page}"
     },
     "buttons": {
       "adjustMinus": "-",
@@ -781,7 +782,16 @@
       "validationCombinedMode": "Für den Typ \"Übung + Training\" musst du beide Felder ausfüllen!",
       "dashboardUpdated": "Dashboard erfolgreich aktualisiert!",
       "dashboardUpdateFailed": "Dashboard konnte nicht aktualisiert werden: Es wurde in seiner Notiz nicht gefunden, oder ein anderes Dashboard ohne ID hat dieselben Einstellungen. Öffne die Notiz neu und versuche es noch einmal.",
-      "setsInserted": "Sätze hinzugefügt"
+      "setsInserted": "Sätze hinzugefügt",
+      "auditConflictCount": "Names used by more than one exercise page ({count}). They find no page until each is kept on one page only:",
+      "auditConflictItem": "{name} ist der Name von {pages}",
+      "auditOrphanAliasAdded": "\"{name}\" ist jetzt ein Alias für {page}",
+      "auditOrphanAliasError": "Es konnte kein Alias hinzugefügt werden: {error}",
+      "auditOrphanCount": "Namen im Log, die keiner Übungsseite ({count}) entsprechen, hinzufügen. Erstellen Sie für jeden einen Alias für die entsprechende Seite:",
+      "auditOrphanSetOne": "1 Set",
+      "auditOrphanSets": "{count} Datensätze",
+      "exercisePageExists": "\"{name}\" ist bereits ein Name von \"{page}\": Öffnen Sie stattdessen diese Seite.",
+      "exerciseNameConflict": "\"{name}\" ist der Name einer Übungsseite: {pages}. Verwenden Sie diesen Namen nur auf einer einzigen Seite."
     },
     "placeholders": {
       "customTitle": "Leer lassen für automatischen Titel",
@@ -898,7 +908,9 @@
       "rhythmLabel": "Rhythmus des Trainings",
       "rhythmNextRound": "nächste Runde",
       "rhythmNextRoundNoTimer": "nächste Runde (ohne Timer)"
-    }
+    },
+    "auditOrphanName": "Name im Protokoll",
+    "auditOrphanSetCount": "Datensätze"
   },
   "settings": {
     "buttons": {
@@ -1048,7 +1060,11 @@
     },
     "beta": {
       "intro": "Neue Funktionen, die du ausprobieren kannst, bevor sie für alle verfügbar sind. Sie sind vorerst deaktiviert und können sich noch ändern.",
-      "disabledBlock": "{feature} ist eine Beta-Funktion. Aktiviere sie unter „Einstellungen → Beta-Funktionen“, um diese Funktion zu nutzen."
+      "disabledBlock": "{feature} ist eine Beta-Funktion. Aktiviere sie unter „Einstellungen → Beta-Funktionen“, um diese Funktion zu nutzen.",
+      "unmatchedExerciseNames": {
+        "name": "Fragen Sie nach unbekannten Übungsnamen",
+        "desc": "Wenn Sie eine Übung unter einem Namen hinzufügen, der keiner Übungsseite entspricht, wählen Sie, sie als Alias einer Seite hinzuzufügen, eine neue Seite zu erstellen oder sie so zu belassen, wie sie ist."
+      }
     },
     "exerciseTypes": {
       "add": "Übungstyp hinzufügen",
@@ -1342,5 +1358,18 @@
       "nameAndType": "Name und Typ",
       "musclesAndFolder": "Muskeln und Ordner"
     }
+  },
+  "unmatchedExercise": {
+    "noPages": "Es gibt derzeit noch keine Übungspage.",
+    "choosePage": "Wählen Sie eine Seite…",
+    "addAlias": "Als Alias hinzufügen",
+    "createPage": "Erstelle eine neue Übungsseite",
+    "keep": "Beibe mit der Eingabe",
+    "title": "Unbekannter Übungsname",
+    "intro": "Keine Übungsseite trägt den Namen \"{name}\". Wie sollte dieser Name lauten?",
+    "aliasIntro": "Die Sätze werden als \"{name}\" protokolliert, aber keine Übungsseite hat diesen Namen. Wählen Sie die Seite, die einen anderen Namen hat: Die Sätze behalten ihren Namen und ihre Anzahl für diese Seite.",
+    "similar": "Ähnliche Seiten",
+    "page": "Übungsseite",
+    "otherPages": "Andere Seiten"
   }
 }

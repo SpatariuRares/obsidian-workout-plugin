@@ -172,6 +172,6 @@ export function confirmExerciseName(
     openedWith: options.openedWith,
     ask: (typed) => UnmatchedExerciseModal.ask(app, library, typed),
     createPage: (typed) => options.createPage?.(typed),
-    onConflict: showNameConflict,
+    onConflict: (conflict) => showNameConflict(name, conflict),
   });
 }

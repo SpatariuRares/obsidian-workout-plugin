@@ -5,11 +5,14 @@ import type {
   NameConflict,
 } from "@app/services/exercise/ExerciseLibrary";
 
-/** Tells the user a name is claimed by more than one exercise page, naming their files */
-export function showNameConflict(conflict: NameConflict): void {
+/**
+ * Tells the user the name they typed is claimed by more than one exercise
+ * page, naming the pages' files
+ */
+export function showNameConflict(typed: string, conflict: NameConflict): void {
   new Notice(
     t("modal.notices.exerciseNameConflict", {
-      name: conflict.name,
+      name: typed.trim(),
       pages: conflict.pages.map((page) => page.file.path).join(", "),
     }),
   );
@@ -24,6 +27,6 @@ export function noticeNameConflict(
   name: string,
 ): boolean {
   const conflict = library.conflictFor(name);
-  if (conflict) showNameConflict(conflict);
+  if (conflict) showNameConflict(name, conflict);
   return conflict !== undefined;
 }

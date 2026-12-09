@@ -3,7 +3,10 @@ import { UnmatchedExerciseModal } from "@app/features/modals/exercise/UnmatchedE
 import type { UnmatchedChoice } from "@app/features/modals/exercise/logic/unmatchedExerciseName";
 import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
 import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
-import { t } from "@app/i18n";
+import { LocalizationService, t } from "@app/i18n";
+
+// Real English text, so a notice is checked with the names it shows
+beforeAll(() => LocalizationService.initialize({} as never));
 
 function open(notes: ConstructorParameters<typeof FakeVault>[0], name: string) {
   const vault = new FakeVault(notes);

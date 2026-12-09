@@ -252,6 +252,8 @@ describe("EmbeddedSetsView", () => {
   });
 
   it("logs a block named by a name two pages claim as typed, with a notice naming both files", async () => {
+    // Real English text, so the notice is checked with the files it names
+    LocalizationService.initialize({} as never);
     const { el, added } = setup(
       [],
       { exercise: "Low row", sets: 1, targetReps: 10, targetWeight: 60 },

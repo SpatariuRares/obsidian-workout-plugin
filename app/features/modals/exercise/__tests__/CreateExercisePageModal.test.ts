@@ -15,7 +15,10 @@ jest.mock("obsidian", () => {
 });
 import { CreateExercisePageModal } from "@app/features/modals/exercise/CreateExercisePageModal";
 import { openWizard } from "@app/features/modals/base/__tests__/wizardHarness";
-import { t } from "@app/i18n";
+import { LocalizationService, t } from "@app/i18n";
+
+// Real English text, so a notice is checked with the names it shows
+beforeAll(() => LocalizationService.initialize({} as never));
 import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
 import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
 
@@ -135,7 +138,7 @@ describe("CreateExercisePageModal", () => {
     expect(openFile).not.toHaveBeenCalled();
     expect(Notice).toHaveBeenCalledWith(
       t("modal.notices.exerciseNameConflict", {
-        name: "Low row",
+        name: "low row",
         pages: "Exercises/Machine Row.md, Exercises/Seated Cable Row.md",
       }),
     );

@@ -12,7 +12,10 @@ import { getExerciseTypeById } from "@app/constants/exerciseTypes.constants";
 import { createObsidianContainer } from "@app/components/__tests__/obsidianDomMocks";
 import type { LogFormData } from "@app/types/ModalTypes";
 import type { WorkoutPluginContext } from "@app/types/PluginPorts";
-import { t } from "@app/i18n";
+import { LocalizationService, t } from "@app/i18n";
+
+// Real English text, so a notice is checked with the names it shows
+beforeAll(() => LocalizationService.initialize({} as never));
 import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
 import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
 import { InMemoryLogStorage } from "@app/services/data/__tests__/InMemoryLogStorage";

@@ -182,9 +182,9 @@
       "name": "BlockCard",
       "kind": "container",
       "refersTo": "block-card",
-      "description": "A block's card: accent title, muted meta and the ⋮ menu in the top right corner, its parts one under the other.",
-      "html": "<div class=\"ds-block-card\"><div class=\"ds-block-header\"><div class=\"ds-block-title\">Bench Press</div><div class=\"ds-block-meta\">2/4 sets</div><button class=\"ds-block-menu\" aria-label=\"Block menu\">⋮</button></div></div>",
-      "css": ".ds-block-card{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--workout-border-color,#8a8a8a);border-radius:12px;background:var(--background-secondary,#f6f6f6)} .ds-block-header{display:flex;align-items:center;gap:8px} .ds-block-title{flex:1;min-width:0;font-size:1.1em;font-weight:600;color:var(--workout-text-accent,#6040ab)} .ds-block-meta{font-size:.85em;color:var(--text-muted,#5c5c5c);font-variant-numeric:tabular-nums} .ds-block-menu{flex:none;min-width:44px;min-height:44px;border:none;background:none;color:var(--text-muted,#5c5c5c)}"
+      "description": "A block's card: accent title, an optional badge pill (\"Week 3\"), muted meta and the ⋮ menu in the top right corner, its parts one under the other.",
+      "html": "<div class=\"ds-block-card\"><div class=\"ds-block-header\"><div class=\"ds-block-title\">Bench Press</div><span class=\"ds-block-badge\">Week 3</span><div class=\"ds-block-meta\">2/4 sets</div><button class=\"ds-block-menu\" aria-label=\"Block menu\">⋮</button></div></div>",
+      "css": ".ds-block-card{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--workout-border-color,#8a8a8a);border-radius:12px;background:var(--background-secondary,#f6f6f6)} .ds-block-header{display:flex;align-items:center;gap:8px} .ds-block-title{flex:1;min-width:0;font-size:1.1em;font-weight:600;color:var(--workout-text-accent,#6040ab)} .ds-block-badge{flex:none;padding:2px 8px;border-radius:9999px;background:var(--workout-accent-fill,#7a5cc5);color:var(--text-on-accent,#fff);font-size:.85em;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap} .ds-block-meta{font-size:.85em;color:var(--text-muted,#5c5c5c);font-variant-numeric:tabular-nums} .ds-block-menu{flex:none;min-width:44px;min-height:44px;border:none;background:none;color:var(--text-muted,#5c5c5c)}"
     },
     {
       "name": "ProgressMeter",

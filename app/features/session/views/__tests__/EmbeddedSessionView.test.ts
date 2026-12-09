@@ -105,6 +105,7 @@ function setup(
   content = NOTE,
   activeTimers = new Map<string, EmbeddedTimerView>(),
   frontmatter?: Record<string, unknown>,
+  beta = true,
 ) {
   const file = Object.assign(new TFile(), { path: NOTE_PATH });
   const meta = { frontmatter };
@@ -132,7 +133,7 @@ function setup(
         },
       },
     },
-    settings: { betaFeatures: { weekLabel: true }, weightUnit: "kg", timerPresets: {}, defaultTimerPreset: null },
+    settings: { betaFeatures: { weekLabel: beta }, weightUnit: "kg", timerPresets: {}, defaultTimerPreset: null },
     eventBus,
     getWorkoutLogData: async () => rows,
     getExerciseDefinitionService: () => ({
@@ -673,10 +674,24 @@ describe("EmbeddedSessionView week label", () => {
     expect(badge(el)).toBe(t("common.programWeek", { week: 3 }));
   });
 
-  it("shows nothing without a week", async () => {
-    const { el } = setup([]);
+  it("shows nothing without a week, with an invalid one or with the beta off", async () => {
+    for (const [frontmatter, beta] of [
+      [undefined, true],
+      [{ week: "abc" }, true],
+      [{ week: 3 }, false],
+    ] as const) {
+      const { el } = setup([], NOTE, undefined, frontmatter, beta);
+      await flush();
+
+      expect(badge(el)).toBeUndefined();
+    }
+  });
+
+  it("keeps the week on the card once the plan is done", async () => {
+    const rows = [set("Squat", 100), set("Squat", 100), ...[1, 2, 3].map(() => set("Leg Press", 80))];
+    const { el } = setup(rows, NOTE, undefined, { week: 5 });
     await flush();
 
-    expect(badge(el)).toBeUndefined();
+    expect(badge(el)).toBe(t("common.programWeek", { week: 5 }));
   });
 });

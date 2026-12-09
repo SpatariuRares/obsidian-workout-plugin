@@ -38,4 +38,19 @@ describe("BetaFeaturesSettings", () => {
       { key: "betaFeatures", previousValue: {}, newValue: { weekLabel: true } },
     ]);
   });
+
+  it("shows no section while no feature is in beta", () => {
+    jest.isolateModules(() => {
+      jest.doMock("@app/services/features/BetaFeatures", () => ({
+        ...jest.requireActual("@app/services/features/BetaFeatures"),
+        BETA_FEATURES: [],
+      }));
+      const { BetaFeaturesSettings: Section } = jest.requireActual<
+        typeof import("@app/features/settings/components/BetaFeaturesSettings")
+      >("@app/features/settings/components/BetaFeaturesSettings");
+      const plugin = { settings: { betaFeatures: {} } };
+
+      expect(new Section(plugin as unknown as WorkoutChartsPlugin).definitions()).toEqual([]);
+    });
+  });
 });

@@ -39,7 +39,7 @@ import {
 } from "@app/services/protocols/ProtocolCatalog";
 import { StringUtils } from "@app/utils/StringUtils";
 import { t } from "@app/i18n";
-import { weekOfNote } from "@app/services/notes/noteWeek";
+import { NoteWeekLabel } from "@app/services/notes/noteWeek";
 
 /**
  * The `workout-session` block: walks through the plan its note describes
@@ -85,8 +85,8 @@ class SessionRenderChild extends MarkdownRenderChild {
   private renders = 0;
   /** The plan last drawn, to skip redraws when the note changes elsewhere */
   private drawnPlan?: string;
-  /** The week on the card as last drawn */
-  private drawnWeek: number | undefined;
+  /** The note's week on the card */
+  private weekLabel: NoteWeekLabel;
 
   constructor(
     containerEl: HTMLElement,
@@ -97,6 +97,7 @@ class SessionRenderChild extends MarkdownRenderChild {
   ) {
     super(containerEl);
     this.workout = PathUtils.noteName(sourcePath);
+    this.weekLabel = new NoteWeekLabel(plugin, sourcePath);
     this.restTimer = new RestTimer(plugin, activeTimers);
   }
 
@@ -115,13 +116,7 @@ class SessionRenderChild extends MarkdownRenderChild {
         if (file.path === this.sourcePath) void this.planChanged();
       }),
     );
-    // The note's `week` shows on the card: draw again when it changes
-    this.registerEvent(
-      app.metadataCache.on("changed", (file) => {
-        if (file.path !== this.sourcePath || this.week() === this.drawnWeek) return;
-        refresh();
-      }),
-    );
+    this.weekLabel.watch(this, refresh);
     refresh();
   }
 
@@ -129,10 +124,6 @@ class SessionRenderChild extends MarkdownRenderChild {
     this.restTimer.destroy();
   }
 
-  /** The week the note says it is in (beta `weekLabel`) */
-  private week(): number | undefined {
-    return weekOfNote(this.plugin.app, this.plugin.settings, this.sourcePath);
-  }
 
   /**
    * A set was logged. One of this workout's: back to the progress and rest
@@ -265,7 +256,10 @@ class SessionRenderChild extends MarkdownRenderChild {
       this.drawnPlan = JSON.stringify(steps);
       this.containerEl.empty();
       if (!step) {
-        const card = BlockCard.create(this.containerEl, { className: "workout-session" }).el;
+        const card = BlockCard.create(this.containerEl, {
+          badge: this.weekLabel.badge(),
+          className: "workout-session",
+        }).el;
         if (steps.length === 0) {
           card.createDiv({ cls: "workout-session-message", text: t("session.empty") });
         } else {
@@ -274,13 +268,9 @@ class SessionRenderChild extends MarkdownRenderChild {
         return false;
       }
 
-      this.drawnWeek = this.week();
       const { el: card, header } = BlockCard.create(this.containerEl, {
         title: step.exercise,
-        badge:
-          this.drawnWeek === undefined
-            ? undefined
-            : t("common.programWeek", { week: this.drawnWeek }),
+        badge: this.weekLabel.badge(),
         titleLink: superset
           ? undefined
           : exerciseTitleLink({

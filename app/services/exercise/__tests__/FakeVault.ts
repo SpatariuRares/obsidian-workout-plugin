@@ -79,6 +79,10 @@ export class FakeVault {
         const note = this.notes.get(file.path);
         return note ? { frontmatter: note.frontmatter } : null;
       },
+      getCache: (path: string) => {
+        const note = this.notes.get(path);
+        return note ? { frontmatter: note.frontmatter } : null;
+      },
       on: (name: string, cb: (...args: unknown[]) => void) =>
         this.listen("metadataCache", name, cb),
     },

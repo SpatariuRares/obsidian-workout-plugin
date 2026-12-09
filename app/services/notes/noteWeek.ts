@@ -1,4 +1,5 @@
-import type { App } from "obsidian";
+import type { App, Component } from "obsidian";
+import { t } from "@app/i18n";
 import { betaEnabled } from "@app/services/features/BetaFeatures";
 import type { WorkoutChartsSettings } from "@app/types/WorkoutLogData";
 
@@ -12,18 +13,56 @@ export function noteWeek(
 ): number | undefined {
   const raw = frontmatter?.week;
   const value =
-    typeof raw === "string" && raw.trim() !== "" ? Number(raw) : raw;
+    typeof raw === "string" && /^\s*\d+\s*$/.test(raw) ? Number(raw) : raw;
   return typeof value === "number" && Number.isInteger(value) && value >= 1
     ? value
     : undefined;
 }
 
+interface WeekContext {
+  app: { metadataCache: Pick<App["metadataCache"], "getCache" | "on"> };
+  settings: Pick<WorkoutChartsSettings, "betaFeatures">;
+}
+
 /** The week to show on the blocks of the note at `path` (beta `weekLabel`) */
 export function weekOfNote(
-  app: { metadataCache: Pick<App["metadataCache"], "getCache"> },
-  settings: Pick<WorkoutChartsSettings, "betaFeatures">,
+  { app, settings }: Pick<WeekContext, "settings"> & {
+    app: { metadataCache: Pick<App["metadataCache"], "getCache"> };
+  },
   path: string,
 ): number | undefined {
   if (!betaEnabled(settings, "weekLabel")) return undefined;
   return noteWeek(app.metadataCache.getCache(path)?.frontmatter);
+}
+
+/**
+ * The "Week N" badge of one block's card: `badge()` when drawing the card,
+ * `watch()` once to draw it again when the note's week changes.
+ */
+export class NoteWeekLabel {
+  private drawn: number | undefined;
+
+  constructor(
+    private context: WeekContext,
+    private path: string,
+  ) {}
+
+  /** The badge text for the card about to be drawn, or none */
+  badge(): string | undefined {
+    this.drawn = weekOfNote(this.context, this.path);
+    return this.drawn === undefined
+      ? undefined
+      : t("common.programWeek", { week: this.drawn });
+  }
+
+  /** Calls `redraw` when the note's week is no longer the one drawn */
+  watch(child: Component, redraw: () => void): void {
+    child.registerEvent(
+      this.context.app.metadataCache.on("changed", (file) => {
+        if (file.path !== this.path) return;
+        if (weekOfNote(this.context, this.path) === this.drawn) return;
+        redraw();
+      }),
+    );
+  }
 }

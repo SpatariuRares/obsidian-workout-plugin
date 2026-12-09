@@ -2,22 +2,28 @@ import type { App, TFile } from "obsidian";
 import type {
   ExerciseLibrary,
   ExercisePage,
+  NameConflict,
 } from "@app/services/exercise/ExerciseLibrary";
 import { StringUtils } from "@app/utils/StringUtils";
 
 /** How many similar pages the unmatched-name prompt suggests */
 const SUGGESTIONS = 5;
 
+/** What the unmatched-name rules ask of the exercise pages */
+export type NameLookup = Pick<ExerciseLibrary, "find" | "conflictFor">;
+
 /**
  * Whether a typed exercise name finds no page: none of the exercise pages
  * answers to it by file name, frontmatter name or alias. An empty name is
- * never unmatched (the form asks for a name first).
+ * never unmatched (the form asks for a name first), nor is a name two pages
+ * claim (a conflict, see `ExerciseLibrary.conflicts`).
  */
-export function isUnmatchedName(
-  library: Pick<ExerciseLibrary, "find">,
-  name: string,
-): boolean {
-  return name.trim() !== "" && library.find(name) === undefined;
+export function isUnmatchedName(library: NameLookup, name: string): boolean {
+  return (
+    name.trim() !== "" &&
+    library.find(name) === undefined &&
+    library.conflictFor(name) === undefined
+  );
 }
 
 /** A name sets are logged under that finds no exercise page */
@@ -33,7 +39,7 @@ export interface OrphanLogName {
  * frontmatter name or alias), each once with its number of sets, by name
  */
 export function orphanLogNames(
-  library: Pick<ExerciseLibrary, "find">,
+  library: NameLookup,
   logNames: string[],
 ): OrphanLogName[] {
   const byKey = new Map<string, OrphanLogName>();
@@ -84,7 +90,7 @@ export type UnmatchedChoice =
 
 export interface ResolveTypedExerciseOptions {
   app: Pick<App, "fileManager">;
-  library: Pick<ExerciseLibrary, "find">;
+  library: NameLookup;
   /** The beta is on: otherwise the name is always logged as typed */
   enabled: boolean;
   /** The name the form opened with (a block's exercise): never asked about */
@@ -93,10 +99,13 @@ export interface ResolveTypedExerciseOptions {
   ask: (name: string) => Promise<UnmatchedChoice | null>;
   /** Opens the new exercise page form with the name filled in */
   createPage: (name: string) => void;
+  /** Tells the user the name is claimed by two or more pages (always, beta or not) */
+  onConflict: (conflict: NameConflict) => void;
 }
 
 /**
- * The name to log a set under when the user typed `name`. A name that finds
+ * The name to log a set under when the user typed `name`. A name two pages
+ * claim is reported (`onConflict`) and logged as typed. A name that finds
  * a page, or the one the form opened with, is logged as is; otherwise the
  * user picks: add it as an alias of a page (logged under that page's name),
  * create a page for it, or keep it as typed. Null when the user cancels, so
@@ -107,6 +116,11 @@ export async function resolveTypedExercise(
   options: ResolveTypedExerciseOptions,
 ): Promise<string | null> {
   const { library, openedWith } = options;
+  const conflict = library.conflictFor(name);
+  if (conflict) {
+    options.onConflict(conflict);
+    return name;
+  }
   if (!options.enabled || !isUnmatchedName(library, name)) return name;
   if (
     openedWith !== undefined &&

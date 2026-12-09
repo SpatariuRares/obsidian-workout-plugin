@@ -33,6 +33,15 @@ describe("isUnmatchedName", () => {
   it("is false for an empty name", () => {
     expect(isUnmatchedName(library, "  ")).toBe(false);
   });
+
+  it("is false for a name two pages claim: a conflict, not a missing page", () => {
+    const { library: clashing } = libraryOf({
+      "Exercises/Seated Cable Row.md": { aliases: ["Low row"] },
+      "Exercises/Machine Row.md": { aliases: ["Low row"] },
+    });
+
+    expect(isUnmatchedName(clashing, "low row")).toBe(false);
+  });
 });
 
 describe("similarPages", () => {
@@ -112,9 +121,14 @@ describe("addAliasToPage", () => {
 
 describe("resolveTypedExercise", () => {
   function setup(choose: (library: ExerciseLibrary) => UnmatchedChoice | null, enabled = true) {
-    const { vault, library } = libraryOf({ "Exercises/Bench Press.md": {} });
+    const { vault, library } = libraryOf({
+      "Exercises/Bench Press.md": {},
+      "Exercises/Seated Cable Row.md": { aliases: ["Low row"] },
+      "Exercises/Machine Row.md": { aliases: ["Low row"] },
+    });
     const ask = jest.fn().mockResolvedValue(choose(library));
     const createPage = jest.fn();
+    const onConflict = jest.fn();
     const resolve = (name: string, openedWith?: string) =>
       resolveTypedExercise(name, {
         app: vault.app as never,
@@ -123,8 +137,9 @@ describe("resolveTypedExercise", () => {
         openedWith,
         ask,
         createPage,
+        onConflict,
       });
-    return { vault, ask, createPage, resolve };
+    return { vault, ask, createPage, onConflict, resolve };
   }
   const keep = (): UnmatchedChoice => ({ action: "keep" });
 
@@ -179,6 +194,29 @@ describe("resolveTypedExercise", () => {
 
     await expect(resolve("Panca")).resolves.toBeNull();
   });
+
+  it.each([true, false])(
+    "reports a name two pages claim and logs it as typed, without asking (beta on: %s)",
+    async (enabled) => {
+      const { ask, onConflict, resolve } = setup(keep, enabled);
+
+      await expect(resolve("low ROW")).resolves.toBe("low ROW");
+      expect(ask).not.toHaveBeenCalled();
+      expect(onConflict).toHaveBeenCalledTimes(1);
+      expect(
+        onConflict.mock.calls[0][0].pages.map((p: { file: { path: string } }) => p.file.path),
+      ).toEqual(["Exercises/Machine Row.md", "Exercises/Seated Cable Row.md"]);
+    },
+  );
+
+  it("reports nothing for a name that finds a page or none", async () => {
+    const { onConflict, resolve } = setup(keep);
+
+    await resolve("Bench Press");
+    await resolve("Panca");
+
+    expect(onConflict).not.toHaveBeenCalled();
+  });
 });
 
 describe("orphanLogNames", () => {
@@ -195,6 +233,17 @@ describe("orphanLogNames", () => {
 
   it("leaves out names a page answers to by name or alias, and empty names", () => {
     expect(orphanLogNames(library, ["Seated cable row", "low  ROW", "", "Panca"])).toEqual([
+      { name: "Panca", sets: 1 },
+    ]);
+  });
+
+  it("leaves out a name two pages claim (the audit lists it as a conflict)", () => {
+    const { library: clashing } = libraryOf({
+      "Exercises/Seated Cable Row.md": { aliases: ["Low row"] },
+      "Exercises/Machine Row.md": { aliases: ["Low row"] },
+    });
+
+    expect(orphanLogNames(clashing, ["Low row", "Panca"])).toEqual([
       { name: "Panca", sets: 1 },
     ]);
   });

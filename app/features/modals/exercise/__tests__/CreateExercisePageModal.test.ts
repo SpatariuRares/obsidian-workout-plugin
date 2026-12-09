@@ -119,6 +119,28 @@ describe("CreateExercisePageModal", () => {
     );
   });
 
+  it("creates nothing for a name two pages claim, and names their files", async () => {
+    (Notice as unknown as jest.Mock).mockClear();
+    const vault = new FakeVault({
+      "Exercises/Seated Cable Row.md": { aliases: ["Low row"] },
+      "Exercises/Machine Row.md": { aliases: ["Low row"] },
+    });
+    const { exercise, next, button, create, openFile } = open(undefined, vault.app);
+    exercise().value = "low row";
+    next();
+    button(t("modal.buttons.createExercise"))!.click();
+    await flush();
+
+    expect(create).not.toHaveBeenCalled();
+    expect(openFile).not.toHaveBeenCalled();
+    expect(Notice).toHaveBeenCalledWith(
+      t("modal.notices.exerciseNameConflict", {
+        name: "Low row",
+        pages: "Exercises/Machine Row.md, Exercises/Seated Cable Row.md",
+      }),
+    );
+  });
+
   it("creates nothing when cancelled", () => {
     const { exercise, next, button, create, close } = open();
     exercise().value = "Squat";

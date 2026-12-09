@@ -23,6 +23,7 @@ import { ExerciseTypeCatalog } from "@app/services/exercise/ExerciseTypeCatalog"
 import { ExerciseTypeEditorModal } from "@app/features/settings/modals/ExerciseTypeEditorModal";
 import { saveExerciseType } from "@app/features/settings/business/saveExerciseType";
 import { describeFields } from "@app/features/settings/components/ExerciseTypesSettings";
+import { noticeNameConflict } from "@app/features/modals/exercise/nameConflictNotice";
 
 /**
  * Creates an exercise page through two steps: Name and type (exercise name
@@ -112,8 +113,11 @@ export class CreateExercisePageModal extends WizardModal {
   }
 
   protected async submit(): Promise<void> {
+    const library = this.host.getExerciseLibrary();
+    // A name pages already clash over: a new page would add one more
+    if (noticeNameConflict(library, this.name())) return;
     // A name (or alias) of a page already there: open it, never a duplicate
-    const existing = this.host.getExerciseLibrary().find(this.name());
+    const existing = library.find(this.name());
     if (existing) {
       this.close();
       new Notice(

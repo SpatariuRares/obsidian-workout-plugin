@@ -1,7 +1,7 @@
 /** @jest-environment jsdom */
 // Time zone: Europe/Rome, pinned in jest.config.js
 
-import { App } from "obsidian";
+import { App, Notice } from "obsidian";
 
 jest.mock("obsidian", () => {
   const actual = jest.requireActual("obsidian");
@@ -57,6 +57,7 @@ async function openModal(
     getExerciseLibrary: () => ({
       pages: () => [],
       find: () => undefined,
+      conflictFor: () => undefined,
       canonicalName: (name: string) => name,
     }),
     getExerciseDefinitionService: () => ({
@@ -261,12 +262,17 @@ describe("CreateLogModal wizard", () => {
 
 describe("CreateLogModal with exercise aliases", () => {
   /** The log form over a real log file and exercise library */
-  async function openWithPages(initialValues?: Partial<LogFormData>) {
+  async function openWithPages(
+    initialValues?: Partial<LogFormData>,
+    morePages: Record<string, Record<string, unknown>> = {},
+    betaFeatures: Record<string, boolean> = {},
+  ) {
     const vault = new FakeVault({
       "Gym/Exercises/Seated Cable Row.md": {
         aliases: ["Low row neutral grip", "Seated cable row with V-handle"],
       },
       "Gym/Exercises/Squat.md": {},
+      ...morePages,
     });
     const library = new ExerciseLibrary(vault.app as never, {
       exerciseFolderPath: "Gym/Exercises",
@@ -282,6 +288,7 @@ describe("CreateLogModal with exercise aliases", () => {
       recentExercises: [],
       weightIncrement: 2.5,
       quickWeightIncrement: 2.5,
+      betaFeatures,
     } as unknown as WorkoutChartsSettings;
     const logFile = new WorkoutLogFile(storage, settings, new WorkoutEventBus(), {
       retryDelayMs: 0,
@@ -349,6 +356,28 @@ describe("CreateLogModal with exercise aliases", () => {
 
     expect(loggedRow().slice(1, 4)).toEqual(["Seated Cable Row", "10", "60"]);
   });
+
+  it.each([true, false])(
+    "logs a name two pages claim as typed, with a notice naming both files (beta on: %s)",
+    async (beta) => {
+      (Notice as unknown as jest.Mock).mockClear();
+      const { log, loggedRow } = await openWithPages(
+        { exercise: "Low row neutral grip", reps: 10, weight: 60 },
+        { "Gym/Exercises/Machine Row.md": { aliases: ["low row neutral grip"] } },
+        { unmatchedExerciseNames: beta },
+      );
+
+      await log();
+
+      expect(loggedRow().slice(1, 4)).toEqual(["Low row neutral grip", "10", "60"]);
+      expect(Notice).toHaveBeenCalledWith(
+        t("modal.notices.exerciseNameConflict", {
+          name: "Low row neutral grip",
+          pages: "Gym/Exercises/Machine Row.md, Gym/Exercises/Seated Cable Row.md",
+        }),
+      );
+    },
+  );
 
   it("suggests the page an alias belongs to, and picking it fills the page's name", async () => {
     const { type, suggestions, exerciseInput } = await openWithPages();

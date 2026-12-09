@@ -16,6 +16,7 @@ import {
   similarPages,
   type UnmatchedChoice,
 } from "@app/features/modals/exercise/logic/unmatchedExerciseName";
+import { showNameConflict } from "@app/features/modals/exercise/nameConflictNotice";
 
 export interface UnmatchedExerciseModalOptions {
   /**
@@ -142,9 +143,11 @@ export class UnmatchedExerciseModal extends ModalBase {
 }
 
 /**
- * The name to log a set under, from the log form's save: with the beta on, a
- * typed name that finds no page (and isn't the one the form opened with)
- * asks the user first. Null when the user cancels, so nothing is saved.
+ * The name to log a set under, from the log form's save: a name two pages
+ * claim shows a notice naming their files (beta or not) and is logged as
+ * typed; with the beta on, a typed name that finds no page (and isn't the one
+ * the form opened with) asks the user first. Null when the user cancels, so
+ * nothing is saved.
  */
 export function confirmExerciseName(
   app: App,
@@ -160,5 +163,6 @@ export function confirmExerciseName(
     openedWith: options.openedWith,
     ask: (typed) => UnmatchedExerciseModal.ask(app, library, typed),
     createPage: (typed) => options.createPage?.(typed),
+    onConflict: showNameConflict,
   });
 }

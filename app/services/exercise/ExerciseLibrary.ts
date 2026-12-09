@@ -89,12 +89,20 @@ export class ExerciseLibrary {
   conflicts(): NameConflict[] {
     const conflicts: NameConflict[] = [];
     for (const [key, pages] of this.current().byName) {
-      if (!isConflict(key, pages)) continue;
-      const name =
-        pages[0].names.find((n) => StringUtils.normalize(n) === key) ?? key;
-      conflicts.push({ name, pages });
+      const conflict = conflictOf(key, pages);
+      if (conflict) conflicts.push(conflict);
     }
     return conflicts.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  /**
+   * The conflict a name is part of (see `conflicts`), ignoring case and
+   * spacing; undefined when one page (or none) answers to it
+   */
+  conflictFor(name: string): NameConflict | undefined {
+    const key = StringUtils.normalize(name);
+    const pages = this.current().byName.get(key);
+    return pages && conflictOf(key, pages);
   }
 
   /**
@@ -277,6 +285,13 @@ function isConflict(key: string, pages: ExercisePage[]): boolean {
   return (
     pages.length > 1 && StringUtils.normalize(pages[0].file.basename) !== key
   );
+}
+
+/** The conflict over a name, named as the first page writes it */
+function conflictOf(key: string, pages: ExercisePage[]): NameConflict | undefined {
+  if (!isConflict(key, pages)) return undefined;
+  const name = pages[0].names.find((n) => StringUtils.normalize(n) === key) ?? key;
+  return { name, pages };
 }
 
 function byPath(a: ExercisePage, b: ExercisePage): number {

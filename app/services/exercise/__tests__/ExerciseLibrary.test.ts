@@ -257,6 +257,35 @@ describe("ExerciseLibrary", () => {
     });
   });
 
+  describe("conflictFor", () => {
+    it("should give the pages that claim a name, however it is written", () => {
+      const { lib } = library({
+        "Gym/Exercises/Seated Cable Row.md": { aliases: ["Low row"] },
+        "Gym/Exercises/Machine Row.md": { aliases: ["Low row"] },
+      });
+
+      const conflict = lib.conflictFor("  LOW   row ");
+
+      expect(conflict?.name).toBe("Low row");
+      expect(conflict?.pages.map(pathOf)).toEqual([
+        "Gym/Exercises/Machine Row.md",
+        "Gym/Exercises/Seated Cable Row.md",
+      ]);
+    });
+
+    it("should give nothing for a name one page has, a file name settles, or no page has", () => {
+      const { lib } = library({
+        "Gym/Exercises/A/Front.md": { aliases: ["Squat"] },
+        "Gym/Exercises/B/Back.md": { aliases: ["Squat", "Lunge"] },
+        "Gym/Exercises/Z/Squat.md": {},
+      });
+
+      expect(lib.conflictFor("Squat")).toBeUndefined();
+      expect(lib.conflictFor("Lunge")).toBeUndefined();
+      expect(lib.conflictFor("Deadlift")).toBeUndefined();
+    });
+  });
+
   describe("canonicalName", () => {
     it("should give the page's file name for an alias", () => {
       const { lib } = library({

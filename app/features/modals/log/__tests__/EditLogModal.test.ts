@@ -70,7 +70,11 @@ async function openModal(log: WorkoutLogData = original) {
     saveSettings: jest.fn(),
     getWorkoutLogData: async () => [],
     findLastEntryForExercise: async () => undefined,
-    getExerciseLibrary: () => ({ pages: () => [], find: () => undefined }),
+    getExerciseLibrary: () => ({
+      pages: () => [],
+      find: () => undefined,
+      conflictFor: () => undefined,
+    }),
     getExerciseDefinitionService: () => ({
       getParametersForExercise: async () =>
         getExerciseTypeById("strength")!.parameters,

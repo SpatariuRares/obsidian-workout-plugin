@@ -755,6 +755,7 @@
       "exercisePageCreated": "Exercise page created successfully!",
       "exercisePageError": "Error creating exercise page: {error}",
       "exercisePageExists": "\"{name}\" is already a name of \"{page}\": opened that page instead",
+      "exerciseNameConflict": "\"{name}\" is a name of more than one exercise page: {pages}. Keep it on one page only.",
       "exercisePageNameRequired": "Please enter an exercise name",
       "genericError": "Error: {error}",
       "insertCodeNoFile": "Open a markdown file to insert the code",

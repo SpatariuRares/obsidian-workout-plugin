@@ -251,6 +251,33 @@ describe("EmbeddedSetsView", () => {
     expect(rowsOf(el)[0].classList.contains("is-logged")).toBe(true);
   });
 
+  it("logs a block named by a name two pages claim as typed, with a notice naming both files", async () => {
+    const { el, added } = setup(
+      [],
+      { exercise: "Low row", sets: 1, targetReps: 10, targetWeight: 60 },
+      undefined,
+      STRENGTH,
+      {},
+      exerciseLibrary({
+        "Exercises/Seated Cable Row.md": { aliases: ["Low row"] },
+        "Exercises/Machine Row.md": { aliases: ["Low row"] },
+      }),
+    );
+    await flush();
+    (Notice as unknown as jest.Mock).mockClear();
+
+    check(rowsOf(el)[0]).click();
+    await flush();
+
+    expect(added).toEqual([expect.objectContaining({ exercise: "Low row" })]);
+    expect(Notice).toHaveBeenCalledWith(
+      t("modal.notices.exerciseNameConflict", {
+        name: "Low row",
+        pages: "Exercises/Machine Row.md, Exercises/Seated Cable Row.md",
+      }),
+    );
+  });
+
   it("draws once per logged set, on the log's event", async () => {
     const { el, reads } = setup([], { exercise: "Bench Press", sets: 2, targetReps: 8, targetWeight: 80 });
     await flush();

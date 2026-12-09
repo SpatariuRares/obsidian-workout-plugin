@@ -995,7 +995,7 @@
       "vibrateOnCompletion": "Vibra al completamento del timer",
       "presetRest": "Riposo",
       "templateFolder": "Percorso della cartella dei modelli",
-      "showProgramWeek": "Visualizzazione della settimana nel calendario degli allenamenti"
+      "showProgramWeek": "Settimana sulle schede di allenamento"
     },
     "messages": {
       "confirmDeletePreset": "Sei sicuro di voler eliminare questo preset?",

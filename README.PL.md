@@ -313,7 +313,7 @@ rest: 180
 
 Plan to sama notatka: każdy blok `workout-log` lub `workout-sets` z `exercise` to krok, w kolejności występowania, z `sets`, `targetReps` i `targetWeight`. Odpoczynek pochodzi z własnego `rest` bloku `workout-sets`, a jeśli go brak, z `workout-timer` w tej samej sekcji `##` (a bez niego z ustawienia domyślnego). Sesja i karta serii dzielą jeden odliczany czas. Sesja liczy serie zapisane dziś w tym treningu, więc po ponownym otwarciu notatki wraca dokładnie tam, gdzie skończyłeś. Ćwiczenie bez `sets` pozostaje bieżące, aż zapiszesz serię późniejszego; **Wstecz** i **Dalej** pozwalają poruszać się swobodnie.
 
-Program zmienia się z tygodnia na tydzień? Sesja i każda karta serii pokazują „Tydzień N”: ile tygodni (od poniedziałku do niedzieli) trenowałeś ten trening, wliczając obecny, odczytane z twojego dziennika. Pominięte tygodnie się nie liczą, więc po przerwie wracasz tam, gdzie skończyłeś. Jeśli nie potrzebujesz tego, wyłącz **Wyświetlanie tygodni w kartach treningowych** w ustawieniach.
+Program zmienia się z tygodnia na tydzień? Sesja i każda karta serii pokazują „Tydzień N”: ile tygodni (od poniedziałku do niedzieli) trenowałeś ten trening, wliczając obecny, odczytane z twojego dziennika. Pominięte tygodnie się nie liczą, więc po przerwie wracasz tam, gdzie skończyłeś. Jeśli nie potrzebujesz tego, wyłącz **Tydzień na kartach treningowych** w ustawieniach.
 
 ## Czas trwania treningu
 

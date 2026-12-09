@@ -70,7 +70,7 @@
     "undo": "Zhbëj",
     "unknown": "E panjohur",
     "workout": "Stërvitje",
-    "programWeek": "Jorna {week}"
+    "programWeek": "Java {week}"
   },
   "convert": {
     "currentType": "Lloji aktual",
@@ -961,7 +961,7 @@
       "showWhatsNew": "Shihni çfarë ka ndryshuar në çdo version të pluginit.",
       "templateFolder": "Rruga tek dosja që përmban faillët e template-it (p.sh., exercise-page.md). Vlera e parë është 'Workout Templates' kur lëvizë bosh.",
       "generateDefaultTemplates": "Krijo një temë e paracaktuar për faqën e stilit dhe referencë të etiketave në folderin e temave të konfiguruar. Ju mund të personalizoni këto faqe për të ndryshuar gjuhën dhe strukturën.",
-      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
+      "showProgramWeek": "Shfaq \"Java N\" në kartat e serive dhe të seancës së një stërvitjeje: sa javë (nga e hëna te e diela) e ke stërvitur, përfshirë këtë. Javët që i kapërcen nuk numërohen."
     },
     "mcpServer": {
       "name": "Serveri MCP për agjentët e AI",

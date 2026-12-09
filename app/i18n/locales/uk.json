@@ -995,7 +995,7 @@
       "vibrateOnCompletion": "Вібрувати при завершенні таймера",
       "presetRest": "Відпочинок",
       "templateFolder": "Шлях до папки з шаблонами",
-      "showProgramWeek": "Вікно для тренувань"
+      "showProgramWeek": "Тиждень на картках тренувань"
     },
     "messages": {
       "confirmDeletePreset": "Ви впевнені, що хочете видалити цей пресет?",

@@ -995,7 +995,7 @@
       "vibrateOnCompletion": "Vibrar ao terminar um temporizador",
       "presetRest": "Descanso",
       "templateFolder": "Caminho da pasta de modelos",
-      "showProgramWeek": "Exibir a semana no calendário de treinos"
+      "showProgramWeek": "Mostrar a semana nos cartões de treino"
     },
     "messages": {
       "confirmDeletePreset": "Tem a certeza de que pretende eliminar esta predefinição?",

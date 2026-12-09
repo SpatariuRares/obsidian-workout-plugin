@@ -313,7 +313,7 @@ rest: 180
 
 Plánem je samotná poznámka: každý blok `workout-log` nebo `workout-sets` s `exercise` je krok v pořadí, v jakém se objevují, se svými `sets`, `targetReps` a `targetWeight`. Odpočinek se vezme z vlastního `rest` bloku `workout-sets`, jinak z bloku `workout-timer` ve stejné sekci `##` (bez něj výchozí předvolba). Relace a karta sérií sdílejí jedno odpočítávání. Relace počítá série, které jste dnes v tomto tréninku zapsali, takže při znovuotevření poznámky naváže tam, kde jste přestali. Cvik bez `sets` zůstává aktuální, dokud nezapíšete sérii dalšího cviku; **Předchozí** a **Další** se dají procházet volně.
 
-Sledujete program, který se mění každý týden? Relace i každá karta sérií ukazuje „Týden N“: kolik týdnů (od pondělí do neděle) jste tento trénink absolvovali, včetně tohoto, podle vašeho záznamu. Týdny, které vynecháte, se nepočítají, takže po přestávce pokračujete tam, kde jste skončili. Pokud ho nepotřebujete, vypněte **Zobrazení týdne na kartách cvičení** v Nastavení.
+Sledujete program, který se mění každý týden? Relace i každá karta sérií ukazuje „Týden N“: kolik týdnů (od pondělí do neděle) jste tento trénink absolvovali, včetně tohoto, podle vašeho záznamu. Týdny, které vynecháte, se nepočítají, takže po přestávce pokračujete tam, kde jste skončili. Pokud ho nepotřebujete, vypněte **Týden na kartách tréninku** v Nastavení.
 
 ## Délka tréninku
 

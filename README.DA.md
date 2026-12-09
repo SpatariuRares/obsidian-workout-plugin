@@ -313,7 +313,7 @@ rest: 180
 
 Planen er selve noten: hver `workout-log`- eller `workout-sets`-blok med en `exercise` er et trin, i den rækkefølge de står, med sine `sets`, `targetReps` og `targetWeight`. Hvilen kommer fra `workout-sets`-blokkens egen `rest`, ellers fra `workout-timer`-blokken i samme `##`-afsnit (standardforudindstillingen, hvis der ikke er en). Sessionen og sætkortet deler én nedtælling. Sessionen tæller de sæt, du har registreret i dag i denne træning, så den tager det op, hvor du slap, når du åbner noten igen. En øvelse uden `sets` forbliver aktuel, indtil du registrerer et sæt af en senere øvelse; **Forrige** og **Næste** bevæger sig frit.
 
-Følger du et program, der skifter fra uge til uge? Sessionen og hvert sætkort viser "Uge N": hvor mange uger (fra mandag til søndag) du har trænet denne træning, inklusive denne, læst fra din log. Uger, du springer over, tæller ikke med, så efter en pause fortsætter du, hvor du slap. Slå **Vis ugeplan på træningskort** fra i Indstillinger, hvis du ikke har brug for det.
+Følger du et program, der skifter fra uge til uge? Sessionen og hvert sætkort viser "Uge N": hvor mange uger (fra mandag til søndag) du har trænet denne træning, inklusive denne, læst fra din log. Uger, du springer over, tæller ikke med, så efter en pause fortsætter du, hvor du slap. Slå **Uge på træningskort** fra i Indstillinger, hvis du ikke har brug for det.
 
 ## Varighed af træning
 

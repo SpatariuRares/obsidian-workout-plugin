@@ -961,7 +961,7 @@
       "showWhatsNew": "Se hva som er endret i hver versjon av pluginen.",
       "templateFolder": "Sti til mappen som inneholder malfilene (f.eks. exercise-page.md). Standardverdien er 'Treningsmaler' når feltet er tomt.",
       "generateDefaultTemplates": "Generer mal for standard treningsside og referanse for tagger i den konfigurerte malmappen. Du kan tilpasse disse filene for å endre språk og struktur.",
-      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
+      "showProgramWeek": "Vis «Uke N» på sett- og øktkortene til en treningsøkt: hvor mange uker (mandag til søndag) du har trent den, denne uken medregnet. Uker du hopper over, telles ikke."
     },
     "labels": {
       "csvPath": "Sti til CSV-loggfil",
@@ -991,7 +991,7 @@
       "vibrateOnCompletion": "Vibrer når en timer er ferdig",
       "presetRest": "Hvile",
       "templateFolder": "Sti til malmapp",
-      "showProgramWeek": "Vis treningsplan for uken"
+      "showProgramWeek": "Uke på treningskort"
     },
     "messages": {
       "confirmDeletePreset": "Er du sikker på at du vil slette denne forhåndsinnstillingen?",

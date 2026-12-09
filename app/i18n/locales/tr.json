@@ -995,7 +995,7 @@
       "vibrateOnCompletion": "Zamanlayıcı bittiğinde titreşim",
       "presetRest": "Dinlenme",
       "templateFolder": "Şablonlar klasör yolu",
-      "showProgramWeek": "Egzersiz kartlarındaki hafta"
+      "showProgramWeek": "Antrenman kartlarında hafta"
     },
     "messages": {
       "confirmDeletePreset": "Bu ön ayarı gerçekten silmek istiyor musunuz?",

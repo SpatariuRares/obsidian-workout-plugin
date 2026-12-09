@@ -313,7 +313,7 @@ rest: 180
 
 Plani është vetë shënimi: çdo bllok `workout-log` ose `workout-sets` me një `exercise` është një hap, sipas radhës ku shfaqen, me `sets`, `targetReps` dhe `targetWeight` të tij. Pushimi vjen nga `rest` i blokut `workout-sets`, ose nga `workout-timer` në të njëjtën seksion `##` (paracaktimi i parazgjedhur nëse nuk ka një të tillë). Seanca dhe blloku i serive ndajnë një numërim të vetëm. Seanca numëron seritë që ke regjistruar sot në këtë stërvitje, kështu që vazhdon nga aty ku e le kur e rihap shënimin. Një ushtrim pa `sets` mbetet aktual derisa të regjistrosh një seri të një ushtrimi të mëvonshëm; **E mëparshme** dhe **Tjetra** lëvizin lirshëm.
 
-Po ndiqni një program që ndryshon çdo javë? Seanca dhe çdo kartë serish shfaqin "Jorna N": sa javë (nga e hëna te e diela) e ke stërvitur këtë stërvitje, duke e numëruar edhe këtë, e lexuar nga regjistri yt. Javët pa stërvitje nuk numërohen, kështu që pas një pushimi vazhdon aty ku e le. Çaktivizojeni **Shfaqja e javës në kartat e antrenimit** te Cilësimet nëse nuk e ke nevojë.
+Po ndiqni një program që ndryshon çdo javë? Seanca dhe çdo kartë serish shfaqin "Java N": sa javë (nga e hëna te e diela) e ke stërvitur këtë stërvitje, duke e numëruar edhe këtë, e lexuar nga regjistri yt. Javët pa stërvitje nuk numërohen, kështu që pas një pushimi vazhdon aty ku e le. Çaktivizojeni **Shfaqja e javës në kartat e antrenimit** te Cilësimet nëse nuk e ke nevojë.
 
 ## Kohëzgjatja e stërvitjes
 

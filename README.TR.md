@@ -313,7 +313,7 @@ rest: 180
 
 Plan notun kendisidir: egzersizi olan her `workout-log` ya da `workout-sets` bloğu, göründükleri sırayla bir adımdır; `sets`, `targetReps` ve `targetWeight` değerleriyle birlikte. Dinlenme, `workout-sets` bloğunun kendi `rest` değerinden gelir; yoksa aynı `##` bölümündeki `workout-timer` bloğundan (onsuz varsayılan ön ayar). Rehberli antrenman ve set kartı tek bir geri sayımı paylaşır. Oturum, bu antrenmanda bugün kaydettiğiniz setleri sayar; bu yüzden notu yeniden açtığınızda kaldığınız yerden devam eder. `sets` değeri olmayan bir egzersiz, sonraki bir egzersizin setini kaydedene kadar geçerli kalır; **Önceki** ve **Sonraki** düğmeleri serbestçe gezinir.
 
-Programınız her hafta değişiyor mu? Rehberli antrenman ve her set kartı "Hafta N" gösterir: bu antrenmanı (bu hafta dahil) Pazartesi'den Pazar'a kaç hafta yaptığınız, kaydınızdan okunur. Atladığınız haftalar sayılmaz; bu yüzden ara verdikten sonra kaldığınız yerden devam edersiniz. İhtiyacınız yoksa Ayarlar'da **Egzersiz kartlarındaki hafta** seçeneğini kapatın.
+Programınız her hafta değişiyor mu? Rehberli antrenman ve her set kartı "Hafta N" gösterir: bu antrenmanı (bu hafta dahil) Pazartesi'den Pazar'a kaç hafta yaptığınız, kaydınızdan okunur. Atladığınız haftalar sayılmaz; bu yüzden ara verdikten sonra kaldığınız yerden devam edersiniz. İhtiyacınız yoksa Ayarlar'da **Antrenman kartlarında hafta** seçeneğini kapatın.
 
 ## Antrenman süresi
 

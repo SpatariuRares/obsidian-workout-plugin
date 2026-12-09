@@ -961,7 +961,7 @@
       "showWhatsNew": "Sieh dir an, was sich in jeder Version des Plugins geändert hat.",
       "templateFolder": "Pfad zum Ordner, der die Vorlagen-Dateien enthält (z. B. exercise-page.md). Standardmäßig auf 'Workout Templates' gesetzt, wenn dieser leer gelassen wird.",
       "generateDefaultTemplates": "Generiere eine Standard-Übungsseite-Vorlage und eine Referenz für Tags im konfigurierten Ordner für Vorlagen. Du kannst diese Dateien anpassen, um die Sprache und Struktur zu ändern.",
-      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
+      "showProgramWeek": "Zeigt „Woche N“ auf den Satz- und Einheitskarten eines Workouts: wie viele Wochen (Montag bis Sonntag) du es trainiert hast, diese eingeschlossen. Ausgelassene Wochen werden nicht gezählt."
     },
     "mcpServer": {
       "name": "MCP-Server für KI-Agenten",
@@ -995,7 +995,7 @@
       "vibrateOnCompletion": "Vibration, wenn ein Timer abgelaufen ist",
       "presetRest": "Pause",
       "templateFolder": "Pfad zum Ordner für Vorlagen",
-      "showProgramWeek": "Wochenansicht auf den Trainingskarten"
+      "showProgramWeek": "Woche auf den Trainingskarten"
     },
     "messages": {
       "confirmDeletePreset": "Möchtest du diese Voreinstellung wirklich löschen?",

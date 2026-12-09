@@ -70,7 +70,7 @@
     "undo": "元に戻す",
     "unknown": "不明",
     "workout": "ワークアウト",
-    "programWeek": "週 {week}"
+    "programWeek": "第{week}週"
   },
   "convert": {
     "currentType": "現在の種類",
@@ -961,7 +961,7 @@
       "showWhatsNew": "プラグインの各バージョンでの変更点を確認します。",
       "templateFolder": "テンプレートファイルを含むフォルダへのパス (例: exercise-page.md)。 空欄の場合は、デフォルトで「ワークアウト テンプレート」に設定されます。",
       "generateDefaultTemplates": "設定されたテンプレートフォルダに、デフォルトのエクササイズページのテンプレートとタグの参照を作成します。これらのファイルは、言語と構造を変更するためにカスタマイズできます。",
-      "showProgramWeek": "ワークアウトのセットとセッションカードに「週N」を表示する: どの週（月曜日から日曜日）でトレーニングしたか、このトレーニングが含まれる週数を表示します。スキップした週はカウントされません。"
+      "showProgramWeek": "ワークアウトのセットカードとセッションカードに「第N週」を表示します：今週を含め、そのワークアウトを何週間（月曜日〜日曜日）行ったかを示します。休んだ週は数えません。"
     },
     "mcpServer": {
       "name": "AIエージェント用のMCPサーバー",
@@ -995,7 +995,7 @@
       "vibrateOnCompletion": "タイマーが終了したときに振動する",
       "presetRest": "休憩",
       "templateFolder": "テンプレートフォルダのパス",
-      "showProgramWeek": "ワークアウトカードに表示する「週」"
+      "showProgramWeek": "ワークアウトカードに週を表示"
     },
     "messages": {
       "confirmDeletePreset": "このプリセットを削除してもよろしいですか？",

@@ -313,7 +313,7 @@ rest: 180
 
 Der Plan ist die Notiz selbst: Jeder `workout-log`- oder `workout-sets`-Block mit einer `exercise` ist ein Schritt, in der Reihenfolge, in der sie erscheinen, mit seinen `sets`, `targetReps` und `targetWeight`. Die Pause kommt aus der `rest` des `workout-sets`-Blocks, sonst vom `workout-timer` im selben `##`-Abschnitt (ohne einen gilt die Standard-Voreinstellung). Einheit und Satzkarte teilen sich einen Countdown. Die Einheit zählt die heute in diesem Training protokollierten Sätze, sodass sie dort weitermacht, wo du aufgehört hast, wenn du die Notiz erneut öffnest. Eine Übung ohne `sets` bleibt aktuell, bis du einen Satz einer späteren Übung protokollierst. **Zurück** und **Weiter** bewegen dich frei.
 
-Folgst du einem Programm, das sich Woche für Woche ändert? Die Einheit und jede Satzkarte zeigen „Woche N“: wie viele Wochen (Montag bis Sonntag) du dieses Training absolviert hast, diese eingeschlossen, aus deinem Protokoll gelesen. Wochen, die du auslässt, zählen nicht, sodass du nach einer Pause dort weitermachst, wo du aufgehört hast. Schalte **Wochenansicht auf den Trainingskarten** in den Einstellungen aus, wenn du sie nicht brauchst.
+Folgst du einem Programm, das sich Woche für Woche ändert? Die Einheit und jede Satzkarte zeigen „Woche N“: wie viele Wochen (Montag bis Sonntag) du dieses Training absolviert hast, diese eingeschlossen, aus deinem Protokoll gelesen. Wochen, die du auslässt, zählen nicht, sodass du nach einer Pause dort weitermachst, wo du aufgehört hast. Schalte **Woche auf den Trainingskarten** in den Einstellungen aus, wenn du sie nicht brauchst.
 
 ## Trainingsdauer
 

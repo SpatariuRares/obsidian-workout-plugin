@@ -995,7 +995,7 @@
       "vibrateOnCompletion": "Wibracja po zakończeniu timera",
       "presetRest": "Odpoczynek",
       "templateFolder": "Ścieżka do folderu szablonów",
-      "showProgramWeek": "Wyświetlanie tygodni w kartach treningowych"
+      "showProgramWeek": "Tydzień na kartach treningowych"
     },
     "messages": {
       "confirmDeletePreset": "Czy na pewno chcesz usunąć to ustawienie?",

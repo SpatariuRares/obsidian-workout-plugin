@@ -961,7 +961,7 @@
       "showWhatsNew": "Bekijk wat er per versie van de plugin is veranderd.",
       "templateFolder": "Pad naar de map met de templatebestanden (bijvoorbeeld: exercise-page.md). Standaardwaarde is 'Workout Templates' als deze leeg wordt gelaten.",
       "generateDefaultTemplates": "Genereer een standaard sjabloon voor de oefenpagina en een referentie voor tags in de geconfigureerde map met sjablonen. U kunt deze bestanden aanpassen om de taal en structuur te wijzigen.",
-      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
+      "showProgramWeek": "Toon \"Week N\" op de set- en sessiekaarten van een workout: hoeveel weken (maandag tot en met zondag) je die hebt getraind, deze week meegerekend. Overgeslagen weken tellen niet mee."
     },
     "mcpServer": {
       "name": "MCP-server voor AI-agents",

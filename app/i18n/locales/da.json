@@ -995,7 +995,7 @@
       "vibrateOnCompletion": "Vibrer når en timer er færdig",
       "presetRest": "Hvile",
       "templateFolder": "Sti til mappen med skabeloner",
-      "showProgramWeek": "Vis ugeplan på træningskort"
+      "showProgramWeek": "Uge på træningskort"
     },
     "messages": {
       "confirmDeletePreset": "Er du sikker på, at du vil slette denne forudindstilling?",

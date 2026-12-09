@@ -70,7 +70,7 @@
     "undo": "復原",
     "unknown": "未知",
     "workout": "運動",
-    "programWeek": "本週 {week}"
+    "programWeek": "第 {week} 週"
   },
   "convert": {
     "currentType": "目前類型",
@@ -961,7 +961,7 @@
       "showWhatsNew": "查看外掛每個版本的變更內容。",
       "templateFolder": "指定包含範本檔案的資料夾路徑 (例如：exercise-page.md)。若欄位留空，則預設為「運動範本」。",
       "generateDefaultTemplates": "在設定的範本資料夾中，產生預設的運動頁面範本和標籤參考。您可以自訂這些檔案，以更改語言和結構。",
-      "showProgramWeek": "在運動的「組」和「次數」卡片上顯示「第 N 週」，說明您從星期一到星期日，共訓練了多少次。 訓練未完成的週次不計入。"
+      "showProgramWeek": "在訓練的組數卡片和引導訓練卡片上顯示「第 N 週」：你已訓練這項訓練幾週（週一至週日），包含本週。跳過的週不計入。"
     },
     "mcpServer": {
       "name": "供 AI 代理程式使用的 MCP 伺服器",
@@ -995,7 +995,7 @@
       "vibrateOnCompletion": "當計時器結束時，產生震動",
       "presetRest": "休息",
       "templateFolder": "範本資料夾路徑",
-      "showProgramWeek": "在運動卡片上顯示週次"
+      "showProgramWeek": "在訓練卡片上顯示週次"
     },
     "messages": {
       "confirmDeletePreset": "您確定要刪除這個預設嗎？",

@@ -313,7 +313,7 @@ rest: 180
 
 Planul este chiar nota: fiecare bloc `workout-log` sau `workout-sets` cu un `exercise` este un pas, în ordinea în care apare, cu `sets`, `targetReps` și `targetWeight`. Pauza vine din `rest` al blocului `workout-sets`, altfel din `workout-timer` din aceeași secțiune `##` (presetarea implicită dacă nu există unul). Sesiunea și cardul de serii împart același cronometru. Sesiunea numără seriile pe care le-ai înregistrat azi în acest antrenament, așa că reia de unde ai rămas când redeschizi nota. Un exercițiu fără `sets` rămâne cel curent până înregistrezi o serie a unuia ulterior; **Anterior** și **Următor** te mută liber.
 
-Urmărești un program care se schimbă săptămână de săptămână? Sesiunea și fiecare card de serii arată „Săptămâna N”: câte săptămâni (de luni până duminică) ai făcut acest antrenament, inclusiv pe aceasta, citit din jurnalul tău. Săptămânile pe care le sari nu se numără, așa că după o pauză continui de unde ai rămas. Oprește **Afișarea programului săptămânal pe cardurile de antrenament** din setări dacă nu ai nevoie de ea.
+Urmărești un program care se schimbă săptămână de săptămână? Sesiunea și fiecare card de serii arată „Săptămâna N”: câte săptămâni (de luni până duminică) ai făcut acest antrenament, inclusiv pe aceasta, citit din jurnalul tău. Săptămânile pe care le sari nu se numără, așa că după o pauză continui de unde ai rămas. Oprește **Săptămâna pe cardurile de antrenament** din setări dacă nu ai nevoie de ea.
 
 ## Durata antrenamentului
 

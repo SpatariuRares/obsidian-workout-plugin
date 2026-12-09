@@ -313,7 +313,7 @@ rest: 180
 
 O plano é a própria nota: cada bloco `workout-log` ou `workout-sets` com um `exercise` é um passo, pela ordem em que aparecem, com os seus `sets`, `targetReps` e `targetWeight`. O descanso vem do `rest` do próprio bloco `workout-sets`, ou, na falta dele, do `workout-timer` na mesma secção `##` (ou da predefinição por omissão, se não houver nenhum). A sessão e o cartão de séries partilham uma só contagem decrescente. A sessão conta as séries que registou hoje neste treino, por isso retoma de onde ficou quando reabre a nota. Um exercício sem `sets` mantém-se atual até registar uma série de um exercício seguinte; **Anterior** e **Seguinte** movem-se livremente.
 
-Está a seguir um programa que muda de semana para semana? A sessão e cada cartão de séries mostram "Semana N": quantas semanas (de segunda a domingo) treinou este treino, incluindo esta, lidas do seu registo. As semanas em que não treinou não contam, por isso, depois de uma pausa, continua de onde ficou. Desligue **Exibir a semana no calendário de treinos** nas Definições se não precisar dela.
+Está a seguir um programa que muda de semana para semana? A sessão e cada cartão de séries mostram "Semana N": quantas semanas (de segunda a domingo) treinou este treino, incluindo esta, lidas do seu registo. As semanas em que não treinou não contam, por isso, depois de uma pausa, continua de onde ficou. Desligue **Mostrar a semana nos cartões de treino** nas Definições se não precisar dela.
 
 ## Duração do treino
 

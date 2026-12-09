@@ -961,7 +961,7 @@
       "showWhatsNew": "اطّلع على ما تغيّر في كل إصدار من الإضافة.",
       "templateFolder": "المسار إلى المجلد الذي يحتوي على ملفات القوالب (مثل: exercise-page.md). القيمة الافتراضية هي 'قوالب التمرين' عند تركها فارغة.",
       "generateDefaultTemplates": "إنشاء قالب صفحة التمرين الافتراضي ومراجع العلامات في مجلد القوالب المحددة. يمكنك تخصيص هذه الملفات لتغيير اللغة والهيكل.",
-      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
+      "showProgramWeek": "اعرض \"الأسبوع N\" على بطاقات المجموعات والجلسة لتمرين ما: عدد الأسابيع (من الاثنين إلى الأحد) التي تدرّبت فيها عليه، بما فيها هذا الأسبوع. الأسابيع التي تتخطاها لا تُحتسب."
     },
     "mcpServer": {
       "name": "خادم MCP لوكلاء الذكاء الاصطناعي",
@@ -995,7 +995,7 @@
       "presetRest": "الراحة",
       "weeklyGoal": "الهدف الأسبوعي",
       "templateFolder": "مسار مجلد القوالب",
-      "showProgramWeek": "عرض أيام التدريب في البطاقات"
+      "showProgramWeek": "الأسبوع على بطاقات التمرين"
     },
     "messages": {
       "confirmDeletePreset": "هل أنت متأكد من حذف هذا الإعداد المسبق؟",

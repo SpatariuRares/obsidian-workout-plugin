@@ -313,7 +313,7 @@ rest: 180
 
 Il piano è la nota stessa: ogni blocco `workout-log` o `workout-sets` con un `exercise` è un passaggio, nell'ordine in cui compaiono, con i suoi `sets`, `targetReps` e `targetWeight`. Il riposo viene dal `rest` del blocco `workout-sets`, altrimenti dal blocco `workout-timer` nella stessa sezione `##` (il preset predefinito se non ce n'è uno). La sessione e la scheda delle serie condividono un unico conto alla rovescia. La sessione conta le serie registrate oggi in questo allenamento, quindi riprende da dove avevi lasciato quando riapri la nota. Un esercizio senza `sets` resta quello corrente finché non registri una serie di un esercizio successivo; **Precedente** e **Avanti** ti permettono di muoverti liberamente.
 
-Segui un programma che cambia settimana dopo settimana? La sessione e ogni scheda delle serie mostrano "Settimana N": quante settimane (da lunedì a domenica) hai allenato questo allenamento, inclusa questa, letto dal tuo registro. Le settimane saltate non contano, quindi dopo una pausa riprendi da dove eri rimasto. Disattiva **Visualizzazione della settimana nel calendario degli allenamenti** nelle Impostazioni se non ti serve.
+Segui un programma che cambia settimana dopo settimana? La sessione e ogni scheda delle serie mostrano "Settimana N": quante settimane (da lunedì a domenica) hai allenato questo allenamento, inclusa questa, letto dal tuo registro. Le settimane saltate non contano, quindi dopo una pausa riprendi da dove eri rimasto. Disattiva **Settimana sulle schede di allenamento** nelle Impostazioni se non ti serve.
 
 ## Durata dell'allenamento
 

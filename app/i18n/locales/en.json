@@ -728,6 +728,8 @@
     "notices": {
       "newRecord": "New record: {weight} {unit} (+{increase} {unit})",
       "auditConfirmRenameFile": "Rename this file?\n\n{oldName} → {newName}",
+      "auditConflictCount": "Names used by more than one exercise page ({count}). They find no page until each is kept on one page only:",
+      "auditConflictPages": "is a name of",
       "auditMismatchCount": "Found {count} potential mismatches:",
       "auditNoMatchFound": "No match found",
       "auditNoMismatches": "Every exercise file matches its name in the log.",

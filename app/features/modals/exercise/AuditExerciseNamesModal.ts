@@ -1,4 +1,5 @@
-import { App, Notice } from "obsidian";
+import { App, Notice, type TFile } from "obsidian";
+import type { NameConflict } from "@app/services/exercise/ExerciseLibrary";
 import { ModalBase } from "@app/features/modals/base/ModalBase";
 import type { WorkoutPluginContext } from "@app/types/PluginPorts";
 import { Button, BUTTONVARIANT } from "@app/components/atoms";
@@ -18,6 +19,7 @@ import { t } from "@app/i18n";
 export class AuditExerciseNamesModal extends ModalBase {
   private plugin: WorkoutPluginContext;
   private mismatches: MismatchEntry[] = [];
+  private conflicts: NameConflict[] = [];
   private contentContainer: HTMLElement | null = null;
 
   constructor(app: App, plugin: WorkoutPluginContext) {
@@ -62,11 +64,14 @@ export class AuditExerciseNamesModal extends ModalBase {
    */
   private async scanExerciseFiles(): Promise<void> {
     this.mismatches = [];
+    this.conflicts = [];
 
     try {
+      const library = this.plugin.getExerciseLibrary();
+      this.conflicts = library.conflicts();
       const logData = await this.plugin.getWorkoutLogData();
       this.mismatches = findNameMismatches(
-        this.plugin.getExerciseLibrary().pages(),
+        library.pages(),
         logData.map((log) => log.exercise),
       );
     } catch (error) {
@@ -84,6 +89,7 @@ export class AuditExerciseNamesModal extends ModalBase {
     if (!this.contentContainer) return;
 
     this.contentContainer.empty();
+    this.renderConflicts(this.contentContainer);
 
     // If no mismatches, show success message
     if (this.mismatches.length === 0) {
@@ -131,18 +137,7 @@ export class AuditExerciseNamesModal extends ModalBase {
       const row = tbody.createEl("tr");
 
       const fileCell = row.createEl("td");
-      const fileLink = fileCell.createEl("a", {
-        text: mismatch.fileName,
-        href: "#",
-      });
-      fileLink.addEventListener("click", (e) => {
-        e.preventDefault();
-        void this.app.workspace.openLinkText(
-          mismatch.file.path,
-          "",
-          false,
-        );
-      });
+      this.fileLink(fileCell, mismatch.file);
       if (mismatch.canonicalName !== mismatch.fileName) {
         fileCell.createSpan({
           text: ` (${mismatch.canonicalName})`,
@@ -211,6 +206,41 @@ export class AuditExerciseNamesModal extends ModalBase {
         });
       }
     }
+  }
+
+  /**
+   * Lists the names more than one page claims (they find no page), each
+   * with links to the pages, so the user keeps it on one of them
+   */
+  private renderConflicts(parent: HTMLElement): void {
+    if (this.conflicts.length === 0) return;
+
+    const section = parent.createDiv({ cls: "workout-audit-conflicts" });
+    section.createEl("p", {
+      text: t("modal.notices.auditConflictCount", {
+        count: this.conflicts.length,
+      }),
+      cls: "workout-audit-conflicts-title",
+    });
+    const list = section.createEl("ul");
+    for (const conflict of this.conflicts) {
+      const item = list.createEl("li");
+      item.createEl("strong", { text: conflict.name });
+      item.appendText(` ${t("modal.notices.auditConflictPages")} `);
+      conflict.pages.forEach((page, i) => {
+        if (i > 0) item.appendText(", ");
+        this.fileLink(item, page.file);
+      });
+    }
+  }
+
+  /** A link that opens the file, labelled with its name */
+  private fileLink(parent: HTMLElement, file: TFile): void {
+    const link = parent.createEl("a", { text: file.basename, href: "#" });
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      void this.app.workspace.openLinkText(file.path, "", false);
+    });
   }
 
   /**

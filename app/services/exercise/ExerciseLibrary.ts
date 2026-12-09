@@ -21,6 +21,14 @@ export interface ExercisePage {
   parameters: ParameterDefinition[];
 }
 
+/** A name two or more pages claim, none of them by file name. See CONTEXT.md. */
+export interface NameConflict {
+  /** The name as the first page writes it */
+  name: string;
+  /** The pages claiming it, by path */
+  pages: ExercisePage[];
+}
+
 type LibraryApp = {
   vault: Pick<App["vault"], "getFolderByPath" | "on">;
   metadataCache: Pick<App["metadataCache"], "getFileCache" | "on">;
@@ -63,9 +71,30 @@ export class ExerciseLibrary {
     return this.current().pages;
   }
 
-  /** The page for an exercise name; on a tie the file name wins, then the first path */
+  /**
+   * The page for an exercise name; on a tie the file name wins, then the
+   * first path. A name two pages claim without either's file name settling
+   * it (see `conflicts`) finds no page.
+   */
   find(name: string): ExercisePage | undefined {
-    return this.current().byName.get(StringUtils.normalize(name))?.[0];
+    const key = StringUtils.normalize(name);
+    const pages = this.current().byName.get(key);
+    return pages && !isConflict(key, pages) ? pages[0] : undefined;
+  }
+
+  /**
+   * Names (file name aside) that two or more pages claim with no page's file
+   * name settling them, by name; such a name finds no page
+   */
+  conflicts(): NameConflict[] {
+    const conflicts: NameConflict[] = [];
+    for (const [key, pages] of this.current().byName) {
+      if (!isConflict(key, pages)) continue;
+      const name =
+        pages[0].names.find((n) => StringUtils.normalize(n) === key) ?? key;
+      conflicts.push({ name, pages });
+    }
+    return conflicts.sort((a, b) => a.name.localeCompare(b.name));
   }
 
   /**
@@ -238,6 +267,16 @@ function text(value: unknown): string | undefined {
   if (typeof value !== "string" && typeof value !== "number") return undefined;
   const s = String(value).trim();
   return s || undefined;
+}
+
+/**
+ * Whether the pages answering to a name (best match first) clash: more than
+ * one, and the best does not answer to it by its file name
+ */
+function isConflict(key: string, pages: ExercisePage[]): boolean {
+  return (
+    pages.length > 1 && StringUtils.normalize(pages[0].file.basename) !== key
+  );
 }
 
 function byPath(a: ExercisePage, b: ExercisePage): number {

@@ -69,7 +69,8 @@
     "sec": "Sek.",
     "undo": "Rückgängig",
     "unknown": "Unbekannt",
-    "workout": "Training"
+    "workout": "Training",
+    "programWeek": "Woche {week}"
   },
   "convert": {
     "currentType": "Aktueller Typ",
@@ -946,7 +947,8 @@
       "noCustomProtocols": "Noch keine Protokolle vorhanden. Klicke auf „Protokoll hinzufügen“, um eines zu erstellen.",
       "showWhatsNew": "Sieh dir an, was sich in jeder Version des Plugins geändert hat.",
       "templateFolder": "Pfad zum Ordner, der die Vorlagen-Dateien enthält (z. B. exercise-page.md). Standardmäßig auf 'Workout Templates' gesetzt, wenn dieser leer gelassen wird.",
-      "generateDefaultTemplates": "Generiere eine Standard-Übungsseite-Vorlage und eine Referenz für Tags im konfigurierten Ordner für Vorlagen. Du kannst diese Dateien anpassen, um die Sprache und Struktur zu ändern."
+      "generateDefaultTemplates": "Generiere eine Standard-Übungsseite-Vorlage und eine Referenz für Tags im konfigurierten Ordner für Vorlagen. Du kannst diese Dateien anpassen, um die Sprache und Struktur zu ändern.",
+      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
     },
     "labels": {
       "csvPath": "Pfad der CSV-Protokolldatei",
@@ -975,7 +977,8 @@
       "keepScreenAwake": "Bildschirm aktiv halten, während ein Timer läuft",
       "vibrateOnCompletion": "Vibration, wenn ein Timer abgelaufen ist",
       "presetRest": "Pause",
-      "templateFolder": "Pfad zum Ordner für Vorlagen"
+      "templateFolder": "Pfad zum Ordner für Vorlagen",
+      "showProgramWeek": "Wochenansicht auf den Trainingskarten"
     },
     "messages": {
       "confirmDeletePreset": "Möchtest du diese Voreinstellung wirklich löschen?",

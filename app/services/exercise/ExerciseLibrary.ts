@@ -11,7 +11,7 @@ const NAME_KEYS = ["exercise_name", "nome_esercizio"] as const;
 /** An exercise page and what its frontmatter says. See CONTEXT.md. */
 export interface ExercisePage {
   file: TFile;
-  /** File name first, then `exercise_name` / `nome_esercizio` when set */
+  /** File name first, then `exercise_name` / `nome_esercizio` when set, then `aliases` */
   names: string[];
   /** Type id as written (`exercise_type`, then `type`); undefined if absent */
   type?: string;
@@ -35,8 +35,8 @@ interface Index {
 
 /**
  * The exercise pages in the exercise folder (and its subfolders), found by
- * exercise name: file name, `exercise_name` or `nome_esercizio`, ignoring
- * case and spacing, never partially. Reads frontmatter from Obsidian's
+ * exercise name: file name, `exercise_name`, `nome_esercizio` or one of its
+ * `aliases`, ignoring case and spacing, never partially. Reads frontmatter from Obsidian's
  * metadata cache and stays current once `watch` is called.
  */
 export class ExerciseLibrary {
@@ -66,6 +66,14 @@ export class ExerciseLibrary {
   /** The page for an exercise name; on a tie the file name wins, then the first path */
   find(name: string): ExercisePage | undefined {
     return this.current().byName.get(StringUtils.normalize(name))?.[0];
+  }
+
+  /**
+   * The name to log a set under: the page's file name when the name (or an
+   * alias) finds a page, otherwise the name as typed
+   */
+  canonicalName(name: string): string {
+    return this.find(name)?.file.basename ?? name;
   }
 
   /** Other pages that answer to one of this page's names */
@@ -119,8 +127,11 @@ export class ExerciseLibrary {
     const frontmatter: Record<string, unknown> =
       this.app.metadataCache.getFileCache(file)?.frontmatter ?? {};
     const names = [file.basename];
-    for (const key of NAME_KEYS) {
-      const value = text(frontmatter[key]);
+    const candidates = [
+      ...NAME_KEYS.map((key) => text(frontmatter[key])),
+      ...aliasList(frontmatter.aliases),
+    ];
+    for (const value of candidates) {
       const known = names.map((n) => StringUtils.normalize(n));
       if (value && !known.includes(StringUtils.normalize(value))) {
         names.push(value);
@@ -194,6 +205,18 @@ function tagList(raw: unknown): string[] {
   return items
     .map((tag) => String(tag).trim().replace(/^#/, ""))
     .filter((tag) => tag.length > 0);
+}
+
+/**
+ * Obsidian's `aliases` frontmatter as a list: a YAML list or one string.
+ * Empty and non-string entries are skipped.
+ */
+function aliasList(raw: unknown): string[] {
+  const items: unknown[] = Array.isArray(raw) ? raw : [raw];
+  return items
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => item.trim())
+    .filter((item) => item.length > 0);
 }
 
 /** Markdown notes in a folder and its subfolders, without listing the rest of the vault */

@@ -123,6 +123,95 @@ describe("ExerciseLibrary", () => {
     });
   });
 
+  describe("aliases", () => {
+    it("should find a page by one of its aliases, ignoring case and spacing", () => {
+      const { lib } = library({
+        "Gym/Exercises/Seated Cable Row.md": {
+          aliases: ["Seated cable row with V-handle", "Low row neutral grip"],
+        },
+      });
+
+      expect(pathOf(lib.find("  low ROW   neutral grip"))).toBe(
+        "Gym/Exercises/Seated Cable Row.md",
+      );
+      expect(pathOf(lib.find("Seated cable row with V-handle"))).toBe(
+        "Gym/Exercises/Seated Cable Row.md",
+      );
+    });
+
+    it("should read aliases written as a single string", () => {
+      const { lib } = library({
+        "Gym/Exercises/Seated Cable Row.md": { aliases: "Low row neutral grip" },
+      });
+
+      expect(pathOf(lib.find("Low row neutral grip"))).toBe(
+        "Gym/Exercises/Seated Cable Row.md",
+      );
+    });
+
+    it("should skip empty and non-string aliases", () => {
+      const { lib } = library({
+        "Gym/Exercises/Seated Cable Row.md": {
+          aliases: ["", "   ", null, { name: "x" }, ["nested"], "Low row"],
+        },
+      });
+
+      expect(lib.find("Seated Cable Row")?.names).toEqual([
+        "Seated Cable Row",
+        "Low row",
+      ]);
+    });
+
+    it("should not repeat an alias equal to another name of the page", () => {
+      const { lib } = library({
+        "Gym/Exercises/Squat.md": {
+          exercise_name: "Back squat",
+          aliases: ["squat", "BACK SQUAT", "High bar squat"],
+        },
+      });
+
+      expect(lib.find("Squat")?.names).toEqual([
+        "Squat",
+        "Back squat",
+        "High bar squat",
+      ]);
+    });
+
+    it("should still prefer the page whose file name matches over an alias", () => {
+      const { lib } = library({
+        "Gym/Exercises/A/Front.md": { aliases: ["Squat"] },
+        "Gym/Exercises/Z/Squat.md": {},
+      });
+
+      expect(pathOf(lib.find("Squat"))).toBe("Gym/Exercises/Z/Squat.md");
+    });
+  });
+
+  describe("canonicalName", () => {
+    it("should give the page's file name for an alias", () => {
+      const { lib } = library({
+        "Gym/Exercises/Seated Cable Row.md": { aliases: ["Low row neutral grip"] },
+      });
+
+      expect(lib.canonicalName("low row neutral grip")).toBe("Seated Cable Row");
+    });
+
+    it("should give the page's file name for its other names", () => {
+      const { lib } = library({
+        "Gym/Exercises/Bench Press.md": { nome_esercizio: "Panca piana" },
+      });
+
+      expect(lib.canonicalName("panca piana")).toBe("Bench Press");
+      expect(lib.canonicalName("bench press")).toBe("Bench Press");
+    });
+
+    it("should give the name as typed when no page answers to it", () => {
+      const { lib } = library({ "Gym/Exercises/Squat.md": {} });
+
+      expect(lib.canonicalName("Leg Curl ")).toBe("Leg Curl ");
+    });
+  });
+
   describe("what a page says", () => {
     it("should read the type from exercise_type, then type", () => {
       const { lib } = library({

@@ -230,8 +230,12 @@ A note in the exercise folder (or any of its subfolders) that describes one exer
 _Avoid_: exercise file, exercise note
 
 **Exercise name**:
-What a set's `exercise` column says. It finds the exercise page whose file name, `exercise_name` or `nome_esercizio` is the same, ignoring case and spacing. Names are never matched partially: an exercise whose name matches no page simply has no page. When two pages answer to the same name, a page whose file name matches wins over one whose frontmatter does; otherwise the first by path. With no exercise folder set there are no exercise pages.
+What a set's `exercise` column says. It finds the exercise page whose file name, `exercise_name`, `nome_esercizio` or one of its `aliases` is the same, ignoring case and spacing. Names are never matched partially: an exercise whose name matches no page simply has no page. When two pages answer to the same name, a page whose file name matches wins over one whose frontmatter does; otherwise the first by path. With no exercise folder set there are no exercise pages.
 _Avoid_: exercise id
+
+**Alias**:
+Another name an exercise page answers to, from Obsidian's standard `aliases` frontmatter (a list or a single string; empty entries are skipped), e.g. a coach's "Low row neutral grip" for `Seated Cable Row`. The page's **canonical name** is its file name: a name or alias that finds a page stands for that file name, any other name stays as typed.
+_Avoid_: synonym, nickname
 
 **Field**:
 One value a set records: reps, weight, duration, distance, heart rate, or a field of the exercise's type or page. The exercise's type decides which fields it has and their unit (a `duration` is seconds for a timed exercise, minutes for cardio and distance). Reps, heart rate and durations in seconds are whole numbers; any filled-in field must respect its minimum and maximum. A field's column is found however it is written (`HR`, `Duration (s)`).
@@ -245,6 +249,8 @@ exercise_type: strength # built-in id, alias, or a type of your own (id or name)
 tags:
   - glutes
   - hamstrings
+aliases: # other names the page answers to
+  - Barbell hip thrust
 ```
 
 Pages written by older versions use `nome_esercizio` and `type`; they are still read. Tags map to canonical muscle groups via the MuscleTagService (supports Italian/English and custom mappings, kept in `muscle-tags.csv` next to the workout log). It is the one place that turns tags into muscles: the heat map, canvas export and the file errors widget all ask it. A tag that names a muscle group directly (`upper_chest`, "Upper chest") always counts. An exercise with no muscle tags trains nothing; muscles are never guessed from the exercise name.

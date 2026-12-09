@@ -1322,6 +1322,7 @@
     "aliasIntro": "Sets are logged as \"{name}\", but no exercise page has that name. Pick the page it is another name for: the sets keep their name and count for that page.",
     "similar": "Similar pages",
     "page": "Exercise page",
+    "otherPages": "Other pages",
     "noPages": "There are no exercise pages yet.",
     "choosePage": "Choose a page…",
     "addAlias": "Add as alias",

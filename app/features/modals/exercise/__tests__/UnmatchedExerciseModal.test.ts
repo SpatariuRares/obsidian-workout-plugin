@@ -42,6 +42,10 @@ describe("UnmatchedExerciseModal", () => {
       "Squat",
     ]);
     expect(select.selectedOptions[0].text).toBe("Bench Press");
+    expect(Array.from(select.querySelectorAll("optgroup")).map((g) => g.label)).toEqual([
+      t("unmatchedExercise.similar"),
+      t("unmatchedExercise.otherPages"),
+    ]);
   });
 
   it("picks no page when none is similar, and can't add the alias until one is picked", () => {

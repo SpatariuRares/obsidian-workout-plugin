@@ -14,6 +14,7 @@ import {
 import {
   resolveTypedExercise,
   similarPages,
+  type ResolveTypedExerciseOptions,
   type UnmatchedChoice,
 } from "@app/features/modals/exercise/logic/unmatchedExerciseName";
 import { showNameConflict } from "@app/features/modals/exercise/nameConflictNotice";
@@ -137,7 +138,7 @@ export class UnmatchedExerciseModal extends ModalBase {
       }
     };
     addGroup(similar.length > 0 ? t("unmatchedExercise.similar") : undefined, similar);
-    addGroup(similar.length > 0 ? t("unmatchedExercise.page") : undefined, rest);
+    addGroup(similar.length > 0 ? t("unmatchedExercise.otherPages") : undefined, rest);
     select.value = similar[0]?.file.path ?? "";
     return { select, page: () => pages.find((page) => page.file.path === select.value) };
   }
@@ -161,7 +162,7 @@ export function confirmExerciseName(
   app: App,
   plugin: Pick<WorkoutPluginContext, "settings" | "getExerciseLibrary">,
   name: string,
-  options: { openedWith?: string; createPage?: (name: string) => void },
+  options: Partial<Pick<ResolveTypedExerciseOptions, "openedWith" | "createPage">>,
 ): Promise<string | null> {
   const library = plugin.getExerciseLibrary();
   return resolveTypedExercise(name, {

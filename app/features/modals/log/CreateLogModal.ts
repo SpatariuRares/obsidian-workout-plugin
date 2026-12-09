@@ -62,7 +62,11 @@ export class CreateLogModal extends BaseLogModal {
     await this.plugin.addWorkoutLogEntry(
       toEntry(
         { ...data, block: this.blockOf(data) },
-        { now: new Date(), pageLink: this.currentPageLink },
+        {
+          now: new Date(),
+          pageLink: this.currentPageLink,
+          exercises: this.plugin.getExerciseLibrary(),
+        },
       ),
     );
   }

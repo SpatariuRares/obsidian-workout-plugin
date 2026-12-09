@@ -107,6 +107,7 @@ export class EditLogModal extends BaseLogModal {
         original: this.originalLog,
         now: new Date(),
         pageLink: this.currentPageLink,
+        exercises: this.plugin.getExerciseLibrary(),
       }),
     );
   }

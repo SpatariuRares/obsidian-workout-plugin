@@ -12,14 +12,37 @@ export interface ExerciseAutocompleteHandlers {
   hideAutocomplete: () => void;
 }
 
-interface ExerciseMatch {
+/** A name an exercise page answers to: its file name or one of its other names (aliases) */
+interface ExerciseName {
   name: string;
+  /** The page's file name, filled in when the suggestion is picked */
+  page: string;
+}
+
+interface ExerciseMatch extends ExerciseName {
   score: number;
   matchType: "semantic" | "fuzzy";
 }
 
+/**
+ * The best match of each page, best first: a page is suggested once even
+ * when its name and an alias both match (its own name wins a tie)
+ */
+function bestPerPage(matches: ExerciseMatch[]): ExerciseMatch[] {
+  const best = new Map<string, ExerciseMatch>();
+  for (const match of matches) {
+    const kept = best.get(match.page);
+    const better =
+      !kept ||
+      match.score > kept.score ||
+      (match.score === kept.score && match.name === match.page);
+    if (better) best.set(match.page, match);
+  }
+  return [...best.values()].sort((a, b) => b.score - a.score);
+}
+
 export class ExerciseAutocomplete {
-  private availableExercises: string[] = [];
+  private availableExercises: ExerciseName[] = [];
   private exerciseExists: boolean = false;
   private selectedIndex: number = -1;
 
@@ -155,8 +178,8 @@ export class ExerciseAutocomplete {
       const semanticMatches: ExerciseMatch[] =
         instance.availableExercises
           .map((exercise) => ({
-            name: exercise,
-            score: StringUtils.getMatchScore(exercise, query),
+            ...exercise,
+            score: StringUtils.getMatchScore(exercise.name, query),
             matchType: "semantic" as const,
           }))
           .filter((match) => match.score > 0); // Only include matches
@@ -164,24 +187,28 @@ export class ExerciseAutocomplete {
       // Fuzzy matching: Handle typos using Levenshtein distance
       // Max distance of 3 allows for reasonable typos (e.g., "squatt" -> "squat")
       const fuzzyMatches: ExerciseMatch[] =
-        StringUtils.findSimilar(query, instance.availableExercises, {
-          max: 3,
-        })
+        StringUtils.findSimilar(
+          query,
+          instance.availableExercises.map((exercise) => exercise.name),
+          { max: 3 },
+        )
           .map(({ value }) => value)
           .filter((name) => {
             // Exclude if already found in semantic matches
             return !semanticMatches.some((sm) => sm.name === name);
           })
-          .map((name) => ({
-            name,
-            score: 40, // Lower score than semantic matches
-            matchType: "fuzzy" as const,
-          }));
+          .flatMap((name) =>
+            instance.availableExercises
+              .filter((exercise) => exercise.name === name)
+              .map((exercise) => ({
+                ...exercise,
+                score: 40, // Lower score than semantic matches
+                matchType: "fuzzy" as const,
+              })),
+          );
 
-      // Combine and sort by score (highest first)
-      const allMatches = [...semanticMatches, ...fuzzyMatches].sort(
-        (a, b) => b.score - a.score,
-      );
+      // One per page, sorted by score (highest first)
+      const allMatches = bestPerPage([...semanticMatches, ...fuzzyMatches]);
 
       const matchingExercises = allMatches.map((match) => match.name);
       const hasMatches = matchingExercises.length > 0;
@@ -215,13 +242,15 @@ export class ExerciseAutocomplete {
           });
           ExerciseAutocomplete.renderHighlightedMatch(
             textSpan,
-            match.name,
+            match.name === match.page
+              ? match.page
+              : t("modal.autocomplete.aliasOf", { alias: match.name, page: match.page }),
             query,
           );
 
-          // Click handler
+          // Click handler: always the page's own name, never the alias
           suggestion.addEventListener("click", () => {
-            exerciseInput.value = match.name;
+            exerciseInput.value = match.page;
             exerciseInput.dispatchEvent(new Event("change"));
             autocompleteContainer.className =
               "workout-exercise-autocomplete-container workout-exercise-autocomplete-hidden";
@@ -450,13 +479,15 @@ export class ExerciseAutocomplete {
   }
 
   /**
-   * Loads the file names of the exercise pages
+   * Loads every name of the exercise pages (file name and aliases), each with its page
    */
   private loadAvailableExercises(plugin: WorkoutPluginContext) {
-    const names = plugin
+    this.availableExercises = plugin
       .getExerciseLibrary()
       .pages()
-      .map((page) => page.file.basename);
-    this.availableExercises = Array.from(new Set(names)).sort();
+      .flatMap((page) =>
+        page.names.map((name) => ({ name, page: page.file.basename })),
+      )
+      .sort((a, b) => a.name.localeCompare(b.name));
   }
 }

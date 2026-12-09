@@ -18,6 +18,9 @@ import type { ParameterDefinition } from "@app/types/ExerciseTypes";
 import type { LogFormData } from "@app/types/ModalTypes";
 import { t } from "@app/i18n";
 
+/** No exercise pages: every name is logged as typed */
+const noPages = { canonicalName: (name: string) => name };
+
 function log(overrides: Partial<WorkoutLogData> = {}): WorkoutLogData {
   return logRow({
     date: "2026-03-10T09:00:00.000Z",
@@ -81,10 +84,30 @@ describe("LogEntryDraft", () => {
     it("keeps the block the set was logged from, unless the exercise changes", () => {
       const original = log({ block: "b1" });
       const edit = (exercise: string) =>
-        toEntry({ ...unchanged(original), exercise }, { original, now: new Date() }).block;
+        toEntry({ ...unchanged(original), exercise }, { original, now: new Date(), exercises: noPages }).block;
 
       expect(edit("squat")).toBe("b1");
       expect(edit("Leg Press")).toBeUndefined();
+    });
+
+    it("saves an exercise changed to an alias under the page's name, and never renames an unchanged one", () => {
+      const pages = {
+        canonicalName: (name: string) =>
+          name.toLowerCase() === "low row" ? "Seated Cable Row" : name,
+      };
+      const original = log({ exercise: "Low row" });
+      const edit = (exercise: string) =>
+        toEntry(
+          { ...unchanged(original), exercise },
+          { original, now: new Date(), exercises: pages },
+        ).exercise;
+
+      expect(edit("Low row")).toBe("Low row");
+      expect(edit("low row")).toBe("Low row");
+      expect(toEntry(
+        { ...unchanged(log()), exercise: "low row" },
+        { original: log(), now: new Date(), exercises: pages },
+      ).exercise).toBe("Seated Cable Row");
     });
 
     it("keeps the exact date when the user changes nothing, even after midnight", () => {
@@ -94,6 +117,7 @@ describe("LogEntryDraft", () => {
         original,
         now: new Date(),
         pageLink: original.origine,
+        exercises: noPages,
       });
 
       expect(entry.date).toBe("2026-03-09T23:30:00.000Z");
@@ -104,7 +128,7 @@ describe("LogEntryDraft", () => {
 
       const entry = toEntry(
         { ...unchanged(original), date: "2026-02-15" },
-        { original, now: new Date(), pageLink: original.origine },
+        { original, now: new Date(), pageLink: original.origine, exercises: noPages },
       );
 
       expect(entry.date).toBe("2026-02-15T10:00:00.000Z");
@@ -117,6 +141,7 @@ describe("LogEntryDraft", () => {
         original,
         now: new Date(),
         pageLink: original.origine,
+        exercises: noPages,
       });
 
       expect(entry).toEqual({
@@ -141,7 +166,7 @@ describe("LogEntryDraft", () => {
       expect(
         toEntry(
           { exercise: "Squat", reps: 5, weight: 100, workout: "", notes: "" },
-          { now, pageLink: "[[Leg day]]" },
+          { now, pageLink: "[[Leg day]]", exercises: noPages },
         ),
       ).toEqual({
         date: "2026-10-11T18:00:00.000Z",
@@ -160,7 +185,7 @@ describe("LogEntryDraft", () => {
     it("falls back to the plugin link outside a note", () => {
       const entry = toEntry(
         { exercise: "Squat", workout: "", notes: "" },
-        { now },
+        { now, exercises: noPages },
       );
 
       expect(entry.origine).toBe("[[Workout Charts Plugin]]");

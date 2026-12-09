@@ -14,6 +14,7 @@ import {
   readField,
   type FieldValue,
 } from "@app/services/exercise/ExerciseFields";
+import type { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
 import { trainingDay } from "@app/services/history/TrainingHistory";
 import { normalizeExercise } from "@app/services/events/WorkoutEventTypes";
 
@@ -145,21 +146,25 @@ export interface ToEntryContext {
   now: Date;
   /** Link to the note the set is logged from */
   pageLink?: string;
+  /** The exercise pages (`ExerciseLibrary`): a name or alias of a page is logged as the page's name */
+  exercises: Pick<ExerciseLibrary, "canonicalName">;
 }
 
 /**
- * The set the form saves. A new set is dated now. An edited set keeps its
- * exact timestamp unless the user picked another day; then it moves to that
- * day at the same local time. An edited set keeps the `workout-sets` block
- * it was logged from while it stays the same exercise.
+ * The set the form saves, under the exercise page's name when the typed
+ * name is one of the page's names or aliases (an edited set whose exercise
+ * was not changed keeps its name). A new set is dated now. An edited set
+ * keeps its exact timestamp unless the user picked another day; then it
+ * moves to that day at the same local time. An edited set keeps the
+ * `workout-sets` block it was logged from while it stays the same exercise.
  */
 export function toEntry(
   data: LogFormData,
-  { original, now, pageLink }: ToEntryContext,
+  { original, now, pageLink, exercises }: ToEntryContext,
 ): LogEntryInput {
   return {
     date: entryDate(data.date, original?.date, now),
-    exercise: data.exercise,
+    exercise: loggedName(data.exercise, original, exercises),
     reps: data.reps || 0,
     weight: data.weight || 0,
     weightUnit: data.weightUnit,
@@ -170,6 +175,18 @@ export function toEntry(
     customFields: data.customFields,
     block: data.block ?? keptBlock(data, original),
   };
+}
+
+/** Already-logged sets are never renamed: an unchanged exercise stays as it was logged */
+function loggedName(
+  typed: string,
+  original: WorkoutLogData | undefined,
+  exercises: Pick<ExerciseLibrary, "canonicalName">,
+): string {
+  if (original && normalizeExercise(original.exercise) === normalizeExercise(typed)) {
+    return original.exercise;
+  }
+  return exercises.canonicalName(typed);
 }
 
 function keptBlock(data: LogFormData, original: WorkoutLogData | undefined): string | undefined {

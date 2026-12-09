@@ -627,6 +627,7 @@
     "auditStatusPartialMatch": "Partial match",
     "autocomplete": {
       "addExercise": "Add \"{name}\"",
+      "aliasOf": "{alias} → {page}",
       "exactBadge": "★",
       "exactTooltip": "Exact/Prefix match - Score: {score}",
       "fuzzyBadge": "~",
@@ -747,6 +748,7 @@
       "exerciseBlockInserted": "Exercise block inserted",
       "exercisePageCreated": "Exercise page created successfully!",
       "exercisePageError": "Error creating exercise page: {error}",
+      "exercisePageExists": "\"{name}\" is already a name of \"{page}\": opened that page instead",
       "exercisePageNameRequired": "Please enter an exercise name",
       "genericError": "Error: {error}",
       "insertCodeNoFile": "Open a markdown file to insert the code",

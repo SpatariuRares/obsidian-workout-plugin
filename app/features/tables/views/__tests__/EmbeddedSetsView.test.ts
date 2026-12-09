@@ -13,6 +13,17 @@ import type { WorkoutPluginContext } from "@app/types/PluginPorts";
 import { defaultProtocolEntries } from "@app/services/protocols/ProtocolCatalog";
 import { LocalizationService, t } from "@app/i18n";
 import { Notice } from "obsidian";
+import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
+import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
+
+/** The exercise pages the sheet's plugin knows */
+function exerciseLibrary(notes: ConstructorParameters<typeof FakeVault>[0] = {}) {
+  const library = new ExerciseLibrary(new FakeVault(notes).app as never, {
+    exerciseFolderPath: "Exercises",
+  });
+  library.watch(() => {});
+  return library;
+}
 
 // Obsidian's global: a fragment with createEl/createSpan
 (globalThis as unknown as Record<string, unknown>).createFragment = () => createObsidianContainer();
@@ -77,6 +88,7 @@ function setup(
   editBlock?: () => void,
   parameters: ParameterDefinition[] | ((exercise: string) => ParameterDefinition[]) = STRENGTH,
   settings: { showProgramWeek?: boolean } = {},
+  library: ExerciseLibrary = exerciseLibrary(),
 ) {
   const eventBus = new WorkoutEventBus();
   const added: LogEntryInput[] = [];
@@ -102,6 +114,7 @@ function setup(
       getParametersForExercise: async (ex: string) =>
         typeof parameters === "function" ? parameters(ex) : parameters,
     }),
+    getExerciseLibrary: () => library,
     addWorkoutLogEntry: async (entry: LogEntryInput, options: { timestamp?: number } = {}) => {
       added.push(entry);
       const timestamp = options.timestamp ?? Date.now() + added.length;
@@ -218,6 +231,24 @@ describe("EmbeddedSetsView", () => {
     ]);
     expect(rowsOf(el)[0].classList.contains("is-logged")).toBe(true);
     expect(rowsOf(el)).toHaveLength(2);
+  });
+
+  it("logs a block named by an alias under the exercise page's name, with the page's last time", async () => {
+    const { el, added } = setup(
+      [set(60, 10, "2020-01-01", { exercise: "Seated Cable Row" })],
+      { exercise: "Low row neutral grip", sets: 2 },
+      undefined,
+      STRENGTH,
+      {},
+      exerciseLibrary({ "Exercises/Seated Cable Row.md": { aliases: ["Low row neutral grip"] } }),
+    );
+    await flush();
+    expect(inputsOf(rowsOf(el)[0]).map((i) => i.placeholder)).toEqual(["10", "60"]);
+
+    check(rowsOf(el)[0]).click();
+    await flush();
+
+    expect(added).toEqual([expect.objectContaining({ exercise: "Seated Cable Row" })]);
   });
 
   it("draws once per logged set, on the log's event", async () => {

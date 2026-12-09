@@ -234,7 +234,7 @@ What a set's `exercise` column says. It finds the exercise page whose file name,
 _Avoid_: exercise id
 
 **Alias**:
-Another name an exercise page answers to, from Obsidian's standard `aliases` frontmatter (a list or a single string; empty entries are skipped), e.g. a coach's "Low row neutral grip" for `Seated Cable Row`. The page's **canonical name** is its file name: a name or alias that finds a page stands for that file name, any other name stays as typed.
+Another name an exercise page answers to, from Obsidian's standard `aliases` frontmatter (a list or a single string; empty entries are skipped), e.g. a coach's "Low row neutral grip" for `Seated Cable Row`. The page's **canonical name** is its file name: a name or alias that finds a page stands for that file name, any other name stays as typed. A new set is always logged under the canonical name (the log form, the set sheet and the session, also when a block names the page by an alias); a set already logged keeps its name unless its exercise is changed. The exercise picker suggests aliases as "alias → page" and fills in the page's name; "Create exercise page" with a name or alias of a page opens that page instead.
 _Avoid_: synonym, nickname
 
 **Field**:

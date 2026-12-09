@@ -28,7 +28,7 @@ import { dashboardBlock } from "@app/features/dashboard/dashboardBlock";
 import { durationBlock } from "@app/features/duration/durationBlock";
 import { sessionBlock } from "@app/features/session/sessionBlock";
 import { EmbeddedSessionView } from "@app/features/session/views/EmbeddedSessionView";
-import { blockExercises, isSupersetBlock, setsBlock } from "@app/features/tables/setsBlock";
+import { setsBlock, setsRefreshFilter } from "@app/features/tables/setsBlock";
 import { EmbeddedSetsView } from "@app/features/tables/views/EmbeddedSetsView";
 import { EditSetsModal } from "@app/features/tables/modals/EditSetsModal";
 import type { CodeBlockSchema } from "@app/services/codeblocks/CodeBlockSchema";
@@ -175,9 +175,7 @@ export class CodeBlockProcessorService {
         this.refreshOnLogChange(
           ctx,
           body,
-          isSupersetBlock(params)
-            ? { exercises: blockExercises(params), exactMatch: true }
-            : { exercise: params.exercise, exactMatch: true },
+          setsRefreshFilter(params, this.plugin.getExerciseLibrary()),
           () => sheet.render().finally(syncMenu),
         );
       },

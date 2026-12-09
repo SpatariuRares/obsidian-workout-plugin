@@ -10,6 +10,17 @@ import { logRow } from "@app/types/__tests__/logRow";
 import type { WorkoutPluginContext } from "@app/types/PluginPorts";
 import { t } from "@app/i18n";
 import { EmbeddedTimerView } from "@app/features/timer/views/EmbeddedTimerView";
+import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
+import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
+
+/** The exercise pages the session's plugin knows */
+function exerciseLibrary(notes: ConstructorParameters<typeof FakeVault>[0] = {}) {
+  const library = new ExerciseLibrary(new FakeVault(notes).app as never, {
+    exerciseFolderPath: "Exercises",
+  });
+  library.watch(() => {});
+  return library;
+}
 
 const openedModals: unknown[][] = [];
 jest.mock("@app/features/modals/log/CreateLogModal", () => ({
@@ -105,6 +116,7 @@ function setup(
   content = NOTE,
   activeTimers = new Map<string, EmbeddedTimerView>(),
   settings: { showProgramWeek?: boolean } = {},
+  library: ExerciseLibrary = exerciseLibrary(),
 ) {
   const file = Object.assign(new TFile(), { path: NOTE_PATH });
   let onModify: ((f: unknown) => void) | undefined;
@@ -128,6 +140,7 @@ function setup(
     getExerciseDefinitionService: () => ({
       getParametersForExercise: async () => [],
     }),
+    getExerciseLibrary: () => library,
   } as unknown as WorkoutPluginContext;
 
   const el = createObsidianContainer();
@@ -167,6 +180,23 @@ describe("EmbeddedSessionView", () => {
         target: t("logs.weightedSet", { weight: 100, unit: "kg", reps: 8 }),
       }),
     );
+  });
+
+  it("counts a step named by an alias with the sets of its page, and logs it under the page's name", async () => {
+    const note = ["## Row", "```workout-sets", "exercise: Low row", "sets: 2", "```"].join("\n");
+    const { el } = setup(
+      [set("Seated Cable Row", 60)],
+      note,
+      undefined,
+      {},
+      exerciseLibrary({ "Exercises/Seated Cable Row.md": { aliases: ["Low row"] } }),
+    );
+    await flush();
+
+    expect(text(el)).toContain(t("session.setOf", { set: 2, sets: 2 }));
+    button(el, t("session.logSet")).click();
+    const [, , exercise] = openedModals[0];
+    expect(exercise).toBe("Seated Cable Row");
   });
 
   it("shows last time as the set sheet does: every set of the previous training day", async () => {

@@ -287,7 +287,7 @@ export class SetSheet extends MarkdownRenderChild {
         return;
       }
 
-      const exercise = this.params.exercise;
+      const exercise = this.exerciseName(this.params.exercise);
       if (!exercise) {
         this.renderCard();
         return;
@@ -395,8 +395,17 @@ export class SetSheet extends MarkdownRenderChild {
     }
   }
 
+  /**
+   * The exercise the block's name stands for: the page's name when the block
+   * names a page by one of its aliases, so its sets are logged and found
+   * under the page's name
+   */
+  private exerciseName(name: string | undefined): string | undefined {
+    return name && this.plugin.getExerciseLibrary().canonicalName(name);
+  }
+
   private async renderSuperset(render: number): Promise<void> {
-    const exercises = blockExercises(this.params);
+    const exercises = blockExercises(this.params).map((name) => this.exerciseName(name) ?? name);
     const [logs, parameterLists, note] = await Promise.all([
       this.plugin.getWorkoutLogData(),
       Promise.all(exercises.map((ex) => parametersOrNone(this.plugin, ex))),
@@ -1049,6 +1058,7 @@ export class SetSheet extends MarkdownRenderChild {
         toEntry(result.data, {
           now: new Date(),
           pageLink: PathUtils.toWikiLink(this.sourcePath),
+          exercises: this.plugin.getExerciseLibrary(),
         }),
       );
       const slotRest = supersetSlotRest(this.params, drawn.sectionRest, {
@@ -1196,7 +1206,7 @@ export class SetSheet extends MarkdownRenderChild {
     el: HTMLElement,
     fields: RowField[],
   ): Promise<void> {
-    const exercise = this.params.exercise;
+    const exercise = this.exerciseName(this.params.exercise);
     if (!exercise || this.saving !== undefined) return;
     const key = rowKey(row);
     const group = rowGroup(row);
@@ -1252,6 +1262,7 @@ export class SetSheet extends MarkdownRenderChild {
         toEntry(result.data, {
           now: new Date(),
           pageLink: PathUtils.toWikiLink(this.sourcePath),
+          exercises: this.plugin.getExerciseLibrary(),
         }),
       );
       // Warm-up sets never auto-start the working rest timer; working sets rest

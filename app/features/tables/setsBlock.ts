@@ -8,6 +8,7 @@ import { TIMER_TYPE } from "@app/types/WorkoutConfigTypes";
 import { WorkoutProtocol } from "@app/types/WorkoutLogData";
 import { withoutUndefined } from "@app/utils/ObjectUtils";
 import type { EmbeddedTimerParams } from "@app/features/timer/types";
+import type { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
 
 /**
  * The `workout-sets` code block, the `workout-log` table made for logging on
@@ -65,6 +66,20 @@ export function blockExercises(params: EmbeddedSetsParams): string[] {
     return params.exercises;
   }
   return params.exercise ? [params.exercise] : [];
+}
+
+/**
+ * The log changes a `workout-sets` block redraws on: sets of its exercises,
+ * each under the name the sheet logs it with (the page's name for an alias)
+ */
+export function setsRefreshFilter(
+  params: EmbeddedSetsParams,
+  pages: Pick<ExerciseLibrary, "canonicalName">,
+): { exercise?: string; exercises?: string[]; exactMatch: true } {
+  const page = (name: string) => pages.canonicalName(name);
+  return isSupersetBlock(params)
+    ? { exercises: blockExercises(params).map(page), exactMatch: true }
+    : { exercise: params.exercise && page(params.exercise), exactMatch: true };
 }
 
 /** Whether a `workout-sets` block defines a multi-exercise superset */

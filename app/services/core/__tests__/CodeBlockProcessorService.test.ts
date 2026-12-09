@@ -71,7 +71,6 @@ import { WorkoutEventBus } from "@app/services/events/WorkoutEventBus";
 import { EventAwareRenderChild } from "@app/services/core/EventAwareRenderChild";
 import { createObsidianContainer } from "@app/components/__tests__/obsidianDomMocks";
 import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
-
 /** The element a view draws into: the block's second child, after the menu row */
 const blockBody = (el: HTMLElement) => el.children[1];
 
@@ -89,8 +88,15 @@ describe("CodeBlockProcessorService", () => {
 
   beforeEach(() => {
     // Create mocks
+    // This file mocks obsidian without folders, so the library is a stand-in:
+    // "Low row" is an alias of the "Seated Cable Row" page
+    const library = {
+      canonicalName: (name: string) =>
+        name.toLowerCase() === "low row" ? "Seated Cable Row" : name,
+    };
     mockPlugin = {
       app: new FakeVault().app,
+      getExerciseLibrary: () => library,
       settings: {
         timerPresets: {},
         defaultTimerPreset: "",
@@ -529,6 +535,33 @@ describe("CodeBlockProcessorService", () => {
         payload: {
           entry: { exercise: "Squat", workout: "Push Day" } as any,
           context: { exercise: "Squat", workout: "Push Day" },
+        },
+      });
+      expect(sheetRender).toHaveBeenCalledTimes(1);
+    });
+
+    it("redraws a block naming an exercise by an alias when a set of its page is logged", async () => {
+      const sheetRender = jest.fn().mockResolvedValue(undefined);
+      mockSetsView.createSets.mockReturnValue({ render: sheetRender });
+      const children: any[] = [];
+      const ctx = {
+        addChild: jest.fn((child) => children.push(child)),
+        sourcePath: "test/path.md",
+      } as unknown as MarkdownPostProcessorContext;
+
+      await (service as any).handleWorkoutSets(
+        "exercise: Low row\nsets: 3",
+        createObsidianContainer(),
+        ctx,
+      );
+      children.find((c) => c instanceof EventAwareRenderChild).onload();
+      sheetRender.mockClear();
+
+      eventBus.emit({
+        type: "log:added",
+        payload: {
+          entry: { exercise: "Seated Cable Row", workout: "Pull Day" } as any,
+          context: { exercise: "Seated Cable Row", workout: "Pull Day" },
         },
       });
       expect(sheetRender).toHaveBeenCalledTimes(1);

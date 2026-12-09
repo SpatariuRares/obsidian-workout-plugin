@@ -112,6 +112,19 @@ export class CreateExercisePageModal extends WizardModal {
   }
 
   protected async submit(): Promise<void> {
+    // A name (or alias) of a page already there: open it, never a duplicate
+    const existing = this.host.getExerciseLibrary().find(this.name());
+    if (existing) {
+      this.close();
+      new Notice(
+        t("modal.notices.exercisePageExists", {
+          name: this.name(),
+          page: existing.file.basename,
+        }),
+      );
+      await this.app.workspace.getLeaf(false).openFile(existing.file);
+      return;
+    }
     try {
       await this.createExercisePage(
         this.name(),

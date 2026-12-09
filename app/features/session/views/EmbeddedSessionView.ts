@@ -210,8 +210,21 @@ class SessionRenderChild extends MarkdownRenderChild {
     }
   }
 
-  private readPlan(): Promise<SessionStep[] | null> {
-    return readNotePlan(this.plugin.app.vault, this.sourcePath);
+  /**
+   * The note's plan, each step under its exercise page's name when the note
+   * names the page by an alias: sets are logged and counted under that name
+   */
+  private async readPlan(): Promise<SessionStep[] | null> {
+    const steps = await readNotePlan(this.plugin.app.vault, this.sourcePath);
+    if (!steps) return steps;
+    const library = this.plugin.getExerciseLibrary();
+    return steps.map((step) => ({
+      ...step,
+      exercise: library.canonicalName(step.exercise),
+      ...(step.exercises && {
+        exercises: step.exercises.map((name) => library.canonicalName(name)),
+      }),
+    }));
   }
 
   /**

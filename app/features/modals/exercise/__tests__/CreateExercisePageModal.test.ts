@@ -16,25 +16,34 @@ jest.mock("obsidian", () => {
 import { CreateExercisePageModal } from "@app/features/modals/exercise/CreateExercisePageModal";
 import { openWizard } from "@app/features/modals/base/__tests__/wizardHarness";
 import { t } from "@app/i18n";
+import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
+import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
 
 const TEMPLATE = "---\nexercise_name: \"\"\nexercise_type: strength\ntags: []\n---\n# Page\n";
 
-function open(exerciseName?: string) {
+function open(exerciseName?: string, library = new FakeVault().app) {
   const create = jest.fn().mockResolvedValue(undefined);
+  const openFile = jest.fn().mockResolvedValue(undefined);
+  const exercises = new ExerciseLibrary(library as never, { exerciseFolderPath: "Exercises" });
+  exercises.watch(() => {});
   const w = openWizard(
     class extends CreateExercisePageModal {
       constructor(app: App, plugin: never) {
         super(app, plugin, exerciseName);
         (app as unknown as { vault: { create: unknown } }).vault.create = create;
+        (app as unknown as { workspace: { getLeaf: unknown } }).workspace.getLeaf = () => ({
+          openFile,
+        });
       }
     } as never,
     {
       settings: { exerciseFolderPath: "Exercises", exerciseTypes: [] },
       templateGeneratorService: { getExercisePageTemplate: async () => TEMPLATE },
       getMuscleTagService: () => ({ tagMap: async () => new Map() }),
+      getExerciseLibrary: () => exercises,
     },
   );
-  return { ...w, create };
+  return { ...w, create, openFile };
 }
 
 const flush = () => new Promise((r) => setTimeout(r, 0));
@@ -92,6 +101,22 @@ describe("CreateExercisePageModal", () => {
     expect(path).toBe("Exercises/Bench_ press.md");
     expect(content).toContain("Bench: press");
     expect(Notice).toHaveBeenCalledWith(t("modal.notices.exercisePageCreated"));
+  });
+
+  it("opens the page a name is an alias of instead of creating a new one", async () => {
+    const vault = new FakeVault({ "Exercises/Seated Cable Row.md": { aliases: ["Low row"] } });
+    const { exercise, next, button, create, openFile, close } = open(undefined, vault.app);
+    exercise().value = "low row";
+    next();
+    button(t("modal.buttons.createExercise"))!.click();
+    await flush();
+
+    expect(create).not.toHaveBeenCalled();
+    expect(openFile).toHaveBeenCalledWith(vault.file("Exercises/Seated Cable Row.md"));
+    expect(close).toHaveBeenCalled();
+    expect(Notice).toHaveBeenCalledWith(
+      t("modal.notices.exercisePageExists", { name: "low row", page: "Seated Cable Row" }),
+    );
   });
 
   it("creates nothing when cancelled", () => {

@@ -10,10 +10,10 @@ import {
   type MismatchEntry,
 } from "@app/features/modals/exercise/logic/findNameMismatches";
 import {
-  addAliasToPage,
   orphanLogNames,
   type OrphanLogName,
 } from "@app/features/modals/exercise/logic/unmatchedExerciseName";
+import { addAliasToPage } from "@app/services/exercise/ExercisePageAliases";
 import { UnmatchedExerciseModal } from "@app/features/modals/exercise/UnmatchedExerciseModal";
 import { ConfirmModal } from "@app/features/modals/common/ConfirmModal";
 import { t } from "@app/i18n";

@@ -248,7 +248,7 @@ function tagList(raw: unknown): string[] {
  * Obsidian's `aliases` frontmatter as a list: a YAML list or one string.
  * Empty and non-string entries are skipped.
  */
-function aliasList(raw: unknown): string[] {
+export function aliasList(raw: unknown): string[] {
   const items: unknown[] = Array.isArray(raw) ? raw : [raw];
   return items
     .filter((item): item is string => typeof item === "string")

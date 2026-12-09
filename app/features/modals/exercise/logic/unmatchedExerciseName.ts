@@ -1,9 +1,10 @@
-import type { App, TFile } from "obsidian";
+import type { App } from "obsidian";
 import type {
   ExerciseLibrary,
   ExercisePage,
   NameConflict,
 } from "@app/services/exercise/ExerciseLibrary";
+import { addAliasToPage } from "@app/services/exercise/ExercisePageAliases";
 import { StringUtils } from "@app/utils/StringUtils";
 
 /** How many similar pages the unmatched-name prompt suggests */
@@ -141,30 +142,4 @@ export async function resolveTypedExercise(
     case "keep":
       return name;
   }
-}
-
-/**
- * Adds `alias` to the page's `aliases` frontmatter, keeping the aliases it
- * has (a single string becomes a list). Nothing changes when the page
- * already has that alias, ignoring case and spacing.
- */
-export async function addAliasToPage(
-  app: Pick<App, "fileManager">,
-  file: TFile,
-  alias: string,
-): Promise<void> {
-  const name = alias.trim();
-  await app.fileManager.processFrontMatter(
-    file,
-    (frontmatter: Record<string, unknown>) => {
-      const raw: unknown = frontmatter.aliases;
-      const current: unknown[] =
-        raw === undefined || raw === null ? [] : Array.isArray(raw) ? raw : [raw];
-      const known = current
-        .filter((item): item is string => typeof item === "string")
-        .map((item) => StringUtils.normalize(item));
-      if (known.includes(StringUtils.normalize(name))) return;
-      frontmatter.aliases = [...current, name];
-    },
-  );
 }

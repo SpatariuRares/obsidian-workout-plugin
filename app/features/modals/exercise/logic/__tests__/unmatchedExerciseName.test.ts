@@ -1,5 +1,4 @@
 import {
-  addAliasToPage,
   isUnmatchedName,
   orphanLogNames,
   resolveTypedExercise,
@@ -76,46 +75,6 @@ describe("similarPages", () => {
     });
 
     expect(similarPages(library, "Row", 2)).toHaveLength(2);
-  });
-});
-
-describe("addAliasToPage", () => {
-  it("adds the name to a page without aliases", async () => {
-    const { vault, library } = libraryOf({ "Exercises/Bench Press.md": { exercise_type: "strength" } });
-
-    await addAliasToPage(vault.app as never, library.find("Bench Press")!.file, "Panca piana");
-
-    expect(vault.frontmatter("Exercises/Bench Press.md")).toEqual({
-      exercise_type: "strength",
-      aliases: ["Panca piana"],
-    });
-    expect(library.find("panca piana")?.file.basename).toBe("Bench Press");
-  });
-
-  it("keeps the aliases already in a list", async () => {
-    const { vault, library } = libraryOf({
-      "Exercises/Bench Press.md": { aliases: ["BP", "Flat bench"] },
-    });
-
-    await addAliasToPage(vault.app as never, library.find("Bench Press")!.file, "Panca");
-
-    expect(vault.frontmatter("Exercises/Bench Press.md").aliases).toEqual(["BP", "Flat bench", "Panca"]);
-  });
-
-  it("turns a single string alias into a list that keeps it", async () => {
-    const { vault, library } = libraryOf({ "Exercises/Bench Press.md": { aliases: "BP" } });
-
-    await addAliasToPage(vault.app as never, library.find("Bench Press")!.file, "Panca");
-
-    expect(vault.frontmatter("Exercises/Bench Press.md").aliases).toEqual(["BP", "Panca"]);
-  });
-
-  it("does not add an alias the page already has, ignoring case and spacing", async () => {
-    const { vault, library } = libraryOf({ "Exercises/Bench Press.md": { aliases: ["Panca"] } });
-
-    await addAliasToPage(vault.app as never, library.find("Bench Press")!.file, " panca ");
-
-    expect(vault.frontmatter("Exercises/Bench Press.md").aliases).toEqual(["Panca"]);
   });
 });
 

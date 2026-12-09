@@ -69,7 +69,8 @@
     "sec": "sek",
     "undo": "Zhbëj",
     "unknown": "E panjohur",
-    "workout": "Stërvitje"
+    "workout": "Stërvitje",
+    "programWeek": "Jorna {week}"
   },
   "convert": {
     "currentType": "Lloji aktual",
@@ -946,7 +947,8 @@
       "noCustomProtocols": "Aktualisht nuk ka protokole. Klikoni 'Shto protokol' për të krijuar një.",
       "showWhatsNew": "Shihni çfarë ka ndryshuar në çdo version të pluginit.",
       "templateFolder": "Rruga tek dosja që përmban faillët e template-it (p.sh., exercise-page.md). Vlera e parë është 'Workout Templates' kur lëvizë bosh.",
-      "generateDefaultTemplates": "Krijo një temë e paracaktuar për faqën e stilit dhe referencë të etiketave në folderin e temave të konfiguruar. Ju mund të personalizoni këto faqe për të ndryshuar gjuhën dhe strukturën."
+      "generateDefaultTemplates": "Krijo një temë e paracaktuar për faqën e stilit dhe referencë të etiketave në folderin e temave të konfiguruar. Ju mund të personalizoni këto faqe për të ndryshuar gjuhën dhe strukturën.",
+      "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
     },
     "labels": {
       "csvPath": "Shtegu i skedarit të regjistrit CSV",
@@ -975,7 +977,8 @@
       "keepScreenAwake": "Mbaje ekranin aktiv ndërsa punon një timer",
       "vibrateOnCompletion": "Vibrim kur një timer përfundojë",
       "presetRest": "Pushim",
-      "templateFolder": "Rruga tek dosja me templat"
+      "templateFolder": "Rruga tek dosja me templat",
+      "showProgramWeek": "Shfaqja e javës në kartat e stilit"
     },
     "messages": {
       "confirmDeletePreset": "Jeni të sigurt që doni ta fshini këtë paracaktim?",

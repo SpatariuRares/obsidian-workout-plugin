@@ -187,6 +187,76 @@ describe("ExerciseLibrary", () => {
     });
   });
 
+  describe("conflicts", () => {
+    it("should find no page for an alias two pages claim, and report both", () => {
+      const { lib } = library({
+        "Gym/Exercises/Seated Cable Row.md": { aliases: ["Low row"] },
+        "Gym/Exercises/Machine Row.md": { aliases: ["low  ROW"] },
+      });
+
+      expect(lib.find("Low row")).toBeUndefined();
+      expect(lib.canonicalName("Low row")).toBe("Low row");
+      expect(
+        lib.conflicts().map((c) => ({ name: c.name, pages: c.pages.map(pathOf) })),
+      ).toEqual([
+        {
+          name: "low  ROW",
+          pages: [
+            "Gym/Exercises/Machine Row.md",
+            "Gym/Exercises/Seated Cable Row.md",
+          ],
+        },
+      ]);
+    });
+
+    it("should report a frontmatter name two pages claim", () => {
+      const { lib } = library({
+        "Gym/Exercises/A.md": { exercise_name: "Squat" },
+        "Gym/Exercises/B.md": { aliases: ["Squat"] },
+      });
+
+      expect(lib.find("Squat")).toBeUndefined();
+      expect(lib.conflicts().map((c) => c.pages.map(pathOf))).toEqual([
+        ["Gym/Exercises/A.md", "Gym/Exercises/B.md"],
+      ]);
+    });
+
+    it("should not report a name a page's file name settles", () => {
+      const { lib } = library({
+        "Gym/Exercises/A/Front.md": { aliases: ["Squat"] },
+        "Gym/Exercises/B/Back.md": { aliases: ["Squat"] },
+        "Gym/Exercises/Z/Squat.md": {},
+      });
+
+      expect(pathOf(lib.find("Squat"))).toBe("Gym/Exercises/Z/Squat.md");
+      expect(lib.conflicts()).toEqual([]);
+    });
+
+    it("should keep resolving two pages with the same file name to the first path", () => {
+      const { lib } = library({
+        "Gym/Exercises/B/Squat.md": {},
+        "Gym/Exercises/A/Squat.md": {},
+      });
+
+      expect(pathOf(lib.find("Squat"))).toBe("Gym/Exercises/A/Squat.md");
+      expect(lib.conflicts()).toEqual([]);
+    });
+
+    it("should still find the pages by their own names", () => {
+      const { lib } = library({
+        "Gym/Exercises/Seated Cable Row.md": { aliases: ["Low row", "Cable row"] },
+        "Gym/Exercises/Machine Row.md": { aliases: ["Low row"] },
+      });
+
+      expect(pathOf(lib.find("Cable row"))).toBe(
+        "Gym/Exercises/Seated Cable Row.md",
+      );
+      expect(pathOf(lib.find("Machine Row"))).toBe(
+        "Gym/Exercises/Machine Row.md",
+      );
+    });
+  });
+
   describe("canonicalName", () => {
     it("should give the page's file name for an alias", () => {
       const { lib } = library({

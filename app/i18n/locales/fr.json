@@ -69,7 +69,8 @@
     "sec": "s",
     "undo": "Annuler",
     "unknown": "Inconnu",
-    "workout": "Entraînement"
+    "workout": "Entraînement",
+    "programWeek": "Semaine {week}"
   },
   "convert": {
     "currentType": "Type actuel",
@@ -946,7 +947,8 @@
       "weeklyGoal": "Jours d'entraînement par semaine qui maintiennent votre série, dans le résumé du tableau de bord et le calendrier d'entraînement.",
       "showWhatsNew": "Voir ce qui a changé dans chaque version du plugin.",
       "templateFolder": "Chemin vers le dossier contenant les fichiers de modèle (par exemple, exercise-page.md). Par défaut, il s'agit de « Modèles d'entraînement » lorsque ce champ est laissé vide.",
-      "generateDefaultTemplates": "Générez un modèle de page d'exercice par défaut et une référence de balises dans le dossier des modèles configuré. Vous pouvez personnaliser ces fichiers pour modifier la langue et la structure."
+      "generateDefaultTemplates": "Générez un modèle de page d'exercice par défaut et une référence de balises dans le dossier des modèles configuré. Vous pouvez personnaliser ces fichiers pour modifier la langue et la structure.",
+      "showProgramWeek": "Afficher \"Semaine N\" sur les cartes d'entraînement et les séances : indiquer le nombre de semaines (du lundi au dimanche) pendant lesquelles vous avez suivi cet entraînement, ainsi que la semaine actuelle. Les semaines non suivies ne sont pas comptabilisées."
     },
     "labels": {
       "csvPath": "Chemin du fichier journal CSV",
@@ -975,7 +977,8 @@
       "vibrateOnCompletion": "Vibrer à la fin d'un minuteur",
       "presetRest": "Repos",
       "weeklyGoal": "Objectif hebdomadaire",
-      "templateFolder": "Chemin du dossier des modèles"
+      "templateFolder": "Chemin du dossier des modèles",
+      "showProgramWeek": "Afficher la semaine sur les cartes d'entraînement"
     },
     "messages": {
       "confirmDeletePreset": "Êtes-vous sûr de vouloir supprimer ce préréglage ?",

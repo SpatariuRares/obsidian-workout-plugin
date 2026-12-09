@@ -69,7 +69,8 @@
     "sec": "秒",
     "undo": "撤销",
     "unknown": "未知",
-    "workout": "训练"
+    "workout": "训练",
+    "programWeek": "本周 {week}"
   },
   "convert": {
     "currentType": "当前类型",
@@ -946,7 +947,8 @@
       "noCustomProtocols": "还没有训练方案。点击“添加方案”即可创建一个。",
       "showWhatsNew": "了解插件每个版本的更改内容。",
       "templateFolder": "指定包含模板文件的文件夹路径（例如：exercise-page.md）。如果留空，则默认为“锻炼模板”。",
-      "generateDefaultTemplates": "在配置的模板文件夹中，生成默认的锻炼页面模板和标签参考。您可以自定义这些文件，以更改语言和结构。"
+      "generateDefaultTemplates": "在配置的模板文件夹中，生成默认的锻炼页面模板和标签参考。您可以自定义这些文件，以更改语言和结构。",
+      "showProgramWeek": "在锻炼的训练计划和课程卡上显示“第 N 周”，表示您完成了多少周（从周一到周日）的训练。未完成的周数不计入总数。"
     },
     "labels": {
       "csvPath": "CSV 记录文件路径",
@@ -975,7 +977,8 @@
       "keepScreenAwake": "在计时器运行期间，保持屏幕开启",
       "vibrateOnCompletion": "当计时器完成时，振动",
       "presetRest": "休息",
-      "templateFolder": "模板文件夹路径"
+      "templateFolder": "模板文件夹路径",
+      "showProgramWeek": "在锻炼卡片上显示一周"
     },
     "messages": {
       "confirmDeletePreset": "确定要删除此预设吗？",

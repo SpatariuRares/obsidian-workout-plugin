@@ -72,3 +72,16 @@
   color: var(--workout-text-error);
   font-weight: var(--workout-font-weight-medium);
 }
+
+.workout-audit-conflicts {
+  margin-bottom: var(--workout-space-lg);
+  padding: var(--workout-space-md) var(--workout-space-lg);
+  border: var(--workout-border-thin) solid var(--workout-border-color);
+  border-radius: var(--workout-radius-md);
+  background: var(--background-secondary);
+}
+
+.workout-audit-conflicts-title {
+  color: var(--workout-text-error);
+  font-weight: var(--workout-font-weight-semibold);
+}

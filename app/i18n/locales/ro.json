@@ -627,6 +627,7 @@
     "auditStatusPartialMatch": "Potrivire parțială",
     "autocomplete": {
       "addExercise": "Adaugă \"{name}\"",
+      "aliasOf": "{alias} → {page}",
       "exactBadge": "★",
       "exactTooltip": "Potrivire exactă/cu prefix - Scor: {score}",
       "fuzzyBadge": "~",
@@ -680,6 +681,8 @@
     },
     "confirmAction": "Confirmă acțiunea",
     "csvExercise": "Exercițiu din CSV",
+    "auditOrphanName": "Nume din jurnal",
+    "auditOrphanSetCount": "Serii",
     "customTitle": "Titlu personalizat",
     "dataLimit": "Limită de date (0 = toate)",
     "dataType": "Tip de date",
@@ -712,7 +715,14 @@
     "noTagsSelected": "Nu sunt etichete selectate. Fă clic pe etichetele de mai jos ca să le adaugi.",
     "notices": {
       "auditConfirmRenameFile": "Redenumești acest fișier?\n\n{oldName} → {newName}",
+      "auditConflictCount": "Nume folosite de mai multe pagini de exerciții ({count}). Nu găsesc nicio pagină până când fiecare nume rămâne doar pe una:",
+      "auditConflictItem": "{name} este un nume pentru {pages}",
       "auditMismatchCount": "S-au găsit {count} nepotriviri:",
+      "auditOrphanAliasAdded": "\"{name}\" este acum un alias al paginii {page}",
+      "auditOrphanAliasError": "Nu s-a putut adăuga aliasul: {error}",
+      "auditOrphanCount": "Nume din jurnal care nu se potrivesc cu nicio pagină de exerciții ({count}). Adaugă fiecare ca alias al paginii sale:",
+      "auditOrphanSetOne": "1 serie",
+      "auditOrphanSets": "{count} serii",
       "auditNoMatchFound": "Nicio potrivire găsită",
       "auditNoMismatches": "Fiecare fișier de exercițiu corespunde numelui său din jurnal.",
       "auditRenameError": "Nu s-a putut redenumi: {error}",
@@ -728,6 +738,8 @@
       "exerciseBlockInserted": "Bloc de exercițiu inserat",
       "exercisePageCreated": "Pagina de exerciții a fost creată cu succes!",
       "exercisePageError": "Eroare la crearea paginii exercițiului: {error}",
+      "exercisePageExists": "\"{name}\" este deja un nume al paginii \"{page}\": am deschis în schimb pagina aceea",
+      "exerciseNameConflict": "\"{name}\" este un nume al mai multor pagini de exerciții: {pages}. Păstrează-l pe o singură pagină.",
       "exercisePageNameRequired": "Introdu un nume pentru exercițiu",
       "genericError": "Eroare: {error}",
       "insertCodeNoFile": "Deschide un fișier Markdown pentru a introduce codul",
@@ -916,7 +928,8 @@
       "savePreset": "Salvează",
       "saveProtocol": "Salvează",
       "showWelcome": "Afișează mesajul de bun venit",
-      "showWhatsNew": "Afișează modificările"
+      "showWhatsNew": "Afișează modificările",
+      "downloadMcpServer": "Descarcă"
     },
     "descriptions": {
       "confirmOverwriteMuscleTags": "Un fișier CSV cu etichete pentru mușchi există deja. Vrei să îl suprascrii cu valorile implicite? Acest lucru va elimina toate etichetele personalizate.",
@@ -949,6 +962,10 @@
       "templateFolder": "Calea către folderul care conține fișierele șabloanelor (de exemplu, exercise-page.md). Implicit, este setat la 'Șabloane de antrenament' atunci când este lăsat gol.",
       "generateDefaultTemplates": "Generează șablonul implicit pentru pagina de exerciții și referința pentru etichete în folderul de șabloane configurat. Puteți personaliza aceste fișiere pentru a modifica limba și structura.",
       "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
+    },
+    "mcpServer": {
+      "name": "Server MCP pentru agenți AI",
+      "desc": "Un program opțional care le permite agenților AI, precum Claude Code, să citească jurnalul tău de antrenament cu regulile pluginului, ca cifrele lor să coincidă cu tabloul de bord. Este o descărcare separată, doar pentru calculatoare: deschide pagina lui cu pașii de instalare."
     },
     "labels": {
       "csvPath": "Cale către fișierul de jurnal CSV",
@@ -1048,7 +1065,11 @@
     },
     "beta": {
       "intro": "Funcții noi pe care le poți încerca înainte să fie gata pentru toată lumea. Sunt dezactivate până le activezi și se pot schimba încă.",
-      "disabledBlock": "{feature} este o funcție beta. Activează-o în Setări → Funcții beta ca să folosești acest bloc."
+      "disabledBlock": "{feature} este o funcție beta. Activează-o în Setări → Funcții beta ca să folosești acest bloc.",
+      "unmatchedExerciseNames": {
+        "name": "Întreabă despre nume de exerciții necunoscute",
+        "desc": "Când înregistrezi o serie sub un nume care nu se potrivește cu nicio pagină de exerciții, poți alege să-l adaugi ca alias al unei pagini, să creezi o pagină nouă sau să-l păstrezi cum e scris."
+      }
     },
     "exerciseTypes": {
       "add": "Adaugă tip de exercițiu",
@@ -1301,6 +1322,19 @@
       "v3_2_1": "**Adaugă bloc de exercițiu** adaugă acum exercițiul ca secțiune proprie, cu un bloc de serii (serii planificate și pauză de 90 s), aceeași structură ca în notițele de exemplu. Setarea șablonului de bloc de exercițiu a dispărut, la fel și comanda Creează secțiune de exercițiu, care făcea același lucru cu vechea structură: dacă ai pus o tastă rapidă pe ea, pune-o pe Adaugă bloc de exercițiu.\n\nEditând o serie, sau pornind de la ultima, acum se completează și câmpurile a căror coloană este scrisă altfel în jurnal (de exemplu `HR` sau `Duration (s)`).\n\nMai mult din plugin este în limba ta: mesajele pentru etichetele de mușchi, titlurile erorilor, analiza antrenamentului din harta termică a mușchilor și fereastra de conversie a exercițiilor. Referința etichetelor pentru mușchi este scrisă și ea în limba ta.\n\nGenerarea șabloanelor implicite acum spune când eșuează.\n\nExercițiile recente nu mai apar de două ori atunci când au fost scrise cu alt spațiu sau altă majusculă.",
       "v3_2_0": "**Corecturi.** Un bloc `workout-sets` cu `rest: 0` nu mai pornește cronometrul secțiunii într-o sesiune ghidată. „Ultimele N zile” are același sens peste tot (grafice, widgeturi ale tabloului de bord, filtre) și include întreaga zi de la limită. Graficele grupează punctele pe zi de antrenament, iar liniile de tendință folosesc aceeași regulă. „Ultima dată” și formularea țintei sunt identice în cardul sesiunii, în foaia de serii și în antetul țintei. Coloanele personalizate, precum `HR` sau `Duration (s)`, sunt citite peste tot. Conversia exercițiilor nu mai scrie greutățile în unitatea greșită. Eficiența protocoalelor urmează ordinea seriilor. Paginile de exerciții cu `:` sau `#` în nume primesc un frontmatter valid. Exportul pe canvas citește corect secțiunile și duratele cronometrelor. Presetările de temporizator și fereastra „Adaugă bloc de exercițiu” sunt traduse complet.\n\n**Îmbunătățiri.** Presetările de temporizator se aleg ca cipuri, cu opțiunea „Niciunul”; la editarea unui bloc se păstrează un preset care nu mai există în setări. Butoanele din ferestre au aceeași ordine peste tot, iar rândul de butoane rămâne mereu vizibil jos. Duratele sunt formatate la fel peste tot."
     }
+  },
+  "unmatchedExercise": {
+    "title": "Nume de exercițiu necunoscut",
+    "intro": "Nicio pagină de exerciții nu se numește \"{name}\". Cum ar trebui să se numească acest nume?",
+    "aliasIntro": "Seriile sunt înregistrate ca \"{name}\", dar nicio pagină de exerciții nu are acest nume. Alege pagina de care ține acest nume: seriile păstrează numele lor și contează pentru pagina aceea.",
+    "similar": "Pagini similare",
+    "page": "Pagină de exerciții",
+    "otherPages": "Alte pagini",
+    "noPages": "Nu există încă pagini de exerciții.",
+    "choosePage": "Alege o pagină…",
+    "addAlias": "Adaugă ca alias",
+    "createPage": "Creează o pagină nouă de exerciții",
+    "keep": "Păstrează cum e scris"
   },
   "wizard": {
     "table": {

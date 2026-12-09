@@ -313,6 +313,8 @@ rest: 180
 
 Plan notun kendisidir: egzersizi olan her `workout-log` ya da `workout-sets` bloğu, göründükleri sırayla bir adımdır; `sets`, `targetReps` ve `targetWeight` değerleriyle birlikte. Dinlenme, `workout-sets` bloğunun kendi `rest` değerinden gelir; yoksa aynı `##` bölümündeki `workout-timer` bloğundan (onsuz varsayılan ön ayar). Rehberli antrenman ve set kartı tek bir geri sayımı paylaşır. Oturum, bu antrenmanda bugün kaydettiğiniz setleri sayar; bu yüzden notu yeniden açtığınızda kaldığınız yerden devam eder. `sets` değeri olmayan bir egzersiz, sonraki bir egzersizin setini kaydedene kadar geçerli kalır; **Önceki** ve **Sonraki** düğmeleri serbestçe gezinir.
 
+Programınız her hafta değişiyor mu? Rehberli antrenman ve her set kartı "Hafta N" gösterir: bu antrenmanı (bu hafta dahil) Pazartesi'den Pazar'a kaç hafta yaptığınız, kaydınızdan okunur. Atladığınız haftalar sayılmaz; bu yüzden ara verdikten sonra kaldığınız yerden devam edersiniz. İhtiyacınız yoksa Ayarlar'da **Egzersiz kartlarındaki hafta** seçeneğini kapatın.
+
 ## Antrenman süresi
 
 Bir `workout-duration` bloğu, bir antrenman notunun ne kadar süreceğini tahmin eder: zamanlayıcılarından gelen dinlenme, her set için süre ve son antrenmanınızın gerçekte ne kadar sürdüğü.
@@ -395,6 +397,8 @@ Dosyayı elle düzenlerseniz başlık satırını koruyun ve virgül, tırnak ya
 </details>
 
 Her şey kasanızda kalır. Eklenti panoya yalnızca bir kopyalama rozetine (gösterge panelindeki bir kas etiketi gibi) tıkladığınızda yazar; asla okumaz.
+
+Claude Code gibi AI ajanları, kaydınızı eklentinin kendi kurallarıyla [Workout Planner MCP sunucusu](https://github.com/SpatariuRares/workout-planner-mcp) aracılığıyla okuyabilir. Bu, bilgisayarlar için ayrı ve isteğe bağlı bir indirmedir; yerel çalışır ve kasanızı asla değiştirmez. Ayarlar → Başlangıç bölümünde bunun bir bağlantısı var.
 
 ### Dataview ve Templater
 

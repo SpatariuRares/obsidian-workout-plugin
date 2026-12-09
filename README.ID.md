@@ -313,6 +313,8 @@ rest: 180
 
 Rencana adalah catatan itu sendiri: setiap blok `workout-log` atau `workout-sets` dengan `exercise` menjadi satu langkah, sesuai urutan kemunculannya, dengan `sets`, `targetReps`, dan `targetWeight`-nya. Istirahatnya berasal dari `rest` pada blok `workout-sets`, atau dari `workout-timer` dalam bagian `##` yang sama (preset default jika tidak ada). Sesi dan kartu set berbagi satu hitung mundur. Sesi menghitung set yang Anda catat hari ini dalam latihan ini, sehingga melanjutkan dari tempat Anda berhenti saat membuka kembali catatan. Latihan tanpa `sets` tetap aktif hingga Anda mencatat set dari latihan berikutnya; **Sebelumnya** dan **Berikutnya** dapat dipakai bebas.
 
+Mengikuti program yang berubah dari minggu ke minggu? Sesi dan setiap kartu set menampilkan "Minggu N": berapa minggu (Senin sampai Minggu) Anda berlatih latihan ini, termasuk minggu ini, dibaca dari log Anda. Minggu yang Anda lewati tidak dihitung, sehingga setelah jeda Anda melanjutkan dari tempat Anda berhenti. Matikan **Menampilkan minggu pada kartu latihan** di Pengaturan jika Anda tidak membutuhkannya.
+
 ## Durasi latihan
 
 Blok `workout-duration` memperkirakan berapa lama sebuah catatan latihan: istirahat dari timernya ditambah waktu untuk setiap set, di samping berapa lama sesi terakhir Anda sebenarnya.
@@ -395,6 +397,8 @@ Jika Anda menyunting file secara manual, pertahankan baris header, dan apit nila
 </details>
 
 Semua tetap di vault Anda. Plugin hanya menulis ke papan klip saat Anda mengklik lencana salin (tag otot di dasbor), dan tidak pernah membacanya.
+
+AI agent seperti Claude Code dapat membaca log Anda dengan aturan plugin ini melalui [server MCP Workout Planner](https://github.com/SpatariuRares/workout-planner-mcp), unduhan terpisah yang opsional untuk komputer, berjalan secara lokal dan tidak pernah mengubah vault Anda. Pengaturan → Memulai memiliki tautannya.
 
 ### Dataview dan Templater
 

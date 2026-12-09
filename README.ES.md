@@ -313,6 +313,8 @@ rest: 180
 
 El plan es la propia nota: cada bloque `workout-log` o `workout-sets` con un `exercise` es un paso, en el orden en que aparecen, con sus `sets`, `targetReps` y `targetWeight`. El descanso viene del `rest` de su bloque `workout-sets` o, si no lo tiene, del `workout-timer` de la misma sección `##` (o del preajuste predeterminado si no hay ninguno). La sesión y la tarjeta de series comparten una sola cuenta atrás. La sesión cuenta las series que registraste hoy en este entrenamiento, así que retoma donde lo dejaste al reabrir la nota. Un ejercicio sin `sets` sigue siendo el actual hasta que registras una serie de uno posterior; **Anterior** y **Siguiente** te permiten moverte libremente.
 
+¿Sigues un programa que cambia semana a semana? La sesión y cada tarjeta de series muestran «Semana N»: cuántas semanas (de lunes a domingo) entrenaste este entrenamiento, contando esta. Las semanas que saltas no cuentan, así que tras una pausa retomas donde lo dejaste. Desactiva **Mostrar la semana en las tarjetas de entrenamiento** en Configuración si no la necesitas.
+
 ## Duración del entrenamiento
 
 Un bloque `workout-duration` estima cuánto dura una nota de entrenamiento: el descanso de sus temporizadores más el tiempo de cada serie, junto a cuánto duró realmente tu última sesión.
@@ -395,6 +397,8 @@ Si editas el archivo a mano, conserva la fila de encabezados y encierra entre co
 </details>
 
 Todo se queda en tu bóveda. El plugin escribe en el portapapeles solo cuando pulsas una insignia de copia (una etiqueta muscular del panel), y nunca lo lee.
+
+Los agentes de IA, como Claude Code, pueden leer tu registro con las reglas propias del plugin a través del [servidor MCP de Workout Planner](https://github.com/SpatariuRares/workout-planner-mcp), una descarga opcional y aparte para ordenadores que se ejecuta en local y nunca modifica tu bóveda. **Configuración → Workout Planner → Cómo empezar** tiene un enlace a él.
 
 ### Dataview y Templater
 

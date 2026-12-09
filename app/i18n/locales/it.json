@@ -627,6 +627,7 @@
     "auditStatusPartialMatch": "Corrispondenza parziale",
     "autocomplete": {
       "addExercise": "Aggiungi \"{name}\"",
+      "aliasOf": "{alias} → {page}",
       "exactBadge": "★",
       "exactTooltip": "Corrispondenza esatta/prefisso – Punteggio: {score}",
       "fuzzyBadge": "~",
@@ -680,6 +681,8 @@
     },
     "confirmAction": "Conferma azione",
     "csvExercise": "Esercizio con file CSV",
+    "auditOrphanName": "Nome nel registro",
+    "auditOrphanSetCount": "Serie",
     "customTitle": "Titolo personalizzato",
     "dataLimit": "Limite di dati (0 = tutti)",
     "dataType": "Tipo di dato",
@@ -712,7 +715,14 @@
     "noTagsSelected": "Nessun tag selezionato. Clicca sui tag sottostanti per aggiungerli.",
     "notices": {
       "auditConfirmRenameFile": "Rinominare questo file?\n\n{oldName} → {newName}",
+      "auditConflictCount": "Nomi usati da più di una pagina esercizio ({count}). Non trovano alcuna pagina finché ognuno non viene tenuto su una sola pagina:",
+      "auditConflictItem": "{name} è un nome di {pages}",
       "auditMismatchCount": "Trovati {count} possibili disallineamenti:",
+      "auditOrphanAliasAdded": "\"{name}\" è ora un alias di {page}",
+      "auditOrphanAliasError": "Impossibile aggiungere l'alias: {error}",
+      "auditOrphanCount": "Nomi nel registro che non corrispondono a nessuna pagina esercizio ({count}). Aggiungi ciascuno come alias della sua pagina:",
+      "auditOrphanSetOne": "1 serie",
+      "auditOrphanSets": "{count} serie",
       "auditNoMatchFound": "Nessuna corrispondenza trovata",
       "auditNoMismatches": "Ogni file esercizio corrisponde al suo nome nel registro.",
       "auditRenameError": "Impossibile rinominare: {error}",
@@ -728,6 +738,8 @@
       "exerciseBlockInserted": "Blocco esercizio inserito",
       "exercisePageCreated": "Pagina esercizio creata con successo!",
       "exercisePageError": "Errore nella creazione della pagina esercizio: {error}",
+      "exercisePageExists": "\"{name}\" è già un nome di \"{page}\": ho aperto quella pagina",
+      "exerciseNameConflict": "\"{name}\" è un nome di più pagine esercizio: {pages}. Tienilo su una sola pagina.",
       "exercisePageNameRequired": "Inserisci un nome per l'esercizio",
       "genericError": "Errore: {error}",
       "insertCodeNoFile": "Apri un file markdown per inserire il codice",
@@ -916,7 +928,8 @@
       "savePreset": "Salva",
       "saveProtocol": "Salva",
       "showWelcome": "Mostra la finestra di benvenuto",
-      "showWhatsNew": "Mostra changelog"
+      "showWhatsNew": "Mostra changelog",
+      "downloadMcpServer": "Scarica"
     },
     "descriptions": {
       "confirmOverwriteMuscleTags": "Esiste già un file CSV tag muscolari. Vuoi sovrascriverlo con i valori predefiniti? Questo rimuoverà eventuali tag personalizzati.",
@@ -949,6 +962,10 @@
       "templateFolder": "Percorso alla cartella contenente i file del modello (ad esempio, exercise-page.md). Di default, utilizza \"Modelli di allenamento\" se lasciato vuoto.",
       "generateDefaultTemplates": "Genera il modello predefinito per la pagina degli esercizi e la sezione di riferimento dei tag nella cartella dei modelli configurata. È possibile personalizzare questi file per modificare la lingua e la struttura.",
       "showProgramWeek": "Mostra \"Settimana N\" sulle schede degli allenamenti e delle sessioni: indica quante settimane (da lunedì a domenica) hai allenato, inclusa questa. Le settimane non svolte non vengono conteggiate."
+    },
+    "mcpServer": {
+      "name": "Server MCP per agenti AI",
+      "desc": "Un programma facoltativo che permette agli agenti AI come Claude Code di leggere il tuo registro allenamenti con le regole del plugin, così i loro numeri coincidono con la dashboard. È un download separato, solo per computer: apre la sua pagina con i passaggi di installazione."
     },
     "labels": {
       "csvPath": "Percorso file CSV registro",
@@ -1048,7 +1065,11 @@
     },
     "beta": {
       "intro": "Nuove funzionalità da provare prima che siano pronte per tutti. Sono disabilitate fino a quando non le attivi, e potrebbero comunque cambiare.",
-      "disabledBlock": "{feature} è una funzionalità in versione beta. Attivala nelle Impostazioni → Funzionalità beta per usare questo blocco."
+      "disabledBlock": "{feature} è una funzionalità in versione beta. Attivala nelle Impostazioni → Funzionalità beta per usare questo blocco.",
+      "unmatchedExerciseNames": {
+        "name": "Chiedi per i nomi di esercizio sconosciuti",
+        "desc": "Quando registri una serie con un nome che non corrisponde a nessuna pagina esercizio, puoi scegliere di aggiungerlo come alias di una pagina, creare una nuova pagina o tenerlo così com'è."
+      }
     },
     "exerciseTypes": {
       "heading": "Tipi di esercizio",
@@ -1301,6 +1322,19 @@
       "v3_2_1": "**Aggiungi blocco esercizio** ora aggiunge l'esercizio come sezione a sé, con un blocco workout-sets (serie previste e riposo di 90 s), come nelle note di esempio. L'impostazione del modello per il blocco esercizio non c'è più, e nemmeno il comando Crea sezione esercizio, che faceva lo stesso con il vecchio layout: se gli avevi assegnato una scorciatoia, assegnala ad Aggiungi blocco esercizio.\n\nQuando modifichi una serie, o parti dall'ultima, ora vengono compilati anche i campi la cui colonna nel registro è scritta in un altro modo (per esempio `HR` o `Duration (s)`).\n\nPiù parti del plugin sono ora nella tua lingua: i messaggi dei tag muscolari, i titoli degli errori, l'analisi dell'allenamento nella mappa di calore e la finestra di conversione degli esercizi. Anche il riepilogo dei tag muscolari è scritto nella tua lingua.\n\nGenera template predefiniti ora segnala quando non riesce.\n\nGli esercizi recenti non mostrano più due volte lo stesso esercizio quando è scritto con spaziature o maiuscole diverse.",
       "v3_2_0": "**Correzioni.** Un blocco `workout-sets` con `rest: 0` non avvia più il timer della sezione in una sessione guidata. «Ultimi N giorni» è uguale ovunque (grafici, widget della dashboard, filtri) e include l'intero giorno di confine. I grafici raggruppano i punti per giorno di allenamento, e le linee di tendenza seguono una sola regola. «Ultima volta» e il testo dell'obiettivo coincidono nella scheda della sessione, nel foglio delle serie e nell'intestazione dell'obiettivo. Le colonne personalizzate come `HR` o `Duration (s)` vengono lette ovunque. La conversione degli esercizi non scrive più i pesi nell'unità sbagliata. L'efficacia dei protocolli segue l'ordine delle serie. Le pagine esercizio con `:` o `#` nel nome hanno un frontmatter valido. L'esportazione in canvas legge correttamente sezioni e durate dei timer. I preset del timer e la finestra «Aggiungi blocco esercizio» sono tradotti per intero.\n\n**Miglioramenti.** I preset del timer si scelgono come chip, con l'opzione «Nessuno»; modificando un blocco si mantiene un preset che non è più nelle impostazioni. I pulsanti delle finestre seguono lo stesso ordine ovunque, con la riga dei pulsanti sempre visibile in fondo. Le durate sono formattate allo stesso modo ovunque."
     }
+  },
+  "unmatchedExercise": {
+    "title": "Nome esercizio sconosciuto",
+    "intro": "Nessuna pagina esercizio si chiama \"{name}\". Come deve chiamarsi questo nome?",
+    "aliasIntro": "Le serie sono registrate come \"{name}\", ma nessuna pagina esercizio ha quel nome. Scegli la pagina di cui è un altro nome: le serie mantengono il loro nome e contano per quella pagina.",
+    "similar": "Pagine simili",
+    "page": "Pagina esercizio",
+    "otherPages": "Altre pagine",
+    "noPages": "Non ci sono ancora pagine esercizio.",
+    "choosePage": "Scegli una pagina…",
+    "addAlias": "Aggiungi come alias",
+    "createPage": "Crea una nuova pagina esercizio",
+    "keep": "Mantieni come scritto"
   },
   "wizard": {
     "table": {

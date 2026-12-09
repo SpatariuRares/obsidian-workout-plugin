@@ -627,6 +627,7 @@
     "auditStatusPartialMatch": "Delvis treff",
     "autocomplete": {
       "addExercise": "Legg til \"{name}\"",
+      "aliasOf": "{alias} → {page}",
       "exactBadge": "★",
       "exactTooltip": "Nøyaktig/Prefiks-match – Poeng: {score}",
       "fuzzyBadge": "~",
@@ -680,6 +681,8 @@
     },
     "confirmAction": "Bekreft handling",
     "csvExercise": "CSV-øvelse",
+    "auditOrphanName": "Navn i loggen",
+    "auditOrphanSetCount": "Sett",
     "customTitle": "Egen tittel",
     "dataLimit": "Datagrense (0 = alle)",
     "dataType": "Datatype",
@@ -712,7 +715,14 @@
     "noTagsSelected": "Ingen tagger valgt. Klikk på taggene nedenfor for å legge dem til.",
     "notices": {
       "auditConfirmRenameFile": "Gi nytt navn til denne filen?\n\n{oldName} → {newName}",
+      "auditConflictCount": "Navn brukt av mer enn én øvelsesside ({count}). De finner ingen side før hvert navn bare er knyttet til én side:",
+      "auditConflictItem": "{name} er et navn for {pages}",
       "auditMismatchCount": "Fant {count} potensielle avvik:",
+      "auditOrphanAliasAdded": "\"{name}\" er nå et alias for {page}",
+      "auditOrphanAliasError": "Kunne ikke legge til aliaset: {error}",
+      "auditOrphanCount": "Navn i loggen som ikke finnes på noen øvelsesside ({count}). Legg til hvert som alias for siden sin:",
+      "auditOrphanSetOne": "1 sett",
+      "auditOrphanSets": "{count} sett",
       "auditNoMatchFound": "Ingen treff funnet",
       "auditNoMismatches": "Alle øvelsesfiler samsvarer med navnet sitt i loggen.",
       "auditRenameError": "Kunne ikke gi nytt navn: {error}",
@@ -728,6 +738,8 @@
       "exerciseBlockInserted": "Øvelsesblokk satt inn",
       "exercisePageCreated": "Øvelsesside opprettet!",
       "exercisePageError": "Feil ved oppretting av øvelsesside: {error}",
+      "exercisePageExists": "\"{name}\" er allerede et navn for \"{page}\": åpnet den siden i stedet",
+      "exerciseNameConflict": "\"{name}\" er et navn for mer enn én øvelsesside: {pages}. Behold det på bare én side.",
       "exercisePageNameRequired": "Oppgi et navn på øvelsen",
       "genericError": "Feil: {error}",
       "insertCodeNoFile": "Åpne en Markdown-fil for å sette inn koden",
@@ -916,7 +928,8 @@
       "savePreset": "Lagre",
       "saveProtocol": "Lagre",
       "showWelcome": "Vis velkomst",
-      "showWhatsNew": "Vis endringslogg"
+      "showWhatsNew": "Vis endringslogg",
+      "downloadMcpServer": "Last ned"
     },
     "descriptions": {
       "confirmOverwriteMuscleTags": "En CSV-fil med muskeltagger finnes allerede. Vil du overskrive den med standardverdier? Dette fjerner alle egendefinerte tagger.",
@@ -1048,7 +1061,11 @@
     },
     "beta": {
       "intro": "Nye funksjoner du kan prøve før de er klare for alle. De er midlertidig deaktivert, og kan fortsatt endres.",
-      "disabledBlock": "{feature} er en beta-funksjon. Slå den på i Innstillinger → Beta-funksjoner for å bruke denne funksjonen."
+      "disabledBlock": "{feature} er en beta-funksjon. Slå den på i Innstillinger → Beta-funksjoner for å bruke denne funksjonen.",
+      "unmatchedExerciseNames": {
+        "name": "Spør om ukjente øvelsesnavn",
+        "desc": "Når du logger et sett under et navn som ikke finnes på noen øvelsesside, kan du velge å legge det til som alias for en side, opprette en ny side, eller beholde det slik du skrev det."
+      }
     },
     "exerciseTypes": {
       "heading": "Øvelsestyper",
@@ -1086,6 +1103,10 @@
       "removedWarning": "Sett som allerede er loggført, beholder verdiene sine for {fields} i loggen; nye sett spør ikke etter dem.",
       "save": "Lagre øvelsestype",
       "newType": "Ny øvelsestype…"
+    },
+    "mcpServer": {
+      "name": "MCP-server for AI-agenter",
+      "desc": "Et valgfritt program som lar AI-agenter som Claude Code lese treningsloggen din etter appens egne regler, slik at tallene deres stemmer med dashbordet ditt. Det er en egen nedlasting, kun for datamaskiner: dette åpner siden med installasjonsstegene."
     }
   },
   "table": {
@@ -1342,5 +1363,18 @@
       "nameAndType": "Navn og type",
       "musclesAndFolder": "Muskler og mappe"
     }
+  },
+  "unmatchedExercise": {
+    "title": "Ukjent øvelsesnavn",
+    "intro": "Ingen øvelsesside heter \"{name}\". Hva skal dette navnet være?",
+    "aliasIntro": "Sett logges som \"{name}\", men ingen øvelsesside har dette navnet. Velg siden det er et annet navn for: settene beholder navnet sitt og telles på den siden.",
+    "similar": "Lignende sider",
+    "page": "Øvelsesside",
+    "otherPages": "Andre sider",
+    "noPages": "Det finnes ingen øvelsessider ennå.",
+    "choosePage": "Velg en side…",
+    "addAlias": "Legg til som alias",
+    "createPage": "Opprett en ny øvelsesside",
+    "keep": "Behold som skrevet"
   }
 }

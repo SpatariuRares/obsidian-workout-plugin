@@ -313,6 +313,8 @@ rest: 180
 
 计划即笔记本身：每个带有 `exercise` 的 `workout-log` 或 `workout-sets` 代码块都是一个步骤，按它们在笔记中出现的顺序排列，并包含 `sets`、`targetReps` 和 `targetWeight`。休息时长优先取自 `workout-sets` 代码块自己的 `rest`，否则取自同一 `##` 小节中的 `workout-timer`（若没有则使用默认预设）。引导训练和训练组卡片共用同一个倒计时。引导训练会统计你今天在本次训练中记录的组数，因此重新打开笔记时会从上次停下的地方继续。没有 `sets` 的训练动作会一直保持为当前步骤，直到你记录后面某个训练动作的组为止；**上一步** 和 **下一步** 可以自由切换。
 
+按周变化的训练计划？引导训练和每张训练组卡片都会显示“本周 N”：即你按周一至周日训练本训练的周数（包括本周），数据来自你的记录。跳过的周不计入，因此中断之后会从你停下的地方继续。如果不需要，可以在设置中关闭 **在锻炼卡片上显示一周**。
+
 ## 训练时长
 
 `workout-duration` 代码块会估算训练笔记所需的时长：计时器中的休息时间加上每组所需的时间，并与你上次实际训练的时长并列显示。
@@ -395,6 +397,8 @@ date,exercise,reps,weight,volume,origine,workout,timestamp,notes,protocol
 </details>
 
 所有数据都保存在你的库中。插件仅在你点击复制徽章（仪表盘中的肌肉标签）时才写入剪贴板，并且从不读取剪贴板。
+
+AI 智能体（例如 Claude Code）可以通过 [Workout Planner MCP 服务器](https://github.com/SpatariuRares/workout-planner-mcp) 按照本插件自身的规则读取你的训练记录。这是一个可选的单独下载，仅适用于电脑，在本地运行，且从不改动你的库。在 **设置 → Workout Planner → 入门** 中有它的链接。
 
 ### Dataview 与 Templater
 

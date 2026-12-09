@@ -627,6 +627,7 @@
     "auditStatusPartialMatch": "Delvist match",
     "autocomplete": {
       "addExercise": "Tilføj \"{name}\"",
+      "aliasOf": "{alias} → {page}",
       "exactBadge": "★",
       "exactTooltip": "Eksakt match/præfiks-match - Score: {score}",
       "fuzzyBadge": "~",
@@ -680,6 +681,8 @@
     },
     "confirmAction": "Bekræft handling",
     "csvExercise": "CSV-øvelse",
+    "auditOrphanName": "Navn i loggen",
+    "auditOrphanSetCount": "Sæt",
     "customTitle": "Brugerdefineret titel",
     "dataLimit": "Datagrænse (0 = alle)",
     "dataType": "Datatype",
@@ -712,7 +715,14 @@
     "noTagsSelected": "Ingen tags valgt. Klik på tags nedenfor for at tilføje dem.",
     "notices": {
       "auditConfirmRenameFile": "Omdøb denne fil?\n\n{oldName} → {newName}",
+      "auditConflictCount": "Navne, der bruges af mere end én øvelsesside ({count}). De finder ingen side, før hvert navn kun findes på én side:",
+      "auditConflictItem": "{name} er et navn for {pages}",
       "auditMismatchCount": "Fandt {count} potentielle uoverensstemmelser:",
+      "auditOrphanAliasAdded": "\"{name}\" er nu et alias for {page}",
+      "auditOrphanAliasError": "Aliaset kunne ikke tilføjes: {error}",
+      "auditOrphanCount": "Navne i loggen, der ikke passer til nogen øvelsesside ({count}). Tilføj hvert af dem som alias for sin side:",
+      "auditOrphanSetOne": "1 sæt",
+      "auditOrphanSets": "{count} sæt",
       "auditNoMatchFound": "Ingen match fundet",
       "auditNoMismatches": "Alle øvelsesfiler matcher deres navn i loggen.",
       "auditRenameError": "Kunne ikke omdøbe: {error}",
@@ -728,6 +738,8 @@
       "exerciseBlockInserted": "Øvelsesblok indsat",
       "exercisePageCreated": "Øvelsessiden er oprettet!",
       "exercisePageError": "Fejl ved oprettelse af øvelsesside: {error}",
+      "exercisePageExists": "\"{name}\" er allerede et navn for \"{page}\": siden blev åbnet i stedet",
+      "exerciseNameConflict": "\"{name}\" er et navn på mere end én øvelsesside: {pages}. Behold det kun på én side.",
       "exercisePageNameRequired": "Indtast et øvelsesnavn",
       "genericError": "Fejl: {error}",
       "insertCodeNoFile": "Åbn en markdown-fil for at indsætte koden",
@@ -916,7 +928,8 @@
       "savePreset": "Gem",
       "saveProtocol": "Gem",
       "showWelcome": "Vis velkomst",
-      "showWhatsNew": "Vis ændringslog"
+      "showWhatsNew": "Vis ændringslog",
+      "downloadMcpServer": "Hent"
     },
     "descriptions": {
       "confirmOverwriteMuscleTags": "Der findes allerede en CSV-fil med muskeltags. Vil du overskrive den med standardværdier? Det fjerner alle brugerdefinerede tags.",
@@ -949,6 +962,10 @@
       "templateFolder": "Sti til mappen, der indeholder skabelonfiler (f.eks. exercise-page.md). Standardværdien er 'Træningsskabeloner', når den er tom.",
       "generateDefaultTemplates": "Generer en standardmal for træningssider og henvisning til tags i den konfigurerede mappe med skabeloner. Du kan tilpasse disse filer for at ændre sprog og struktur.",
       "showProgramWeek": "Vis \"Uge N\" på træningsplanerne og session-kortene: hvor mange uger (fra mandag til søndag) du har trænet, inklusive denne. Uger, hvor du ikke har trænet, tælles ikke med."
+    },
+    "mcpServer": {
+      "name": "MCP-server til AI-agenter",
+      "desc": "Et valgfrit program, der lader AI-agenter som Claude Code læse din træningslog med pluginens egne regler, så deres tal matcher dit dashboard. Det er en separat download, kun til computere: den åbner dens side med opsætningstrinene."
     },
     "labels": {
       "csvPath": "Sti til CSV-logfil",
@@ -1048,7 +1065,11 @@
     },
     "beta": {
       "intro": "Nye funktioner, som du kan prøve, før de er klar til alle. De er midlertidigt deaktiveret, indtil du aktiverer dem, og kan stadig ændres.",
-      "disabledBlock": "{feature} er en beta-funktion. Aktiver den i Indstillinger → Funktioner i beta for at bruge denne blok."
+      "disabledBlock": "{feature} er en beta-funktion. Aktiver den i Indstillinger → Funktioner i beta for at bruge denne blok.",
+      "unmatchedExerciseNames": {
+        "name": "Spørg om ukendte øvelsesnavne",
+        "desc": "Når du registrerer et sæt under et navn, der ikke passer til nogen øvelsesside, kan du vælge at tilføje det som alias for en side, oprette en ny side eller beholde det som skrevet."
+      }
     },
     "exerciseTypes": {
       "heading": "Øvelsestyper",
@@ -1301,6 +1322,19 @@
       "v3_2_1": "**Tilføj øvelsesblok** tilføjer nu øvelsen som sin egen sektion med en sætblok (planlagte sæt og 90 sek. hvile), i layoutet fra eksempelnoterne. Indstillingen for skabelon til øvelsesblokke er væk, og det samme gælder kommandoen Opret øvelsessektion, som gjorde det samme med det gamle layout: hvis du havde en genvej til den, så sæt den på Tilføj øvelsesblok i stedet.\n\nRedigering af et sæt, eller at starte fra dit sidste, udfylder nu felter, hvis kolonne er skrevet på en anden måde i loggen (for eksempel `HR` eller `Duration (s)`).\n\nMere af pluginet er på dansk: meddelelser om muskeltags, fejltitler, varmekortets træningsanalyse og vinduet til konvertering af øvelser. Referencen for muskeltags er også skrevet på dansk.\n\nGenerér standardskabeloner melder nu, når det fejler.\n\nSenest brugte øvelser viser ikke længere den samme øvelse to gange, når den er skrevet med forskelligt mellemrum eller store og små bogstaver.",
       "v3_2_0": "**Rettelser.** En `workout-sets`-blok med `rest: 0` starter ikke længere afsnittets timer i en guidet session. \"De seneste N dage\" er det samme overalt (diagrammer, dashboard-widgets, filtre) og inkluderer hele grænsedagen. Diagrammer grupperer punkter pr. træningsdag, og trendlinjer bruger én regel. \"Sidste gang\" og målformuleringen stemmer overens i sessionskortet, sætarket og måloverskriften. Brugerdefinerede kolonner som `HR` eller `Duration (s)` læses overalt. Øvelseskonvertering skriver ikke længere vægte i den forkerte enhed. Protokoleffektivitet følger sætrækkefølgen. Øvelsessider med `:` eller `#` i navnet får gyldig frontmatter. Canvas-eksport læser sektioner og timerlængder korrekt. Timerforudindstillinger og modalen \"Tilføj øvelsesblok\" er fuldt oversat.\n\n**Forbedringer.** Timerforudindstillinger vælges som chips, med en \"Ingen\"-mulighed; redigering af en blok beholder en forudindstilling, der ikke længere findes i indstillingerne. Modalknapper bruger samme rækkefølge overalt, og knapperækken er altid synlig nederst. Varigheder vises ens overalt."
     }
+  },
+  "unmatchedExercise": {
+    "title": "Ukendt øvelsesnavn",
+    "intro": "Der findes ingen øvelsesside med navnet \"{name}\". Hvad skal dette navn være?",
+    "aliasIntro": "Sæt er registreret som \"{name}\", men ingen øvelsesside har det navn. Vælg den side, det er et andet navn for: sættene beholder deres navn og tæller for den side.",
+    "similar": "Lignende sider",
+    "page": "Øvelsesside",
+    "otherPages": "Andre sider",
+    "noPages": "Der er endnu ingen øvelsessider.",
+    "choosePage": "Vælg en side…",
+    "addAlias": "Tilføj som alias",
+    "createPage": "Opret en ny øvelsesside",
+    "keep": "Behold som skrevet"
   },
   "wizard": {
     "table": {

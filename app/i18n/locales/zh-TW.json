@@ -627,6 +627,7 @@
     "auditStatusPartialMatch": "部分符合",
     "autocomplete": {
       "addExercise": "新增 \"{name}\"",
+      "aliasOf": "{alias} → {page}",
       "exactBadge": "★",
       "exactTooltip": "完全/前綴符合 - 評分：{score}",
       "fuzzyBadge": "~",
@@ -680,6 +681,8 @@
     },
     "confirmAction": "確認操作",
     "csvExercise": "CSV 動作",
+    "auditOrphanName": "紀錄中的名稱",
+    "auditOrphanSetCount": "組數",
     "customTitle": "自訂標題",
     "dataLimit": "資料筆數上限（0 = 全部）",
     "dataType": "資料類型",
@@ -712,7 +715,14 @@
     "noTagsSelected": "未選擇任何標籤。點擊下方標籤以新增。",
     "notices": {
       "auditConfirmRenameFile": "要重新命名此檔案嗎？\n\n{oldName} → {newName}",
+      "auditConflictCount": "被多個動作頁面使用的名稱（{count} 個）。在每個名稱只保留於一個頁面之前，它們都找不到對應的頁面：",
+      "auditConflictItem": "{name} 是 {pages} 的名稱",
       "auditMismatchCount": "發現 {count} 個潛在的不符合項目：",
+      "auditOrphanAliasAdded": "「{name}」現在是 {page} 的別名",
+      "auditOrphanAliasError": "無法新增別名：{error}",
+      "auditOrphanCount": "紀錄中與任何動作頁面都不相符的名稱（{count} 個）。請將每個名稱新增為其頁面的別名：",
+      "auditOrphanSetOne": "1 組",
+      "auditOrphanSets": "{count} 組",
       "auditNoMatchFound": "找不到符合項目",
       "auditNoMismatches": "所有動作檔案都與紀錄中的名稱相符。",
       "auditRenameError": "無法重新命名：{error}",
@@ -728,6 +738,8 @@
       "exerciseBlockInserted": "已插入動作區塊",
       "exercisePageCreated": "動作頁面已成功建立！",
       "exercisePageError": "建立動作頁面時發生錯誤：{error}",
+      "exercisePageExists": "「{name}」已是「{page}」的名稱：已改為開啟該頁面",
+      "exerciseNameConflict": "「{name}」是多個動作頁面的名稱：{pages}。請只保留在一個頁面上。",
       "exercisePageNameRequired": "請輸入動作名稱",
       "genericError": "錯誤：{error}",
       "insertCodeNoFile": "開啟 Markdown 檔案，以便插入程式碼",
@@ -916,7 +928,8 @@
       "savePreset": "儲存",
       "saveProtocol": "儲存",
       "showWelcome": "顯示歡迎畫面",
-      "showWhatsNew": "顯示更新紀錄"
+      "showWhatsNew": "顯示更新紀錄",
+      "downloadMcpServer": "下載"
     },
     "descriptions": {
       "confirmOverwriteMuscleTags": "已經存在一個肌肉標籤的 CSV 檔案。您是否要用預設值覆蓋它？這將會移除任何自訂標籤。",
@@ -949,6 +962,10 @@
       "templateFolder": "指定包含範本檔案的資料夾路徑 (例如：exercise-page.md)。若欄位留空，則預設為「運動範本」。",
       "generateDefaultTemplates": "在設定的範本資料夾中，產生預設的運動頁面範本和標籤參考。您可以自訂這些檔案，以更改語言和結構。",
       "showProgramWeek": "在運動的「組」和「次數」卡片上顯示「第 N 週」，說明您從星期一到星期日，共訓練了多少次。 訓練未完成的週次不計入。"
+    },
+    "mcpServer": {
+      "name": "供 AI 代理程式使用的 MCP 伺服器",
+      "desc": "一個選用的程式，讓 Claude Code 等 AI 代理程式能依照外掛本身的規則讀取您的運動紀錄，使其數據與儀表板一致。這是獨立的下載檔，僅適用於電腦：會開啟其頁面，並附上設定步驟。"
     },
     "labels": {
       "csvPath": "CSV 紀錄檔路徑",
@@ -1048,7 +1065,11 @@
     },
     "beta": {
       "intro": "新增功能，可在您準備好之前先嘗試。這些功能目前尚未正式推出，您需要自行開啟，並且可能在之後進行變更。",
-      "disabledBlock": "{feature} 是 β 版本功能。請在「設定」→「β 版本功能」中開啟後，才能使用此區塊。"
+      "disabledBlock": "{feature} 是 β 版本功能。請在「設定」→「β 版本功能」中開啟後，才能使用此區塊。",
+      "unmatchedExerciseNames": {
+        "name": "詢問未知的動作名稱",
+        "desc": "當您以不符合任何動作頁面的名稱紀錄組時，可以選擇將它新增為某個頁面的別名、建立新的頁面，或保留您輸入的名稱。"
+      }
     },
     "exerciseTypes": {
       "heading": "動作類型",
@@ -1301,6 +1322,19 @@
       "v3_2_1": "**新增動作區塊**現在會把動作加為獨立的段落，內含一個運動組區塊（計畫組數與 90 秒休息），與範例筆記的版面相同。「動作區塊範本」設定已移除，「建立動作段落」指令也一併移除，它以舊版版面做同一件事：若您為它設定了快捷鍵，請改為設定在新增動作區塊上。\n\n編輯一組，或從上一組開始時，現在會填入那些在紀錄中以其他方式寫成欄位的值（例如 `HR` 或 `Duration (s)`）。\n\n更多外掛內容已有繁體中文：肌肉標籤訊息、錯誤標題、肌群熱度圖的訓練分析，以及動作轉換視窗。肌肉標籤參考也已改用繁體中文撰寫。\n\n產生預設範本現在會在失敗時說明原因。\n\n「最近的動作」不再因同一動作的空白或大小寫不同而重複顯示。",
       "v3_2_0": "**修正。** 引導訓練中，`workout-sets` 區塊設定 `rest: 0` 時不再啟動該段落的計時器。「最近 N 天」在各處一致（圖表、儀表板小工具、篩選），並包含整個邊界日。圖表以訓練日分組數據點，趨勢線採用同一套規則。動作卡、組表與目標標題中的「上次」與目標文字一致。`HR`、`Duration (s)` 等自訂欄位在各處都能讀取。動作轉換不再以錯誤的單位寫入重量。訓練法的成效依組的順序計算。動作頁面名稱含有 `:` 或 `#` 時，frontmatter 現在有效。畫布匯出能正確讀取段落與計時器長度。計時器預設與「新增動作區塊」視窗已完整翻譯。\n\n**改進。** 計時器預設改以選項標籤選取，並提供「無」選項；編輯區塊時，即使預設已不在設定中，仍會保留該預設。各視窗的按鈕順序一致，按鈕列一律顯示在底部。時長的格式在各處都相同。"
     }
+  },
+  "unmatchedExercise": {
+    "title": "未知的動作名稱",
+    "intro": "沒有名為「{name}」的動作頁面。這個名稱應該是什麼？",
+    "aliasIntro": "組會以「{name}」紀錄，但沒有任何動作頁面使用此名稱。請選擇它所代表的頁面：組會保留原名，並計入該頁面。",
+    "similar": "類似的頁面",
+    "page": "動作頁面",
+    "otherPages": "其他頁面",
+    "noPages": "目前還沒有動作頁面。",
+    "choosePage": "選擇頁面…",
+    "addAlias": "新增為別名",
+    "createPage": "建立新的動作頁面",
+    "keep": "保留原樣"
   },
   "wizard": {
     "table": {

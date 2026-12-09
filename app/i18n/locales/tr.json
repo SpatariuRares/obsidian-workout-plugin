@@ -627,6 +627,7 @@
     "auditStatusPartialMatch": "Kısmi eşleşme",
     "autocomplete": {
       "addExercise": "\"{name}\"'ı ekle",
+      "aliasOf": "{alias} → {page}",
       "exactBadge": "★",
       "exactTooltip": "Tam/ön ek eşleşmesi - Puan: {score}",
       "fuzzyBadge": "~",
@@ -680,6 +681,8 @@
     },
     "confirmAction": "Eylemi onayla",
     "csvExercise": "CSV egzersizi",
+    "auditOrphanName": "Kayıttaki ad",
+    "auditOrphanSetCount": "Setler",
     "customTitle": "Özel başlık",
     "dataLimit": "Veri sınırı (0 = tümü)",
     "dataType": "Veri türü",
@@ -712,7 +715,14 @@
     "noTagsSelected": "Hiçbir etiket seçilmedi. Aşağıdaki etiketleri tıklayarak ekleyin.",
     "notices": {
       "auditConfirmRenameFile": "Bu dosya yeniden adlandırılsın mı?\n\n{oldName} → {newName}",
+      "auditConflictCount": "Birden fazla egzersiz sayfasında kullanılan adlar ({count}). Her biri yalnızca tek bir sayfada tutulana kadar hiçbir sayfayla eşleşmezler:",
+      "auditConflictItem": "{name} adı, {pages} sayfasının adlarından biri",
       "auditMismatchCount": "{count} olası uyuşmazlık bulundu:",
+      "auditOrphanAliasAdded": "\"{name}\" artık {page} sayfasının takma adı",
+      "auditOrphanAliasError": "Takma ad eklenemedi: {error}",
+      "auditOrphanCount": "Hiçbir egzersiz sayfasıyla eşleşmeyen kayıt adları ({count}). Her birini sayfasının takma adı olarak ekleyin:",
+      "auditOrphanSetOne": "1 set",
+      "auditOrphanSets": "{count} set",
       "auditNoMatchFound": "Eşleşme bulunamadı",
       "auditNoMismatches": "Her egzersiz dosyası kayıttaki adıyla eşleşiyor.",
       "auditRenameError": "Yeniden adlandırılamadı: {error}",
@@ -728,6 +738,8 @@
       "exerciseBlockInserted": "Egzersiz bloğu eklendi",
       "exercisePageCreated": "Egzersiz sayfası başarıyla oluşturuldu!",
       "exercisePageError": "Egzersiz sayfası oluşturulurken hata: {error}",
+      "exercisePageExists": "\"{name}\" zaten \"{page}\" sayfasının bir adı: bunun yerine o sayfa açıldı",
+      "exerciseNameConflict": "\"{name}\" birden fazla egzersiz sayfasının adı: {pages}. Yalnızca bir sayfada tutun.",
       "exercisePageNameRequired": "Lütfen egzersiz adı girin",
       "genericError": "Hata: {error}",
       "insertCodeNoFile": "Kod eklemek için bir Markdown dosyası açın",
@@ -916,7 +928,8 @@
       "savePreset": "Kaydet",
       "saveProtocol": "Kaydet",
       "showWelcome": "Hoş geldiniz ekranını göster",
-      "showWhatsNew": "Değişiklik günlüğünü göster"
+      "showWhatsNew": "Değişiklik günlüğünü göster",
+      "downloadMcpServer": "İndir"
     },
     "descriptions": {
       "confirmOverwriteMuscleTags": "Kas etiketleri CSV dosyası zaten mevcut. Varsayılan değerlerle üzerine yazmak ister misiniz? Bu, tüm özel etiketleri kaldıracaktır.",
@@ -949,6 +962,10 @@
       "templateFolder": "Şablon dosyalarının bulunduğu klasörün yolu (örneğin, exercise-page.md). Boş bırakıldığında varsayılan değer \"Egzersiz Şablonları\"dır.",
       "generateDefaultTemplates": "Yapılandırılmış şablon klasöründe varsayılan egzersiz sayfa şablonunu ve etiket referansını oluşturun. Bu dosyaları, dil ve yapıyı değiştirmek için özelleştirebilirsiniz.",
       "showProgramWeek": "Egzersiz programının set ve seans kartlarında \"N. Hafta\"yı görüntüle: Bu programda (Pazartesi'den Pazar'a) kaç hafta antrenman yaptığınızı gösterir. Atladığınız haftalar sayılmaz."
+    },
+    "mcpServer": {
+      "name": "AI ajanları için MCP sunucusu",
+      "desc": "Claude Code gibi AI ajanlarının antrenman kaydınızı eklentinin kendi kurallarıyla okumasını sağlayan isteğe bağlı bir program; böylece rakamları gösterge panelinizle eşleşir. Ayrı bir indirmedir, yalnızca bilgisayarlar için: kurulum adımlarıyla birlikte sayfasını açar."
     },
     "labels": {
       "csvPath": "CSV kayıt dosyası yolu",
@@ -1048,7 +1065,11 @@
     },
     "beta": {
       "intro": "Herkese açılmadan önce denemeniz için yeni özellikler. Siz etkinleştirene kadar kapalıdırlar ve hâlâ değişebilirler.",
-      "disabledBlock": "{feature}, beta sürümündeki bir özelliktir. Bu özelliği kullanmak için Ayarlar → Beta özellikleri bölümünden etkinleştirin."
+      "disabledBlock": "{feature}, beta sürümündeki bir özelliktir. Bu özelliği kullanmak için Ayarlar → Beta özellikleri bölümünden etkinleştirin.",
+      "unmatchedExerciseNames": {
+        "name": "Bilinmeyen egzersiz adlarını sor",
+        "desc": "Bir egzersiz sayfasıyla eşleşmeyen bir ad altında set kaydettiğinizde, bunu bir sayfanın takma adı olarak eklemeyi, yeni bir sayfa oluşturmayı veya yazıldığı gibi tutmayı seçebilirsiniz."
+      }
     },
     "exerciseTypes": {
       "newType": "Yeni egzersiz türü…",
@@ -1301,6 +1322,19 @@
       "v3_2_1": "**Egzersiz bloğu ekle** artık egzersizi kendi bölümü olarak ekler: planlanan setler ve 90 sn dinlenme içeren bir set bloğu, örnek notların düzeni. Egzersiz bloğu şablonu ayarı kaldırıldı; eski düzenle aynı işi yapan Egzersiz bölümü oluştur komutu da kaldırıldı. Bu komuta bir kısayol atadıysanız onu Egzersiz bloğu ekle komutuna atayın.\n\nBir seti düzenlerken ya da son setinizden başlarken, kayıtta sütunu başka bir biçimde yazılmış alanlar artık doldurulur (örneğin `HR` veya `Duration (s)`).\n\nEklentinin daha fazlası artık Türkçe: kas etiketi mesajları, hata başlıkları, ısı haritasının antrenman analizi ve egzersiz dönüştürme penceresi. Kas etiketleri başvurusu da Türkçe yazıldı.\n\nVarsayılan şablonları oluştur artık başarısız olduğunda bunu söyler.\n\nSon egzersizlerde, aynı egzersiz farklı boşluk veya büyük/küçük harfle yazıldığında artık iki kez gösterilmez.",
       "v3_2_0": "**Düzeltmeler.** Rehberli oturumda `workout-sets` bloğunda `rest: 0` varsa blok artık bölümün zamanlayıcısını başlatmaz. \"Son N gün\" her yerde aynıdır (grafikler, gösterge paneli bileşenleri, filtreler) ve sınır günün tamamını kapsar. Grafikler noktaları antrenman gününe göre gruplar; eğilim çizgileri tek bir kuralı kullanır. \"Son kez\" ve hedef ifadesi oturum kartında, set tablosunda ve hedef başlığında aynıdır. `HR` veya `Duration (s)` gibi özel sütunlar her yerde okunur. Egzersiz dönüştürme artık ağırlıkları yanlış birimde yazmaz. Protokol etkinliği set sırasını izler. Adında `:` veya `#` bulunan egzersiz sayfaları geçerli frontmatter alır. Kanvas dışa aktarımı bölümleri ve zamanlayıcı sürelerini doğru okur. Zamanlayıcı ön ayarları ve \"Egzersiz bloğu ekle\" penceresi tamamen çevrildi.\n\n**İyileştirmeler.** Zamanlayıcı ön ayarları \"Yok\" seçeneğiyle çip olarak seçilir; bir bloğu düzenlerken ayarlarda artık bulunmayan bir ön ayar korunur. Pencere düğmeleri her yerde aynı sırada gösterilir ve düğme satırı her zaman altta görünür. Süreler her yerde aynı biçimde gösterilir."
     }
+  },
+  "unmatchedExercise": {
+    "title": "Bilinmeyen egzersiz adı",
+    "intro": "\"{name}\" adında bir egzersiz sayfası yok. Bu ad ne olmalı?",
+    "aliasIntro": "Setler \"{name}\" adıyla kaydediliyor, ancak hiçbir egzersiz sayfasında bu ad yok. Bunun başka adı olan sayfayı seçin: setler adlarını korur ve o sayfaya sayılır.",
+    "similar": "Benzer sayfalar",
+    "page": "Egzersiz sayfası",
+    "otherPages": "Diğer sayfalar",
+    "noPages": "Henüz egzersiz sayfası yok.",
+    "choosePage": "Bir sayfa seçin…",
+    "addAlias": "Takma ad olarak ekle",
+    "createPage": "Yeni egzersiz sayfası oluştur",
+    "keep": "Yazıldığı gibi tut"
   },
   "wizard": {
     "table": {

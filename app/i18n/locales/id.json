@@ -627,6 +627,7 @@
     "auditStatusPartialMatch": "Kecocokan parsial",
     "autocomplete": {
       "addExercise": "Tambahkan \"{name}\"",
+      "aliasOf": "{alias} → {page}",
       "exactBadge": "★",
       "exactTooltip": "Cocok persis/awalan - Skor: {score}",
       "fuzzyBadge": "~",
@@ -680,6 +681,8 @@
     },
     "confirmAction": "Konfirmasi tindakan",
     "csvExercise": "Latihan di CSV",
+    "auditOrphanName": "Nama di log",
+    "auditOrphanSetCount": "Set",
     "customTitle": "Judul kustom",
     "dataLimit": "Batas data (0 = semua)",
     "dataType": "Jenis data",
@@ -712,7 +715,14 @@
     "noTagsSelected": "Tidak ada tag yang dipilih. Klik pada tag di bawah ini untuk menambahkannya.",
     "notices": {
       "auditConfirmRenameFile": "Ganti nama file ini?\n\n{oldName} → {newName}",
+      "auditConflictCount": "Nama yang dipakai lebih dari satu halaman latihan ({count}). Nama ini tidak menemukan halaman apa pun sampai masing-masing hanya disimpan di satu halaman:",
+      "auditConflictItem": "{name} adalah nama dari {pages}",
       "auditMismatchCount": "Ditemukan {count} ketidaksesuaian:",
+      "auditOrphanAliasAdded": "\"{name}\" sekarang menjadi alias dari {page}",
+      "auditOrphanAliasError": "Tidak dapat menambahkan alias: {error}",
+      "auditOrphanCount": "Nama di log yang tidak cocok dengan halaman latihan mana pun ({count}). Tambahkan masing-masing sebagai alias dari halamannya:",
+      "auditOrphanSetOne": "1 set",
+      "auditOrphanSets": "{count} set",
       "auditNoMatchFound": "Tidak ada kecocokan",
       "auditNoMismatches": "Setiap file latihan sudah cocok dengan namanya di catatan.",
       "auditRenameError": "Tidak dapat mengganti nama: {error}",
@@ -728,6 +738,8 @@
       "exerciseBlockInserted": "Blok latihan dimasukkan",
       "exercisePageCreated": "Halaman latihan berhasil dibuat!",
       "exercisePageError": "Kesalahan saat membuat halaman latihan: {error}",
+      "exercisePageExists": "\"{name}\" sudah menjadi nama dari \"{page}\": halaman itu dibuka sebagai gantinya",
+      "exerciseNameConflict": "\"{name}\" adalah nama lebih dari satu halaman latihan: {pages}. Simpan hanya di satu halaman.",
       "exercisePageNameRequired": "Mohon masukkan nama latihan",
       "genericError": "Kesalahan: {error}",
       "insertCodeNoFile": "Buka file Markdown untuk memasukkan kode",
@@ -916,7 +928,8 @@
       "savePreset": "Simpan",
       "saveProtocol": "Simpan",
       "showWelcome": "Tampilkan pesan selamat datang",
-      "showWhatsNew": "Tampilkan catatan perubahan"
+      "showWhatsNew": "Tampilkan catatan perubahan",
+      "downloadMcpServer": "Unduh"
     },
     "descriptions": {
       "confirmOverwriteMuscleTags": "File CSV untuk tag otot sudah ada. Apakah Anda ingin menimpanya dengan nilai default? Ini akan menghapus semua tag yang telah Anda buat.",
@@ -949,6 +962,10 @@
       "templateFolder": "Jalur ke folder yang berisi file templat (misalnya, exercise-page.md). Secara default, akan menggunakan 'Template Latihan' jika kolom ini dibiarkan kosong.",
       "generateDefaultTemplates": "Buat templat halaman latihan default dan referensi tag di folder templat yang telah dikonfigurasi. Anda dapat menyesuaikan file-file ini untuk mengubah bahasa dan struktur.",
       "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
+    },
+    "mcpServer": {
+      "name": "Server MCP untuk agen AI",
+      "desc": "Program opsional yang memungkinkan agen AI seperti Claude Code membaca log latihan Anda dengan aturan plugin ini, sehingga angkanya cocok dengan dasbor Anda. Ini unduhan terpisah, hanya untuk komputer: tombol ini membuka halamannya beserta langkah pengaturannya."
     },
     "labels": {
       "csvPath": "Jalur file log CSV",
@@ -1048,7 +1065,11 @@
     },
     "beta": {
       "intro": "Fitur baru yang bisa Anda coba sebelum siap untuk semua pengguna. Fitur ini nonaktif sampai Anda mengaktifkannya dan masih mungkin berubah.",
-      "disabledBlock": "{feature} adalah fitur beta. Aktifkan fitur ini di Pengaturan → Fitur Beta untuk menggunakan blok ini."
+      "disabledBlock": "{feature} adalah fitur beta. Aktifkan fitur ini di Pengaturan → Fitur Beta untuk menggunakan blok ini.",
+      "unmatchedExerciseNames": {
+        "name": "Tanyakan tentang nama latihan yang tidak dikenal",
+        "desc": "Saat Anda mencatat set dengan nama yang tidak cocok dengan halaman latihan mana pun, pilih untuk menambahkannya sebagai alias dari sebuah halaman, membuat halaman baru, atau menyimpannya seperti yang diketik."
+      }
     },
     "exerciseTypes": {
       "heading": "Jenis latihan",
@@ -1301,6 +1322,19 @@
       "v3_2_1": "**Tambah blok latihan** kini menambahkan latihan sebagai bagiannya sendiri dengan blok set (set yang direncanakan dan istirahat 90 dtk), sesuai tata letak catatan contoh. Pengaturan templat blok latihan sudah dihapus, begitu pula perintah Buat bagian latihan, yang melakukan hal yang sama dengan tata letak lama: jika Anda punya hotkey untuknya, pasang hotkey itu pada Tambah blok latihan.\n\nMengedit set, atau memulai dari set terakhir Anda, kini mengisi kolom yang ditulis berbeda di log (misalnya `HR` atau `Duration (s)`).\n\nLebih banyak bagian plugin kini tersedia dalam bahasa Anda: pesan tag otot, judul galat, analisis latihan di peta panas, dan jendela konversi latihan. Referensi tag otot juga ditulis dalam bahasa Anda.\n\nBuat templat standar kini memberi tahu saat gagal.\n\nLatihan terbaru tidak lagi menampilkan latihan yang sama dua kali jika ditulis dengan spasi atau huruf besar-kecil yang berbeda.",
       "v3_2_0": "**Perbaikan.** Blok `workout-sets` dengan `rest: 0` tidak lagi memulai timer bagian dalam sesi terpandu. \"N hari terakhir\" sama di mana saja (grafik, widget dasbor, filter) dan mencakup seluruh hari batas. Grafik mengelompokkan titik per hari latihan, dan garis tren memakai satu aturan. \"Terakhir kali\" dan teks target sama di kartu sesi, lembar set, dan header target. Kolom kustom seperti `HR` atau `Duration (s)` dibaca di mana saja. Konversi latihan tidak lagi menulis berat dengan satuan yang salah. Efektivitas protokol mengikuti urutan set. Halaman latihan dengan `:` atau `#` di namanya mendapat frontmatter yang valid. Ekspor kanvas membaca bagian dan panjang timer dengan benar. Preset timer dan modal \"Tambah blok latihan\" sudah diterjemahkan sepenuhnya.\n\n**Peningkatan.** Preset timer dipilih sebagai chip, dengan pilihan \"Tidak ada\"; saat mengedit blok, preset yang sudah tidak ada di pengaturan tetap dipertahankan. Tombol modal memakai urutan yang sama di mana saja, dengan baris tombol selalu terlihat di bawah. Durasi diformat dengan cara yang sama di mana saja."
     }
+  },
+  "unmatchedExercise": {
+    "title": "Nama latihan tidak dikenal",
+    "intro": "Tidak ada halaman latihan bernama \"{name}\". Apa seharusnya nama ini?",
+    "aliasIntro": "Set dicatat sebagai \"{name}\", tetapi tidak ada halaman latihan dengan nama itu. Pilih halaman yang namanya lain untuk latihan ini: set tetap memakai namanya dan dihitung untuk halaman tersebut.",
+    "similar": "Halaman yang mirip",
+    "page": "Halaman latihan",
+    "otherPages": "Halaman lain",
+    "noPages": "Belum ada halaman latihan.",
+    "choosePage": "Pilih halaman…",
+    "addAlias": "Tambahkan sebagai alias",
+    "createPage": "Buat halaman latihan baru",
+    "keep": "Simpan seperti yang diketik"
   },
   "wizard": {
     "table": {

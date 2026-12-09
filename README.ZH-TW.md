@@ -313,6 +313,8 @@ rest: 180
 
 計畫就是筆記本身：每個帶有 `exercise` 的 `workout-log` 或 `workout-sets` 區塊都是一個步驟，依其出現的順序排列，並包含 `sets`、`targetReps` 與 `targetWeight`。休息時間取自 `workout-sets` 區塊自己的 `rest`，若沒有則取自同一個 `##` 區段中的 `workout-timer`（沒有的話則使用預設的計時器預設）。引導訓練與運動組卡片共用同一個倒數。引導訓練會計算你今天在此運動中已紀錄的組數，因此重新開啟筆記時會接續上次的進度。沒有 `sets` 的動作會一直是目前步驟，直到你紀錄後面某個動作的組數為止；**上一步** 與 **下一步** 可以自由切換。
 
+還在跟著每週變動的計畫訓練嗎？引導訓練和每張組數卡片都會顯示「本週 N」：你在這項運動中已訓練過幾週（連同本週在內，週一至週日），數字取自你的紀錄。跳過的週不計入，因此休息後會從上次停下的地方接續。若不需要，請在設定中關閉 **在運動卡片上顯示週次**。
+
 ## 運動時長
 
 `workout-duration` 區塊會估算運動筆記需要多久：包括其計時器的休息時間，加上每一組所需的時間，並與你上次實際訓練的時長並列顯示。
@@ -395,6 +397,8 @@ date,exercise,reps,weight,volume,origine,workout,timestamp,notes,protocol
 </details>
 
 所有資料都留在你的保險庫中。外掛只會在你點擊複製徽章（儀表板中的肌肉標籤）時寫入剪貼簿，且從不讀取剪貼簿。
+
+AI 代理程式（例如 Claude Code）可以透過 [Workout Planner MCP 伺服器](https://github.com/SpatariuRares/workout-planner-mcp)，依照外掛本身的規則讀取你的紀錄。這是一個選用的獨立下載檔，僅適用於電腦，在本機執行，且絕不會更動你的保險庫。**設定 → 開始使用** 中有它的連結。
 
 ### Dataview 與 Templater
 

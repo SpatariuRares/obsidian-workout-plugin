@@ -627,6 +627,7 @@
     "auditStatusPartialMatch": "部分匹配",
     "autocomplete": {
       "addExercise": "添加“{name}”",
+      "aliasOf": "{alias} → {page}",
       "exactBadge": "★",
       "exactTooltip": "完全匹配/前缀匹配 - 分数：{score}",
       "fuzzyBadge": "~",
@@ -680,6 +681,8 @@
     },
     "confirmAction": "确认操作",
     "csvExercise": "CSV 训练动作",
+    "auditOrphanName": "记录中的名称",
+    "auditOrphanSetCount": "组数",
     "dataType": "数据类型",
     "dataLimit": "数据上限（0 = 全部）",
     "customTitle": "自定义标题",
@@ -712,7 +715,14 @@
     "noTagsSelected": "未选择任何标签。点击下方标签添加。",
     "notices": {
       "auditConfirmRenameFile": "要重命名此文件吗？\n\n{oldName} → {newName}",
+      "auditConflictCount": "被多个训练动作页面使用的名称（{count} 个）。在每个名称只保留在一个页面上之前，它们都找不到对应页面：",
+      "auditConflictItem": "{name} 是 {pages} 的名称",
       "auditMismatchCount": "发现 {count} 个潜在不匹配：",
+      "auditOrphanAliasAdded": "“{name}”现已成为 {page} 的别名",
+      "auditOrphanAliasError": "无法添加别名：{error}",
+      "auditOrphanCount": "记录中与任何训练动作页面都不匹配的名称（{count} 个）。请将每个名称添加为其页面的别名：",
+      "auditOrphanSetOne": "1 组",
+      "auditOrphanSets": "{count} 组",
       "auditNoMatchFound": "未找到匹配",
       "auditNoMismatches": "所有训练动作文件都与记录中的名称一致。",
       "auditRenameError": "无法重命名：{error}",
@@ -728,6 +738,8 @@
       "exerciseBlockInserted": "已插入训练动作块",
       "exercisePageCreated": "训练动作页面已成功创建！",
       "exercisePageError": "创建训练页面时出错：{error}",
+      "exercisePageExists": "“{name}”已是“{page}”的名称之一，已改为打开该页面",
+      "exerciseNameConflict": "“{name}”是多个训练动作页面的名称：{pages}。请只保留在一个页面上。",
       "exercisePageNameRequired": "请输入训练动作名称",
       "genericError": "错误：{error}",
       "insertCodeNoFile": "请打开一个 Markdown 文件以插入代码",
@@ -916,7 +928,8 @@
       "savePreset": "保存",
       "saveProtocol": "保存",
       "showWelcome": "显示欢迎窗口",
-      "showWhatsNew": "查看更新日志"
+      "showWhatsNew": "查看更新日志",
+      "downloadMcpServer": "下载"
     },
     "descriptions": {
       "confirmOverwriteMuscleTags": "肌肉标签 CSV 文件已存在。是否要用默认值覆盖？这将删除所有自定义标签。",
@@ -949,6 +962,10 @@
       "templateFolder": "指定包含模板文件的文件夹路径（例如：exercise-page.md）。如果留空，则默认为“锻炼模板”。",
       "generateDefaultTemplates": "在配置的模板文件夹中，生成默认的锻炼页面模板和标签参考。您可以自定义这些文件，以更改语言和结构。",
       "showProgramWeek": "在锻炼的训练计划和课程卡上显示“第N周”，具体指您从周一到周日训练了多少周。未训练的周数不计入总数。"
+    },
+    "mcpServer": {
+      "name": "供 AI 智能体使用的 MCP 服务器",
+      "desc": "一个可选程序，让 Claude Code 等 AI 智能体能够按照本插件自身的规则读取您的训练记录，使其数据与仪表盘一致。这是单独下载的程序，仅适用于电脑：点击后将打开其页面，其中有设置步骤。"
     },
     "labels": {
       "csvPath": "CSV 记录文件路径",
@@ -1048,7 +1065,11 @@
     },
     "beta": {
       "intro": "提供一些新功能，供您在它们正式发布前体验。这些功能目前处于测试阶段，您需要手动开启，并且可能会在后续版本中进行修改。",
-      "disabledBlock": "{feature} 是测试版功能。要使用此代码块，请在“设置”→“测试版功能”中启用它。"
+      "disabledBlock": "{feature} 是测试版功能。要使用此代码块，请在“设置”→“测试版功能”中启用它。",
+      "unmatchedExerciseNames": {
+        "name": "询问未知的训练动作名称",
+        "desc": "当您以与任何训练动作页面都不匹配的名称记录组时，可以选择将其添加为某个页面的别名、创建新页面，或保持原样。"
+      }
     },
     "exerciseTypes": {
       "heading": "训练动作类型",
@@ -1301,6 +1322,19 @@
       "v3_2_1": "**“添加训练动作块”** 现在会把训练动作添加为独立的章节，其中包含一个组代码块（计划组数和 90 秒休息），与示例笔记的布局相同。训练动作块模板设置已删除，“创建训练动作章节”命令也一并删除，它以旧布局做同样的事情：如果你为它设置过快捷键，请改为设置到“添加训练动作块”上。\n\n编辑一组，或从上一次的记录开始时，现在会填入那些在日志中列名不同的字段（例如 `HR` 或 `Duration (s)`）。\n\n更多内容已支持中文：肌肉标签的提示信息、错误标题、热力图的训练分析，以及训练动作转换窗口。肌肉标签参考文档也已改为中文。\n\n“生成默认模板”失败时，现在会明确提示。\n\n同一训练动作如果名称的空格或大小写不同，“最近的训练动作”不再重复显示。",
       "v3_2_0": "**修复。** 在引导训练中，`workout-sets` 代码块设置 `rest: 0` 时不再启动该章节的计时器。“最近 N 天”在各处（图表、仪表盘小组件、筛选）含义一致，并包含边界当天的整天。图表按训练日分组数据点，趋势线采用同一规则。训练卡片、训练组表格和目标标题中的“上次训练”与目标文字保持一致。`HR`、`Duration (s)` 等自定义列在各处都能正确读取。动作转换不再以错误的单位写入重量。训练方案的效果按组的顺序计算。名称中含 `:` 或 `#` 的训练动作页面会生成有效的 frontmatter。画布导出能正确读取章节和计时器时长。计时器预设和“添加训练动作块”弹窗已完整翻译。\n\n**改进。** 计时器预设以按钮组的形式选择，并提供“无”选项；编辑代码块时，即使某个预设已不在设置中，也会保留它。弹窗按钮的顺序在各处保持一致，按钮行始终固定在弹窗底部。时长在各处的格式统一。"
     }
+  },
+  "unmatchedExercise": {
+    "title": "未知的训练动作名称",
+    "intro": "没有名为“{name}”的训练动作页面。此名称应该是什么？",
+    "aliasIntro": "组以“{name}”记录，但没有任何训练动作页面使用该名称。请选择它是哪个页面的另一个名称：这些组会保留其名称，并计入该页面。",
+    "similar": "相似的页面",
+    "page": "训练动作页面",
+    "otherPages": "其他页面",
+    "noPages": "还没有训练动作页面。",
+    "choosePage": "选择一个页面…",
+    "addAlias": "添加为别名",
+    "createPage": "创建新的训练动作页面",
+    "keep": "保持原样"
   },
   "wizard": {
     "table": {

@@ -313,6 +313,8 @@ rest: 180
 
 Planen er selve notatet: hver `workout-log`- eller `workout-sets`-blokk med en `exercise` er ett steg, i den rekkefølgen de står, med sine `sets`, `targetReps` og `targetWeight`. Hvilen kommer fra `workout-sets`-blokkens egen `rest`, ellers fra `workout-timer` i samme `##`-seksjon (standardforhåndsinnstillingen uten en). Økten og settkortet deler én nedtelling. Økten teller settene du har logget i dag i denne treningen, så den fortsetter der du slapp når du åpner notatet igjen. En øvelse uten `sets` forblir aktuell til du logger et sett fra en senere øvelse. **Forrige** og **Neste** flytter fritt.
 
+Følger du et program som endres uke for uke? Økten og alle settkort viser «Uke N»: hvor mange uker (mandag til søndag) du trente denne treningen, inkludert denne, lest fra loggen din. Uker du hopper over, telles ikke, så etter en pause fortsetter du der du slapp. Slå av **Vis treningsplan for uken** under Innstillinger hvis du ikke trenger den.
+
 ## Treningsvarighet
 
 En `workout-duration`-blokk estimerer hvor lang tid et treningsnotat tar: hvilen fra timerne og tiden for hvert sett, ved siden av hvor lang din siste økt faktisk var.
@@ -395,6 +397,8 @@ Hvis du redigerer filen for hånd, behold overskriftsraden, og sett verdier som 
 </details>
 
 Alt blir i hvelvet ditt. Plugin-en skriver til utklippstavlen bare når du klikker på et kopimerke (en muskeltagg i dashbordet), og den leser den aldri.
+
+AI-agenter som Claude Code kan lese loggen din etter appens egne regler gjennom [Workout Planner MCP-serveren](https://github.com/SpatariuRares/workout-planner-mcp), en valgfri, egen nedlasting for datamaskiner som kjører lokalt og aldri endrer hvelvet ditt. Innstillinger → Workout Planner → Komme i gang har en lenke til den.
 
 ### Dataview og Templater
 

@@ -627,6 +627,7 @@
     "auditStatusPartialMatch": "Gedeeltelijke overeenkomst",
     "autocomplete": {
       "addExercise": "Voeg \"{name}\" toe",
+      "aliasOf": "{alias} → {page}",
       "exactBadge": "★",
       "exactTooltip": "Exacte/Voorloop-match - Score: {score}",
       "fuzzyBadge": "~",
@@ -680,6 +681,8 @@
     },
     "confirmAction": "Actie bevestigen",
     "csvExercise": "Oefening met CSV",
+    "auditOrphanName": "Naam in het logboek",
+    "auditOrphanSetCount": "Series",
     "customTitle": "Aangepaste titel",
     "dataLimit": "Gegevenslimiet (0 = alles)",
     "dataType": "Gegevenstype",
@@ -712,7 +715,14 @@
     "noTagsSelected": "Geen labels geselecteerd. Klik op de labels hieronder om ze toe te voegen.",
     "notices": {
       "auditConfirmRenameFile": "Dit bestand hernoemen?\n\n{oldName} → {newName}",
+      "auditConflictCount": "Namen die door meer dan één oefeningspagina worden gebruikt ({count}). Ze vinden geen pagina totdat elk op maar één pagina blijft staan:",
+      "auditConflictItem": "{name} is een naam van {pages}",
       "auditMismatchCount": "{count} mogelijke afwijkingen gevonden:",
+      "auditOrphanAliasAdded": "\"{name}\" is nu een alias van {page}",
+      "auditOrphanAliasError": "Kon de alias niet toevoegen: {error}",
+      "auditOrphanCount": "Namen in het logboek zonder bijbehorende oefeningspagina ({count}). Voeg elke naam toe als alias van zijn pagina:",
+      "auditOrphanSetOne": "1 serie",
+      "auditOrphanSets": "{count} series",
       "auditNoMatchFound": "Geen overeenkomst gevonden",
       "auditNoMismatches": "Elk oefeningsbestand komt overeen met de naam in het log.",
       "auditRenameError": "Kon niet hernoemen: {error}",
@@ -728,6 +738,8 @@
       "exerciseBlockInserted": "Oefeningsblok ingevoegd",
       "exercisePageCreated": "Oefenpagina succesvol aangemaakt!",
       "exercisePageError": "Fout bij het aanmaken van de oefeningspagina: {error}",
+      "exercisePageExists": "\"{name}\" is al een naam van \"{page}\": die pagina is in plaats daarvan geopend",
+      "exerciseNameConflict": "\"{name}\" is een naam van meer dan één oefeningspagina: {pages}. Houd de naam op maar één pagina.",
       "exercisePageNameRequired": "Geef een naam voor de oefening",
       "genericError": "Fout: {error}",
       "insertCodeNoFile": "Open een Markdown-bestand om de code in te voegen.",
@@ -916,7 +928,8 @@
       "savePreset": "Opslaan",
       "saveProtocol": "Opslaan",
       "showWelcome": "Welkomstscherm tonen",
-      "showWhatsNew": "Changelog tonen"
+      "showWhatsNew": "Changelog tonen",
+      "downloadMcpServer": "Downloaden"
     },
     "descriptions": {
       "confirmOverwriteMuscleTags": "Er bestaat al een CSV-bestand met spierlabels. Wil je dit overschrijven met standaardwaarden? Dit verwijdert alle aangepaste labels.",
@@ -949,6 +962,10 @@
       "templateFolder": "Pad naar de map met de templatebestanden (bijvoorbeeld: exercise-page.md). Standaardwaarde is 'Workout Templates' als deze leeg wordt gelaten.",
       "generateDefaultTemplates": "Genereer een standaard sjabloon voor de oefenpagina en een referentie voor tags in de geconfigureerde map met sjablonen. U kunt deze bestanden aanpassen om de taal en structuur te wijzigen.",
       "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
+    },
+    "mcpServer": {
+      "name": "MCP-server voor AI-agents",
+      "desc": "Een optioneel programma waarmee AI-agents zoals Claude Code je trainingslogboek lezen volgens de eigen regels van de plugin, zodat hun cijfers overeenkomen met je dashboard. Het is een aparte download, alleen voor computers: dit opent de pagina met de installatiestappen."
     },
     "labels": {
       "csvPath": "Pad naar het CSV-logbestand",
@@ -1048,7 +1065,11 @@
     },
     "beta": {
       "intro": "Nieuwe functies om uit te proberen voordat ze voor iedereen beschikbaar zijn. Ze zijn tijdelijk uitgeschakeld en kunnen nog veranderen.",
-      "disabledBlock": "{feature} is een bèta-functie. Schakel deze in onder Instellingen → Bètafuncties om dit blok te gebruiken."
+      "disabledBlock": "{feature} is een bèta-functie. Schakel deze in onder Instellingen → Bètafuncties om dit blok te gebruiken.",
+      "unmatchedExerciseNames": {
+        "name": "Vragen bij onbekende oefeningsnamen",
+        "desc": "Als je een serie logt onder een naam die bij geen enkele oefeningspagina hoort, kun je kiezen: die toevoegen als alias van een pagina, een nieuwe pagina maken, of zoals getypt bewaren."
+      }
     },
     "exerciseTypes": {
       "heading": "Oefeningstypen",
@@ -1301,6 +1322,19 @@
       "v3_2_1": "**Oefeningsblok toevoegen** voegt de oefening nu toe als eigen sectie met een seriesblok (geplande series en 90 s rust), de indeling van de voorbeeldnotities. De instelling voor het sjabloon van het oefeningsblok is verdwenen, en ook het commando Oefeningssectie maken, dat hetzelfde deed met de oude indeling: had je een sneltoets daarop, stel die dan in op Oefeningsblok toevoegen.\n\nEen serie bewerken, of beginnen vanaf je vorige, vult nu velden in waarvan de kolom in het log anders is geschreven (bijvoorbeeld `HR` of `Duration (s)`).\n\nMeer van de plugin is in jouw taal: berichten over spierlabels, fouttitels, de trainingsanalyse van de spierheatmap en het venster voor het omzetten van oefeningen. De referentie voor spierlabels is ook in jouw taal.\n\nStandaard sjablonen genereren meldt nu wanneer het mislukt.\n\nRecente oefeningen tonen dezelfde oefening niet langer twee keer als die met andere spaties of hoofdletters is ingevoerd.",
       "v3_2_0": "**Oplossingen.** Een `workout-sets`-blok met `rest: 0` start in een begeleide sessie niet langer de timer van de sectie. \"Laatste N dagen\" is overal hetzelfde (grafieken, dashboardwidgets, filters) en telt de hele grensdag mee. Grafieken groeperen punten per trainingsdag, en trendlijnen volgen één regel. \"Laatste keer\" en de doelformulering komen overeen in de sessiekaart, de seriekaart en de doelkop. Eigen kolommen zoals `HR` of `Duration (s)` worden overal gelezen. Oefeningen omzetten schrijft gewichten niet langer in de verkeerde eenheid. De effectiviteit van protocollen volgt de volgorde van de series. Oefeningpagina's met `:` of `#` in de naam krijgen geldige frontmatter. De canvas-export leest secties en timerlengtes goed. Timervoorinstellingen en de modal \"Oefeningsblok toevoegen\" zijn volledig vertaald.\n\n**Verbeteringen.** Timervoorinstellingen kies je met chips, met een \"Geen\"-optie; een blok bewerken behoudt een voorinstelling die niet meer in de instellingen staat. Knoppen in modals gebruiken overal dezelfde volgorde, en de knoppenrij staat altijd zichtbaar onderaan. Duren worden overal op dezelfde manier opgemaakt."
     }
+  },
+  "unmatchedExercise": {
+    "title": "Onbekende oefeningsnaam",
+    "intro": "Er is geen oefeningspagina met de naam \"{name}\". Wat moet deze naam zijn?",
+    "aliasIntro": "Series zijn gelogd als \"{name}\", maar geen oefeningspagina heeft die naam. Kies de pagina waarvan het een andere naam is: de series behouden hun naam en tellen mee voor die pagina.",
+    "similar": "Vergelijkbare pagina's",
+    "page": "Oefeningspagina",
+    "otherPages": "Andere pagina's",
+    "noPages": "Er zijn nog geen oefeningspagina's.",
+    "choosePage": "Kies een pagina…",
+    "addAlias": "Toevoegen als alias",
+    "createPage": "Een nieuwe oefeningspagina maken",
+    "keep": "Behouden zoals getypt"
   },
   "wizard": {
     "table": {

@@ -313,6 +313,8 @@ rest: 180
 
 Het plan is de notitie zelf: elk `workout-log`- of `workout-sets`-blok met een `exercise` is een stap, in de volgorde waarin ze staan, met zijn `sets`, `targetReps` en `targetWeight`. De rust komt uit de `rest` van het `workout-sets`-blok, of anders uit de `workout-timer` in dezelfde `##`-sectie (zonder die timer geldt de standaardvoorinstelling). De sessie en de setkaart delen één aftelling. De sessie telt de series die je vandaag in deze training hebt gelogd, dus hij pakt het op waar je was wanneer je de notitie opnieuw opent. Een oefening zonder `sets` blijft actueel totdat je een serie van een latere oefening logt; **Vorige** en **Volgende** bewegen vrij.
 
+Volg je een programma dat per week verandert? De sessie en elke setkaart tonen "Week N": hoeveel weken (maandag tot en met zondag) je deze training hebt gedaan, inclusief deze, gelezen uit je log. Weken die je overslaat tellen niet mee, dus na een pauze ga je verder waar je was. Zet **Week op trainingskaarten** uit in de instellingen als je het niet nodig hebt.
+
 ## Trainingsduur
 
 Een `workout-duration`-blok schat hoe lang een trainingsnotitie duurt: de rust uit de timers plus de tijd voor elke serie, naast hoe lang je laatste sessie echt duurde.
@@ -395,6 +397,8 @@ Als je het bestand met de hand bewerkt, behoud dan de kopregel en zet elke waard
 </details>
 
 Alles blijft in je kluis. De plugin schrijft alleen naar het klembord wanneer je op een kopieerbadge klikt (een spierlabel in het dashboard), en hij leest het nooit.
+
+AI-agents zoals Claude Code kunnen je log lezen met de eigen regels van de plugin via de [Workout Planner MCP-server](https://github.com/SpatariuRares/workout-planner-mcp), een optionele aparte download voor computers die lokaal draait en je kluis nooit wijzigt. Instellingen → Workout Planner → Beginnen heeft een link ernaar.
 
 ### Dataview en Templater
 

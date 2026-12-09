@@ -313,6 +313,8 @@ rest: 180
 
 Le plan, c'est la note elle-même : chaque bloc `workout-log` ou `workout-sets` avec un `exercise` est une étape, dans l'ordre d'apparition, avec ses `sets`, `targetReps` et `targetWeight`. Le repos vient du `rest` du bloc `workout-sets`, sinon du bloc `workout-timer` de la même section `##` (le préréglage par défaut s'il n'y en a pas). La séance et le bloc de séries partagent un seul compte à rebours. La séance compte les séries enregistrées aujourd'hui dans cet entraînement, donc elle reprend là où vous en étiez quand vous rouvrez la note. Un exercice sans `sets` reste en cours jusqu'à ce que vous enregistriez une série d'un exercice suivant ; **Précédent** et **Suivant** se déplacent librement.
 
+Vous suivez un programme qui change d'une semaine à l'autre ? La séance et chaque carte de séries affichent « Semaine N » : le nombre de semaines (du lundi au dimanche) où vous avez fait cet entraînement, celle-ci comprise, d'après votre journal. Les semaines sautées ne comptent pas : après une pause, vous reprenez là où vous en étiez. Désactivez **Afficher la semaine sur les cartes d'entraînement** dans les paramètres si vous n'en avez pas besoin.
+
 ## Durée de l'entraînement
 
 Un bloc `workout-duration` estime la durée d'une note d'entraînement : le repos de ses minuteurs, plus le temps de chaque série, à côté de la durée réelle de votre dernière séance.
@@ -395,6 +397,8 @@ Si vous modifiez le fichier à la main, conservez la ligne d'en-tête, et entour
 </details>
 
 Tout reste dans votre coffre. Le plugin n'écrit dans le presse-papiers que lorsque vous cliquez sur un badge de copie (un tag musculaire du tableau de bord), et ne le lit jamais.
+
+Les agents IA comme Claude Code peuvent lire votre journal avec les règles du plugin grâce au [serveur MCP Workout Planner](https://github.com/SpatariuRares/workout-planner-mcp), un téléchargement facultatif et séparé, réservé aux ordinateurs, qui fonctionne en local et ne modifie jamais votre coffre. Paramètres → Premiers pas contient un lien vers celui-ci.
 
 ### Dataview et Templater
 

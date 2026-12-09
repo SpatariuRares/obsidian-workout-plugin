@@ -313,6 +313,8 @@ rest: 180
 
 Il piano è la nota stessa: ogni blocco `workout-log` o `workout-sets` con un `exercise` è un passaggio, nell'ordine in cui compaiono, con i suoi `sets`, `targetReps` e `targetWeight`. Il riposo viene dal `rest` del blocco `workout-sets`, altrimenti dal blocco `workout-timer` nella stessa sezione `##` (il preset predefinito se non ce n'è uno). La sessione e la scheda delle serie condividono un unico conto alla rovescia. La sessione conta le serie registrate oggi in questo allenamento, quindi riprende da dove avevi lasciato quando riapri la nota. Un esercizio senza `sets` resta quello corrente finché non registri una serie di un esercizio successivo; **Precedente** e **Avanti** ti permettono di muoverti liberamente.
 
+Segui un programma che cambia settimana dopo settimana? La sessione e ogni scheda delle serie mostrano "Settimana N": quante settimane (da lunedì a domenica) hai allenato questo allenamento, inclusa questa, letto dal tuo registro. Le settimane saltate non contano, quindi dopo una pausa riprendi da dove eri rimasto. Disattiva **Visualizzazione della settimana nel calendario degli allenamenti** nelle Impostazioni se non ti serve.
+
 ## Durata dell'allenamento
 
 Un blocco `workout-duration` stima quanto dura una nota di allenamento: il riposo dai suoi timer più il tempo di ogni serie, accanto a quanto è durata davvero la tua ultima sessione.
@@ -395,6 +397,8 @@ Se modifichi il file a mano, mantieni la riga di intestazione e racchiudi tra vi
 </details>
 
 Tutto resta nel tuo vault. Il plugin scrive negli appunti solo quando clicchi su un badge di copia (un tag muscolare nella dashboard), e non li legge mai.
+
+Gli agenti AI come Claude Code possono leggere il tuo registro con le regole del plugin attraverso il [Workout Planner MCP server](https://github.com/SpatariuRares/workout-planner-mcp), un download separato e facoltativo per computer che gira in locale e non modifica mai il tuo vault. Il link è in **Impostazioni → Workout Planner → Per iniziare**.
 
 ### Dataview e Templater
 

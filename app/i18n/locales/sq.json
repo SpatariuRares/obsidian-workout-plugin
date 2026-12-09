@@ -627,6 +627,7 @@
     "auditStatusPartialMatch": "Përputhje e pjesshme",
     "autocomplete": {
       "addExercise": "Shto \"{name}\"",
+      "aliasOf": "{alias} → {page}",
       "exactBadge": "★",
       "exactTooltip": "Përputhje e saktë/me prefiks - Pikë: {score}",
       "fuzzyBadge": "~",
@@ -680,6 +681,8 @@
     },
     "confirmAction": "Konfirmo veprimin",
     "csvExercise": "Ushtrim CSV",
+    "auditOrphanName": "Emri në regjistër",
+    "auditOrphanSetCount": "Seri",
     "customTitle": "Titull i personalizuar",
     "dataLimit": "Kufiri i të dhënave (0 = të gjitha)",
     "dataType": "Lloji i të dhënave",
@@ -712,7 +715,14 @@
     "noTagsSelected": "Nuk është zgjedhur asnjë etiketë. Klikoni etiketat më poshtë për t'i shtuar.",
     "notices": {
       "auditConfirmRenameFile": "Të riemërtohet ky skedar?\n\n{oldName} → {newName}",
+      "auditConflictCount": "Emra që përdoren nga më shumë se një faqe ushtrimi ({count}). Ato nuk gjejnë asnjë faqe derisa çdo emër të mbahet vetëm në një faqe:",
+      "auditConflictItem": "{name} është emër i {pages}",
       "auditMismatchCount": "U gjetën {count} mospërputhje të mundshme:",
+      "auditOrphanAliasAdded": "\"{name}\" tani është alias i {page}",
+      "auditOrphanAliasError": "Nuk u shtua dot aliasi: {error}",
+      "auditOrphanCount": "Emra në regjistër që nuk përputhen me asnjë faqe ushtrimi ({count}). Shtoni secilin si alias të faqes së tij:",
+      "auditOrphanSetOne": "1 seri",
+      "auditOrphanSets": "{count} seri",
       "auditNoMatchFound": "Nuk u gjet asnjë përputhje",
       "auditNoMismatches": "Çdo skedar ushtrimi përputhet me emrin e tij në regjistër.",
       "auditRenameError": "Riemërtimi dështoi: {error}",
@@ -728,6 +738,8 @@
       "exerciseBlockInserted": "Blloku i ushtrimit u shtua",
       "exercisePageCreated": "Faqja e ushtrimit u krijua me sukses!",
       "exercisePageError": "Gabim gjatë krijimit të faqes së ushtrimit: {error}",
+      "exercisePageExists": "\"{name}\" është tashmë emër i \"{page}\": u hap ajo faqe",
+      "exerciseNameConflict": "\"{name}\" është emër i më shumë se një faqeje ushtrimi: {pages}. Mbajeni vetëm në një faqe.",
       "exercisePageNameRequired": "Ju lutemi, vendosni emrin e ushtrimit",
       "genericError": "Gabim: {error}",
       "insertCodeNoFile": "Hapni një skedar Markdown për të vendosur kodin",
@@ -916,7 +928,8 @@
       "savePreset": "Ruaj",
       "saveProtocol": "Ruaj",
       "showWelcome": "Shfaq mirëseardhjen",
-      "showWhatsNew": "Shfaq ndryshimet"
+      "showWhatsNew": "Shfaq ndryshimet",
+      "downloadMcpServer": "Shkarko"
     },
     "descriptions": {
       "confirmOverwriteMuscleTags": "Një skedar CSV me etiketat e muskujve ekziston tashmë. Doni ta mbishkruani me vlerat e paracaktuara? Kjo do të fshijë të gjitha etiketat e personalizuara.",
@@ -949,6 +962,10 @@
       "templateFolder": "Rruga tek dosja që përmban faillët e template-it (p.sh., exercise-page.md). Vlera e parë është 'Workout Templates' kur lëvizë bosh.",
       "generateDefaultTemplates": "Krijo një temë e paracaktuar për faqën e stilit dhe referencë të etiketave në folderin e temave të konfiguruar. Ju mund të personalizoni këto faqe për të ndryshuar gjuhën dhe strukturën.",
       "showProgramWeek": "Show \"Week N\" on the sets and session cards of a workout: how many weeks (Monday to Sunday) you trained it, this one included. Weeks you skip are not counted."
+    },
+    "mcpServer": {
+      "name": "Serveri MCP për agjentët e AI",
+      "desc": "Një program opsional që lejon agjentët e AI, si Claude Code, të lexojnë regjistrin tuaj të stërvitjes me rregullat e vetë shtojcës, që shifrat e tyre të përputhen me panelin tuaj. Është një shkarkim i veçantë, vetëm për kompjuterë: kjo hap faqen e tij me hapat e instalimit."
     },
     "labels": {
       "csvPath": "Shtegu i skedarit të regjistrit CSV",
@@ -1048,7 +1065,11 @@
     },
     "beta": {
       "intro": "Funksione të reja për t'i provuar para se të jenë gati për të gjithë. Ato janë të fikura derisa t'i aktivizoni, dhe ende mund të ndryshojnë.",
-      "disabledBlock": "{feature} është një funksion beta. Aktivizojeni te Cilësimet → Funksionet beta për ta përdorur këtë bllok."
+      "disabledBlock": "{feature} është një funksion beta. Aktivizojeni te Cilësimet → Funksionet beta për ta përdorur këtë bllok.",
+      "unmatchedExerciseNames": {
+        "name": "Pyet për emra ushtrimesh të panjohur",
+        "desc": "Kur regjistroni një seri me një emër që nuk përputhet me asnjë faqe ushtrimi, zgjidhni ta shtoni si alias të një faqeje, të krijoni një faqe të re, ose ta mbani siç u shkrua."
+      }
     },
     "exerciseTypes": {
       "heading": "Llojet e ushtrimeve",
@@ -1301,6 +1322,19 @@
       "v3_2_1": "**Shto bllok ushtrimi** tani e shton ushtrimin si seksion të veçantë me një bllok serish (seritë e planifikuara dhe pushim 90 s), me strukturën e shënimeve shembull. Cilësimi i shabllonit për bllokun e ushtrimit është hequr, po ashtu edhe komanda Krijo seksion ushtrimi, e cila bënte të njëjtën gjë me strukturën e vjetër: nëse keni pasur një shkurtore për të, vendoseni te Shto bllok ushtrimi.\n\nRedaktimi i një serie, ose nisja nga e fundit, tani plotëson fushat me kolona të shkruara ndryshe në regjistër (për shembull `HR` ose `Duration (s)`).\n\nMë shumë nga plugin-i është në gjuhën tuaj: mesazhet e etiketave të muskujve, titujt e gabimeve, analiza e stërvitjes te harta termike e muskujve dhe dritarja e konvertimit të ushtrimeve. Referenca e etiketave të muskujve është shkruar edhe ajo në gjuhën tuaj.\n\nGjenero shabllonet e parazgjedhura njofton tani kur dështon.\n\nUshtrimet e fundit nuk shfaqen më dy herë kur i njëjti ushtrim është shkruar me hapësira ose shkronja të ndryshme.",
       "v3_2_0": "**Ndreqje.** Një bllok `workout-sets` me `rest: 0` nuk e nis më timerin e seksionit në një seancë të udhëzuar. \"Ditët e fundit\" janë të njëjta kudo (grafikët, widget-et e panelit, filtrat) dhe përfshijnë plotësisht ditën kufi. Grafikët grupojnë pikat sipas ditës së stërvitjes, dhe vijat e trendit ndjekin një rregull. \"Herë e fundit\" dhe fjalët për objektivin përputhen te karta e seancës, fleta e serive dhe titulli i objektivit. Kolonat e personalizuara si `HR` ose `Duration (s)` lexohen kudo. Konvertimi i ushtrimeve nuk shkruan më peshat me njësi të gabuar. Efektiviteti i protokollit ndjek renditjen e serive. Faqet e ushtrimeve me `:` ose `#` në emër marrin frontmatter të vlefshëm. Eksportimi në canvas lexon saktë seksionet dhe gjatësitë e timerit. Paracaktimet e timerit dhe modali \"Shto bllok ushtrimi\" janë përkthyer plotësisht.\n\n**Përmirësime.** Paracaktimet e timerit zgjidhen si çipa, me opsionin \"Asnjë\"; redaktimi i një bloku mban një paracaktim që nuk është më në cilësime. Butonat e modaleve kanë të njëjtën renditje kudo, me rreshtin e butonave gjithmonë të dukshëm në fund. Kohëzgjatjet formatohen njësoj kudo."
     }
+  },
+  "unmatchedExercise": {
+    "title": "Emër ushtrimi i panjohur",
+    "intro": "Nuk ekziston asnjë faqe ushtrimi me emrin \"{name}\". Si duhet të quhet ky emër?",
+    "aliasIntro": "Seritë regjistrohen si \"{name}\", por asnjë faqe ushtrimi nuk e ka këtë emër. Zgjidhni faqen që e ka këtë si emër tjetër: seritë mbajnë emrin e tyre dhe llogariten për atë faqe.",
+    "similar": "Faqe të ngjashme",
+    "page": "Faqe ushtrimi",
+    "otherPages": "Faqe të tjera",
+    "noPages": "Ende nuk ka faqe ushtrimesh.",
+    "choosePage": "Zgjidhni një faqe…",
+    "addAlias": "Shto si alias",
+    "createPage": "Krijo një faqe të re ushtrimi",
+    "keep": "Mbaje si u shkrua"
   },
   "wizard": {
     "table": {

@@ -313,6 +313,8 @@ rest: 180
 
 Planul este chiar nota: fiecare bloc `workout-log` sau `workout-sets` cu un `exercise` este un pas, în ordinea în care apare, cu `sets`, `targetReps` și `targetWeight`. Pauza vine din `rest` al blocului `workout-sets`, altfel din `workout-timer` din aceeași secțiune `##` (presetarea implicită dacă nu există unul). Sesiunea și cardul de serii împart același cronometru. Sesiunea numără seriile pe care le-ai înregistrat azi în acest antrenament, așa că reia de unde ai rămas când redeschizi nota. Un exercițiu fără `sets` rămâne cel curent până înregistrezi o serie a unuia ulterior; **Anterior** și **Următor** te mută liber.
 
+Urmărești un program care se schimbă săptămână de săptămână? Sesiunea și fiecare card de serii arată „Săptămâna N”: câte săptămâni (de luni până duminică) ai făcut acest antrenament, inclusiv pe aceasta, citit din jurnalul tău. Săptămânile pe care le sari nu se numără, așa că după o pauză continui de unde ai rămas. Oprește **Afișarea programului săptămânal pe cardurile de antrenament** din setări dacă nu ai nevoie de ea.
+
 ## Durata antrenamentului
 
 Un bloc `workout-duration` estimează cât durează o notă de antrenament: pauzele din temporizatoarele ei plus timpul pentru fiecare serie, alături de cât a durat de fapt ultima ta sesiune.
@@ -395,6 +397,8 @@ Dacă editezi fișierul manual, păstrează rândul de antet și pune între ghi
 </details>
 
 Totul rămâne în vault-ul tău. Pluginul scrie în clipboard doar când apeși o etichetă de copiere (o etichetă de mușchi din tabloul de bord) și nu citește niciodată din el.
+
+Agenții AI, precum Claude Code, pot citi jurnalul tău cu regulile pluginului prin [serverul MCP Workout Planner](https://github.com/SpatariuRares/workout-planner-mcp), o descărcare separată și opțională pentru calculatoare, care rulează local și nu modifică niciodată vault-ul tău. Link-ul către ea este în **Setări → Workout Planner → Începe**.
 
 ### Dataview și Templater
 

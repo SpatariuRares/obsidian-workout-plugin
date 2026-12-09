@@ -313,6 +313,8 @@ rest: 180
 
 Planen er selve noten: hver `workout-log`- eller `workout-sets`-blok med en `exercise` er et trin, i den rækkefølge de står, med sine `sets`, `targetReps` og `targetWeight`. Hvilen kommer fra `workout-sets`-blokkens egen `rest`, ellers fra `workout-timer`-blokken i samme `##`-afsnit (standardforudindstillingen, hvis der ikke er en). Sessionen og sætkortet deler én nedtælling. Sessionen tæller de sæt, du har registreret i dag i denne træning, så den tager det op, hvor du slap, når du åbner noten igen. En øvelse uden `sets` forbliver aktuel, indtil du registrerer et sæt af en senere øvelse; **Forrige** og **Næste** bevæger sig frit.
 
+Følger du et program, der skifter fra uge til uge? Sessionen og hvert sætkort viser "Uge N": hvor mange uger (fra mandag til søndag) du har trænet denne træning, inklusive denne, læst fra din log. Uger, du springer over, tæller ikke med, så efter en pause fortsætter du, hvor du slap. Slå **Vis ugeplan på træningskort** fra i Indstillinger, hvis du ikke har brug for det.
+
 ## Varighed af træning
 
 En `workout-duration`-blok estimerer, hvor lang tid en træningsnote tager: hvilen fra dens timere plus tiden for hvert sæt, ved siden af hvor lang din sidste session faktisk var.
@@ -395,6 +397,8 @@ Hvis du redigerer filen i hånden, skal du beholde overskriftsrækken og sætte 
 </details>
 
 Alt bliver i din vault. Pluginet skriver kun til udklipsholderen, når du klikker på et kopimærke (et muskeltag i dashboardet), og læser den aldrig.
+
+AI-agenter som Claude Code kan læse din log med pluginens egne regler gennem [Workout Planner MCP-serveren](https://github.com/SpatariuRares/workout-planner-mcp), en valgfri separat download til computere, der kører lokalt og aldrig ændrer din vault. Indstillinger → Sådan kommer du i gang har et link til den.
 
 ### Dataview og Templater
 

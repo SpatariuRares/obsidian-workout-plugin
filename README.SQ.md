@@ -313,6 +313,8 @@ rest: 180
 
 Plani është vetë shënimi: çdo bllok `workout-log` ose `workout-sets` me një `exercise` është një hap, sipas radhës ku shfaqen, me `sets`, `targetReps` dhe `targetWeight` të tij. Pushimi vjen nga `rest` i blokut `workout-sets`, ose nga `workout-timer` në të njëjtën seksion `##` (paracaktimi i parazgjedhur nëse nuk ka një të tillë). Seanca dhe blloku i serive ndajnë një numërim të vetëm. Seanca numëron seritë që ke regjistruar sot në këtë stërvitje, kështu që vazhdon nga aty ku e le kur e rihap shënimin. Një ushtrim pa `sets` mbetet aktual derisa të regjistrosh një seri të një ushtrimi të mëvonshëm; **E mëparshme** dhe **Tjetra** lëvizin lirshëm.
 
+Po ndiqni një program që ndryshon çdo javë? Seanca dhe çdo kartë serish shfaqin "Jorna N": sa javë (nga e hëna te e diela) e ke stërvitur këtë stërvitje, duke e numëruar edhe këtë, e lexuar nga regjistri yt. Javët pa stërvitje nuk numërohen, kështu që pas një pushimi vazhdon aty ku e le. Çaktivizojeni **Shfaqja e javës në kartat e antrenimit** te Cilësimet nëse nuk e ke nevojë.
+
 ## Kohëzgjatja e stërvitjes
 
 Një bllok `workout-duration` vlerëson sa zgjat një shënim stërvitjeje: pushimet nga timerët e tij plus koha për çdo seri, pranë asaj sa zgjati realisht seanca jote e fundit.
@@ -395,6 +397,8 @@ Nëse e redakton skedarin me dorë, mbaje rreshtin e titujve, dhe mbyll çdo vle
 </details>
 
 Çdo gjë mbetet në vault-in tënd. Plugin-i shkruan në clipboard vetëm kur klikon një distinktiv kopjimi (një etiketë muskuli në panel), dhe nuk e lexon kurrë.
+
+Agjentët e AI si Claude Code mund ta lexojnë regjistrin tënd me rregullat e vetë shtojcës, përmes [serverit MCP Workout Planner](https://github.com/SpatariuRares/workout-planner-mcp): një shkarkim opsional i veçantë, vetëm për kompjuterë, që funksionon lokalisht dhe nuk e ndryshon kurrë vault-in tënd. Te **Cilësimet → Workout Planner → Fillimi** ka një lidhje me të.
 
 ### Dataview dhe Templater
 

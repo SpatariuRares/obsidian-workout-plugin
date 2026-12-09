@@ -102,6 +102,16 @@ describe("AuditExerciseNamesModal", () => {
       expect(section?.textContent).toContain(t("modal.notices.auditOrphanSets", { count: 2 }));
     });
 
+    it("counts one set in the singular", async () => {
+      const { contentEl } = await open(notes, ["Bench Press", "Low row", "Squat bulgaro"]);
+
+      const section = contentEl.querySelector(".workout-audit-orphans");
+      expect(section?.textContent).toContain(t("modal.notices.auditOrphanSetOne"));
+      expect(section?.textContent).not.toContain(
+        t("modal.notices.auditOrphanSets", { count: 1 }),
+      );
+    });
+
     it("shows no section when every log name finds a page", async () => {
       const { contentEl } = await open(notes, ["Bench Press", "Low row"]);
 

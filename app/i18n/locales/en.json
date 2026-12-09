@@ -734,6 +734,7 @@
       "auditOrphanAliasAdded": "\"{name}\" is now an alias of {page}",
       "auditOrphanAliasError": "Could not add the alias: {error}",
       "auditOrphanCount": "Names in the log that match no exercise page ({count}). Add each as an alias of its page:",
+      "auditOrphanSetOne": "1 set",
       "auditOrphanSets": "{count} sets",
       "auditNoMatchFound": "No match found",
       "auditNoMismatches": "Every exercise file matches its name in the log.",

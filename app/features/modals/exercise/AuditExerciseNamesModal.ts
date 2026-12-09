@@ -259,7 +259,11 @@ export class AuditExerciseNamesModal extends ModalBase {
       const item = list.createEl("li", { cls: "workout-audit-orphan" });
       item.createEl("strong", { text: orphan.name });
       item.createSpan({
-        text: ` ${t("modal.notices.auditOrphanSets", { count: orphan.sets })}`,
+        text: ` ${
+          orphan.sets === 1
+            ? t("modal.notices.auditOrphanSetOne")
+            : t("modal.notices.auditOrphanSets", { count: orphan.sets })
+        }`,
         cls: "workout-text-muted",
       });
       const button = Button.create(item, {

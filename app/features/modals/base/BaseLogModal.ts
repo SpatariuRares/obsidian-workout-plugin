@@ -4,6 +4,7 @@
 import { App, Notice, Platform } from "obsidian";
 import type { WorkoutPluginContext, TemplateGeneratorPort } from "@app/types/PluginPorts";
 import { CreateExercisePageModal } from "@app/features/modals/exercise/CreateExercisePageModal";
+import { confirmExerciseName } from "@app/features/modals/exercise/UnmatchedExerciseModal";
 import { ModalBase } from "@app/features/modals/base/ModalBase";
 import {
   WizardShell,
@@ -39,6 +40,8 @@ export abstract class BaseLogModal extends ModalBase {
   protected dynamicFieldsRenderer: DynamicFieldsRenderer;
   protected logFormRenderer: LogFormRenderer;
   protected recentExercisesService: RecentExercisesService;
+  /** Opens the new exercise page form with a name (needs the template service) */
+  private createExercisePage?: (name: string) => void;
 
   // Track current parameters for dynamic validation
   protected currentParameters: ParameterDefinition[] = [];
@@ -64,13 +67,15 @@ export abstract class BaseLogModal extends ModalBase {
       this.plugin,
     );
     const templatePlugin = this.plugin as WorkoutPluginContext & TemplateGeneratorPort;
+    this.createExercisePage =
+      "templateGeneratorService" in templatePlugin
+        ? (name) => new CreateExercisePageModal(this.app, templatePlugin, name).open()
+        : undefined;
     this.logFormRenderer = new LogFormRenderer(
       this.plugin,
       this.dynamicFieldsRenderer,
       this.recentExercisesService,
-      "templateGeneratorService" in templatePlugin
-        ? (name) => new CreateExercisePageModal(this.app, templatePlugin, name).open()
-        : undefined,
+      this.createExercisePage,
     );
   }
 
@@ -327,6 +332,14 @@ export abstract class BaseLogModal extends ModalBase {
     }
 
     try {
+      // A typed name that finds no exercise page: alias, new page or as typed
+      const exercise = await confirmExerciseName(this.app, this.plugin, data.exercise, {
+        openedWith: this.exerciseName ?? this.getPreFillData()?.exercise,
+        createPage: this.createExercisePage,
+      });
+      if (exercise === null) return;
+      data.exercise = exercise;
+
       await this.handleSubmit(data);
 
       // Keep recent exercise chips in sync without blocking success flow.

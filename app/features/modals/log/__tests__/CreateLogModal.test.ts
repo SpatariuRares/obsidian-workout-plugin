@@ -19,15 +19,26 @@ import { InMemoryLogStorage } from "@app/services/data/__tests__/InMemoryLogStor
 import { WorkoutLogFile } from "@app/services/data/WorkoutLogFile";
 import { WorkoutEventBus } from "@app/services/events/WorkoutEventBus";
 import type { LogEntryInput, WorkoutChartsSettings } from "@app/types/WorkoutLogData";
+import { UnmatchedExerciseModal } from "@app/features/modals/exercise/UnmatchedExerciseModal";
+import type { UnmatchedChoice } from "@app/features/modals/exercise/logic/unmatchedExerciseName";
+import type { ExercisePage } from "@app/services/exercise/ExerciseLibrary";
 
 async function openModal(
   exercise?: string,
   initialValues?: Partial<LogFormData>,
+  { unmatchedNamesBeta = false } = {},
 ) {
+  const frontmatter: Record<string, unknown> = {};
   const app = {
     workspace: { getActiveViewOfType: () => null },
     vault: { getMarkdownFiles: () => [] },
     metadataCache: { getFileCache: () => null },
+    fileManager: {
+      processFrontMatter: async (
+        _file: unknown,
+        fn: (fm: Record<string, unknown>) => void,
+      ) => fn(frontmatter),
+    },
   } as unknown as App;
   const addWorkoutLogEntry = jest.fn().mockResolvedValue(undefined);
   const plugin = {
@@ -38,6 +49,7 @@ async function openModal(
       recentExercises: [],
       weightIncrement: 2.5,
       quickWeightIncrement: 2.5,
+      betaFeatures: { unmatchedExerciseNames: unmatchedNamesBeta },
     },
     saveSettings: jest.fn(),
     getWorkoutLogData: async () => [],
@@ -98,6 +110,7 @@ async function openModal(
     next,
     close,
     addWorkoutLogEntry,
+    frontmatter,
   };
 }
 
@@ -364,5 +377,79 @@ describe("CreateLogModal with exercise aliases", () => {
     expect(
       suggestions().map((s) => s.querySelector(".workout-autocomplete-text")!.textContent),
     ).toEqual(["Seated Cable Row"]);
+  });
+});
+
+describe("CreateLogModal with a name that finds no exercise page", () => {
+  const set = { reps: 8, weight: 80 };
+  const benchPress = {
+    file: { basename: "Bench Press", path: "Exercises/Bench Press.md" },
+    names: ["Bench Press"],
+    tags: [],
+  } as unknown as ExercisePage;
+  let ask: jest.SpyInstance;
+
+  beforeEach(() => {
+    ask = jest.spyOn(UnmatchedExerciseModal, "ask");
+  });
+  afterEach(() => ask.mockRestore());
+
+  async function typeAndLog(choice: UnmatchedChoice | null, beta = true) {
+    ask.mockResolvedValue(choice);
+    const modal = await openModal(undefined, set, { unmatchedNamesBeta: beta });
+    modal.exerciseInput().value = "Panca";
+    await modal.log();
+    return modal;
+  }
+
+  it("logs the name unchanged without asking while the beta is off", async () => {
+    const { addWorkoutLogEntry } = await typeAndLog({ action: "alias", page: benchPress }, false);
+
+    expect(ask).not.toHaveBeenCalled();
+    expect(addWorkoutLogEntry).toHaveBeenCalledWith(
+      expect.objectContaining({ exercise: "Panca" }),
+    );
+  });
+
+  it("keeps the name as typed", async () => {
+    const { addWorkoutLogEntry } = await typeAndLog({ action: "keep" });
+
+    expect(ask).toHaveBeenCalledWith(expect.anything(), expect.anything(), "Panca");
+    expect(addWorkoutLogEntry).toHaveBeenCalledWith(
+      expect.objectContaining({ exercise: "Panca" }),
+    );
+  });
+
+  it("adds the name as an alias and logs the set under the page's name", async () => {
+    const { addWorkoutLogEntry, frontmatter } = await typeAndLog({
+      action: "alias",
+      page: benchPress,
+    });
+
+    expect(frontmatter.aliases).toEqual(["Panca"]);
+    expect(addWorkoutLogEntry).toHaveBeenCalledWith(
+      expect.objectContaining({ exercise: "Bench Press" }),
+    );
+  });
+
+  it("saves nothing and stays open when the prompt is cancelled", async () => {
+    const { addWorkoutLogEntry, close } = await typeAndLog(null);
+
+    expect(addWorkoutLogEntry).not.toHaveBeenCalled();
+    expect(close).not.toHaveBeenCalled();
+  });
+
+  it("never asks about the exercise the form was opened for", async () => {
+    ask.mockResolvedValue({ action: "keep" });
+    const { log, addWorkoutLogEntry } = await openModal(
+      "Panca",
+      { exercise: "Panca", ...set },
+      { unmatchedNamesBeta: true },
+    );
+
+    await log();
+
+    expect(ask).not.toHaveBeenCalled();
+    expect(addWorkoutLogEntry).toHaveBeenCalled();
   });
 });

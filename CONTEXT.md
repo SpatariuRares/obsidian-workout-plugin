@@ -173,7 +173,7 @@ Estimates how long the note's workout takes from its plan, section by section: e
 
 ### Beta features
 
-New features ship as **beta features**: each has a toggle in Settings → Beta features, off after an update, so updating the plugin never changes how someone trains until they choose to try something. A new install (nothing saved by the plugin yet) starts with every beta feature on, since there is no habit to keep. A beta feature that is off shows nothing new (a block of it explains where to turn it on). When a feature is ready for everyone, its toggle goes away and it is simply on. There is none in beta right now (`workout-sets` was released in 3.1.0), so the section is not shown.
+New features ship as **beta features**: each has a toggle in Settings → Beta features, off after an update, so updating the plugin never changes how someone trains until they choose to try something. A new install (nothing saved by the plugin yet) starts with every beta feature on, since there is no habit to keep. A beta feature that is off shows nothing new (a block of it explains where to turn it on). When a feature is ready for everyone, its toggle goes away and it is simply on. In beta now: asking about an unmatched exercise name (see "Unmatched name").
 
 ---
 
@@ -236,6 +236,9 @@ _Avoid_: exercise id
 **Alias**:
 Another name an exercise page answers to, from Obsidian's standard `aliases` frontmatter (a list or a single string; empty entries are skipped), e.g. a coach's "Low row neutral grip" for `Seated Cable Row`. The page's **canonical name** is its file name: a name or alias that finds a page stands for that file name, any other name stays as typed. A new set is always logged under the canonical name (the log form, the set sheet and the session, also when a block names the page by an alias); a set already logged keeps its name unless its exercise is changed. The exercise picker suggests aliases as "alias → page" and fills in the page's name; "Create exercise page" with a name or alias of a page opens that page instead.
 _Avoid_: synonym, nickname
+
+**Unmatched name** (beta, `unmatchedExerciseNames`):
+A name typed in the log form that finds no exercise page by name or alias. With the beta on, saving the set first asks what it should be: an alias of a page (similar pages listed first; the alias is added to the page's `aliases`, keeping the ones it has, and the set is logged under the page's name), a new exercise page (the create form, name filled in), or kept as typed. The name the form was opened with (a block's exercise) is never asked about; cancelling saves nothing.
 
 **Field**:
 One value a set records: reps, weight, duration, distance, heart rate, or a field of the exercise's type or page. The exercise's type decides which fields it has and their unit (a `duration` is seconds for a timed exercise, minutes for cardio and distance). Reps, heart rate and durations in seconds are whole numbers; any filled-in field must respect its minimum and maximum. A field's column is found however it is written (`HR`, `Duration (s)`).

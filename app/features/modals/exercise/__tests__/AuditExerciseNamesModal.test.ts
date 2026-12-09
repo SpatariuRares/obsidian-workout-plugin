@@ -6,9 +6,6 @@ import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
 import { logRow } from "@app/types/__tests__/logRow";
 import { t } from "@app/i18n";
 
-// jsdom has no structuredClone, which FakeVault's processFrontMatter uses
-globalThis.structuredClone ??= <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
-
 async function open(
   notes: ConstructorParameters<typeof FakeVault>[0],
   logNames: string[] = [],

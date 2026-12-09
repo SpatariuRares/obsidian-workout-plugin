@@ -28,17 +28,11 @@ async function openModal(
   initialValues?: Partial<LogFormData>,
   { unmatchedNamesBeta = false } = {},
 ) {
-  const frontmatter: Record<string, unknown> = {};
+  // The page an alias can be added to (the library below is a stand-in)
+  const vault = new FakeVault({ "Exercises/Bench Press.md": {} });
   const app = {
+    ...vault.app,
     workspace: { getActiveViewOfType: () => null },
-    vault: { getMarkdownFiles: () => [] },
-    metadataCache: { getFileCache: () => null },
-    fileManager: {
-      processFrontMatter: async (
-        _file: unknown,
-        fn: (fm: Record<string, unknown>) => void,
-      ) => fn(frontmatter),
-    },
   } as unknown as App;
   const addWorkoutLogEntry = jest.fn().mockResolvedValue(undefined);
   const plugin = {
@@ -111,7 +105,7 @@ async function openModal(
     next,
     close,
     addWorkoutLogEntry,
-    frontmatter,
+    vault,
   };
 }
 
@@ -450,12 +444,12 @@ describe("CreateLogModal with a name that finds no exercise page", () => {
   });
 
   it("adds the name as an alias and logs the set under the page's name", async () => {
-    const { addWorkoutLogEntry, frontmatter } = await typeAndLog({
+    const { addWorkoutLogEntry, vault } = await typeAndLog({
       action: "alias",
       page: benchPress,
     });
 
-    expect(frontmatter.aliases).toEqual(["Panca"]);
+    expect(vault.frontmatter("Exercises/Bench Press.md")?.aliases).toEqual(["Panca"]);
     expect(addWorkoutLogEntry).toHaveBeenCalledWith(
       expect.objectContaining({ exercise: "Bench Press" }),
     );

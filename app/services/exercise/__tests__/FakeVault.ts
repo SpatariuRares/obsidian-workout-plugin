@@ -67,7 +67,11 @@ export class FakeVault {
       ): Promise<void> => {
         const note = this.notes.get(file.path);
         if (!note) throw new Error(`No note at ${file.path}`);
-        const frontmatter = structuredClone(note.frontmatter ?? {});
+        // A copy, so a callback that throws changes nothing (JSON: jsdom has no structuredClone)
+        const frontmatter = JSON.parse(JSON.stringify(note.frontmatter ?? {})) as Record<
+          string,
+          unknown
+        >;
         fn(frontmatter);
         note.frontmatter = frontmatter;
         this.emit("metadataCache", "changed", file);

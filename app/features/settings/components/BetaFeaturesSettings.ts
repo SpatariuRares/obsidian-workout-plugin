@@ -13,14 +13,16 @@ export class BetaFeaturesSettings {
   constructor(private plugin: WorkoutPluginContext & EventBusPort) {}
 
   definitions(): DefinitionItem[] {
-    if (BETA_FEATURES.length === 0) return [];
+    // Typed as a list: the section disappears when the last beta is released
+    const features: readonly BetaFeature[] = BETA_FEATURES;
+    if (features.length === 0) return [];
     return [
       {
         type: "group",
         heading: t("settings.sections.beta"),
         items: [
           { name: t("settings.sections.beta"), desc: t("settings.beta.intro") },
-          ...BETA_FEATURES.map((feature) => ({
+          ...features.map((feature) => ({
             name: t(`settings.beta.${feature}.name`),
             desc: t(`settings.beta.${feature}.desc`),
             render: (setting: Setting) =>

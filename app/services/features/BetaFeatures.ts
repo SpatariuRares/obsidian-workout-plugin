@@ -10,14 +10,16 @@ import type { WorkoutChartsSettings } from "@app/types/WorkoutLogData";
  * en.json, and a `betaEnabled(settings, id)` check where it shows up (its
  * block, its command). To release it: remove the id and the checks.
  */
-// unmatchedExerciseNames: the log form asks what to do with a typed name that
-// finds no exercise page (add it as an alias, create a page, keep it)
-export const BETA_FEATURES: readonly string[] = ["unmatchedExerciseNames"];
+/**
+ * The log form asks what to do with a typed name that finds no exercise page
+ * (add it as an alias, create a page, keep it)
+ */
+export const UNMATCHED_EXERCISE_NAMES = "unmatchedExerciseNames";
 
-export type BetaFeature = string;
+export const BETA_FEATURES = [UNMATCHED_EXERCISE_NAMES] as const;
 
-/** Asks about a typed exercise name that finds no page (see above) */
-export const UNMATCHED_EXERCISE_NAMES: BetaFeature = "unmatchedExerciseNames";
+/** A listed beta id: a check can only name one of `BETA_FEATURES` */
+export type BetaFeature = (typeof BETA_FEATURES)[number];
 
 /** Whether the user turned the beta feature on */
 export function betaEnabled(
@@ -28,7 +30,7 @@ export function betaEnabled(
 }
 
 /** A new install has no habits to keep, so it starts with every beta on */
-export function newInstallBetaFeatures(): Record<BetaFeature, boolean> {
+export function newInstallBetaFeatures(): Record<string, boolean> {
   return Object.fromEntries(
     BETA_FEATURES.map((feature) => [feature, true]),
   );

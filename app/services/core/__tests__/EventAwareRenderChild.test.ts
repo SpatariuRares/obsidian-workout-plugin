@@ -322,6 +322,60 @@ describe("EventAwareRenderChild", () => {
     });
   });
 
+  // ---- thisWorkout: the note's own workout ----
+
+  describe("noteWorkout (thisWorkout blocks)", () => {
+    const noteWorkout = () => ({ workout: "Day 1", workoutId: "new" });
+    const added = (workout: string, workoutId?: string) =>
+      bus.emit({
+        type: "log:added",
+        payload: {
+          entry: logRow({ exercise: "Squat", workout, workoutId }),
+          context: { exercise: "Squat", workout },
+        },
+      });
+
+    it("refreshes for a set of the note, by id or legacy by name", () => {
+      makeChild({ exercise: "Squat", noteWorkout });
+      added("Day 1", "new");
+      added("Day 1");
+      expect(renderFn).toHaveBeenCalledTimes(2);
+    });
+
+    it("does not refresh for a set of another note with the same name", () => {
+      makeChild({ exercise: "Squat", noteWorkout });
+      added("Day 1", "old");
+      added("Day 2");
+      expect(renderFn).not.toHaveBeenCalled();
+    });
+
+    it("refreshes when an edit moves a set into or out of the note", () => {
+      makeChild({ noteWorkout });
+      bus.emit({
+        type: "log:updated",
+        payload: {
+          previous: logRow({ workout: "Day 1", workoutId: "new" }),
+          updated: logRow({ workout: "Day 2" }),
+        },
+      });
+      expect(renderFn).toHaveBeenCalledTimes(1);
+    });
+
+    it("refreshes for a deleted set of the note only", () => {
+      makeChild({ noteWorkout });
+      for (const workoutId of ["old", "new"]) {
+        bus.emit({
+          type: "log:deleted",
+          payload: {
+            entry: logRow({ workout: "Day 1", workoutId }),
+            context: { exercise: "Bench Press", workout: "Day 1" },
+          },
+        });
+      }
+      expect(renderFn).toHaveBeenCalledTimes(1);
+    });
+  });
+
   // ---- muscle-tags:changed ----
 
   describe("muscle-tags:changed", () => {

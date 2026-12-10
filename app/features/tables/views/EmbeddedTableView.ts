@@ -71,7 +71,7 @@ export class EmbeddedTableView extends BaseView {
         ...params,
       };
 
-      const filterResult = this.filterData(logData, dataParams);
+      const filterResult = this.filterData(logData, dataParams, where.sourcePath);
 
       if (filterResult.filteredData.length === 0) {
         loadingDiv.remove();
@@ -174,7 +174,7 @@ export class EmbeddedTableView extends BaseView {
     const showAddButton = params.showAddButton !== false;
     const firstLog =
       showAddButton &&
-      this.filterData(logData, { ...params, dateRange: undefined })
+      this.filterData(logData, { ...params, dateRange: undefined }, where.sourcePath)
         .filteredData.length === 0;
 
     if (showAddButton) {

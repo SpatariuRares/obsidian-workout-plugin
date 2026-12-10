@@ -9,13 +9,23 @@ import {
   type MuscleTagsChangedPayload,
   type SettingsChangedPayload,
 } from "@app/services/events/WorkoutEventTypes";
-import { workoutMatches } from "@app/services/history/TrainingHistory";
+import {
+  isSameWorkout,
+  workoutMatches,
+  type WorkoutRef,
+} from "@app/services/history/TrainingHistory";
 
 export interface ViewFilter {
   exercise?: string;
   exercises?: string[];
   workout?: string;
   exactMatch?: boolean;
+  /**
+   * The workout of the note a `thisWorkout` block is written in, read at each
+   * event (the note gets its id when its first set is logged); with no
+   * `workout`, only that workout's sets redraw the block (`isSameWorkout`)
+   */
+  noteWorkout?: () => WorkoutRef | undefined;
   /** Se true, questa view deve aggiornarsi anche su muscle-tags:changed */
   muscleTagsAware?: boolean;
 }
@@ -48,6 +58,7 @@ export class EventAwareRenderChild extends MarkdownRenderChild {
           this.matchesContext(
             payload.context.exercise,
             payload.context.workout,
+            payload.entry.workoutId,
           )
         ) {
           void this.renderFn();
@@ -65,10 +76,12 @@ export class EventAwareRenderChild extends MarkdownRenderChild {
           const matchesPrevious = this.matchesContext(
             payload.previous.exercise,
             payload.previous.workout,
+            payload.previous.workoutId,
           );
           const matchesUpdated = this.matchesContext(
             payload.updated.exercise,
             payload.updated.workout,
+            payload.updated.workoutId,
           );
           if (matchesPrevious || matchesUpdated) {
             void this.renderFn();
@@ -86,6 +99,7 @@ export class EventAwareRenderChild extends MarkdownRenderChild {
             this.matchesContext(
               payload.context.exercise,
               payload.context.workout,
+              payload.entry.workoutId,
             )
           ) {
             void this.renderFn();
@@ -140,10 +154,13 @@ export class EventAwareRenderChild extends MarkdownRenderChild {
   private matchesContext(
     exercise: string,
     workout?: string,
+    workoutId?: string,
   ): boolean {
     const exercises = this.filter.exercises?.filter((e) => e.trim().length > 0);
     const hasExercises = Boolean(exercises && exercises.length > 0);
-    const hasFilter = hasExercises || Boolean(this.filter.exercise || this.filter.workout);
+    const noteWorkout = this.filter.workout ? undefined : this.filter.noteWorkout?.();
+    const hasFilter =
+      hasExercises || Boolean(this.filter.exercise || this.filter.workout || noteWorkout);
 
     // Nessun filtro → view mostra tutto → aggiorna sempre
     if (!hasFilter) return true;
@@ -172,6 +189,11 @@ export class EventAwareRenderChild extends MarkdownRenderChild {
     // Match workout se specificato (same rule as DataFilter)
     if (this.filter.workout && workout) {
       if (!workoutMatches(this.filter.workout, workout)) return false;
+    }
+
+    // The note's own workout (thisWorkout): TrainingHistory's same-workout rule
+    if (noteWorkout && !isSameWorkout({ workout, workoutId }, noteWorkout)) {
+      return false;
     }
 
     return true;

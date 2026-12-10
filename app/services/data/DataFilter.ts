@@ -8,7 +8,11 @@ import {
 } from "@app/types/WorkoutLogData";
 import { CHART_TYPE } from "@app/types/WorkoutConfigTypes";
 import { FilterResult } from "@app/types/CommonTypes";
-import { workoutMatches } from "@app/services/history/TrainingHistory";
+import {
+  isSameWorkout,
+  workoutMatches,
+  type WorkoutRef,
+} from "@app/services/history/TrainingHistory";
 import { normalizeExercise } from "@app/services/events/WorkoutEventTypes";
 import { DateUtils } from "@app/utils/DateUtils";
 import { t } from "@app/i18n";
@@ -33,6 +37,12 @@ export interface DataFilterParams {
   dateRange?: number;
   chartType?: CHART_TYPE;
   protocol?: string | string[];
+  /**
+   * The workout of the note a `thisWorkout` block is written in: its sets
+   * (by workout note id) plus older sets of its name. An explicit `workout`
+   * wins over it.
+   */
+  noteWorkout?: WorkoutRef;
 }
 
 /**
@@ -80,7 +90,7 @@ export class DataFilter {
     let titlePrefix: string = t("general.workoutData");
 
     const hasExercise = params.exercise && params.exercise.trim();
-    const hasWorkout = params.workout;
+    const hasWorkout = params.workout || params.noteWorkout;
     const hasProtocol = this.hasProtocolFilter(params);
     const hasDateRange = this.hasDateRangeFilter(params);
 
@@ -91,7 +101,7 @@ export class DataFilter {
         return {
           filteredData: [],
           filterMethodUsed: "No data found for workout",
-          titlePrefix: `${params.exercise} + ${params.workout}`,
+          titlePrefix: `${params.exercise} + ${workoutResult.titlePrefix}`,
         };
       }
 
@@ -208,6 +218,12 @@ export class DataFilter {
 
         filterMethodUsed = `campo Origine:: "${workoutName}"`;
       }
+    } else if (params.noteWorkout) {
+      // The note's own workout: TrainingHistory's same-workout rule
+      const noteWorkout = params.noteWorkout;
+      titlePrefix = noteWorkout.workout ?? titlePrefix;
+      filteredData = logData.filter((log) => isSameWorkout(log, noteWorkout));
+      filterMethodUsed = "this workout";
     }
 
     return { filteredData, filterMethodUsed, titlePrefix };

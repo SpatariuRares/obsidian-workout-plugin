@@ -3,6 +3,7 @@ import type { BlockMenuAction } from "@app/features/common/ui/BlockMenu";
 import { WorkoutLogData } from "@app/types/WorkoutLogData";
 import type { WorkoutPluginContext } from "@app/types/PluginPorts";
 import { DataFilter } from "@app/services/data/DataFilter";
+import { noteWorkoutFilter } from "@app/services/notes/WorkoutNoteId";
 import { LoadingSpinner } from "@app/components/molecules";
 import { Feedback } from "@app/components/atoms/Feedback";
 import { LogCallouts } from "@app/features/modals/log/LogCallouts";
@@ -81,7 +82,7 @@ export abstract class BaseView {
     { sourcePath, title }: { sourcePath?: string; title?: string } = {},
   ): WorkoutLogData[] | null {
     if (this.handleEmptyData(container, logData, undefined, sourcePath)) return null;
-    const result = this.filterData(logData, params);
+    const result = this.filterData(logData, params, sourcePath);
     if (result.filteredData.length > 0) return result.filteredData;
     this.handleNoFilteredData(container, params, title ?? result.titlePrefix, viewType);
     return null;
@@ -157,13 +158,21 @@ export abstract class BaseView {
 
   /**
    * The block's rows: its exercise and each set's compared by their exercise
-   * page's name, so a block naming an alias shows the page's sets
+   * page's name, so a block naming an alias shows the page's sets. With
+   * `thisWorkout`, only the sets of `sourcePath`, the note the block is
+   * written in (`noteWorkoutFilter`).
    */
   protected filterData(
     logData: WorkoutLogData[],
     params: EmbeddedViewParams,
+    sourcePath?: string,
   ) {
-    return DataFilter.filterData(logData, params, this.plugin.getExerciseLibrary());
+    const noteWorkout = noteWorkoutFilter(this.plugin.app, sourcePath, params);
+    return DataFilter.filterData(
+      logData,
+      noteWorkout ? { ...params, noteWorkout } : params,
+      this.plugin.getExerciseLibrary(),
+    );
   }
 }
 

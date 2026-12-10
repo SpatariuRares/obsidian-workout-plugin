@@ -1,5 +1,5 @@
 import type { App } from "obsidian";
-import { blockWorkout, workoutNoteId } from "@app/services/notes/WorkoutNoteId";
+import { blockWorkout, noteWorkoutFilter, workoutNoteId } from "@app/services/notes/WorkoutNoteId";
 import { TrainingHistory } from "@app/services/history/TrainingHistory";
 import { logRow } from "@app/types/__tests__/logRow";
 import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
@@ -97,5 +97,32 @@ describe("blockWorkout", () => {
 
     expect(workout).toEqual({ workout: "Day 1" });
     expect(shown(workout)).toEqual([90, 80, 100]);
+  });
+});
+
+describe("noteWorkoutFilter", () => {
+  const vault = new FakeVault({ "Program/Day 1.md": { id: "new" }, "Program/Day 2.md": {} });
+
+  it("is the note's name and id for a thisWorkout block", () => {
+    expect(noteWorkoutFilter(appOf(vault), "Program/Day 1.md", { thisWorkout: true })).toEqual({
+      workout: "Day 1",
+      workoutId: "new",
+    });
+  });
+
+  it("is the note's name for a thisWorkout block in a note without an id", () => {
+    expect(noteWorkoutFilter(appOf(vault), "Program/Day 2.md", { thisWorkout: true })).toEqual({
+      workout: "Day 2",
+    });
+  });
+
+  it("is nothing without thisWorkout, with an explicit workout, or without a note", () => {
+    const app = appOf(vault);
+    expect(noteWorkoutFilter(app, "Program/Day 1.md", {})).toBeUndefined();
+    expect(noteWorkoutFilter(app, "Program/Day 1.md", { thisWorkout: false })).toBeUndefined();
+    expect(
+      noteWorkoutFilter(app, "Program/Day 1.md", { thisWorkout: true, workout: "Push" }),
+    ).toBeUndefined();
+    expect(noteWorkoutFilter(app, "", { thisWorkout: true })).toBeUndefined();
   });
 });

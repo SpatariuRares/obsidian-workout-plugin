@@ -229,9 +229,8 @@ export class EmbeddedTableView extends BaseView {
     where: TableWhere,
     firstLog = false,
   ): void {
-    const currentPageLink =
-      PathUtils.toWikiLink(where.sourcePath) ||
-      PathUtils.activeNoteLink(this.plugin.app);
+    const notePath =
+      where.sourcePath || PathUtils.activeNotePath(this.plugin.app);
     const latestEntry = params.exercise
       ? new TrainingHistory(sets).lastSet(params.exercise)
       : undefined;
@@ -241,7 +240,7 @@ export class EmbeddedTableView extends BaseView {
     LogCallouts.renderAddLogButton(
       actions,
       params.exercise || t("modal.sections.workout"),
-      currentPageLink,
+      notePath,
       this.plugin,
       signal,
       latestEntry,

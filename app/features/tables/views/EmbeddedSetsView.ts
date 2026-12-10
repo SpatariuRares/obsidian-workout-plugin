@@ -59,6 +59,7 @@ import { ICONS, mapColumnIdentifiersToLabels } from "@app/constants";
 import { DomUtils } from "@app/utils/DomUtils";
 import { ErrorUtils } from "@app/utils/ErrorUtils";
 import { PathUtils } from "@app/utils/PathUtils";
+import { workoutNoteId } from "@app/services/notes/WorkoutNoteId";
 import type { ParameterDefinition } from "@app/types/ExerciseTypes";
 import type { LogFormData } from "@app/types/ModalTypes";
 import type { LogEntryInput, WorkoutLogData } from "@app/types/WorkoutLogData";
@@ -402,16 +403,18 @@ export class SetSheet extends MarkdownRenderChild {
   }
 
   /**
-   * The set a row logs, from this note. A name two pages claim is logged as
-   * typed, with a notice naming their files.
+   * The set a row logs, from this note (with its workout note id, written
+   * into the note first when it has none). A name two pages claim is logged
+   * as typed, with a notice naming their files.
    */
-  private entryToLog(data: LogFormData): LogEntryInput {
+  private async entryToLog(data: LogFormData): Promise<LogEntryInput> {
     const exercises = this.plugin.getExerciseLibrary();
     noticeNameConflict(exercises, data.exercise);
     return toEntry(data, {
       now: new Date(),
       pageLink: PathUtils.toWikiLink(this.sourcePath),
       exercises,
+      workoutId: await workoutNoteId(this.plugin.app, this.sourcePath, data.workout),
     });
   }
 
@@ -1065,7 +1068,7 @@ export class SetSheet extends MarkdownRenderChild {
     this.announceAfterRender = true;
 
     try {
-      await this.plugin.addWorkoutLogEntry(this.entryToLog(result.data));
+      await this.plugin.addWorkoutLogEntry(await this.entryToLog(result.data));
       const slotRest = supersetSlotRest(this.params, drawn.sectionRest, {
         isWarmup: loggedAsWarmup,
         exerciseIndex,
@@ -1263,7 +1266,7 @@ export class SetSheet extends MarkdownRenderChild {
     }
     this.announceAfterRender = true;
     try {
-      await this.plugin.addWorkoutLogEntry(this.entryToLog(result.data));
+      await this.plugin.addWorkoutLogEntry(await this.entryToLog(result.data));
       // Warm-up sets never auto-start the working rest timer; working sets rest
       // unless that was the last unlogged working row
       if (!loggedAsWarmup) {

@@ -187,11 +187,11 @@ Standard columns:
 date,exercise,reps,weight,volume,origine,workout,timestamp,notes,protocol
 ```
 
-Custom columns added dynamically per exercise type (duration, distance, heartRate, pace, the fields of a type of your own). Stored in `customFields`. `blockId` (after the custom columns) is the `id` of the `workout-sets` block the set was logged from, empty for sets logged elsewhere. `weightUnit` (`kg`/`lb`, empty = the settings unit) is always the last column: a set keeps the unit it was entered in and is converted to the settings unit when read.
+Custom columns added dynamically per exercise type (duration, distance, heartRate, pace, the fields of a type of your own). Stored in `customFields`. `blockId` (after the custom columns) is the `id` of the `workout-sets` block the set was logged from, empty for sets logged elsewhere. `workoutId` (after `blockId`) is the **Workout note id** of the note the set was logged from, empty for older sets. `weightUnit` (`kg`/`lb`, empty = the settings unit) is always the last column: a set keeps the unit it was entered in and is converted to the settings unit when read.
 
 **Workout log file** (`WorkoutLogFile`): the module that owns this CSV. It is the only place that knows the header, the column order, the row ⇄ entry conversion (both directions, including the entered weight unit) and volume. Everything else reads entries from it or asks it to add/update/delete/rename.
 
-**Column order rule**: standard columns in fixed order, then custom columns in the order the existing header has them, new custom columns appended, then `blockId`, `weightUnit` always last. A column already in the header is never dropped, even when every row leaves it empty.
+**Column order rule**: standard columns in fixed order, then custom columns in the order the existing header has them, new custom columns appended, then `blockId`, then `workoutId`, `weightUnit` always last. A column already in the header is never dropped, even when every row leaves it empty.
 
 **Import**: a Strong or Hevy CSV export is read into sets (unit kept, timestamps spread over the session), sets already in the log are dropped, and the rest is written in one rewrite after a backup of the log.
 
@@ -296,6 +296,10 @@ Today and the N days before it, cut at local midnight by training day (the bound
 
 **Set order**:
 Which set came first: the earlier training day, then, within a day, the earlier timestamp. The day wins because a set whose date was changed in the CSV may keep its old timestamp. "Earlier", "latest" and "last time" always mean this order.
+
+**Workout note id**:
+The `id` property in a workout note's frontmatter, its identity. The log form, the set sheet and the session read it from the note the block is written in and write one (the plugin's id generator, through Obsidian's frontmatter API) the first time a set is logged from a note that has none; scripts and agents may write it themselves. It never changes, also when the note is renamed or moved. Every set logged from the note under the note's own workout name carries it in the `workoutId` column (a block naming another `workout:` logs without it); the `workout` column keeps the note's name. Editing a set keeps its id. `workoutNoteId` (`app/services/notes/WorkoutNoteId.ts`) is the one place that reads and writes it.
+_Avoid_: block id (that is a `workout-sets` block's `id`), note name as identity
 
 **Same workout**:
 Two workout names are the same workout when they match after dropping `[[ ]]`, surrounding quotes, case and extra spaces (`workoutKey` / `sameWorkout` in `TrainingHistory`). Sessions and the timer's auto-start use it. A block's `workout:` filter is looser on purpose: it shows every set whose workout contains the filter (`workoutMatches`: "Push" shows "Push Day A"), and `DataFilter` and the block redraws (`EventAwareRenderChild`) both use that one rule.

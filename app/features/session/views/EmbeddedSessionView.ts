@@ -491,7 +491,7 @@ class SessionRenderChild extends MarkdownRenderChild {
       this.plugin.app,
       this.plugin,
       exercise,
-      PathUtils.toWikiLink(this.sourcePath),
+      this.sourcePath,
       prefill,
     ).open();
   }

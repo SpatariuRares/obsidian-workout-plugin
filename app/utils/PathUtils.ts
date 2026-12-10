@@ -84,7 +84,14 @@ export class PathUtils {
    * Prefer the block's own note (`ctx.sourcePath`) when it is known.
    */
   static activeNoteLink(app: App): string {
-    const file = app.workspace.getActiveViewOfType(MarkdownView)?.file;
-    return file ? this.toWikiLink(file.path) : "";
+    return this.toWikiLink(this.activeNotePath(app));
+  }
+
+  /**
+   * The vault path of the note open in the active editor, "" without one.
+   * Prefer the block's own note (`ctx.sourcePath`) when it is known.
+   */
+  static activeNotePath(app: App): string {
+    return app.workspace.getActiveViewOfType(MarkdownView)?.file?.path ?? "";
   }
 }

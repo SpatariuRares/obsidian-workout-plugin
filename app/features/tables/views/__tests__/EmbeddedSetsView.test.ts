@@ -232,6 +232,40 @@ describe("EmbeddedSetsView", () => {
     expect(rowsOf(el)).toHaveLength(2);
   });
 
+  it("gives the note the block is written in an id and logs the set with it", async () => {
+    const { el, added, plugin } = setup([set(80, 8, "2020-01-01")]);
+    const vault = new FakeVault({ [NOTE_PATH]: {} });
+    Object.assign(plugin, { app: vault.app });
+    await flush();
+
+    check(rowsOf(el)[0]).click();
+    await flush();
+    check(rowsOf(el)[1]).click();
+    await flush();
+
+    const id = vault.frontmatter(NOTE_PATH)?.id;
+    expect(id).toEqual(expect.any(String));
+    expect(added).toEqual([
+      expect.objectContaining({ workout: "Push Day", workoutId: id }),
+      expect.objectContaining({ workout: "Push Day", workoutId: id }),
+    ]);
+  });
+
+  it("logs a block naming another workout without the note's id", async () => {
+    const { el, added, plugin } = setup([], { exercise: "Bench Press", workout: "Legs", sets: 1 });
+    const vault = new FakeVault({ [NOTE_PATH]: { id: "w1" } });
+    Object.assign(plugin, { app: vault.app });
+    await flush();
+
+    type(inputsOf(rowsOf(el)[0])[0], "8");
+    type(inputsOf(rowsOf(el)[0])[1], "80");
+    check(rowsOf(el)[0]).click();
+    await flush();
+
+    expect(added).toEqual([expect.objectContaining({ workout: "Legs" })]);
+    expect(added[0].workoutId).toBeUndefined();
+  });
+
   it("logs a block named by an alias under the exercise page's name, with the page's last time", async () => {
     const { el, added } = setup(
       [set(60, 10, "2020-01-01", { exercise: "Seated Cable Row" })],
@@ -450,7 +484,12 @@ describe("EmbeddedSetsView", () => {
   });
 
   it("offers to undo a removed set, putting the very set back in its place", async () => {
-    const first = set(80, 8, today, { timestamp: 1, protocol: "drop_set", notes: "easy" });
+    const first = set(80, 8, today, {
+      timestamp: 1,
+      protocol: "drop_set",
+      notes: "easy",
+      workoutId: "w1",
+    });
     const second = set(85, 6, today, { timestamp: 2 });
     const { el, added, deleted } = setup([first, second]);
     await flush();
@@ -464,7 +503,13 @@ describe("EmbeddedSetsView", () => {
     await flush();
 
     expect(notices[0].hidden).toBe(true);
-    expect(added[0]).toMatchObject({ reps: 8, weight: 80, protocol: "drop_set", notes: "easy" });
+    expect(added[0]).toMatchObject({
+      reps: 8,
+      weight: 80,
+      protocol: "drop_set",
+      notes: "easy",
+      workoutId: "w1",
+    });
     const rows = rowsOf(el);
     expect(rows.filter((row) => row.classList.contains("is-logged"))).toHaveLength(2);
     expect(rows[0].textContent).toContain("80");

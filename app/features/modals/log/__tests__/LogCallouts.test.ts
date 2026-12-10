@@ -101,7 +101,7 @@ describe("LogCallouts organism", () => {
         plugin.app,
         plugin,
         "Deadlift",
-        "[[TestPage]]",
+        "TestPage.md",
         undefined,
         false,
       );
@@ -196,7 +196,7 @@ describe("LogCallouts organism", () => {
       LogCallouts.renderAddLogButton(
         container,
         "Squat",
-        "[[WorkoutPage]]",
+        "WorkoutPage.md",
         plugin,
       );
 
@@ -211,7 +211,7 @@ describe("LogCallouts organism", () => {
       LogCallouts.renderAddLogButton(
         container,
         "Squat",
-        "[[Page]]",
+        "Workouts/Page.md",
         plugin,
       );
 
@@ -224,7 +224,7 @@ describe("LogCallouts organism", () => {
         plugin.app,
         plugin,
         "Squat",
-        "[[Page]]",
+        "Workouts/Page.md",
         undefined,
         false,
       );
@@ -250,7 +250,7 @@ describe("LogCallouts organism", () => {
       LogCallouts.renderAddLogButton(
         container,
         "Squat",
-        "[[Page]]",
+        "Workouts/Page.md",
         plugin,
         undefined,
         latestEntry,
@@ -265,7 +265,7 @@ describe("LogCallouts organism", () => {
         plugin.app,
         plugin,
         "Squat",
-        "[[Page]]",
+        "Workouts/Page.md",
         {
           exercise: "Squat",
           weight: 100,
@@ -299,7 +299,7 @@ describe("LogCallouts organism", () => {
       LogCallouts.renderAddLogButton(
         container,
         "Squat",
-        "[[Page]]",
+        "Workouts/Page.md",
         plugin,
         undefined,
         latestEntry,
@@ -314,7 +314,7 @@ describe("LogCallouts organism", () => {
         plugin.app,
         plugin,
         "Squat",
-        "[[Page]]",
+        "Workouts/Page.md",
         {
           exercise: "Squat",
           weight: 100,
@@ -367,7 +367,7 @@ describe("LogCallouts organism", () => {
         plugin.app,
         plugin,
         "Deadlift",
-        "[[ExercisePage]]",
+        "ExercisePage.md",
         undefined,
         false,
       );

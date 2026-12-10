@@ -6,21 +6,31 @@ import { BaseLogModal } from "@app/features/modals/base/BaseLogModal";
 import { LogFormData } from "@app/types/ModalTypes";
 import { toEntry } from "@app/features/modals/base/logic/LogEntryDraft";
 import { normalizeExercise } from "@app/services/events/WorkoutEventTypes";
+import { workoutNoteId } from "@app/services/notes/WorkoutNoteId";
+import { PathUtils } from "@app/utils/PathUtils";
 import { t } from "@app/i18n";
 
 export class CreateLogModal extends BaseLogModal {
   private initialValues?: Partial<LogFormData>;
   private currentWorkoutDoesntExist: boolean;
+  /** Vault path of the workout note the set is logged from */
+  private readonly notePath?: string;
 
+  /**
+   * @param notePath - The workout note the set is logged from (the note the
+   *   block is written in): its name is the workout, its link the origin,
+   *   its `id` the set's workout note id
+   */
   constructor(
     app: App,
     plugin: WorkoutPluginContext,
     exerciseName?: string,
-    currentPageLink?: string,
+    notePath?: string,
     initialValues?: Partial<LogFormData>,
     currentWorkoutDoesntExist = false,
   ) {
-    super(app, plugin, exerciseName, currentPageLink);
+    super(app, plugin, exerciseName, notePath ? PathUtils.toWikiLink(notePath) : undefined);
+    this.notePath = notePath || undefined;
     this.initialValues = initialValues;
     this.currentWorkoutDoesntExist = currentWorkoutDoesntExist;
   }
@@ -58,7 +68,13 @@ export class CreateLogModal extends BaseLogModal {
     return this.initialValues || null;
   }
 
+  /** The workout is the note the set is logged from, not the active one (an embed) */
+  protected getCurrentFileName(): string {
+    return this.notePath ? PathUtils.noteName(this.notePath) : super.getCurrentFileName();
+  }
+
   protected async handleSubmit(data: LogFormData): Promise<void> {
+    const workoutId = await workoutNoteId(this.app, this.notePath, data.workout);
     await this.plugin.addWorkoutLogEntry(
       toEntry(
         { ...data, block: this.blockOf(data) },
@@ -66,6 +82,7 @@ export class CreateLogModal extends BaseLogModal {
           now: new Date(),
           pageLink: this.currentPageLink,
           exercises: this.plugin.getExerciseLibrary(),
+          workoutId,
         },
       ),
     );

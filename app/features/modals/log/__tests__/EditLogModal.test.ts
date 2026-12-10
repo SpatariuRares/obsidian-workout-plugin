@@ -177,6 +177,18 @@ describe("EditLogModal", () => {
     );
   });
 
+  it("keeps the workout note id the set was logged with", async () => {
+    const fromNote = { ...original, workoutId: "w1" };
+    const { save, updateWorkoutLogEntry } = await openModal(fromNote);
+
+    await save();
+
+    expect(updateWorkoutLogEntry).toHaveBeenCalledWith(
+      fromNote,
+      expect.objectContaining({ workoutId: "w1" }),
+    );
+  });
+
   it("keeps the protocol of a set whose protocol is no longer in the settings list", async () => {
     // Drop set deleted from Settings → Protocols: the list is empty here
     const dropSet = { ...original, protocol: WorkoutProtocol.DROP_SET };

@@ -29,10 +29,14 @@ import type { ExercisePage } from "@app/services/exercise/ExerciseLibrary";
 async function openModal(
   exercise?: string,
   initialValues?: Partial<LogFormData>,
-  { unmatchedNamesBeta = false } = {},
+  {
+    unmatchedNamesBeta = false,
+    note = {} as Record<string, unknown>,
+  } = {},
 ) {
-  // The page an alias can be added to (the library below is a stand-in)
-  const vault = new FakeVault({ "Exercises/Bench Press.md": {} });
+  // The page an alias can be added to (the library below is a stand-in), and
+  // the workout note the form logs from
+  const vault = new FakeVault({ "Exercises/Bench Press.md": {}, "Workouts/Leg day.md": note });
   const app = {
     ...vault.app,
     workspace: { getActiveViewOfType: () => null },
@@ -68,7 +72,7 @@ async function openModal(
     app,
     plugin,
     exercise,
-    "[[Leg day]]",
+    "Workouts/Leg day.md",
     initialValues,
   );
   const contentEl = createObsidianContainer();
@@ -161,6 +165,37 @@ describe("CreateLogModal wizard", () => {
         block: "abc123",
         origine: "[[Leg day]]",
       }),
+    );
+  });
+
+  it("gives the note it logs from an id and logs the set with it", async () => {
+    const { log, addWorkoutLogEntry, vault } = await openModal("Squat", {
+      exercise: "Squat",
+      reps: 8,
+      weight: 80,
+    });
+
+    await log();
+
+    const id = vault.frontmatter("Workouts/Leg day.md")?.id;
+    expect(id).toEqual(expect.any(String));
+    expect(addWorkoutLogEntry).toHaveBeenCalledWith(
+      expect.objectContaining({ workout: "Leg day", workoutId: id, origine: "[[Leg day]]" }),
+    );
+  });
+
+  it("logs with the id the note already has, without changing it", async () => {
+    const { log, addWorkoutLogEntry, vault } = await openModal(
+      "Squat",
+      { exercise: "Squat", reps: 8, weight: 80 },
+      { note: { id: "w1" } },
+    );
+
+    await log();
+
+    expect(vault.frontmatter("Workouts/Leg day.md")).toEqual({ id: "w1" });
+    expect(addWorkoutLogEntry).toHaveBeenCalledWith(
+      expect.objectContaining({ workoutId: "w1" }),
     );
   });
 

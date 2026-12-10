@@ -19,15 +19,15 @@ export class LogCallouts {
     plugin: WorkoutPluginContext,
     exerciseName?: string,
   ): void {
-    const currentPageLink = PathUtils.activeNoteLink(plugin.app);
+    const notePath = PathUtils.activeNotePath(plugin.app);
 
     new CreateLogModal(
       plugin.app,
       plugin,
       exerciseName,
-      currentPageLink,
+      notePath,
       undefined,
-      !currentPageLink,
+      !notePath,
     ).open();
   }
 
@@ -70,17 +70,15 @@ export class LogCallouts {
     // On an empty log this is the only way to a first set (tour step 1)
 
     Button.onClick(createButton, () => {
-      const link =
-        (sourcePath && PathUtils.toWikiLink(sourcePath)) ||
-        PathUtils.activeNoteLink(plugin.app);
+      const notePath = sourcePath || PathUtils.activeNotePath(plugin.app);
 
       new CreateLogModal(
         plugin.app,
         plugin,
         exerciseName,
-        link,
+        notePath,
         undefined,
-        !link,
+        !notePath,
       ).open();
     });
 
@@ -100,10 +98,11 @@ export class LogCallouts {
     }
   }
 
+  /** @param notePath - The note the block is written in (see CreateLogModal) */
   static renderAddLogButton(
     container: HTMLElement,
     exerciseName: string,
-    currentPageLink: string,
+    notePath: string,
     plugin: WorkoutPluginContext,
     signal?: AbortSignal,
     latestEntry?: WorkoutLogData,
@@ -131,9 +130,9 @@ export class LogCallouts {
           plugin.app,
           plugin,
           exerciseName,
-          currentPageLink,
+          notePath,
           prefillData,
-          !currentPageLink,
+          !notePath,
         ).open();
       },
       signal,

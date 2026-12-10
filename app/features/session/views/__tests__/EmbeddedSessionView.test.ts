@@ -224,9 +224,9 @@ describe("EmbeddedSessionView", () => {
 
     button(el, t("session.logSet")).click();
 
-    const [, , exercise, pageLink, prefill] = openedModals[0];
+    const [, , exercise, notePath, prefill] = openedModals[0];
     expect(exercise).toBe("Squat");
-    expect(pageLink).toBe("[[Lower Body A]]");
+    expect(notePath).toBe("Workouts/Lower Body A.md");
     expect(prefill).toMatchObject({ exercise: "Squat", reps: 8, weight: 100 });
   });
 

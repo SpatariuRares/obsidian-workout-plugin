@@ -722,7 +722,7 @@ describe("EmbeddedTableView", () => {
       // 3rd argument: the note the set is logged from
       expect(
         (LogCallouts.renderAddLogButton as jest.Mock).mock.calls[0][2],
-      ).toBe("[[Leg Day]]");
+      ).toBe("Workouts/Leg Day.md");
     });
 
     it("keeps the source note link on refresh", async () => {
@@ -732,7 +732,7 @@ describe("EmbeddedTableView", () => {
 
       const call = (LogCallouts.renderAddLogButton as jest.Mock).mock
         .calls[0];
-      expect(call[2]).toBe("[[Leg Day]]");
+      expect(call[2]).toBe("Workouts/Leg Day.md");
     });
   });
 
@@ -749,7 +749,7 @@ describe("EmbeddedTableView", () => {
       // 3rd argument: the note the set is logged from
       expect(
         (LogCallouts.renderAddLogButton as jest.Mock).mock.calls[0][2],
-      ).toBe("[[My Workout]]");
+      ).toBe("My Workout.md");
     });
   });
 });

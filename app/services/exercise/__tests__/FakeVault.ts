@@ -31,6 +31,8 @@ export class FakeVault {
         this.listen("vault", name, cb),
       read: async (file: TFile): Promise<string> =>
         this.notes.get(file.path)?.content ?? "",
+      cachedRead: async (file: TFile): Promise<string> =>
+        this.notes.get(file.path)?.content ?? "",
       /** Stores the text; its frontmatter is not parsed (read it with `content`) */
       create: async (path: string, content: string): Promise<TFile> => {
         if (this.notes.has(path)) throw new Error(`File already exists: ${path}`);

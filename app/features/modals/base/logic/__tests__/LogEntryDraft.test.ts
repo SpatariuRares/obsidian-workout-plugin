@@ -81,6 +81,17 @@ describe("LogEntryDraft", () => {
   });
 
   describe("toEntry when editing", () => {
+    it("keeps the workout note id the set was logged with", () => {
+      const original = log({ workoutId: "w1" });
+
+      const entry = toEntry(
+        { ...unchanged(original), exercise: "Leg Press", reps: 8 },
+        { original, now: new Date(), exercises: noPages, workoutId: "other" },
+      );
+
+      expect(entry.workoutId).toBe("w1");
+    });
+
     it("keeps the block the set was logged from, unless the exercise changes", () => {
       const original = log({ block: "b1" });
       const edit = (exercise: string) =>
@@ -180,6 +191,15 @@ describe("LogEntryDraft", () => {
         protocol: WorkoutProtocol.STANDARD,
         customFields: undefined,
       });
+    });
+
+    it("carries the id of the workout note it is logged from", () => {
+      const entry = toEntry(
+        { exercise: "Squat", reps: 5, weight: 100, workout: "Leg day", notes: "" },
+        { now, pageLink: "[[Leg day]]", exercises: noPages, workoutId: "w1" },
+      );
+
+      expect(entry.workoutId).toBe("w1");
     });
 
     it("falls back to the plugin link outside a note", () => {

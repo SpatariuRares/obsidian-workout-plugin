@@ -148,6 +148,8 @@ export interface ToEntryContext {
   pageLink?: string;
   /** The exercise pages (`ExerciseLibrary`): a name or alias of a page is logged as the page's name */
   exercises: Pick<ExerciseLibrary, "canonicalName">;
+  /** The `id` of the workout note a new set is logged from (`workoutNoteId`) */
+  workoutId?: string;
 }
 
 /**
@@ -156,11 +158,12 @@ export interface ToEntryContext {
  * was not changed keeps its name). A new set is dated now. An edited set
  * keeps its exact timestamp unless the user picked another day; then it
  * moves to that day at the same local time. An edited set keeps the
- * `workout-sets` block it was logged from while it stays the same exercise.
+ * `workout-sets` block it was logged from while it stays the same exercise,
+ * and always the workout note id it was logged with.
  */
 export function toEntry(
   data: LogFormData,
-  { original, now, pageLink, exercises }: ToEntryContext,
+  { original, now, pageLink, exercises, workoutId }: ToEntryContext,
 ): LogEntryInput {
   return {
     date: entryDate(data.date, original?.date, now),
@@ -174,6 +177,7 @@ export function toEntry(
     protocol: data.protocol || WorkoutProtocol.STANDARD,
     customFields: data.customFields,
     block: data.block ?? keptBlock(data, original),
+    workoutId: original ? original.workoutId : workoutId,
   };
 }
 

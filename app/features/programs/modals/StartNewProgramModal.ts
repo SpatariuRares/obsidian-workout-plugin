@@ -129,7 +129,16 @@ export class StartNewProgramModal extends ModalBase {
         cls: "workout-program-archive-detail",
         text: t("programs.preview.noteDetail", {
           id: note.id ? t("programs.preview.id", { id: note.id }) : t("programs.preview.idAssigned"),
-          counts: t("programs.preview.counts", { sessions: note.sessions, exercises: note.exercises }),
+          counts: t("programs.preview.counts", {
+            sessions:
+              note.sessions === 1
+                ? t("programs.preview.sessionOne")
+                : t("programs.preview.sessions", { count: note.sessions }),
+            exercises:
+              note.exercises === 1
+                ? t("programs.preview.exerciseOne")
+                : t("programs.preview.exercises", { count: note.exercises }),
+          }),
         }),
       });
     }
@@ -137,7 +146,10 @@ export class StartNewProgramModal extends ModalBase {
     if (plan.legacySets > 0) {
       el.createEl("p", {
         cls: "workout-program-archive-legacy",
-        text: t("programs.preview.legacySets", { count: plan.legacySets }),
+        text:
+          plan.legacySets === 1
+            ? t("programs.preview.legacySetOne")
+            : t("programs.preview.legacySets", { count: plan.legacySets }),
       });
     }
 

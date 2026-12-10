@@ -73,7 +73,12 @@ describe("StartNewProgramModal", () => {
     expect(text.indexOf("Archive/2026-12-10")).toBeLessThan(text.indexOf("Day 1"));
     expect(text).toContain("day1id");
     expect(text).toContain(t("programs.preview.idAssigned"));
-    expect(text).toContain(t("programs.preview.counts", { sessions: 12, exercises: 5 }));
+    expect(text).toContain(
+      t("programs.preview.counts", {
+        sessions: t("programs.preview.sessions", { count: 12 }),
+        exercises: t("programs.preview.exercises", { count: 5 }),
+      }),
+    );
     expect(text).toContain("Workouts/Template.md");
     expect(text).toContain(t("programs.preview.skipReasons.noBlocks"));
     expect(el.querySelector(".workout-program-archive-legacy")).toBeNull();
@@ -86,6 +91,28 @@ describe("StartNewProgramModal", () => {
       t("programs.preview.legacySets", { count: 42 }),
     );
     expect(t("programs.preview.legacySets", { count: 42 })).toContain("42");
+  });
+
+  it("says one session, one exercise and one set in the singular", async () => {
+    const archive = {
+      plan: jest.fn(async () => {
+        const plan = planFor("2026-12-10", false, 1);
+        plan.notes = [{ ...plan.notes[0], sessions: 1, exercises: 1 }];
+        return plan;
+      }),
+      apply: jest.fn(),
+    };
+    const modal = new StartNewProgramModal({} as never, archive);
+    Object.assign(modal, { contentEl: createObsidianContainer(), close: jest.fn() });
+    await modal.load();
+    const el = modal.contentEl;
+
+    expect(el.querySelector(".workout-program-archive-detail")?.textContent).toContain(
+      `${t("programs.preview.sessionOne")} · ${t("programs.preview.exerciseOne")}`,
+    );
+    expect(el.querySelector(".workout-program-archive-legacy")?.textContent).toBe(
+      t("programs.preview.legacySetOne"),
+    );
   });
 
   it("marks Archive and start as destructive", async () => {

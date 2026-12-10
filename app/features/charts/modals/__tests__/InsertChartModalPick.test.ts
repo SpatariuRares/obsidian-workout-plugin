@@ -49,13 +49,52 @@ describe("InsertChartModal pick mode", () => {
   it("resolves the block's parameters without an id and writes nothing", async () => {
     const wizard = pickChart();
     chooseExerciseChart(wizard, "Squat");
-    wizard.button(t("modal.buttons.insertChart"))!.click();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
 
     const picked = await wizard.result;
     expect(picked).toMatchObject({ chartType: CHART_TYPE.EXERCISE, exercise: "Squat" });
     expect(picked).not.toHaveProperty("id");
     expect(wizard.inserted).toEqual([]);
     expect(wizard.contentEl.isConnected).toBe(false);
+  });
+
+  it("confirms with its own button, not Insert", () => {
+    const wizard = pickChart();
+    wizard.next();
+    wizard.next();
+
+    expect(wizard.button(t("modal.buttons.addToDay"))).toBeDefined();
+    expect(wizard.button(t("modal.buttons.insertChart"))).toBeUndefined();
+  });
+
+  it("never names the open note: no current-note toggle or hint, so the block measures its own note", async () => {
+    const wizard = pickChart();
+    wizard.next();
+    const data = wizard.panel("data");
+    const toggleGroup = data.querySelector<HTMLElement>(".workout-target-current-workout")!;
+    const info = data.querySelector<HTMLElement>(".workout-target-current-file-info")!;
+    expect(toggleGroup.classList.contains("workout-display-none")).toBe(true);
+    expect(info.classList.contains("workout-display-none")).toBe(true);
+
+    // Even ticked behind the form's back, it names no note
+    const toggle = toggleGroup.querySelector<HTMLInputElement>("input[type='checkbox']")!;
+    toggle.checked = true;
+    toggle.dispatchEvent(new Event("change"));
+    wizard.next();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
+
+    const picked = await wizard.result;
+    expect(picked?.chartType).toBe(CHART_TYPE.WORKOUT);
+    expect(picked?.workout).toBeUndefined();
+  });
+
+  it("still offers the current-note toggle when inserting", () => {
+    const insert = openWizard(InsertChartModal, EXTRAS);
+    insert.next();
+    const toggleGroup = insert
+      .panel("data")
+      .querySelector<HTMLElement>(".workout-target-current-workout")!;
+    expect(toggleGroup.classList.contains("workout-display-none")).toBe(false);
   });
 
   it("resolves null on cancel", async () => {
@@ -85,7 +124,7 @@ describe("InsertChartModal pick mode", () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     wizard.next();
     wizard.next();
-    wizard.button(t("modal.buttons.insertChart"))!.click();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
 
     await expect(wizard.result).resolves.toEqual(initial);
   });
@@ -104,7 +143,7 @@ describe("InsertChartModal pick mode", () => {
 
     const wizard = pickChart();
     chooseExerciseChart(wizard, "Squat");
-    wizard.button(t("modal.buttons.insertChart"))!.click();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
     const picked = await wizard.result;
 
     expect(insert.inserted[0].replace(/^id: .*\n/m, "").trimEnd()).toBe(

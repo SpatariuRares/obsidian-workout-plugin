@@ -428,13 +428,133 @@ describe("StartNewProgramModal: Blocks step", () => {
           .map((cls) => row.querySelector(cls)?.textContent ?? "")
           .join("|"),
       );
-    const add = (n: number, key: "addExercise" | "addChart" | "addTimer") =>
-      [...dayEl(n).querySelectorAll("button")]
-        .find((b) => b.textContent === t(`programs.blocks.${key}`))!
-        .click();
+    type AddKey = "addExercise" | "addChart" | "addTimer" | "addSession" | "addDuration";
+    const addButton = (n: number, key: AddKey) =>
+      [...dayEl(n).querySelectorAll("button")].find(
+        (b) => b.textContent === t(`programs.blocks.${key}`),
+      )!;
+    const add = (n: number, key: AddKey) => addButton(n, key).click();
+    // The block types of a day's rows, read back from their kind labels
+    const kinds = (n: number) =>
+      rows(n).map((row) => {
+        const text = row.querySelector(".workout-program-block-kind")?.textContent;
+        return KINDS.find((type) => t(`programs.blocks.kinds.${type}`) === text);
+      });
+    const remove = (row: HTMLElement) =>
+      row.querySelector<HTMLButtonElement>(`[aria-label="${t("programs.blocks.remove")}"]`)!.click();
+    const key = (row: HTMLElement, name: string) =>
+      row.dispatchEvent(new KeyboardEvent("keydown", { key: name, bubbles: true }));
     const plannedDays = () => (ctx.archive.plan.mock.calls.at(-1)?.[1] as PlanOptions).days;
-    return { ...ctx, step, dayEl, rows, rowText, add, plannedDays };
+    return { ...ctx, step, dayEl, rows, rowText, add, addButton, kinds, remove, key, plannedDays };
   }
+
+  const SESSION = "workout-session";
+  const DURATION = "workout-duration";
+  const EXERCISE = "workout-sets";
+  const CHART_KIND = "workout-chart";
+  const KINDS = [SESSION, DURATION, EXERCISE, CHART_KIND, "workout-timer"];
+
+  it("adds a duration block, and disables + Session and + Duration while the day has one", async () => {
+    const { add, addButton, kinds, rows, remove } = await openBlocks("Upper A", "Lower A");
+
+    expect(addButton(0, "addSession").disabled).toBe(true);
+    expect(addButton(0, "addDuration").disabled).toBe(false);
+
+    add(0, "addDuration");
+    expect(kinds(0)).toEqual([SESSION, DURATION]);
+    expect(addButton(0, "addDuration").disabled).toBe(true);
+    expect(addButton(1, "addDuration").disabled).toBe(false);
+
+    remove(rows(0)[0]);
+    expect(kinds(0)).toEqual([DURATION]);
+    expect(addButton(0, "addSession").disabled).toBe(false);
+
+    add(0, "addSession");
+    expect(kinds(0)).toEqual([DURATION, SESSION]);
+    remove(rows(0)[0]);
+    expect(addButton(0, "addDuration").disabled).toBe(false);
+  });
+
+  it("has no edit on session and duration rows, and ignores a double click or Enter on them", async () => {
+    const picks = stubPicks();
+    const { add, rows, key } = await openBlocks("Upper A");
+    add(0, "addDuration");
+
+    for (const row of rows(0)) {
+      expect(row.querySelector(`[aria-label="${t("programs.blocks.edit")}"]`)).toBeNull();
+      row.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+      key(row, "Enter");
+    }
+    await flush();
+
+    expect(picks.sets).not.toHaveBeenCalled();
+    expect(picks.chart).not.toHaveBeenCalled();
+    expect(picks.timer).not.toHaveBeenCalled();
+  });
+
+  it("moves a block with ↑/↓ within its day only, keeps it focused, and plans the order shown", async () => {
+    const picks = stubPicks();
+    picks.sets.mockResolvedValueOnce(SQUAT);
+    picks.chart.mockResolvedValueOnce(CHART);
+    const { add, rows, kinds, key, next, plannedDays } = await openBlocks("Upper A", "Lower A");
+    add(0, "addExercise");
+    await flush();
+    add(0, "addDuration");
+    add(1, "addChart");
+    await flush();
+
+    key(rows(0)[2], "ArrowUp");
+    expect(kinds(0)).toEqual([SESSION, DURATION, EXERCISE]);
+    expect(document.activeElement).toBe(rows(0)[1]);
+    key(rows(0)[1], "ArrowUp");
+    expect(kinds(0)).toEqual([DURATION, SESSION, EXERCISE]);
+    // The first block never goes up into the day before, the last never down into the next
+    key(rows(0)[0], "ArrowUp");
+    key(rows(0)[2], "ArrowDown");
+    key(rows(1)[0], "ArrowUp");
+    expect(kinds(0)).toEqual([DURATION, SESSION, EXERCISE]);
+    expect(kinds(1)).toEqual([SESSION, CHART_KIND]);
+    key(rows(1)[0], "ArrowDown");
+    expect(kinds(1)).toEqual([CHART_KIND, SESSION]);
+
+    next();
+    await flush();
+    expect(plannedDays()).toEqual([
+      {
+        name: "Upper A",
+        blocks: [
+          { type: "workout-duration" },
+          { type: "workout-session" },
+          { type: "workout-sets", params: SQUAT },
+        ],
+      },
+      {
+        name: "Lower A",
+        blocks: [{ type: "workout-chart", params: CHART }, { type: "workout-session" }],
+      },
+    ]);
+  });
+
+  it("edits the block in its new place after a move, and never opens the form on a double click on the grip", async () => {
+    const picks = stubPicks();
+    picks.sets.mockResolvedValueOnce(SQUAT);
+    const { add, rows, key, rowText } = await openBlocks("Upper A");
+    add(0, "addExercise");
+    await flush();
+    key(rows(0)[1], "ArrowUp");
+
+    const grip = rows(0)[0].querySelector<HTMLElement>(".workout-program-block-grip")!;
+    expect(grip.getAttribute("aria-label")).toBe(t("programs.blocks.move"));
+    grip.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    await flush();
+    expect(picks.sets).toHaveBeenCalledTimes(1);
+
+    picks.sets.mockResolvedValueOnce({ ...SQUAT, sets: 2 });
+    rows(0)[0].dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    await flush();
+    expect(picks.sets).toHaveBeenLastCalledWith({}, {}, SQUAT);
+    expect(rowText(0)[0]).toContain("2 × 8");
+  });
 
   it("adds exercise, chart and timer blocks after the session, and plans them in order on Summary", async () => {
     const picks = stubPicks();
@@ -533,21 +653,16 @@ describe("StartNewProgramModal: Blocks step", () => {
     expect(rowText(0)).toHaveLength(3);
   });
 
-  it("has no edit on the session row, and removes a block with its delete button", async () => {
+  it("removes a block, the session included, with its delete button", async () => {
     stubPicks().chart.mockResolvedValueOnce(CHART);
-    const { add, rows } = await openBlocks("Upper A");
+    const { add, rows, kinds, remove } = await openBlocks("Upper A");
     add(0, "addChart");
     await flush();
 
-    const [session, chart] = rows(0);
-    expect(session.querySelector(`[aria-label="${t("programs.blocks.edit")}"]`)).toBeNull();
-    session.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
-    expect(InsertChartModal.pick).toHaveBeenCalledTimes(1);
-
-    chart
-      .querySelector<HTMLButtonElement>(`[aria-label="${t("programs.blocks.remove")}"]`)!
-      .click();
-    expect(rows(0)).toHaveLength(1);
+    remove(rows(0)[1]);
+    expect(kinds(0)).toEqual([SESSION]);
+    remove(rows(0)[0]);
+    expect(rows(0)).toHaveLength(0);
   });
 
   it("warns about an exercise with no page and shows an alias as its page, on Blocks and Summary, without blocking", async () => {

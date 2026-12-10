@@ -1,7 +1,8 @@
 import { App, Notice } from "obsidian";
 import { ModalBase } from "@app/features/modals/base/ModalBase";
 import { WizardShell, type WizardStep } from "@app/features/modals/base/WizardShell";
-import { Button, BUTTONVARIANT, DeleteButton } from "@app/components/atoms";
+import { Button, BUTTONVARIANT, DeleteButton, Icon } from "@app/components/atoms";
+import { RowReorder } from "@app/features/common/ui/RowReorder";
 import type {
   ArchivePlan,
   ArchiveResult,
@@ -38,6 +39,12 @@ const ADD_BUTTONS: Array<[FormBlock["type"], string]> = [
   ["workout-timer", "programs.blocks.addTimer"],
 ];
 
+/** The "+" buttons of the blocks a day holds once, with their labels */
+const SINGLE_BUTTONS: Array<[SingleBlockType, string]> = [
+  ["workout-session", "programs.blocks.addSession"],
+  ["workout-duration", "programs.blocks.addDuration"],
+];
+
 /**
  * "Start new program": a wizard of four steps. Archive shows the archive
  * plan (destination first, the notes that move, the ones left in place, the
@@ -64,6 +71,8 @@ export class StartNewProgramModal extends ModalBase {
   /** Per step, the latest plan asked for wins when the choices change while one is read */
   private requests: Record<"archive" | "summary", number> = { archive: 0, summary: 0 };
   private applying = false;
+  /** The Blocks step's reordering, one per day's list */
+  private reorders: RowReorder[] = [];
 
   constructor(
     app: App,
@@ -79,6 +88,7 @@ export class StartNewProgramModal extends ModalBase {
   }
 
   onClose(): void {
+    this.stopReorders();
     this.contentEl.empty();
   }
 
@@ -306,11 +316,13 @@ export class StartNewProgramModal extends ModalBase {
   private drawBlocks(focusKey?: string): void {
     const el = this.blocksEl;
     if (!el) return;
+    this.stopReorders();
     el.empty();
     if (this.days.length === 0) {
       el.createEl("p", { cls: "workout-program-days-none", text: t("programs.blocks.noDays") });
       return;
     }
+    el.createEl("p", { cls: "workout-program-blocks-hint", text: t("programs.blocks.moveHint") });
     const checked = this.checkedDays();
     this.days.forEach((day, dayIndex) => {
       const dayEl = el.createDiv({ cls: "workout-program-blocks-day" });
@@ -318,32 +330,57 @@ export class StartNewProgramModal extends ModalBase {
         cls: "workout-program-blocks-day-name",
         text: day.name.trim() || t("programs.blocks.unnamed"),
       });
-      const list = dayEl.createEl("ul", { cls: "workout-program-block-list" });
       if (day.blocks.length === 0) {
-        list.createEl("li", { cls: "workout-program-blocks-empty", text: t("programs.blocks.empty") });
+        dayEl.createEl("p", { cls: "workout-program-blocks-empty", text: t("programs.blocks.empty") });
       }
+      // One list per day: a block never leaves its day
+      const list = dayEl.createEl("ul", { cls: "workout-program-block-list" });
+      const reorder = new RowReorder(list, {
+        onReorder: (order, moved) => {
+          this.setBlocks(dayIndex, (blocks) => order.map((key) => blocks[Number(key)]));
+          this.drawBlocks(blockKey(dayIndex, order.indexOf(moved)));
+        },
+      });
+      this.reorders.push(reorder);
       day.blocks.forEach((block, index) => {
         const planned = checked?.[dayIndex];
-        this.blockRow(list, dayIndex, index, block, planned?.blocks[index], planned?.problems[index]);
+        const row = this.blockRow(list, dayIndex, index, block, planned?.blocks[index], planned?.problems[index]);
+        reorder.attach(row, row.querySelector<HTMLElement>(".workout-program-block-grip") ?? row);
       });
-      if (this.plugin) {
-        const actions = dayEl.createDiv({ cls: "workout-program-blocks-actions" });
-        for (const [type, key] of ADD_BUTTONS) {
-          const button = Button.create(actions, {
-            text: t(key),
-            variant: BUTTONVARIANT.SECONDARY,
-            className: "workout-program-blocks-add",
-          });
-          Button.onClick(button, () => void this.addBlock(dayIndex, type));
-        }
-      }
+      this.addButtons(dayEl, dayIndex, day);
     });
     if (focusKey) DomUtils.focusByKey(el, focusKey);
   }
 
+  /** "+ Exercise", "+ Chart", "+ Timer" (with the forms), "+ Session" and "+ Duration" (once a day) */
+  private addButtons(dayEl: HTMLElement, dayIndex: number, day: PlanDay): void {
+    const actions = dayEl.createDiv({ cls: "workout-program-blocks-actions" });
+    const addButton = (key: string) =>
+      Button.create(actions, {
+        text: t(key),
+        variant: BUTTONVARIANT.SECONDARY,
+        className: "workout-program-blocks-add",
+      });
+    if (this.plugin) {
+      for (const [type, key] of ADD_BUTTONS) {
+        Button.onClick(addButton(key), () => void this.addBlock(dayIndex, type));
+      }
+    }
+    for (const [type, key] of SINGLE_BUTTONS) {
+      const button = addButton(key);
+      button.disabled = day.blocks.some((block) => block.type === type);
+      Button.onClick(button, () => {
+        if (this.days[dayIndex]?.blocks.some((block) => block.type === type)) return;
+        this.setBlocks(dayIndex, (blocks) => [...blocks, { type }]);
+        this.drawBlocks(blockKey(dayIndex, day.blocks.length));
+      });
+    }
+  }
+
   /**
-   * A block's row: kind, what it names (as the plan writes it), summary, ✎
-   * and remove; a double click or Enter on the row edits it too
+   * A block's row: grip, kind, what it names (as the plan writes it),
+   * summary, ✎ and remove; a double click or Enter on the row edits it too
+   * (not on the grip, and never for session and duration, which have no form)
    */
   private blockRow(
     list: HTMLElement,
@@ -352,40 +389,52 @@ export class StartNewProgramModal extends ModalBase {
     block: DayBlock,
     shown: DayBlock = block,
     problems?: BlockProblems,
-  ): void {
+  ): HTMLElement {
     const row = list.createEl("li", { cls: "workout-program-block", attr: { tabindex: "0" } });
+    row.dataset.reorderKey = String(index);
     DomUtils.setFocusKey(row, blockKey(dayIndex, index));
     const head = row.createDiv({ cls: "workout-program-block-head" });
+    // Dragged with mouse or finger; ↑/↓ on the focused row do it by keyboard
+    const grip = head.createSpan({
+      cls: "workout-program-block-grip",
+      attr: { "aria-label": t("programs.blocks.move") },
+    });
+    Icon.create(grip, { name: ICONS.ACTIONS.DRAG });
     this.blockText(head, shown);
 
-    if (block.type !== "workout-session") {
-      if (this.plugin) {
-        const edit = Button.create(head, {
-          icon: ICONS.ACTIONS.EDIT,
-          ariaLabel: t("programs.blocks.edit"),
-          variant: BUTTONVARIANT.SECONDARY,
-          className: "workout-program-block-edit clickable-icon",
-        });
-        Button.onClick(edit, () => void this.editBlock(dayIndex, index));
-        row.addEventListener("dblclick", (event) => {
-          if ((event.target as HTMLElement).closest("button")) return;
-          void this.editBlock(dayIndex, index);
-        });
-        row.addEventListener("keydown", (event) => {
-          if (event.key !== "Enter" || event.target !== row) return;
-          event.preventDefault();
-          void this.editBlock(dayIndex, index);
-        });
-      }
-      DeleteButton.create(head, {
-        label: t("programs.blocks.remove"),
-        onClick: () => {
-          this.setBlocks(dayIndex, (blocks) => blocks.filter((_, i) => i !== index));
-          this.drawBlocks();
-        },
+    if (this.plugin && !isSingleBlock(block.type)) {
+      const edit = Button.create(head, {
+        icon: ICONS.ACTIONS.EDIT,
+        ariaLabel: t("programs.blocks.edit"),
+        variant: BUTTONVARIANT.SECONDARY,
+        className: "workout-program-block-edit clickable-icon",
+      });
+      Button.onClick(edit, () => void this.editBlock(dayIndex, index));
+      row.addEventListener("dblclick", (event) => {
+        if ((event.target as HTMLElement).closest("button, .workout-program-block-grip")) return;
+        void this.editBlock(dayIndex, index);
+      });
+      row.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" || event.target !== row) return;
+        event.preventDefault();
+        void this.editBlock(dayIndex, index);
       });
     }
+    DeleteButton.create(head, {
+      label: t("programs.blocks.remove"),
+      onClick: () => {
+        this.setBlocks(dayIndex, (blocks) => blocks.filter((_, i) => i !== index));
+        this.drawBlocks();
+      },
+    });
     this.blockProblems(row, problems);
+    return row;
+  }
+
+  /** Stops the drags of the rows about to be drawn anew */
+  private stopReorders(): void {
+    for (const reorder of this.reorders) reorder.destroy();
+    this.reorders = [];
   }
 
   private blockText(parent: HTMLElement, block: DayBlock): void {

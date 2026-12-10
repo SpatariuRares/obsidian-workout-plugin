@@ -112,18 +112,47 @@
     outline: 2px solid var(--interactive-accent);
     outline-offset: 1px;
   }
+
+  &.is-dragging {
+    border-color: var(--interactive-accent);
+    box-shadow: var(--shadow-s);
+  }
 }
 
-.workout-program-block-head {
+/* Grip, kind, title, summary, ✎ (sets, chart, timer only), remove */
+.workout-program-block-list .workout-program-block-head {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto auto;
   align-items: center;
   gap: var(--workout-space-sm);
   min-width: 0;
+
+  /* Remove stays in the last column on rows without ✎ */
+  > :last-child {
+    grid-column: -2 / -1;
+  }
+}
+
+.workout-program-block-grip {
+  display: flex;
+  color: var(--text-faint);
+  cursor: grab;
+  /* The pointer drags the row instead of scrolling the modal */
+  touch-action: none;
+}
+
+.workout-program-blocks-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--workout-font-sm);
 }
 
 .workout-program-summary-block .workout-program-block-head {
+  display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--workout-space-sm);
+  min-width: 0;
 }
 
 .workout-program-block-kind {

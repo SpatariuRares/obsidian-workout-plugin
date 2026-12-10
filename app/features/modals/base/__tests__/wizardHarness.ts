@@ -49,6 +49,21 @@ export function openWizard(
   Object.assign(modal, { contentEl, close });
   modal.onOpen();
 
+  const handles = wizardHandles(contentEl);
+  const exercise = () =>
+    handles.panel("exercise").querySelector<HTMLInputElement>("input[type='text']")!;
+  const field = (label: string) =>
+    [...contentEl.querySelectorAll(".workout-field-with-adjust")]
+      .find((el) => el.textContent?.includes(label))!
+      .querySelector("input")!;
+  return { modal, contentEl, inserted, close, ...handles, exercise, field };
+}
+
+/**
+ * The handles every wizard test uses, over a modal opened by the test
+ * itself (a wizard whose constructor takes more than the plugin)
+ */
+export function wizardHandles(contentEl: HTMLElement) {
   const button = (text: string) =>
     [...contentEl.querySelectorAll("button")].find((b) => b.textContent === text) as
       | HTMLButtonElement
@@ -58,15 +73,12 @@ export function openWizard(
     [...contentEl.querySelectorAll<HTMLElement>("[data-step-id]")]
       .filter((p) => !p.hidden)
       .map((p) => p.dataset.stepId);
-  const exercise = () => panel("exercise").querySelector<HTMLInputElement>("input[type='text']")!;
   const next = () => button(t("wizard.next"))!.click();
-  const field = (label: string) =>
-    [...contentEl.querySelectorAll(".workout-field-with-adjust")]
-      .find((el) => el.textContent?.includes(label))!
-      .querySelector("input")!;
+  const back = () => button(t("wizard.back"))!.click();
+  const cancel = () => button(t("modal.buttons.cancel"))!.click();
   const tab = (n: number) =>
     contentEl.querySelectorAll<HTMLButtonElement>(".workout-wizard-step")[n - 1];
-  return { modal, contentEl, inserted, close, button, panel, visible, exercise, next, field, tab };
+  return { button, panel, visible, next, back, cancel, tab };
 }
 
 /** The block's parameters, read back with its schema */

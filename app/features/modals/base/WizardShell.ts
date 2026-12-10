@@ -30,6 +30,8 @@ export interface WizardShellHost {
   steps: WizardStep[];
   /** Text of the submit button (Insert, Update, Log) */
   buttonText: () => string;
+  /** Look of the submit button (danger for a destructive one); primary when unset */
+  submitVariant?: BUTTONVARIANT;
   /** Edit mode: the submit button shows on every step, next to Next */
   quickSubmit: () => boolean;
   /**
@@ -272,6 +274,7 @@ export class WizardShell {
     const submitText = this.host.buttonText();
     const submit = {
       text: submitText,
+      variant: this.host.submitVariant,
       onClick: () => {
         if (this.validateAll()) void this.host.submit();
       },

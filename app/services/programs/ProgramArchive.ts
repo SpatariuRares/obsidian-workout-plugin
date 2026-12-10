@@ -205,9 +205,7 @@ export class ProgramArchive {
     }
 
     const currentIndex = writeIndex ? noteSetting(settings.programIndexNote) : "";
-    const staying = skipped.map((entry) => entry.path);
-    if (currentIndex) staying.push(currentIndex);
-    const days = checkDays(options.days ?? [], sourceFolder, staying);
+    const days = checkDays(options.days ?? [], sourceFolder, stayingPaths(skipped, currentIndex));
     const indexNotes = writeIndex
       ? this.indexNotes(archiveName, archiveFolder, notes, exercisesOf, days)
       : [];
@@ -382,6 +380,26 @@ export function archiveNameFor(
   return (
     PathUtils.fileName(typed ?? "") || PathUtils.fileName(patterned) || localDay(today)
   );
+}
+
+/**
+ * The new plan's days checked against what an archive plan leaves in the
+ * current-program folder, as `plan` checks them: for a form that checks
+ * names as they are typed, before asking for a new plan
+ */
+export function checkPlanDays(
+  plan: Pick<ArchivePlan, "sourceFolder" | "skipped" | "indexNotes">,
+  days: PlanDay[],
+): PlannedDay[] {
+  const currentIndex = plan.indexNotes.find((index) => index.kind === "current")?.path;
+  return checkDays(days, plan.sourceFolder, stayingPaths(plan.skipped, currentIndex));
+}
+
+/** What is still in the folder when the day notes are created: notes left in place, the current index */
+function stayingPaths(skipped: SkippedEntry[], currentIndex: string | undefined): string[] {
+  const paths = skipped.map((entry) => entry.path);
+  if (currentIndex) paths.push(currentIndex);
+  return paths;
 }
 
 /** A note setting as a vault path ending in `.md` ("" = none) */

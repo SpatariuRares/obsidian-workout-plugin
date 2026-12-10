@@ -54,6 +54,23 @@ describe("ProgramsSettings", () => {
     expect(plugin.saveSettings).toHaveBeenCalledTimes(3);
   });
 
+  it("saves the current index note as a note path and the write-index toggle, off by default", async () => {
+    const { plugin, container, type } = setup();
+    expect(plugin.settings).toMatchObject({ programIndexNote: "", writeProgramIndex: false });
+
+    await type(t("programs.settings.indexNote.name"), " Programs/Current ");
+    await mockSettingNamed(container, t("programs.settings.writeIndex.name"))
+      .component("toggle")
+      .change(true as never);
+
+    expect(plugin.settings).toMatchObject({
+      programIndexNote: "Programs/Current.md",
+      writeProgramIndex: true,
+    });
+    await type(t("programs.settings.indexNote.name"), "  ");
+    expect(plugin.settings.programIndexNote).toBe("");
+  });
+
   it("puts the date back when the name pattern is cleared", async () => {
     const { plugin, type } = setup();
 

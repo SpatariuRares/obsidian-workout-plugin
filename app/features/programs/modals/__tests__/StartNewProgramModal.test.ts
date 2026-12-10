@@ -7,7 +7,7 @@ import type { ArchivePlan, ArchiveResult } from "@app/services/programs/ProgramA
 
 beforeAll(() => LocalizationService.initialize({} as never));
 
-function planFor(archiveName = "2026-12-10"): ArchivePlan {
+function planFor(archiveName = "2026-12-10", writeIndex = true): ArchivePlan {
   return {
     sourceFolder: "Workouts",
     archiveName,
@@ -30,14 +30,22 @@ function planFor(archiveName = "2026-12-10"): ArchivePlan {
       },
     ],
     skipped: [{ path: "Workouts/Template.md", reason: "noBlocks" }],
-    token: `token-${archiveName}`,
+    writeIndex,
+    indexNotes: writeIndex
+      ? [
+          { kind: "archive", path: `Archive/${archiveName}/${archiveName}.md`, text: "" },
+          { kind: "current", path: "Program.md", text: "" },
+        ]
+      : [],
+    token: `token-${archiveName}-${writeIndex}`,
   };
 }
 
 async function openModal(apply: ArchiveResult = { status: "done", archiveFolder: "Archive/2026-12-10", moved: ["a", "b"] }) {
   const archive = {
-    plan: jest.fn(async (_today: Date, options: { archiveName?: string } = {}) =>
-      planFor(options.archiveName),
+    plan: jest.fn(
+      async (_today: Date, options: { archiveName?: string; writeIndex?: boolean } = {}) =>
+        planFor(options.archiveName, options.writeIndex),
     ),
     apply: jest.fn(async () => apply),
   };
@@ -82,7 +90,7 @@ describe("StartNewProgramModal", () => {
     await flush();
 
     expect(archive.apply).toHaveBeenCalledWith(
-      expect.objectContaining({ token: "token-2026-12-10" }),
+      expect.objectContaining({ token: "token-2026-12-10-true" }),
     );
     expect(close).toHaveBeenCalled();
     expect(Notice).toHaveBeenCalledWith(
@@ -98,12 +106,48 @@ describe("StartNewProgramModal", () => {
     input.dispatchEvent(new Event("input"));
     await flush();
 
-    expect(archive.plan).toHaveBeenLastCalledWith(expect.any(Date), { archiveName: "Block A" });
+    expect(archive.plan).toHaveBeenLastCalledWith(expect.any(Date), {
+      archiveName: "Block A",
+      writeIndex: true,
+    });
     expect(el.textContent).toContain("Archive/Block A");
     buttons().find((b) => b.textContent === t("programs.preview.confirm"))?.click();
     await flush();
     expect(archive.apply).toHaveBeenCalledWith(
-      expect.objectContaining({ token: "token-Block A" }),
+      expect.objectContaining({ token: "token-Block A-true" }),
+    );
+  });
+
+  it("shows the index toggle and the index notes the plan writes", async () => {
+    const { el } = await openModal();
+
+    const toggle = el.querySelector<HTMLInputElement>("input[type=checkbox]")!;
+    expect(toggle.checked).toBe(true);
+    expect(el.textContent).toContain(t("programs.preview.writeIndex"));
+    expect(el.textContent).toContain(t("programs.preview.indexNotes", { count: 2 }));
+    expect(el.textContent).toContain("Archive/2026-12-10/2026-12-10.md");
+    expect(el.textContent).toContain(t("programs.preview.indexCreate"));
+    expect(el.textContent).toContain("Program.md");
+    expect(el.textContent).toContain(t("programs.preview.indexRewrite"));
+  });
+
+  it("recomputes the plan without index notes when the toggle is turned off, and archives that one", async () => {
+    const { el, archive, buttons } = await openModal();
+    const toggle = el.querySelector<HTMLInputElement>("input[type=checkbox]")!;
+
+    toggle.checked = false;
+    toggle.dispatchEvent(new Event("change"));
+    await flush();
+
+    expect(archive.plan).toHaveBeenLastCalledWith(expect.any(Date), {
+      archiveName: "2026-12-10",
+      writeIndex: false,
+    });
+    expect(el.textContent).not.toContain("Program.md");
+    buttons().find((b) => b.textContent === t("programs.preview.confirm"))?.click();
+    await flush();
+    expect(archive.apply).toHaveBeenCalledWith(
+      expect.objectContaining({ token: "token-2026-12-10-false", writeIndex: false }),
     );
   });
 

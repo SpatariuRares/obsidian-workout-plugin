@@ -9,9 +9,9 @@ jest.mock("@app/features/common/suggest/FolderSuggest", () => ({
   FolderSuggest: jest.fn(),
 }));
 
-function setup() {
+function setup(betaFeatures: Record<string, boolean> = { startNewProgram: true }) {
   const plugin = {
-    settings: { ...DEFAULT_SETTINGS },
+    settings: { ...DEFAULT_SETTINGS, betaFeatures },
     saveSettings: jest.fn().mockResolvedValue(undefined),
   };
   const container = document.createElement("div");
@@ -25,6 +25,12 @@ function setup() {
 }
 
 describe("ProgramsSettings", () => {
+  it("draws nothing while the beta startNewProgram is off", () => {
+    const { container } = setup({});
+
+    expect(container.textContent).not.toContain(t("settings.sections.programs"));
+  });
+
   it("draws a Programs group with the three settings", () => {
     const { container } = setup();
 

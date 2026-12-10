@@ -222,3 +222,32 @@ describe("WorkoutChartsSettingTab display() fallback (Obsidian before 1.13)", ()
     expect(update).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("WorkoutChartsSettingTab Programs group (beta startNewProgram)", () => {
+  const programsGroup = (tab: WorkoutChartsSettingTab) =>
+    (tab.getSettingDefinitions() as AnyItem[]).find(
+      (item) => item.heading === t("settings.sections.programs"),
+    );
+
+  it("is hidden while the beta is off, and shown once it is turned on", () => {
+    const eventBus = new WorkoutEventBus();
+    const plugin = { ...makePlugin(), eventBus } as unknown as ReturnType<typeof makePlugin>;
+    const { tab } = makeTab(plugin);
+    const update = jest.fn();
+    (tab as unknown as { update: () => void }).update = update;
+
+    expect(programsGroup(tab)).toBeUndefined();
+
+    const settings = plugin.settings as Record<string, unknown>;
+    settings.betaFeatures = { startNewProgram: true };
+    eventBus.emit({
+      type: "settings:changed",
+      payload: { key: "betaFeatures", previousValue: {}, newValue: settings.betaFeatures },
+    });
+
+    expect(update).toHaveBeenCalledTimes(1);
+    expect(rowNames(programsGroup(tab)?.items ?? [])).toContain(
+      t("programs.settings.currentFolder.name"),
+    );
+  });
+});

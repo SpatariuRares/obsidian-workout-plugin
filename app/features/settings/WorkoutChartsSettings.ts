@@ -65,10 +65,11 @@ export class WorkoutChartsSettingTab extends PluginSettingTab {
     this.maintenance = new MaintenanceSettings(app, plugin);
     this.beta = new BetaFeaturesSettings(plugin);
     this.programs = new ProgramsSettings(app, plugin);
-    // A type made outside the tab (the create-exercise form): Obsidian 1.13
-    // keeps the definitions it read until update(), so the list would miss it
+    // A type made outside the tab (the create-exercise form), or a beta
+    // turned on or off (it shows or hides its section): Obsidian 1.13 keeps
+    // the definitions it read until update(), so the tab would miss it
     plugin.eventBus.on("settings:changed", ({ key }) => {
-      if (key === "exerciseTypes") refresh();
+      if (key === "exerciseTypes" || key === "betaFeatures") refresh();
     });
   }
 

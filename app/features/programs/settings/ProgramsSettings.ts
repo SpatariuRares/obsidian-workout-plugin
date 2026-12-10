@@ -1,6 +1,7 @@
 import type { App, Setting } from "obsidian";
 import { t } from "@app/i18n";
 import { PathUtils } from "@app/utils/PathUtils";
+import { betaEnabled, START_NEW_PROGRAM } from "@app/services/features/BetaFeatures";
 import type { DefinitionItem } from "@app/features/settings/settingDefinitionTypes";
 import { FolderSuggest } from "@app/features/common/suggest/FolderSuggest";
 import type { SettingsPort } from "@app/types/PluginPorts";
@@ -16,7 +17,9 @@ export class ProgramsSettings {
     private plugin: SettingsPort,
   ) {}
 
+  /** None while the beta `startNewProgram` is off (Settings → Beta features) */
   definitions(): DefinitionItem[] {
+    if (!betaEnabled(this.plugin.settings, START_NEW_PROGRAM)) return [];
     return [
       {
         type: "group",

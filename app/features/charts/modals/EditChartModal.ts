@@ -17,16 +17,15 @@ import { t } from "@app/i18n";
  */
 export class EditChartModal extends InsertChartModal {
   private formAtOpen?: EmbeddedChartParams;
-  private ready: Promise<void> = Promise.resolve();
 
   /** @param where - The note the block is written in, and how to find it without an id */
   constructor(
     app: App,
     plugin: WorkoutPluginContext,
-    private readonly initialParams: EmbeddedChartParams,
+    protected readonly initialParams: EmbeddedChartParams,
     private readonly where: EditTarget,
   ) {
-    super(app, plugin);
+    super(app, plugin, initialParams);
     this.quickSubmit = true;
   }
 
@@ -42,51 +41,11 @@ export class EditChartModal extends InsertChartModal {
     return t("modal.notices.chartUpdated");
   }
 
-  private prefillFields(): void {
-    const params = this.initialParams;
-    if (
-      !this.dateRangeInput ||
-      !this.limitInput ||
-      !this.trendLineToggle ||
-      !this.trendHeaderToggle ||
-      !this.statsToggle ||
-      !this.advancedElements ||
-      !this.targetElements
-    ) {
-      return;
-    }
-
-    // Only the types the form offers; others keep the form's default
-    if (params.chartType) this.chartType?.select(params.chartType);
-    this.targetElements.exerciseInput.value = params.exercise ?? "";
-    this.targetElements.workoutInput.value = params.workout ?? "";
-
-    // Unset means no restriction, which the form shows as 0
-    this.dateRangeInput.value = String(params.dateRange ?? 0);
-    this.limitInput.value = String(params.limit ?? 0);
-    this.trendLineToggle.checked = params.showTrendLine ?? false;
-    this.trendHeaderToggle.checked = params.showTrend ?? true;
-    this.statsToggle.checked = params.showStats ?? true;
-    this.advancedElements.exactMatchToggle.checked =
-      params.exactMatch ?? false;
-    this.advancedElements.thisWorkoutToggle.checked = params.thisWorkout ?? false;
-    if (this.advancedElements.titleInput) {
-      this.advancedElements.titleInput.value = params.title ?? "";
-    }
-  }
-
-  /**
-   * The data types on offer depend on the exercise, so they are read (and the
-   * form snapshotted) before an update can be written.
-   */
+  /** Snapshot once the prefill is done, so only what the user changes is patched */
   protected createConfigurationSections(container: HTMLElement): void {
     super.createConfigurationSections(container);
-    this.prefillFields();
-    const { type, exercise } = this.initialParams;
-    this.ready = this.updateDataTypeOptions(exercise ?? "").then(() => {
-      if (type) this.dataType?.select(type);
+    this.ready = this.ready.then(() => {
       this.formAtOpen = this.collectParams();
-      this.refreshHeader();
     });
   }
 

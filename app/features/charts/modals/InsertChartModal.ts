@@ -54,10 +54,81 @@ export class InsertChartModal extends WizardModal {
   protected statsToggle?: HTMLInputElement;
   protected advancedElements?: AdvancedOptionsElements;
   private currentFileName: string;
+  /** Settles once a prefilled form has read its exercise's data types and picked its type */
+  protected ready: Promise<void> = Promise.resolve();
 
-  constructor(app: App, plugin: WorkoutPluginContext) {
+  /** @param initialParams - A block's parameters to open the form filled in with */
+  constructor(
+    app: App,
+    plugin: WorkoutPluginContext,
+    protected readonly initialParams?: EmbeddedChartParams,
+  ) {
     super(app, plugin);
     this.currentFileName = this.getCurrentFileName();
+  }
+
+  /**
+   * The form in pick mode (optionally filled in with `params`): confirming
+   * resolves the block's parameters (no `id`), Cancel resolves null, and
+   * nothing is written to the editor
+   */
+  static pick(
+    app: App,
+    plugin: WorkoutPluginContext,
+    params?: EmbeddedChartParams,
+  ): Promise<EmbeddedChartParams | null> {
+    const modal = new InsertChartModal(app, plugin, params);
+    return modal.openToPick(async () => {
+      await modal.ready;
+      return modal.collectParams();
+    });
+  }
+
+  /**
+   * The data types on offer depend on the exercise, so a prefilled form picks
+   * its type once they are read (see `ready`)
+   */
+  protected createConfigurationSections(container: HTMLElement): void {
+    super.createConfigurationSections(container);
+    const params = this.initialParams;
+    if (!params) return;
+    this.prefillFields(params);
+    this.ready = this.updateDataTypeOptions(params.exercise ?? "").then(() => {
+      if (params.type) this.dataType?.select(params.type);
+      this.refreshHeader();
+    });
+  }
+
+  private prefillFields(params: EmbeddedChartParams): void {
+    if (
+      !this.dateRangeInput ||
+      !this.limitInput ||
+      !this.trendLineToggle ||
+      !this.trendHeaderToggle ||
+      !this.statsToggle ||
+      !this.advancedElements ||
+      !this.targetElements
+    ) {
+      return;
+    }
+
+    // Only the types the form offers; others keep the form's default
+    if (params.chartType) this.chartType?.select(params.chartType);
+    this.targetElements.exerciseInput.value = params.exercise ?? "";
+    this.targetElements.workoutInput.value = params.workout ?? "";
+
+    // Unset means no restriction, which the form shows as 0
+    this.dateRangeInput.value = String(params.dateRange ?? 0);
+    this.limitInput.value = String(params.limit ?? 0);
+    this.trendLineToggle.checked = params.showTrendLine ?? false;
+    this.trendHeaderToggle.checked = params.showTrend ?? true;
+    this.statsToggle.checked = params.showStats ?? true;
+    this.advancedElements.exactMatchToggle.checked =
+      params.exactMatch ?? false;
+    this.advancedElements.thisWorkoutToggle.checked = params.thisWorkout ?? false;
+    if (this.advancedElements.titleInput) {
+      this.advancedElements.titleInput.value = params.title ?? "";
+    }
   }
 
   protected getModalTitle(): string {

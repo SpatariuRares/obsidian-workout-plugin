@@ -742,7 +742,15 @@ describe("ProgramArchive.apply: the new plan's day notes", () => {
       expect(readSessionPlan(text)).toEqual([]);
     }
     expect(vault.content("Program.md")).toBe(
-      currentIndex(["- [[Workouts/Day 1|Day 1]]", "- [[Workouts/Lower A|Lower A]]"]),
+      currentIndex([
+        "## [[Workouts/Day 1|Day 1]]",
+        "",
+        t("programs.index.noExercises"),
+        "",
+        "## [[Workouts/Lower A|Lower A]]",
+        "",
+        t("programs.index.noExercises"),
+      ]),
     );
   });
 
@@ -979,5 +987,116 @@ describe("ProgramArchive: the blocks of the new plan's days", () => {
 
     expect((await withSets(3)).token).not.toBe((await withSets(4)).token);
     expect((await withSets(3)).token).toBe((await withSets(3)).token);
+  });
+});
+
+describe("ProgramArchive: session and duration blocks", () => {
+  const SQUAT = { exercise: "Squat", sets: 3 };
+
+  it("writes session and duration blocks where they are in the day, without an id", async () => {
+    const { vault, archive } = setup({ pages: { Squat: [] } });
+    const blocks = [
+      { type: "workout-duration" as const },
+      { type: "workout-sets" as const, params: SQUAT },
+      { type: "workout-session" as const },
+    ];
+
+    const plan = await archive.plan(TODAY, { days: [{ name: "Lower A", blocks }] });
+    expect(plan.days[0].blocks).toEqual(blocks);
+    expect(plan.days[0].problems).toEqual(blocks.map(() => ({ errors: [], warnings: [] })));
+    await archive.apply(plan, TODAY);
+
+    const text = vault.content("Workouts/Lower A.md") ?? "";
+    expect(readWorkoutNote(text).blocks.map((b) => [b.type, b.body])).toEqual([
+      ["workout-duration", ""],
+      ["workout-sets", "id: new-2\nexercise: Squat\nsets: 3"],
+      ["workout-session", ""],
+    ]);
+  });
+
+  it("creates a day without a session block as a note without one", async () => {
+    const { vault, archive } = setup({ pages: { Squat: [] } });
+
+    const plan = await archive.plan(TODAY, {
+      days: [{ name: "Cardio", blocks: [{ type: "workout-sets", params: SQUAT }] }],
+    });
+    await archive.apply(plan, TODAY);
+
+    const note = readWorkoutNote(vault.content("Workouts/Cardio.md") ?? "");
+    expect(note.blocks.map((b) => b.type)).toEqual(["workout-sets"]);
+  });
+
+  it("reports a second session or a second duration in a day and refuses the plan", async () => {
+    const { vault, archive } = setup();
+    const plan = await archive.plan(TODAY, {
+      days: [
+        {
+          name: "Upper A",
+          blocks: [
+            { type: "workout-session" },
+            { type: "workout-duration" },
+            { type: "workout-session" },
+            { type: "workout-duration" },
+          ],
+        },
+        { name: "Lower A", blocks: [{ type: "workout-session" }, { type: "workout-duration" }] },
+      ],
+    });
+
+    expect(plan.days.map((d) => d.problems.map((p) => p.errors))).toEqual([
+      [
+        [],
+        [],
+        [t("programs.blocks.errors.secondSession")],
+        [t("programs.blocks.errors.secondDuration")],
+      ],
+      [[], []],
+    ]);
+    expect(await archive.apply(plan, TODAY)).toMatchObject({ status: "invalid" });
+    expect(vault.paths()).toEqual([]);
+  });
+});
+
+describe("ProgramArchive: the current index of the new plan", () => {
+  it("lists each new day with the exercises its sets and chart blocks link, each once, under their pages' names", async () => {
+    const { vault, archive } = setup({
+      settings: { programIndexNote: "Program.md", writeProgramIndex: true },
+      aliases: { squats: "Squat" },
+      pages: { "Pull-up": [], Dips: [] },
+    });
+
+    const plan = await archive.plan(TODAY, {
+      days: [
+        {
+          name: "Upper A",
+          blocks: [
+            { type: "workout-session" },
+            { type: "workout-sets", params: { exercises: ["Pull-up", "Dips"] } },
+            { type: "workout-chart", params: { exercise: "squats" } },
+            { type: "workout-sets", params: { exercise: "Squat" } },
+            { type: "workout-timer", params: { duration: 60 } },
+          ],
+        },
+        { name: "Rest", blocks: [{ type: "workout-session" }] },
+      ],
+    });
+    await archive.apply(plan, TODAY);
+
+    expect(vault.content("Program.md")).toBe(
+      [
+        `# ${t("programs.index.currentTitle")}`,
+        "",
+        "## [[Workouts/Upper A|Upper A]]",
+        "",
+        "- [[Pull-up]]",
+        "- [[Dips]]",
+        "- [[Squat]]",
+        "",
+        "## [[Workouts/Rest|Rest]]",
+        "",
+        t("programs.index.noExercises"),
+        "",
+      ].join("\n"),
+    );
   });
 });

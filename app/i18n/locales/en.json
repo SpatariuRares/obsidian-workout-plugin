@@ -1443,8 +1443,12 @@
       "addExercise": "+ Exercise",
       "addChart": "+ Chart",
       "addTimer": "+ Timer",
+      "addSession": "+ Session",
+      "addDuration": "+ Duration",
       "edit": "Edit block",
       "remove": "Remove block",
+      "move": "Move block",
+      "moveHint": "Drag a block by its grip, or select it and press ↑ or ↓, to move it within its day.",
       "superset": "superset",
       "sets": "{count} sets",
       "times": "{count} × {value}",
@@ -1453,7 +1457,12 @@
         "workout-sets": "Exercise",
         "workout-chart": "Chart",
         "workout-timer": "Timer",
-        "workout-session": "Session"
+        "workout-session": "Session",
+        "workout-duration": "Duration"
+      },
+      "errors": {
+        "secondSession": "A day can have only one session block.",
+        "secondDuration": "A day can have only one duration block."
       },
       "warnings": {
         "noPage": "{exercise} has no exercise page.",

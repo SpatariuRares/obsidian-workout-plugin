@@ -57,6 +57,7 @@ export function blockSummary(block: DayBlock): BlockSummary {
       return { kind, title: params.preset ?? t(`timer.${type}`), detail };
     }
     case "workout-session":
+    case "workout-duration":
       return { kind, title: "", detail: "" };
   }
 }

@@ -13,7 +13,9 @@ import type {
   DayBlock,
   PlanDay,
   PlannedDay,
+  SingleBlockType,
 } from "@app/services/programs/ProgramDays";
+import { isSingleBlock } from "@app/services/programs/ProgramDays";
 import { blockSummary, warningText } from "@app/features/programs/business/blockSummary";
 import { InsertSetsModal } from "@app/features/tables/modals/InsertSetsModal";
 import { InsertChartModal } from "@app/features/charts/modals/InsertChartModal";
@@ -26,8 +28,8 @@ import { t } from "@app/i18n";
 
 type StepId = "archive" | "days" | "blocks" | "summary";
 
-/** The blocks a form adds and edits (not the session block) */
-type FormBlock = Exclude<DayBlock, { type: "workout-session" }>;
+/** The blocks a form adds and edits (not the session and duration blocks) */
+type FormBlock = Exclude<DayBlock, { type: SingleBlockType }>;
 
 /** The "+" buttons of a day, in order, with their labels */
 const ADD_BUTTONS: Array<[FormBlock["type"], string]> = [
@@ -414,8 +416,8 @@ export class StartNewProgramModal extends ModalBase {
 
   /** Opens the block's form with its parameters: confirm replaces it in place, cancel keeps it */
   private async editBlock(dayIndex: number, index: number): Promise<void> {
-    const current = this.days[dayIndex]?.blocks[index];
-    if (!current || current.type === "workout-session") return;
+    const current = formBlock(this.days[dayIndex]?.blocks[index]);
+    if (!current) return;
     const block = await this.pickBlock(current.type, current);
     if (!block || this.days[dayIndex]?.blocks[index] !== current) return;
     this.setBlocks(dayIndex, (blocks) => blocks.map((b, i) => (i === index ? block : b)));
@@ -670,6 +672,11 @@ export class StartNewProgramModal extends ModalBase {
     el.empty();
     for (const line of lines) el.createEl("p", { text: line });
   }
+}
+
+/** The block when a form edits it; null for session and duration (no parameters) */
+function formBlock(block: DayBlock | undefined): FormBlock | null {
+  return block && !isSingleBlock(block.type) ? (block as FormBlock) : null;
 }
 
 /** The focus key of a block row, to focus it again after the step is drawn anew */

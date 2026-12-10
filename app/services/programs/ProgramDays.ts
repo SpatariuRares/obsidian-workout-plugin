@@ -6,6 +6,7 @@ import type { CodeBlockSchema } from "@app/services/codeblocks/CodeBlockSchema";
 import type { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
 import { isUnmatchedName } from "@app/features/modals/exercise/logic/unmatchedExerciseName";
 import { sessionBlock } from "@app/features/session/sessionBlock";
+import { durationBlock } from "@app/features/duration/durationBlock";
 import {
   blockExercises,
   canonicalExercises,
@@ -17,13 +18,27 @@ import type { EmbeddedChartParams } from "@app/features/charts/types";
 import { timerBlock } from "@app/features/timer/timerBlock";
 import type { EmbeddedTimerParams } from "@app/features/timer/types";
 import { PathUtils } from "@app/utils/PathUtils";
+import { StringUtils } from "@app/utils/StringUtils";
+import { t } from "@app/i18n";
 
 /** A block of a new day, in note order. Parameters never carry an `id` */
 export type DayBlock =
   | { type: "workout-sets"; params: EmbeddedSetsParams }
   | { type: "workout-chart"; params: EmbeddedChartParams }
   | { type: "workout-timer"; params: EmbeddedTimerParams }
-  | { type: "workout-session" };
+  | { type: "workout-session" }
+  /** Without `workout:`: it measures its own note */
+  | { type: "workout-duration" };
+
+/** The blocks a day holds at most once; they have no parameters and no form */
+export const SINGLE_BLOCKS = ["workout-session", "workout-duration"] as const;
+
+export type SingleBlockType = (typeof SINGLE_BLOCKS)[number];
+
+/** Whether `type` is a block a day holds at most once (session, duration) */
+export function isSingleBlock(type: DayBlock["type"]): type is SingleBlockType {
+  return (SINGLE_BLOCKS as readonly string[]).includes(type);
+}
 
 /** A day of the new plan as the wizard (or an agent) gives it */
 export interface PlanDay {
@@ -99,7 +114,11 @@ export function checkDays(
       seen.add(key);
     }
     const blocks = day.blocks.map((block) => normalizeBlock(block, context));
-    const problems = blocks.map((block) => blockProblems(block, context));
+    const problems = blocks.map((block, index) => {
+      const found = blockProblems(block, context);
+      if (repeatsSingleBlock(blocks, index)) found.errors.push(secondBlockError(block));
+      return found;
+    });
     return { name, path, blocks, errors, problems };
   });
 }
@@ -109,6 +128,21 @@ export function daysHaveErrors(days: PlannedDay[]): boolean {
   return days.some(
     (day) => day.errors.length > 0 || day.problems.some((block) => block.errors.length > 0),
   );
+}
+
+/**
+ * The exercises a day's blocks link, in order, each once (aliases are
+ * already their pages' names in a checked day): what the current index
+ * lists under the day
+ */
+export function dayExercises(blocks: DayBlock[]): string[] {
+  const seen = new Set<string>();
+  return blocks.flatMap(dayBlockExercises).filter((name) => {
+    const key = StringUtils.normalize(name);
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 /** The exercises a block names: every exercise of a sets block (superset included), a chart's */
@@ -158,6 +192,8 @@ function blockText(block: DayBlock, newId: () => string): string {
       return timerBlock.serialize({ ...block.params, id: newId() });
     case "workout-session":
       return sessionBlock.serialize({});
+    case "workout-duration":
+      return durationBlock.serialize({});
   }
 }
 
@@ -173,6 +209,7 @@ function normalizeBlock(block: DayBlock, { exercises }: BlockContext): DayBlock 
     case "workout-timer":
       return { type: block.type, params: withoutId(block.params) };
     case "workout-session":
+    case "workout-duration":
       return { type: block.type };
   }
 }
@@ -209,6 +246,7 @@ function paramErrors(block: DayBlock): string[] {
     case "workout-timer":
       return schemaErrors(timerBlock, block.params);
     case "workout-session":
+    case "workout-duration":
       return [];
   }
 }
@@ -216,6 +254,18 @@ function paramErrors(block: DayBlock): string[] {
 function schemaErrors<P>(schema: CodeBlockSchema<P, unknown>, params: P): string[] {
   const lines = schema.serialize(params).split("\n");
   return schema.parse(lines.slice(1, -1).join("\n")).errors;
+}
+
+/** Whether an earlier block of the day has the same single-block type (a second session or duration) */
+function repeatsSingleBlock(blocks: DayBlock[], index: number): boolean {
+  const { type } = blocks[index];
+  return isSingleBlock(type) && blocks.slice(0, index).some((block) => block.type === type);
+}
+
+function secondBlockError(block: DayBlock): string {
+  return block.type === "workout-session"
+    ? t("programs.blocks.errors.secondSession")
+    : t("programs.blocks.errors.secondDuration");
 }
 
 /** Vault paths compare without case, as on macOS and Windows */

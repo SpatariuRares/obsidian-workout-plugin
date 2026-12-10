@@ -131,6 +131,11 @@ export class InsertChartModal extends WizardModal {
     }
   }
 
+  /** The open note's name; none in pick mode, where the block goes into another note */
+  private noteName(): string {
+    return this.isPicking() ? "" : this.currentFileName;
+  }
+
   protected getModalTitle(): string {
     return t("modal.titles.insertChart");
   }
@@ -209,7 +214,7 @@ export class InsertChartModal extends WizardModal {
         this,
         container,
         () => chartType.value(),
-        this.currentFileName,
+        this.noteName(),
         this.plugin,
       );
     this.targetHandlers = handlers;
@@ -344,7 +349,7 @@ export class InsertChartModal extends WizardModal {
     const target = TargetSectionWithAutocomplete.getTargetValue(
       this.targetElements,
       chartType,
-      this.currentFileName,
+      this.noteName(),
     );
     const dateRange = parseInt(this.dateRangeInput.value) || 0;
     const limit = parseInt(this.limitInput.value) || 0;

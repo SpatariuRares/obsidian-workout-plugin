@@ -44,7 +44,7 @@ describe("InsertSetsModal pick mode", () => {
     type(wizard.field(t("modal.labels.plannedSets")), "5");
     wizard.next();
     type(wizard.field(t("sets.restLabel")), "120");
-    wizard.button(t("modal.buttons.insertSets"))!.click();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
 
     await expect(wizard.result).resolves.toEqual({
       exercise: "Squat",
@@ -53,6 +53,23 @@ describe("InsertSetsModal pick mode", () => {
     });
     expect(wizard.inserted).toEqual([]);
     expect(wizard.contentEl.isConnected).toBe(false);
+  });
+
+  it("confirms with its own button and never shows the open note as the workout", () => {
+    const wizard = pickSets();
+    const workout = [
+      ...wizard.panel("exercise").querySelectorAll<HTMLInputElement>("input[type='text']"),
+    ].find((input) => input.placeholder !== "" && input !== wizard.exercise());
+    expect(workout?.placeholder).toBe(t("sets.workoutPlaceholderPick"));
+    type(wizard.exercise(), "Squat");
+    wizard.next();
+    wizard.next();
+
+    expect(wizard.button(t("modal.buttons.insertSets"))).toBeUndefined();
+    expect(wizard.button(t("modal.buttons.addToDay"))).toBeDefined();
+    const text = wizard.contentEl.textContent ?? "";
+    expect(text).not.toContain("Leg day");
+    expect(text).toContain(t("sets.wizard.workoutDefaultPick"));
   });
 
   it("resolves null on cancel", async () => {
@@ -79,7 +96,7 @@ describe("InsertSetsModal pick mode", () => {
     expect(wizard.exercise().value).toBe("Bench Press");
     wizard.next();
     wizard.next();
-    wizard.button(t("modal.buttons.insertSets"))!.click();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
 
     await expect(wizard.result).resolves.toEqual(initial);
   });
@@ -95,7 +112,7 @@ describe("InsertSetsModal pick mode", () => {
     const wizard = pickSets(initial);
     wizard.next();
     wizard.next();
-    wizard.button(t("modal.buttons.insertSets"))!.click();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
 
     await expect(wizard.result).resolves.toEqual(initial);
   });
@@ -113,7 +130,7 @@ describe("InsertSetsModal pick mode", () => {
     type(wizard.exercise(), "Squat");
     wizard.next();
     wizard.next();
-    wizard.button(t("modal.buttons.insertSets"))!.click();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
     const picked = await wizard.result;
 
     expect(insert.inserted[0].replace(/^id: .*\n/m, "").trimEnd()).toBe(setsBlock.serialize(picked!));

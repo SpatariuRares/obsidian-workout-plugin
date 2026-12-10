@@ -114,6 +114,36 @@ describe("RowReorder", () => {
     expect(onReorder).toHaveBeenCalledTimes(1);
   });
 
+  it("ignores a press of any button but the main one", () => {
+    const { listEl, rows } = list(["a", "b"]);
+    const onReorder = jest.fn();
+    const reorder = new RowReorder(listEl, { onReorder });
+    rows.forEach(({ row, grip }) => reorder.attach(row, grip));
+
+    const down = new MouseEvent("pointerdown", { bubbles: true, cancelable: true, button: 2 });
+    rows[0].grip.dispatchEvent(down);
+    expect(down.defaultPrevented).toBe(false);
+    expect(rows[0].row.classList.contains("is-dragging")).toBe(false);
+    document.dispatchEvent(new MouseEvent("pointermove", { bubbles: true, clientY: 500 }));
+    document.dispatchEvent(new MouseEvent("pointerup", { bubbles: true }));
+
+    expect(onReorder).not.toHaveBeenCalled();
+    expect([...listEl.children]).toEqual([rows[0].row, rows[1].row]);
+  });
+
+  it("reports nothing when a drag ends where it started", () => {
+    const { listEl, rows } = list(["a", "b"]);
+    const onReorder = jest.fn();
+    const reorder = new RowReorder(listEl, { onReorder });
+    rows.forEach(({ row, grip }) => reorder.attach(row, grip));
+
+    rows[1].grip.dispatchEvent(new MouseEvent("pointerdown", { bubbles: true, cancelable: true }));
+    document.dispatchEvent(new MouseEvent("pointerup", { bubbles: true }));
+
+    expect(onReorder).not.toHaveBeenCalled();
+    expect(rows[1].row.classList.contains("is-dragging")).toBe(false);
+  });
+
   it("stops a drag in progress when destroyed", () => {
     const { listEl, rows } = list(["a", "b"]);
     const onReorder = jest.fn();

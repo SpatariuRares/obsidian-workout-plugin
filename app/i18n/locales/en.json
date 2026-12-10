@@ -664,7 +664,8 @@
       "updateTimer": "Update timer",
       "updateDashboard": "Update dashboard",
       "updateChart": "Update chart",
-      "insertSets": "Insert sets"
+      "insertSets": "Insert sets",
+      "addToDay": "Add to day"
     },
     "canvasLayout": "Layout",
     "canvasOptions": "Options",
@@ -1307,13 +1308,15 @@
     "blockUpdateFailed": "Failed to update the sets: the block was not found in its note. Reopen the note and try again.",
     "workoutLabel": "Workout",
     "workoutPlaceholder": "Empty: {note}",
+    "workoutPlaceholderPick": "Empty: the day's note",
     "restLabel": "Rest after each set (0 = the section's timer)",
     "wizard": {
       "planningFor": "Planning {exercise}",
       "review": "Review",
       "restSectionTimer": "The section's timer",
       "restValue": "{seconds}s after each set",
-      "workoutDefault": "{note} (this note)"
+      "workoutDefault": "{note} (this note)",
+      "workoutDefaultPick": "The day's note"
     }
   },
   "whatsNew": {

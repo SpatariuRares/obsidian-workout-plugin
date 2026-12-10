@@ -45,7 +45,7 @@ describe("InsertTimerModal pick mode", () => {
     const wizard = pickTimer();
     wizard.field(t("modal.duration")).value = "45";
     wizard.next();
-    wizard.button(t("modal.buttons.insertTimer"))!.click();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
 
     const picked = await wizard.result;
     expect(picked).toMatchObject({ type: TIMER_TYPE.COUNTDOWN, duration: 45 });
@@ -76,7 +76,7 @@ describe("InsertTimerModal pick mode", () => {
     const wizard = pickTimer({ ...initial, id: "timer-old" });
     expect(wizard.field(t("modal.work")).value).toBe("30");
     wizard.next();
-    wizard.button(t("modal.buttons.insertTimer"))!.click();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
 
     await expect(wizard.result).resolves.toMatchObject(initial);
   });
@@ -84,7 +84,7 @@ describe("InsertTimerModal pick mode", () => {
   it("keeps a preset that is no longer saved", async () => {
     const wizard = pickTimer({ preset: "Deleted", type: TIMER_TYPE.COUNTDOWN, duration: 60 });
     wizard.next();
-    wizard.button(t("modal.buttons.insertTimer"))!.click();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
 
     await expect(wizard.result).resolves.toMatchObject({ preset: "Deleted", duration: 60 });
   });
@@ -100,7 +100,7 @@ describe("InsertTimerModal pick mode", () => {
     const wizard = pickTimer();
     wizard.field(t("modal.duration")).value = "45";
     wizard.next();
-    wizard.button(t("modal.buttons.insertTimer"))!.click();
+    wizard.button(t("modal.buttons.addToDay"))!.click();
     const picked = await wizard.result;
 
     expect(insert.inserted[0].replace(/^id: .*\n/m, "").trimEnd()).toBe(

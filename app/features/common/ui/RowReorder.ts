@@ -76,14 +76,16 @@ export class RowReorder {
 
   /**
    * Moves the row under the pointer while it is dragged by its grip, then
-   * reports the new order. The listeners sit on the document: moving the
-   * row in the DOM drops any pointer capture on the grip.
+   * reports the new order when the row changed place. Only the main button
+   * drags (a right click opens a menu). The listeners sit on the document:
+   * moving the row in the DOM drops any pointer capture on the grip.
    */
   private dragRow(
     row: HTMLElement,
     grip: HTMLElement,
     event: PointerEvent,
   ): void {
+    if (event.button !== 0) return;
     event.preventDefault();
     const doc = grip.ownerDocument;
     this.destroy();
@@ -91,6 +93,7 @@ export class RowReorder {
     this.drag = listeners;
     const { signal } = listeners;
     row.classList.add("is-dragging");
+    const start = this.rows().indexOf(row);
 
     const onMove = (move: PointerEvent) => {
       const before = this.rows().find((other) => {
@@ -106,7 +109,7 @@ export class RowReorder {
       listeners.abort();
       if (this.drag === listeners) this.drag = null;
       row.classList.remove("is-dragging");
-      this.report(row);
+      if (this.rows().indexOf(row) !== start) this.report(row);
     };
     doc.addEventListener("pointermove", onMove, { signal });
     doc.addEventListener("pointerup", onEnd, { signal });

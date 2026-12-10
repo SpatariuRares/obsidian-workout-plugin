@@ -33,7 +33,9 @@ export class TargetSectionWithAutocomplete {
   /**
    * Creates the target section with exercise autocomplete and workout selection.
    * `getType` reads the type picked in the modal (chart or table type); the
-   * modal calls `handlers.updateVisibility` when it changes.
+   * modal calls `handlers.updateVisibility` when it changes. An empty
+   * `currentFileName` means the block goes into another note (a pick form):
+   * the "use current workout file" toggle and the current-file hint stay hidden.
    */
   static create(
     modal: ModalBase,
@@ -85,6 +87,7 @@ export class TargetSectionWithAutocomplete {
     };
 
     // Create handlers
+    const hasNote = currentFileName !== "";
     const updateVisibility = () => {
       const type = getType();
       const isExercise = type === CHART_TYPE.EXERCISE;
@@ -101,11 +104,11 @@ export class TargetSectionWithAutocomplete {
       );
       currentWorkoutContainer.classList.toggle(
         HIDDEN_CLASS,
-        !(isWorkout || isCombined),
+        !hasNote || !(isWorkout || isCombined),
       );
       currentFileInfo.classList.toggle(
         HIDDEN_CLASS,
-        !(isWorkout || isCombined),
+        !hasNote || !(isWorkout || isCombined),
       );
     };
 
@@ -161,12 +164,12 @@ export class TargetSectionWithAutocomplete {
     };
   }
 
-  /** The workout the fields name: the current note when the toggle is on */
+  /** The workout the fields name: the current note when the toggle is on (and there is one) */
   static workoutValue(
     elements: Pick<WorkoutFieldElements, "workoutInput" | "currentWorkoutToggle">,
     currentFileName: string,
   ): string {
-    return elements.currentWorkoutToggle.checked
+    return elements.currentWorkoutToggle.checked && currentFileName
       ? currentFileName
       : elements.workoutInput.value.trim();
   }

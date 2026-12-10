@@ -223,7 +223,9 @@ export class InsertSetsModal extends WizardModal {
     this.workoutInput = this.createTextField(
       target,
       t("sets.workoutLabel"),
-      t("sets.workoutPlaceholder", { note: this.getCurrentFileName() }),
+      this.isPicking()
+        ? t("sets.workoutPlaceholderPick")
+        : t("sets.workoutPlaceholder", { note: this.getCurrentFileName() }),
       this.workoutValue,
     );
     const syncWorkout = () => {
@@ -800,13 +802,23 @@ export class InsertSetsModal extends WizardModal {
     const review = this.review;
     if (!review) return;
     review.empty();
-    const rows = reviewRows(this.collectParams(), {
+    const params = this.collectParams();
+    const rows = reviewRows(params, {
       weightUnit: this.plugin?.settings.weightUnit ?? "",
       noteName: this.getCurrentFileName(),
       targetWeightLabel: getDynamicModalLabels().TARGET_WEIGHT,
       customProtocols: this.plugin?.settings.customProtocols,
     });
-    for (const [key, value] of rows) {
+    // A picked block goes into a day note, not the open one
+    const workoutKey = t("sets.workoutLabel");
+    const shown: Array<[string, string]> =
+      this.isPicking() && !params.workout
+        ? rows.map(([key, value]) => [
+            key,
+            key === workoutKey ? t("sets.wizard.workoutDefaultPick") : value,
+          ])
+        : rows;
+    for (const [key, value] of shown) {
       const row = review.createDiv({ cls: "workout-wizard-review-row" });
       row.createSpan({ cls: "workout-wizard-review-key", text: key });
       row.createSpan({ cls: "workout-wizard-review-value", text: value });

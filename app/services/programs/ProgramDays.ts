@@ -48,7 +48,8 @@ export interface PlanDay {
 }
 
 /**
- * Why a day's note cannot be created: no name, a name no file can hold, the
+ * Why a day's note cannot be created: no name, a name no file can hold (or
+ * one ending in ".md", which would be doubled), the
  * name of an earlier day (whatever the case) or of a note that stays in the
  * current-program folder
  */
@@ -106,7 +107,8 @@ export function checkDays(
     const path = PathUtils.join(folder, `${name}.md`);
     const errors: DayError[] = [];
     if (!name) errors.push("emptyName");
-    else if (PathUtils.fileName(name) !== name) errors.push("invalidName");
+    // A note's name, not its file's: "Push.md" would become Push.md.md
+    else if (PathUtils.fileName(name) !== name || /\.md$/i.test(name)) errors.push("invalidName");
     else {
       const key = pathKey(path);
       if (seen.has(key)) errors.push("duplicateName");

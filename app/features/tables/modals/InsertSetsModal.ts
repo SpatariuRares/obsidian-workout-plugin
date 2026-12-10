@@ -7,6 +7,7 @@ import { ProtocolPicker } from "@app/components/molecules/ProtocolPicker";
 import { Button, BUTTONVARIANT, DeleteButton } from "@app/components/atoms";
 import { ICONS } from "@app/constants/ui.constants";
 import {
+  isSupersetBlock,
   setsBlock,
   slotLetter,
   type EmbeddedSetsParams,
@@ -84,8 +85,27 @@ export class InsertSetsModal extends WizardModal {
   private rhythmPreviewEl?: HTMLElement;
   private review?: HTMLElement;
 
-  constructor(app: App, plugin: WorkoutPluginContext) {
+  /** @param initialParams - A block's parameters to open the form filled in with */
+  constructor(
+    app: App,
+    plugin: WorkoutPluginContext,
+    protected readonly initialParams?: EmbeddedSetsParams,
+  ) {
     super(app, plugin);
+  }
+
+  /**
+   * The form in pick mode (optionally filled in with `params`): confirming
+   * resolves the block's parameters (no `id`), Cancel resolves null, and
+   * nothing is written to the editor
+   */
+  static pick(
+    app: App,
+    plugin: WorkoutPluginContext,
+    params?: EmbeddedSetsParams,
+  ): Promise<EmbeddedSetsParams | null> {
+    const modal = new InsertSetsModal(app, plugin, params);
+    return modal.openToPick(() => modal.collectParams());
   }
 
   protected getModalTitle(): string {
@@ -101,8 +121,30 @@ export class InsertSetsModal extends WizardModal {
   }
 
   protected createConfigurationSections(container: HTMLElement): void {
+    if (this.initialParams) this.applyInitialParams(this.initialParams);
     if (this.restValue === undefined) this.restValue = this.defaultRest;
     super.createConfigurationSections(container);
+    // The prefill sets values without events: unlock the stepper for them
+    if (this.initialParams) this.refreshHeader();
+  }
+
+  private applyInitialParams(params: EmbeddedSetsParams): void {
+    const superset = isSupersetBlock(params);
+    this.selectedProtocol = superset
+      ? WorkoutProtocol.SUPERSET
+      : protocolId(params.protocol);
+    this.singleExercise = params.exercise ?? "";
+    this.supersetExercises =
+      params.exercises && params.exercises.length >= 2
+        ? [...params.exercises]
+        : [params.exercise ?? "", ""];
+    this.workoutValue = params.workout ?? "";
+    this.plannedSets = params.sets;
+    this.warmupsValue = params.warmups ?? 0;
+    this.targetWeightValue = params.targetWeight;
+    this.targetRepsValue = params.targetReps;
+    this.restBetweenValue = params.restBetween ?? 0;
+    this.restValue = params.rest ?? 0;
   }
 
   protected isSupersetMode(): boolean {
@@ -113,8 +155,15 @@ export class InsertSetsModal extends WizardModal {
     return new ProtocolCatalog(this.plugin?.settings?.customProtocols);
   }
 
+  /** Also the block's protocol when it is no longer in the settings, so confirming keeps it */
   protected getProtocolOptions(catalog: ProtocolCatalog): ProtocolInfo[] {
-    return catalog.all().filter((p) => p.id !== (WorkoutProtocol.WARMUP as string));
+    const params = this.initialParams;
+    const options = params
+      ? catalog.optionsIncluding(
+          isSupersetBlock(params) ? WorkoutProtocol.SUPERSET : protocolId(params.protocol),
+        )
+      : catalog.all();
+    return options.filter((p) => p.id !== (WorkoutProtocol.WARMUP as string));
   }
 
   protected getSteps(): WizardStep[] {

@@ -21,11 +21,46 @@ export abstract class WizardModal extends BaseInsertModal {
 
   private shell?: WizardShell;
 
+  /** Pick mode: what submit hands back, and who is waiting for it */
+  private picking?: {
+    collect: () => unknown;
+    resolve: (params: unknown) => void;
+  };
+
   protected abstract getSteps(): WizardStep[];
+
+  /**
+   * Opens the form in pick mode: its whole usual flow, but confirming
+   * resolves what `collect` gives (the block's parameters) instead of writing
+   * a block into the editor; Cancel or closing resolves null.
+   */
+  protected openToPick<P>(collect: () => P | Promise<P>): Promise<P | null> {
+    return new Promise((resolve) => {
+      this.picking = { collect, resolve: (params) => resolve(params as P | null) };
+      this.open();
+    });
+  }
+
+  onClose(): void {
+    super.onClose();
+    this.settlePick(null);
+  }
+
+  private async submitPick(collect: () => unknown): Promise<void> {
+    this.settlePick(await collect());
+    this.close();
+  }
+
+  private settlePick(params: unknown): void {
+    const picking = this.picking;
+    this.picking = undefined;
+    picking?.resolve(params);
+  }
 
   /** The modal's own insert flow; an edit modal overrides it to write its change */
   protected submit(): void | Promise<void> {
     if (!this.canInsert()) return;
+    if (this.picking) return this.submitPick(this.picking.collect);
     const code = this.generateCode();
     this.insertIntoEditor(code, this.getSuccessMessage());
     this.close();

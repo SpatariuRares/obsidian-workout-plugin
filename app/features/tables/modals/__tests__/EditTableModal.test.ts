@@ -129,6 +129,34 @@ describe("EditTableModal", () => {
     expect(state.content).toBe(note);
   });
 
+  describe("thisWorkout", () => {
+    const toggle = (contentEl: HTMLElement) =>
+      contentEl.querySelector<HTMLInputElement>("#thisWorkout")!;
+
+    it("shows the block's thisWorkout and removes it when unticked", async () => {
+      const note = NOTE.replace("limit: 12", "thisWorkout: true");
+      const { state, contentEl, update } = openModal(note);
+      expect(toggle(contentEl).checked).toBe(true);
+
+      toggle(contentEl).checked = false;
+      update();
+      await flush();
+
+      expect(state.content).toBe(NOTE.replace("limit: 12\n", ""));
+    });
+
+    it("writes thisWorkout when ticked", async () => {
+      const { state, contentEl, update } = openModal();
+      expect(toggle(contentEl).checked).toBe(false);
+
+      toggle(contentEl).checked = true;
+      update();
+      await flush();
+
+      expect(state.content).toContain("thisWorkout: true");
+    });
+  });
+
   describe("table type", () => {
     const chip = (contentEl: HTMLElement, label: string) =>
       [...contentEl.querySelectorAll<HTMLButtonElement>(".workout-chip-group button")].find(

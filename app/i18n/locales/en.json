@@ -677,6 +677,7 @@
       "showTrendHeader": "Show trend header",
       "showTrendLine": "Show trend line",
       "sound": "Sound",
+      "thisWorkout": "Only this note's sets",
       "useCurrentWorkout": "Use current workout",
       "useCurrentWorkoutFile": "Use current workout file"
     },

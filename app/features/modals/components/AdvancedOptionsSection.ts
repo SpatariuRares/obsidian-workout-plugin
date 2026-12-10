@@ -3,6 +3,8 @@ import { t } from "@app/i18n";
 
 export interface AdvancedOptionsElements {
   exactMatchToggle: HTMLInputElement;
+  /** Only the sets of the note the block is written in (`thisWorkout`) */
+  thisWorkoutToggle: HTMLInputElement;
   titleInput?: HTMLInputElement;
   addButtonToggle?: HTMLInputElement;
 }
@@ -42,8 +44,18 @@ export class AdvancedOptionsSection {
       "exactMatch",
     );
 
+    // Only this note's sets: off, the exercise's sets from every workout
+    const thisWorkoutContainer = modal.createCheckboxGroup(checkboxParent);
+    const thisWorkoutToggle = modal.createCheckbox(
+      thisWorkoutContainer,
+      t("modal.checkboxes.thisWorkout"),
+      false,
+      "thisWorkout",
+    );
+
     const elements: AdvancedOptionsElements = {
       exactMatchToggle,
+      thisWorkoutToggle,
     };
 
     // Optional title input
@@ -78,13 +90,16 @@ export class AdvancedOptionsSection {
    */
   static getValues(elements: AdvancedOptionsElements): {
     exactMatch: boolean;
+    thisWorkout: boolean;
     title?: string;
   } {
     const values: {
       exactMatch: boolean;
+      thisWorkout: boolean;
       title?: string;
     } = {
       exactMatch: elements.exactMatchToggle.checked,
+      thisWorkout: elements.thisWorkoutToggle.checked,
     };
 
     if (elements.titleInput) {

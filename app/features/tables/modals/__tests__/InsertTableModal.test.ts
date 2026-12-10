@@ -105,6 +105,20 @@ describe("InsertTableModal wizard", () => {
     expect(close).toHaveBeenCalled();
   });
 
+  it("writes thisWorkout when its toggle is ticked, and leaves it out otherwise", () => {
+    for (const ticked of [true, false]) {
+      const { inserted, next, chip, button, contentEl } = open();
+      chip(t("modal.selectOptions.allLogs")).click();
+      next();
+      contentEl.querySelector<HTMLInputElement>("#thisWorkout")!.checked = ticked;
+      next();
+      button(t("modal.buttons.insertTable"))!.click();
+
+      const body = /```workout-log\n([\s\S]*?)```/.exec(inserted[0])![1];
+      expect(tableBlock.parse(body).params.thisWorkout).toBe(ticked ? true : undefined);
+    }
+  });
+
   it("Cancel on any step inserts nothing", () => {
     const { inserted, next, exerciseInput, workoutInput, type, button, close } = open();
     type(exerciseInput(), "Squat");

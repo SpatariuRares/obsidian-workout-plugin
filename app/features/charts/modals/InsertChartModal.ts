@@ -295,6 +295,7 @@ export class InsertChartModal extends WizardModal {
       showTrend,
       showStats,
       exactMatch: advancedValues.exactMatch ? true : undefined,
+      thisWorkout: advancedValues.thisWorkout ? true : undefined,
       title: advancedValues.title || undefined,
     };
   }

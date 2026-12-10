@@ -55,6 +55,17 @@ describe("InsertChartModal wizard", () => {
     expect(close).toHaveBeenCalled();
   });
 
+  it("writes thisWorkout when its toggle is ticked", () => {
+    const { next, button, inserted, contentEl } = openWizard(InsertChartModal);
+
+    next();
+    next();
+    contentEl.querySelector<HTMLInputElement>("#thisWorkout")!.checked = true;
+    button(t("modal.buttons.insertChart"))!.click();
+
+    expect(paramsOf(inserted[0]).thisWorkout).toBe(true);
+  });
+
   it("keeps what was typed when going Back", () => {
     const { next, panel, button } = openWizard(InsertChartModal);
 

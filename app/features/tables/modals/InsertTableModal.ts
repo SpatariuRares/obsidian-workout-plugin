@@ -260,6 +260,7 @@ export class InsertTableModal extends WizardModal {
       dateRange: dateRange > 0 ? dateRange : undefined,
       showAddButton: showAddButton ? undefined : false,
       exactMatch: advancedValues.exactMatch ? true : undefined,
+      thisWorkout: advancedValues.thisWorkout ? true : undefined,
       ...plan,
     };
   }

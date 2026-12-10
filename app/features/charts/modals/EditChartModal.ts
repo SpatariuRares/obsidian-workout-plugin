@@ -69,6 +69,7 @@ export class EditChartModal extends InsertChartModal {
     this.statsToggle.checked = params.showStats ?? true;
     this.advancedElements.exactMatchToggle.checked =
       params.exactMatch ?? false;
+    this.advancedElements.thisWorkoutToggle.checked = params.thisWorkout ?? false;
     if (this.advancedElements.titleInput) {
       this.advancedElements.titleInput.value = params.title ?? "";
     }

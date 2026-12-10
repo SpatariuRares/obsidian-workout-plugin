@@ -89,6 +89,7 @@ export class EditTableModal extends InsertTableModal {
 
     // Pre-fill advanced options
     if (this.advancedElements) {
+      this.advancedElements.thisWorkoutToggle.checked = params.thisWorkout ?? false;
       if (params.exactMatch !== undefined) {
         this.advancedElements.exactMatchToggle.checked =
           params.exactMatch;

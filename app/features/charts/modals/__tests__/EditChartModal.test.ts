@@ -132,6 +132,19 @@ describe("EditChartModal", () => {
     expect(state.content).toMatch(/^id: \S+$/m);
   });
 
+  it("shows the block's thisWorkout and writes it when ticked", async () => {
+    const ticked = await openModal(NOTE.replace("dateRange: 60", "thisWorkout: true"));
+    expect(ticked.contentEl.querySelector<HTMLInputElement>("#thisWorkout")!.checked).toBe(true);
+
+    const { state, contentEl, update } = await openModal();
+    const toggle = contentEl.querySelector<HTMLInputElement>("#thisWorkout")!;
+    expect(toggle.checked).toBe(false);
+    toggle.checked = true;
+    update();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(state.content).toContain("thisWorkout: true");
+  });
+
   it("rewrites a parameter that was invalid even if the form is left as it opened", async () => {
     const broken = [
       "# Leg day",

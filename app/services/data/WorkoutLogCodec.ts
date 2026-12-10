@@ -57,17 +57,28 @@ export const WEIGHT_UNIT_COLUMN = "weightUnit";
  */
 export const BLOCK_COLUMN = "blockId";
 
+/**
+ * Column holding the `id` of the workout note a set was logged from (the
+ * "Workout note id"), so two notes with the same name keep their own sets.
+ * Read by header name and written after `blockId`, before `weightUnit`.
+ */
+export const WORKOUT_ID_COLUMN = "workoutId";
+
 function isStandardColumn(column: string): boolean {
   return STANDARD_CSV_COLUMNS.includes(column as StandardCSVColumn);
 }
 
 /** Columns read by name that are not custom fields */
 function isNamedColumn(column: string): boolean {
-  return column === WEIGHT_UNIT_COLUMN || column === BLOCK_COLUMN;
+  return (
+    column === WEIGHT_UNIT_COLUMN ||
+    column === BLOCK_COLUMN ||
+    column === WORKOUT_ID_COLUMN
+  );
 }
 
 export interface ParsedLog {
-  /** Non-standard header columns in file order, `blockId` and `weightUnit` included */
+  /** Non-standard header columns in file order, `blockId`, `workoutId` and `weightUnit` included */
   customColumns: string[];
   entries: CSVWorkoutLogEntry[];
 }
@@ -76,7 +87,7 @@ export interface ParsedLog {
  * Parses the log CSV.
  *
  * - Standard columns are positional; other columns become customFields,
- *   except `blockId` and `weightUnit`, which are read by name
+ *   except `blockId`, `workoutId` and `weightUnit`, which are read by name
  * - Rows with NaN reps/weight/volume, negative weight, no exercise, or
  *   reps <= 0 without a positive custom value are skipped
  * - A missing protocol reads as standard; custom ids are kept
@@ -99,6 +110,7 @@ export function parseLog(content: string): ParsedLog {
   const named: NamedColumns = {
     weightUnit: header.indexOf(WEIGHT_UNIT_COLUMN),
     block: header.indexOf(BLOCK_COLUMN),
+    workoutId: header.indexOf(WORKOUT_ID_COLUMN),
   };
   const customFieldColumns: Array<{ name: string; index: number }> = [];
   header.forEach((col, index) => {
@@ -123,6 +135,7 @@ export function parseLog(content: string): ParsedLog {
 interface NamedColumns {
   weightUnit: number;
   block: number;
+  workoutId: number;
 }
 
 function parseRow(
@@ -183,6 +196,9 @@ function parseRow(
   }
   const block = named.block >= 0 ? values[named.block]?.trim() : undefined;
   if (block) entry.block = block;
+  const workoutId =
+    named.workoutId >= 0 ? values[named.workoutId]?.trim() : undefined;
+  if (workoutId) entry.workoutId = workoutId;
   return entry;
 }
 
@@ -202,7 +218,8 @@ function parseCustomFieldValue(value: string): string | number | boolean {
 /**
  * Custom column order for a rewrite: the file's existing custom columns in
  * their order (kept even when every row is empty), then columns that only
- * the entries have, sorted, then `blockId`, then `weightUnit` last.
+ * the entries have, sorted, then `blockId`, then `workoutId`, then
+ * `weightUnit` last.
  */
 function orderCustomColumns(
   existingColumns: string[],
@@ -224,6 +241,12 @@ function orderCustomColumns(
     entries.some((entry) => entry.block)
   ) {
     columns.push(BLOCK_COLUMN);
+  }
+  if (
+    existingColumns.includes(WORKOUT_ID_COLUMN) ||
+    entries.some((entry) => entry.workoutId)
+  ) {
+    columns.push(WORKOUT_ID_COLUMN);
   }
   if (
     existingColumns.includes(WEIGHT_UNIT_COLUMN) ||
@@ -261,7 +284,9 @@ function entryToCSVLine(
         ? entry.weightUnit
         : column === BLOCK_COLUMN
           ? entry.block
-          : entry.customFields?.[column];
+          : column === WORKOUT_ID_COLUMN
+            ? entry.workoutId
+            : entry.customFields?.[column];
     values.push(value === undefined || value === null ? "" : String(value));
   }
   return values.map(sanitizeCSVValue).join(",");
@@ -313,6 +338,7 @@ export function toWorkoutLogData(
     protocol: entry.protocol,
     customFields: entry.customFields,
     block: entry.block,
+    workoutId: entry.workoutId,
   };
 }
 
@@ -333,5 +359,6 @@ export function toLogEntryInput(log: WorkoutLogData): LogEntryInput {
     protocol: log.protocol,
     customFields: log.customFields ? { ...log.customFields } : undefined,
     block: log.block,
+    workoutId: log.workoutId,
   };
 }

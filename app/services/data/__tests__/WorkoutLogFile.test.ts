@@ -344,6 +344,49 @@ describe("WorkoutLogFile", () => {
       expect(lines(storage)[1]).toBe("2026-02-01,Squat,5,90,450,,Leg Day,1000,,standard,b1,kg");
     });
 
+    it("writes the workout note id after the block and before the unit, only once a set has one", async () => {
+      jest.spyOn(Date, "now").mockReturnValue(5000);
+      const { logFile, storage } = setup(csv(`${HEADER},duration`));
+
+      await logFile.add({ ...squat, customFields: { duration: 30 } });
+      expect(lines(storage)[0]).toBe(`${HEADER},duration,weightUnit`);
+
+      await logFile.add({ ...squat, block: "b1", workoutId: "w1" });
+      await logFile.add({ ...squat, workoutId: "w2" });
+
+      expect(lines(storage)).toEqual([
+        `${HEADER},duration,blockId,workoutId,weightUnit`,
+        "2026-02-01,Squat,5,100,500,,Leg Day,5000,,standard,30,,,kg",
+        "2026-02-01,Squat,5,100,500,,Leg Day,5000,,standard,,b1,w1,kg",
+        "2026-02-01,Squat,5,100,500,,Leg Day,5000,,standard,,,w2,kg",
+      ]);
+      const [first, second, third] = await logFile.read();
+      expect(first.workoutId).toBeUndefined();
+      expect(second).toMatchObject({ block: "b1", workoutId: "w1" });
+      expect(second.customFields).toBeUndefined();
+      expect(third.workoutId).toBe("w2");
+      jest.restoreAllMocks();
+    });
+
+    it("reads the workout note id by header name and keeps the file's column order", async () => {
+      const { logFile, storage } = setup(
+        csv(
+          `${HEADER},workoutId,duration,weightUnit`,
+          "2026-02-01,Squat,5,80,400,,Leg Day,1000,,standard,w1,,kg",
+        ),
+      );
+      const [log] = await logFile.read();
+      expect(log.workoutId).toBe("w1");
+      expect(log.customFields).toBeUndefined();
+
+      await logFile.update(log, { ...squat, weight: 90, workoutId: log.workoutId });
+
+      expect(lines(storage)).toEqual([
+        `${HEADER},duration,workoutId,weightUnit`,
+        "2026-02-01,Squat,5,90,450,,Leg Day,1000,,standard,,w1,kg",
+      ]);
+    });
+
     it("keeps the unit the set was entered in", async () => {
       const { logFile } = setup(csv(HEADER), "kg");
 

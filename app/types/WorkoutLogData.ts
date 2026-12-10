@@ -64,6 +64,8 @@ export interface WorkoutLogData {
   enteredUnit?: WeightUnit;
   /** Id of the `workout-sets` block the set was logged from (see CSVWorkoutLogEntry) */
   block?: string;
+  /** Id of the workout note the set was logged from (see CSVWorkoutLogEntry) */
+  workoutId?: string;
 }
 
 /**
@@ -89,6 +91,12 @@ export interface CSVWorkoutLogEntry {
    * column); undefined for sets logged elsewhere or before it existed
    */
   block?: string;
+  /**
+   * `id` of the workout note the set was logged from (`workoutId` column,
+   * the "Workout note id"); undefined for sets logged before it existed or
+   * not from a workout note
+   */
+  workoutId?: string;
 }
 
 /**

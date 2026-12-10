@@ -53,6 +53,8 @@ export interface DataviewWorkoutLog {
   /** Weight as typed, in `enteredUnit`; `weight`/`volume` are in the settings unit */
   enteredWeight?: number;
   enteredUnit?: WeightUnit;
+  /** `id` of the workout note the set was logged from; absent for older sets */
+  workoutId?: string;
 }
 
 /**
@@ -168,6 +170,7 @@ export class WorkoutPlannerAPI {
       protocol: protocolId(log.protocol),
       enteredWeight: log.enteredWeight,
       enteredUnit: log.enteredUnit,
+      ...(log.workoutId ? { workoutId: log.workoutId } : {}),
     }));
   }
 

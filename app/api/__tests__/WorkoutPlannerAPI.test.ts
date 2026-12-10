@@ -53,6 +53,21 @@ describe("WorkoutPlannerAPI", () => {
     expect(logs[0].timestamp).toBe(123);
   });
 
+  it("gives each log the id of the workout note it was logged from, when it has one", async () => {
+    const set = { date: "2026-01-10", exercise: "Squat", reps: 5, weight: 100, volume: 500 };
+    const api = new WorkoutPlannerAPI({
+      getWorkoutLogData: jest
+        .fn()
+        .mockResolvedValue([{ ...set, workout: "Day 1", workoutId: "w1" }, set]),
+    } as any);
+
+    const [withId, legacy] = await api.getWorkoutLogs();
+
+    expect(withId.workoutId).toBe("w1");
+    expect(withId.workout).toBe("Day 1");
+    expect(legacy.workoutId).toBeUndefined();
+  });
+
   describe("dateRange counts whole training days (local time)", () => {
     const set = (date: string, exercise: string) => ({
       date, exercise, reps: 5, weight: 100, volume: 500,

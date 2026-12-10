@@ -60,7 +60,7 @@ class TimerRenderChild extends MarkdownRenderChild {
     private persistentId?: string,
     private exercise?: string,
     /** The workout whose sets start the timer, read when a set is logged */
-    private workout?: () => WorkoutRef,
+    private workout?: () => string | WorkoutRef,
     private eventBus?: WorkoutEventBus,
   ) {
     super(containerEl);

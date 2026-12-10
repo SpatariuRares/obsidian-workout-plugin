@@ -880,3 +880,47 @@ describe("same workout by workout note id", () => {
     ).toEqual([90, 80, 100]);
   });
 });
+
+describe("a note without an id after a program with its name was archived", () => {
+  // The archived "Day 1" (id "old", its older sets backfilled); the new
+  // "Day 1" has no id yet because nothing was logged from it
+  const today = new Date(2026, 11, 9, 18, 0);
+  const archived = (iso: string, weight = 100) =>
+    set(iso, "Day 1", { workoutId: "old", weight });
+  const newNote = { workout: "Day 1" };
+
+  it("starts at Week 1", () => {
+    const history = new TrainingHistory([
+      archived("2026-11-16T09:00:00Z"),
+      archived("2026-11-23T09:00:00Z"),
+    ]);
+
+    expect(history.programWeek(newNote, today)).toBe(1);
+  });
+
+  it("shows none of the archived note's sets or sessions", () => {
+    const history = new TrainingHistory([archived("2026-12-09T09:00:00Z", 90)]);
+
+    expect(history.setsOn("Squat", "2026-12-09", { workout: newNote })).toEqual([]);
+    expect(history.sessions({ workout: newNote })).toEqual([]);
+  });
+
+  it("shows sets of its name logged without an id", () => {
+    const history = new TrainingHistory([
+      archived("2026-12-09T09:00:00Z", 90),
+      set("2026-12-09T09:05:00Z", "Day 1", { weight: 80 }),
+    ]);
+
+    expect(
+      history.setsOn("Squat", "2026-12-09", { workout: newNote }).map((s) => s.weight),
+    ).toEqual([80]);
+  });
+
+  it("keeps the name rule for a workout given by name", () => {
+    const history = new TrainingHistory([archived("2026-12-09T09:00:00Z", 90)]);
+
+    expect(
+      history.setsOn("Squat", "2026-12-09", { workout: "Day 1" }).map((s) => s.weight),
+    ).toEqual([90]);
+  });
+});

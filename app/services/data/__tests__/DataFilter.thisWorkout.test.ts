@@ -33,10 +33,11 @@ describe("DataFilter with the block's note workout (thisWorkout)", () => {
     expect(weights(current)).toEqual([70, 90]);
   });
 
-  it("falls back to the note's name when the note has no id", () => {
+  it("shows only sets of its name with no id when the note has no id", () => {
+    // A new "Day 1" made after the old one was archived: none of the archived sets
     const shown = DataFilter.filterRows(rows, { noteWorkout: { workout: "Day 1" } });
 
-    expect(weights(shown)).toEqual([70, 80, 90]);
+    expect(weights(shown)).toEqual([70]);
   });
 
   it("lets an explicit workout win over the note's workout", () => {

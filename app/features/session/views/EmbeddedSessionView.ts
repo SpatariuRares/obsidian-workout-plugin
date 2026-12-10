@@ -41,7 +41,7 @@ import {
 import { StringUtils } from "@app/utils/StringUtils";
 import { t } from "@app/i18n";
 import { programWeekBadge } from "@app/features/common/ui/programWeekBadge";
-import { blockWorkout } from "@app/services/notes/WorkoutNoteId";
+import { workoutOfNote } from "@app/services/notes/WorkoutNoteId";
 import { canonicalExercises } from "@app/features/tables/setsBlock";
 
 /**
@@ -103,7 +103,7 @@ class SessionRenderChild extends MarkdownRenderChild {
 
   /** This note's workout: its name and, once it has one, its id */
   private shownWorkout(): WorkoutRef {
-    return blockWorkout(this.plugin.app, this.sourcePath, undefined);
+    return workoutOfNote(this.plugin.app, this.sourcePath);
   }
 
   onload(): void {

@@ -86,8 +86,20 @@ describe("blockWorkout", () => {
     const workout = blockWorkout(appOf(vault), "Program/Day 1.md", "");
 
     expect(workout).toEqual({ workout: "Day 1" });
-    expect(shown(workout)).toEqual([90, 80, 100]);
+    // Only sets of its name with no id: never another note's (an archived "Day 1")
+    expect(shown(workout)).toEqual([80]);
     expect(vault.frontmatter("Program/Day 1.md")).toEqual({});
+  });
+
+  it("knows the id it just wrote while the metadata cache has not caught up", async () => {
+    const vault = new FakeVault({ "Program/Day 1.md": {} });
+    const id = await workoutNoteId(appOf(vault), "Program/Day 1.md", "Day 1");
+    jest.spyOn(vault.app.metadataCache, "getFileCache").mockReturnValue(null);
+
+    expect(blockWorkout(appOf(vault), "Program/Day 1.md", undefined)).toEqual({
+      workout: "Day 1",
+      workoutId: id,
+    });
   });
 
   it("keeps the name rule for a block with an explicit workout, whatever the note's id", () => {
@@ -95,7 +107,7 @@ describe("blockWorkout", () => {
 
     const workout = blockWorkout(appOf(vault), "Program/Day 1.md", "Day 1");
 
-    expect(workout).toEqual({ workout: "Day 1" });
+    expect(workout).toBe("Day 1");
     expect(shown(workout)).toEqual([90, 80, 100]);
   });
 });

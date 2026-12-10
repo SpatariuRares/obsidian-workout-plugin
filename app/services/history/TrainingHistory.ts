@@ -155,13 +155,14 @@ export class TrainingHistory {
    * workout's: sets of one training day that are the same workout
    * (`isSameWorkout`). A set without a workout note id joins the session of
    * its name's only id that day; with several ids it stays on its own.
+   * `workout` is a name (the name rule) or a note (`isSetOf`).
    */
   sessions(filter: { workout?: string | WorkoutRef } = {}): Session[] {
-    const wanted = filter.workout === undefined ? undefined : workoutRef(filter.workout);
+    const wanted = filter.workout;
     // Day + name first: sets with different names are never the same workout
     const byName = new Map<string, WorkoutLogData[]>();
     for (const log of this.logs) {
-      if (wanted !== undefined && !isSameWorkout(log, wanted)) continue;
+      if (wanted !== undefined && !isSetOf(log, wanted)) continue;
       // The unnamed key is "", which no real workout name normalizes to
       const nameKey = `${trainingDay(log.date)}\u0000${workoutKey(log.workout)}`;
       const group = byName.get(nameKey);
@@ -312,11 +313,10 @@ export class TrainingHistory {
     day: string,
     { workout, block }: { workout?: string | WorkoutRef; block?: string } = {},
   ): WorkoutLogData[] {
-    const wanted = workout === undefined ? undefined : workoutRef(workout);
     return this.setsOf(exercise).filter(
       (log) =>
         trainingDay(log.date) === day &&
-        (wanted === undefined || isSameWorkout(log, wanted)) &&
+        (workout === undefined || isSetOf(log, workout)) &&
         fromBlock(log, block),
     );
   }
@@ -552,7 +552,9 @@ export function sameWorkout(
 
 /**
  * A workout as a set or a note names it: its name and, when it has one, its
- * workout note id. See "Workout note id" in CONTEXT.md.
+ * workout note id. Where a workout is asked for as `string | WorkoutRef`
+ * (sessions, setsOn, programWeek), a string is a name and a WorkoutRef is a
+ * workout note (`isSetOf`). See "Workout note id" in CONTEXT.md.
  */
 export interface WorkoutRef {
   workout?: string;
@@ -564,9 +566,23 @@ export interface WorkoutRef {
  * have a workout note id, the ids are equal; when either has none, the names
  * are (`sameWorkout`). The only place workout ids are compared.
  */
-export function isSameWorkout(a: WorkoutRef, b: WorkoutRef): boolean {
-  if (a.workoutId && b.workoutId) return a.workoutId === b.workoutId;
-  return sameWorkout(a.workout, b.workout);
+export function isSameWorkout(a: WorkoutRef, b: string | WorkoutRef): boolean {
+  const other = workoutRef(b);
+  if (a.workoutId && other.workoutId) return a.workoutId === other.workoutId;
+  return sameWorkout(a.workout, other.workout);
+}
+
+/**
+ * Whether a set belongs to a workout asked for by name (a string: the name
+ * rule, `isSameWorkout`) or to a workout note (a WorkoutRef). A note with an
+ * id has the sets of its id plus the sets of its name with no id; a note
+ * without an id has only the sets of its name with no id, so a new note with
+ * an archived note's name never shows the archived note's sets or weeks.
+ */
+export function isSetOf(set: WorkoutRef, workout: string | WorkoutRef): boolean {
+  if (typeof workout === "string") return isSameWorkout(set, workout);
+  if (!workout.workoutId) return !set.workoutId && sameWorkout(set.workout, workout.workout);
+  return isSameWorkout(set, workout);
 }
 
 /**

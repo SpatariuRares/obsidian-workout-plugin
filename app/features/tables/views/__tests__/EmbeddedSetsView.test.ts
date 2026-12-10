@@ -491,7 +491,9 @@ describe("EmbeddedSetsView", () => {
       workoutId: "w1",
     });
     const second = set(85, 6, today, { timestamp: 2 });
-    const { el, added, deleted } = setup([first, second]);
+    const { el, added, deleted, plugin } = setup([first, second]);
+    // The note the set was logged from
+    Object.assign(plugin, { app: new FakeVault({ [NOTE_PATH]: { id: "w1" } }).app });
     await flush();
 
     check(rowsOf(el)[0]).click();

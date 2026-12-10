@@ -266,7 +266,7 @@ export class SetSheet extends MarkdownRenderChild {
   }
 
   /** The workout whose sets the block shows: the note's (by id) or its explicit `workout:` */
-  private shownWorkout(): WorkoutRef {
+  private shownWorkout(): string | WorkoutRef {
     return blockWorkout(this.plugin.app, this.sourcePath, this.params.workout);
   }
 

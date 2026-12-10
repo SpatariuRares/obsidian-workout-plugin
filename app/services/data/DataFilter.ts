@@ -9,7 +9,7 @@ import {
 import { CHART_TYPE } from "@app/types/WorkoutConfigTypes";
 import { FilterResult } from "@app/types/CommonTypes";
 import {
-  isSameWorkout,
+  isSetOf,
   workoutMatches,
   type WorkoutRef,
 } from "@app/services/history/TrainingHistory";
@@ -219,10 +219,10 @@ export class DataFilter {
         filterMethodUsed = `campo Origine:: "${workoutName}"`;
       }
     } else if (params.noteWorkout) {
-      // The note's own workout: TrainingHistory's same-workout rule
+      // The note's own workout: TrainingHistory's rule for a note's sets
       const noteWorkout = params.noteWorkout;
       titlePrefix = noteWorkout.workout ?? titlePrefix;
-      filteredData = logData.filter((log) => isSameWorkout(log, noteWorkout));
+      filteredData = logData.filter((log) => isSetOf(log, noteWorkout));
       filterMethodUsed = "this workout";
     }
 

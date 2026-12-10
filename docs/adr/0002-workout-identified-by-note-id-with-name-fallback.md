@@ -16,5 +16,5 @@ A workout note now has a **Workout note id** (`id` in its frontmatter), carried 
 ## Consequences
 
 - The rule is not transitive: a set without an id is the same workout as two notes of its name with different ids. Sessions handle it by joining a set without an id to the only id of its name that day, and keeping it on its own when there are several.
-- A set logged under a workout name other than its note's (a block naming another `workout:`) carries no id and is matched by name only.
+- A set logged under a workout name other than its note's (a block naming another `workout:`, or a log form whose workout was changed) gets no `workoutId` (`workoutNoteId` gives none) and is matched by name only. Decided on purpose: the id says which note a set belongs to, and that set belongs to the workout it names, not to the note it was typed in; giving it the note's id would put it in that note's sessions and Week N under another name.
 - Exercise-level history ("Last time", PRs, charts, the dashboard) stays per exercise and ignores workout ids.

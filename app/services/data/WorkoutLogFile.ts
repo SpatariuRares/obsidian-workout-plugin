@@ -16,7 +16,7 @@ import type { WorkoutEventBus } from "@app/services/events/WorkoutEventBus";
 import type { WeightUnit } from "@app/utils/WeightUnitUtils";
 import { StringUtils } from "@app/utils/StringUtils";
 import { ErrorUtils } from "@app/utils/ErrorUtils";
-import { TrainingHistory } from "@app/services/history/TrainingHistory";
+import { isLegacySetOf, TrainingHistory } from "@app/services/history/TrainingHistory";
 import { t } from "@app/i18n";
 import { round2 } from "@app/utils/round2";
 
@@ -39,6 +39,12 @@ const SAMPLE_ENTRY: CSVWorkoutLogEntry = {
   workout: "Sample Workout",
   timestamp: 1704096000000,
 };
+
+/** A workout name and the workout note id its sets without one receive */
+export interface WorkoutIdAssignment {
+  workout: string;
+  workoutId: string;
+}
 
 export interface WorkoutLogFileOptions {
   /** Delay between load retries while the file is missing (default 100ms) */
@@ -340,6 +346,44 @@ export class WorkoutLogFile {
     this.eventBus.emit({
       type: "log:bulk-changed",
       payload: { count, operation: "migrate-unit" },
+    });
+    return count;
+  }
+
+  /**
+   * Give the sets logged before workout note ids existed (no `workoutId`)
+   * the id of their workout: each set with none whose workout is the same
+   * workout as an assignment's name (`isLegacySetOf`) receives its id, the
+   * first assignment that matches. An existing `workoutId` is never
+   * changed. Backs up the log first, then one rewrite and one
+   * `log:bulk-changed`; nothing at all when no set needs an id.
+   * @returns How many sets received an id
+   */
+  async assignWorkoutIds(assignments: WorkoutIdAssignment[]): Promise<number> {
+    const file = this.storage.file();
+    if (!file || assignments.length === 0) return 0;
+
+    const idFor = (row: CSVWorkoutLogEntry): string | undefined =>
+      assignments.find((a) => isLegacySetOf(row, a.workout))?.workoutId;
+
+    const { entries } = parseLog(await this.storage.read(file));
+    if (!entries.some((row) => idFor(row))) return 0;
+
+    await this.storage.backup(file);
+
+    let count = 0;
+    await this.rewrite(file, (rows) => {
+      for (const row of rows) {
+        const workoutId = idFor(row);
+        if (!workoutId) continue;
+        row.workoutId = workoutId;
+        count++;
+      }
+    });
+
+    this.eventBus.emit({
+      type: "log:bulk-changed",
+      payload: { count, operation: "workout-id" },
     });
     return count;
   }

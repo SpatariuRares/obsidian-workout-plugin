@@ -227,7 +227,7 @@ All data mutations emit typed events on `WorkoutEventBus`. Views subscribe via `
 **Workout log mutation flow:**
 
 ```
-WorkoutLogFile.add/update/delete/renameExercise/stampMissingWeightUnits/importSets
+WorkoutLogFile.add/update/delete/renameExercise/stampMissingWeightUnits/importSets/assignWorkoutIds
   → rewrites the CSV (column order kept), clears its cache
   → eventBus.emit(log:added | log:updated | log:deleted | log:bulk-changed)
   → EventAwareRenderChild receives event → filters by exercise/workout → calls renderFn()

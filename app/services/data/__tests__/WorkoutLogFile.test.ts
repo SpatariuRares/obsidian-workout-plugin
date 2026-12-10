@@ -657,6 +657,83 @@ describe("WorkoutLogFile", () => {
     });
   });
 
+  describe("assignWorkoutIds", () => {
+    const content = csv(
+      `${HEADER},duration,workoutId,weightUnit`,
+      "2026-01-01,Squat,5,100,500,,Day 1,1,,standard,60,,kg",
+      "2026-01-02,Squat,5,100,500,,[[day 1]],2,,standard,,,kg",
+      "2026-01-03,Squat,5,100,500,,Day 1,3,,standard,,other,kg",
+      "2026-01-04,Squat,5,100,500,,Day 2,4,,standard,,,kg",
+      "2026-01-05,Squat,5,100,500,,,5,,standard,,,kg",
+    );
+
+    it("backs up the log, then gives the sets of each workout with no id that id in one rewrite and one event", async () => {
+      const { logFile, storage, events } = setup(content);
+
+      const count = await logFile.assignWorkoutIds([{ workout: "Day 1", workoutId: "d1" }]);
+
+      expect(count).toBe(2);
+      expect(storage.backups).toEqual([content]);
+      expect(lines(storage)).toEqual([
+        `${HEADER},duration,workoutId,weightUnit`,
+        "2026-01-01,Squat,5,100,500,,Day 1,1,,standard,60,d1,kg",
+        "2026-01-02,Squat,5,100,500,,[[day 1]],2,,standard,,d1,kg",
+        "2026-01-03,Squat,5,100,500,,Day 1,3,,standard,,other,kg",
+        "2026-01-04,Squat,5,100,500,,Day 2,4,,standard,,,kg",
+        "2026-01-05,Squat,5,100,500,,,5,,standard,,,kg",
+      ]);
+      expect(events).toEqual([
+        { type: "log:bulk-changed", payload: { count: 2, operation: "workout-id" } },
+      ]);
+    });
+
+    it("adds the workoutId column after the custom columns and before weightUnit", async () => {
+      const { logFile, storage } = setup(
+        csv(
+          `${HEADER},duration,blockId,weightUnit`,
+          "2026-01-01,Squat,5,100,500,,Day 1,1,,standard,60,b1,kg",
+          "2026-01-04,Squat,5,100,500,,Day 2,4,,standard,,,lb",
+        ),
+      );
+
+      await logFile.assignWorkoutIds([
+        { workout: "Day 1", workoutId: "d1" },
+        { workout: "Day 2", workoutId: "d2" },
+      ]);
+
+      expect(lines(storage)).toEqual([
+        `${HEADER},duration,blockId,workoutId,weightUnit`,
+        "2026-01-01,Squat,5,100,500,,Day 1,1,,standard,60,b1,d1,kg",
+        "2026-01-04,Squat,5,100,500,,Day 2,4,,standard,,,d2,lb",
+      ]);
+    });
+
+    it("changes nothing, backs up nothing and emits nothing when no set lacks the id", async () => {
+      const { logFile, storage, events } = setup(content);
+
+      expect(await logFile.assignWorkoutIds([{ workout: "Day 3", workoutId: "d3" }])).toBe(0);
+      expect(storage.content).toBe(content);
+      expect(storage.backups).toEqual([]);
+      expect(events).toEqual([]);
+    });
+
+    it("does not assign when the backup fails", async () => {
+      const { logFile, storage } = setup(content);
+      jest.spyOn(storage, "backup").mockRejectedValue(new Error("disk full"));
+
+      await expect(
+        logFile.assignWorkoutIds([{ workout: "Day 1", workoutId: "d1" }]),
+      ).rejects.toThrow("disk full");
+      expect(storage.content).toBe(content);
+    });
+
+    it("returns 0 when there is no log file yet", async () => {
+      expect(
+        await setup(null).logFile.assignWorkoutIds([{ workout: "Day 1", workoutId: "d1" }]),
+      ).toBe(0);
+    });
+  });
+
   describe("importSets", () => {
     const imported = {
       date: "2024-01-17T17:02:00.000Z",

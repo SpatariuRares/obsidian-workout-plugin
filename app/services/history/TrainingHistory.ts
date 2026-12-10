@@ -569,6 +569,15 @@ export function isSameWorkout(a: WorkoutRef, b: WorkoutRef): boolean {
   return sameWorkout(a.workout, b.workout);
 }
 
+/**
+ * Whether a set was logged before workout note ids existed (it has no
+ * `workoutId`) under this workout: the sets an archived note's id is given
+ * to (`WorkoutLogFile.assignWorkoutIds`).
+ */
+export function isLegacySetOf(set: WorkoutRef, workout: string): boolean {
+  return !set.workoutId && isSameWorkout(set, { workout });
+}
+
 function workoutRef(workout: string | WorkoutRef): WorkoutRef {
   return typeof workout === "string" ? { workout } : workout;
 }

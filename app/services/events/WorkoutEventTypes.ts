@@ -44,6 +44,7 @@ export interface LogBulkChangedPayload {
     | "rename"
     | "bulk-delete"
     | "migrate-unit"
+    | "workout-id"
     | "other";
 }
 

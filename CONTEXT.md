@@ -298,15 +298,15 @@ Today and the N days before it, cut at local midnight by training day (the bound
 Which set came first: the earlier training day, then, within a day, the earlier timestamp. The day wins because a set whose date was changed in the CSV may keep its old timestamp. "Earlier", "latest" and "last time" always mean this order.
 
 **Workout note id**:
-The `id` property in a workout note's frontmatter, its identity. The log form, the set sheet and the session read it from the note the block is written in and write one (the plugin's id generator, through Obsidian's frontmatter API) the first time a set is logged from a note that has none; scripts and agents may write it themselves. It never changes, also when the note is renamed or moved. Every set logged from the note under the note's own workout name carries it in the `workoutId` column (a block naming another `workout:` logs without it); the `workout` column keeps the note's name. Editing a set keeps its id. `workoutNoteId` (`app/services/notes/WorkoutNoteId.ts`) is the one place that reads and writes it.
+The `id` property in a workout note's frontmatter, its identity. The log form, the set sheet and the session read it from the note the block is written in and write one (the plugin's id generator, through Obsidian's frontmatter API) the first time a set is logged from a note that has none; scripts and agents may write it themselves. It never changes, also when the note is renamed or moved. Every set logged from the note under the note's own workout name carries it in the `workoutId` column (a block naming another `workout:` logs without it); the `workout` column keeps the note's name. Editing a set keeps its id. `app/services/notes/WorkoutNoteId.ts` is the one place that reads and writes it (`workoutNoteId` when logging, `blockWorkout` for what a block shows).
 _Avoid_: block id (that is a `workout-sets` block's `id`), note name as identity
 
 **Same workout**:
-Two workout names are the same workout when they match after dropping `[[ ]]`, surrounding quotes, case and extra spaces (`workoutKey` / `sameWorkout` in `TrainingHistory`). Sessions and the timer's auto-start use it. A block's `workout:` filter is looser on purpose: it shows every set whose workout contains the filter (`workoutMatches`: "Push" shows "Push Day A"), and `DataFilter` and the block redraws (`EventAwareRenderChild`) both use that one rule.
+Two sets (or a set and a note) are the same workout when both have a **Workout note id** and the ids are equal; when either has none, when their workout names match after dropping `[[ ]]`, surrounding quotes, case and extra spaces (`isSameWorkout`, on top of `workoutKey` / `sameWorkout`, in `TrainingHistory`, the only place that compares workout ids). So two notes both named "Day 1" with different ids are two workouts, and sets logged before the id existed still belong to the note of their name (see ADR 0002). A block with no `workout:` (the set sheet, the session, the timer's auto-start) is its note's workout, name and id (`blockWorkout` in `app/services/notes/WorkoutNoteId.ts`); it shows the note's sets plus older sets of its name with no id. A block's explicit `workout:` filter keeps the name only and is looser on purpose: `workout-log` and `workout-chart` show every set whose workout contains the filter (`workoutMatches`: "Push" shows "Push Day A"), whatever its id, and `DataFilter` and the block redraws (`EventAwareRenderChild`) both use that one rule.
 _Avoid_: comparing workout names by hand
 
 **Session**:
-All sets with the same training day and the same workout name (see Same workout). Sets with no workout name on a training day form one unnamed session of their own, distinct from any named workout.
+All sets with the same training day that are the same workout (see Same workout): one session per workout note id. A set with no id joins the session of the only id its name has that day; when two notes of that name were trained that day it forms a session of its own. Sets with no workout name on a training day form one unnamed session of their own, distinct from any named workout.
 _Avoid_: workout (that is the name/note), day
 
 **Session duration**:
@@ -329,7 +329,7 @@ The direction of a series of training-day values (for weight: the heaviest set o
 _Avoid_: progress, variation (for the direction itself)
 
 **Program week**:
-How many calendar weeks (Monday to Sunday) a workout was trained before this one, plus this one: "Week N" on its set sheets and session card (setting **Week on workout cards**, on by default). Read from the log (`TrainingHistory.programWeek`), never stored; weeks skipped don't count, so after a break the workout goes on where it was left. There is still no weekly schedule: what to do that week is in the note's own text.
+How many calendar weeks (Monday to Sunday) a workout was trained before this one, plus this one: "Week N" on its set sheets and session card (setting **Week on workout cards**, on by default). Read from the log (`TrainingHistory.programWeek`, given the note's name and id), never stored; only the weeks of the note's own id count, plus those of older sets of its name with no id, so a new note that reuses an archived note's name starts at Week 1; weeks skipped don't count, so after a break the workout goes on where it was left. There is still no weekly schedule: what to do that week is in the note's own text.
 _Avoid_: phase, program start
 
 **Streak**:

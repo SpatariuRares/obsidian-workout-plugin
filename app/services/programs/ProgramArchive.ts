@@ -5,7 +5,8 @@ import type { WorkoutChartsSettings, WorkoutLogData } from "@app/types/WorkoutLo
 import type { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
 import { readWorkoutNote } from "@app/services/notes/WorkoutNote";
 import { idOf, workoutNoteId } from "@app/services/notes/WorkoutNoteId";
-import { localDay, TrainingHistory } from "@app/services/history/TrainingHistory";
+import { isLegacySetOf, localDay, TrainingHistory } from "@app/services/history/TrainingHistory";
+import type { WorkoutIdAssignment } from "@app/services/data/WorkoutLogFile";
 import { readSessionPlan, stepExercises } from "@app/features/session/business/sessionPlan";
 import { PathUtils } from "@app/utils/PathUtils";
 import { StringUtils } from "@app/utils/StringUtils";
@@ -13,7 +14,10 @@ import { ErrorUtils } from "@app/utils/ErrorUtils";
 
 export type ProgramSettings = Pick<
   WorkoutChartsSettings,
-  "currentProgramFolder" | "programArchiveFolder" | "programArchiveNamePattern"
+  | "currentProgramFolder"
+  | "programArchiveFolder"
+  | "programArchiveNamePattern"
+  | "csvLogFilePath"
 >;
 
 /** What the archive reads: the vault, the settings, the log and the exercise pages */
@@ -21,6 +25,8 @@ export interface ProgramArchiveDeps {
   app: Pick<App, "vault" | "fileManager" | "metadataCache">;
   settings: ProgramSettings;
   readLog(): Promise<WorkoutLogData[]>;
+  /** Backs up the log and gives sets with no workout id their note's (`WorkoutLogFile.assignWorkoutIds`) */
+  assignWorkoutIds(assignments: WorkoutIdAssignment[]): Promise<number>;
   /** Exercise names count once per page (an alias is its page); without it, as written */
   exercises?: Pick<ExerciseLibrary, "canonicalName">;
 }
@@ -66,6 +72,8 @@ export interface ArchivePlan {
   archiveFolder: string;
   notes: ArchivedNote[];
   skipped: SkippedEntry[];
+  /** Sets logged with no workout note id under the notes' workouts: they receive their note's id */
+  legacySets: number;
   token: string;
 }
 
@@ -104,7 +112,14 @@ export class ProgramArchive {
     const sourceFolder = folderSetting(settings.currentProgramFolder);
     const archiveName =
       options.archiveName?.trim() || archiveNameFor(settings.programArchiveNamePattern, today);
-    const base = { sourceFolder, archiveName, archiveFolder: "", notes: [], skipped: [] };
+    const base = {
+      sourceFolder,
+      archiveName,
+      archiveFolder: "",
+      notes: [],
+      skipped: [],
+      legacySets: 0,
+    };
 
     if (!sourceFolder) return withToken({ ...base, problem: "noCurrentFolder" });
     const folder = app.vault.getAbstractFileByPath(sourceFolder);
@@ -115,7 +130,8 @@ export class ProgramArchive {
     const archiveFolder = this.freeFolder(
       joinPath(folderSetting(settings.programArchiveFolder), archiveName),
     );
-    const history = new TrainingHistory(await this.deps.readLog());
+    const log = await this.deps.readLog();
+    const history = new TrainingHistory(log);
     const notes: ArchivedNote[] = [];
     const skipped: SkippedEntry[] = [];
 
@@ -144,13 +160,18 @@ export class ProgramArchive {
       }
     }
 
-    return withToken({ ...base, archiveFolder, notes, skipped });
+    const legacySets = log.filter((set) =>
+      notes.some((note) => isLegacySetOf(set, note.name)),
+    ).length;
+    return withToken({ ...base, archiveFolder, notes, skipped, legacySets });
   }
 
   /**
    * Archives as `plan` said: refuses a plan that no longer matches the vault
-   * (nothing changes), otherwise gives each note an id, creates the archive
-   * folder and moves the notes with the file manager, so links keep working.
+   * (nothing changes), otherwise gives each note an id, gives the sets with
+   * no id of each note's workout that id (backup of the log first, one
+   * rewrite), creates the archive folder and moves the notes with the file
+   * manager, so links keep working.
    * Stops at the first failing step and says which notes already moved.
    */
   async apply(plan: ArchivePlan, today: Date = new Date()): Promise<ArchiveResult> {
@@ -171,12 +192,21 @@ export class ProgramArchive {
       error: ErrorUtils.getErrorMessage(error),
     });
 
+    const assignments: WorkoutIdAssignment[] = [];
     for (const note of current.notes) {
-      if (note.id) continue;
       try {
-        await workoutNoteId(app as App, note.path, note.name);
+        const workoutId = note.id ?? (await workoutNoteId(app as App, note.path, note.name));
+        if (workoutId) assignments.push({ workout: note.name, workoutId });
       } catch (error) {
         return failed(note.path, error);
+      }
+    }
+
+    if (current.legacySets > 0) {
+      try {
+        await this.deps.assignWorkoutIds(assignments);
+      } catch (error) {
+        return failed(this.deps.settings.csvLogFilePath, error);
       }
     }
 

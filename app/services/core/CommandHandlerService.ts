@@ -333,6 +333,7 @@ export class CommandHandlerService {
       app: this.app,
       settings,
       readLog: () => this.plugin.getWorkoutLogData(),
+      assignWorkoutIds: (assignments) => this.plugin.assignWorkoutIds(assignments),
       exercises: this.plugin.getExerciseLibrary(),
     });
     new StartNewProgramModal(this.app, archive).open();

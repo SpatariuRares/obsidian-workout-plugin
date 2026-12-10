@@ -128,6 +128,13 @@ export class StartNewProgramModal extends ModalBase {
       });
     }
 
+    if (plan.legacySets > 0) {
+      el.createEl("p", {
+        cls: "workout-program-archive-legacy",
+        text: t("programs.preview.legacySets", { count: plan.legacySets }),
+      });
+    }
+
     if (plan.skipped.length > 0) {
       const skipped = this.createSection(
         el,

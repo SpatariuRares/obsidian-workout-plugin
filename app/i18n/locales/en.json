@@ -1403,6 +1403,7 @@
       "destination": "Archive to",
       "notes": "Notes to archive ({count})",
       "noNotes": "No workout notes to archive in {folder}.",
+      "legacySets": "{count} sets logged before workout notes had an id will receive their note's id. The workout log is backed up first.",
       "idAssigned": "id assigned now",
       "id": "id {id}",
       "counts": "{sessions} sessions · {exercises} exercises",

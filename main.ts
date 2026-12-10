@@ -22,7 +22,7 @@ import {
 } from "@app/services/onboarding/Welcome";
 import { unseenReleaseNotes } from "@app/services/onboarding/WhatsNew";
 import { WhatsNewModal } from "@app/features/modals/common/WhatsNewModal";
-import { WorkoutLogFile } from "@app/services/data/WorkoutLogFile";
+import { WorkoutLogFile, type WorkoutIdAssignment } from "@app/services/data/WorkoutLogFile";
 import { VaultLogStorage } from "@app/services/data/LogStorage";
 import { CodeBlockProcessorService } from "@app/services/core/CodeBlockProcessorService";
 import { ExerciseDefinitionService } from "@app/services/exercise/ExerciseDefinitionService";
@@ -413,6 +413,13 @@ export default class WorkoutChartsPlugin extends Plugin {
    */
   public async stampMissingWeightUnits(unit: WeightUnit): Promise<number> {
     return this.workoutLogFile.stampMissingWeightUnits(unit);
+  }
+
+  /**
+   * Give sets with no workout note id the id of their workout (archive)
+   */
+  public async assignWorkoutIds(assignments: WorkoutIdAssignment[]): Promise<number> {
+    return this.workoutLogFile.assignWorkoutIds(assignments);
   }
 
   /**

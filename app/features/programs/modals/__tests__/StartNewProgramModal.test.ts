@@ -7,7 +7,7 @@ import type { ArchivePlan, ArchiveResult } from "@app/services/programs/ProgramA
 
 beforeAll(() => LocalizationService.initialize({} as never));
 
-function planFor(archiveName = "2026-12-10"): ArchivePlan {
+function planFor(archiveName = "2026-12-10", legacySets = 0): ArchivePlan {
   return {
     sourceFolder: "Workouts",
     archiveName,
@@ -30,14 +30,18 @@ function planFor(archiveName = "2026-12-10"): ArchivePlan {
       },
     ],
     skipped: [{ path: "Workouts/Template.md", reason: "noBlocks" }],
+    legacySets,
     token: `token-${archiveName}`,
   };
 }
 
-async function openModal(apply: ArchiveResult = { status: "done", archiveFolder: "Archive/2026-12-10", moved: ["a", "b"] }) {
+async function openModal(
+  apply: ArchiveResult = { status: "done", archiveFolder: "Archive/2026-12-10", moved: ["a", "b"] },
+  legacySets = 0,
+) {
   const archive = {
     plan: jest.fn(async (_today: Date, options: { archiveName?: string } = {}) =>
-      planFor(options.archiveName),
+      planFor(options.archiveName, legacySets),
     ),
     apply: jest.fn(async () => apply),
   };
@@ -64,6 +68,16 @@ describe("StartNewProgramModal", () => {
     expect(text).toContain(t("programs.preview.counts", { sessions: 12, exercises: 5 }));
     expect(text).toContain("Workouts/Template.md");
     expect(text).toContain(t("programs.preview.skipReasons.noBlocks"));
+    expect(el.querySelector(".workout-program-archive-legacy")).toBeNull();
+  });
+
+  it("says how many old sets receive their note's id and that the log is backed up first", async () => {
+    const { el } = await openModal(undefined, 42);
+
+    expect(el.querySelector(".workout-program-archive-legacy")?.textContent).toBe(
+      t("programs.preview.legacySets", { count: 42 }),
+    );
+    expect(t("programs.preview.legacySets", { count: 42 })).toContain("42");
   });
 
   it("changes nothing on Cancel", async () => {

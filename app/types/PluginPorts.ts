@@ -13,6 +13,7 @@ import type { TemplateGeneratorService } from "@app/services/templates/TemplateG
 import type { WorkoutEventBus } from "@app/services/events/WorkoutEventBus";
 import type { WorkoutPlannerAPI } from "@app/api/WorkoutPlannerAPI";
 import type { WeightUnit } from "@app/utils/WeightUnitUtils";
+import type { WorkoutIdAssignment } from "@app/services/data/WorkoutLogFile";
 import type { TimerDeviceEffects } from "@app/features/timer/business/TimerDeviceEffects";
 
 export interface AppPort {
@@ -43,6 +44,8 @@ export interface WorkoutDataPort {
   ): Promise<void>;
   renameExercise(oldName: string, newName: string): Promise<number>;
   stampMissingWeightUnits(unit: WeightUnit): Promise<number>;
+  /** Give sets with no workout note id the id of their workout; backs up the log first */
+  assignWorkoutIds(assignments: WorkoutIdAssignment[]): Promise<number>;
   findLastEntryForExercise(
     exerciseName: string,
   ): Promise<WorkoutLogData | undefined>;

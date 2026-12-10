@@ -74,6 +74,8 @@ export const DEFAULT_SETTINGS: WorkoutChartsSettings = {
   currentProgramFolder: "",
   programArchiveFolder: "Archive",
   programArchiveNamePattern: "{date}",
+  programIndexNote: "",
+  writeProgramIndex: false,
 };
 
 /**

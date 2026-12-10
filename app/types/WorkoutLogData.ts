@@ -165,6 +165,10 @@ export interface WorkoutChartsSettings {
   programArchiveFolder: string;
   /** Name of a new archive folder; `{date}` is the local date, YYYY-MM-DD */
   programArchiveNamePattern: string;
+  /** The note listing the current program's workout notes ("" = no index) */
+  programIndexNote: string;
+  /** "Start new program" writes the index notes (the preview can change it) */
+  writeProgramIndex: boolean;
 }
 
 /**

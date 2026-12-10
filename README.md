@@ -456,6 +456,8 @@ Changing the weight unit doesn't relabel old sets: each set keeps the unit it wa
 
 **Start new program** (turn it on in Settings → Beta features) archives the program you just finished. Under Settings → Programs, set the current-program folder (the notes you train from), the archive folder and the archive name (`{date}` becomes today's date). The command shows a preview first: the folder the notes go to, each workout note with its sessions and exercises, and the notes it leaves in place (notes without workout blocks, subfolders). You can rename the archive folder there. **Archive and start** moves the notes with Obsidian's file manager, so links to them keep working, and leaves the current-program folder empty for the next program. Your logged sets don't change.
 
+To keep an index of your programs, set **Current index note** and turn on **Write index on archive** (the preview can turn it on or off each time). Archiving then writes an index note in the archive folder, with a section per archived note listing the exercises it links, and rewrites the current index note to list the workout notes left in the current-program folder. A note already in the archive folder is never overwritten.
+
 <details>
 <summary>All commands</summary>
 

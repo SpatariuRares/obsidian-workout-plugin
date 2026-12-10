@@ -4,6 +4,7 @@ import { Button } from "@app/components/atoms";
 import type {
   ArchivePlan,
   ArchiveResult,
+  PlanOptions,
   ProgramArchive,
 } from "@app/services/programs/ProgramArchive";
 import { ErrorUtils } from "@app/utils/ErrorUtils";
@@ -54,9 +55,15 @@ export class StartNewProgramModal extends ModalBase {
       plan.archiveName,
       plan.archiveName,
     );
-    nameInput.addEventListener("input", () => {
-      void this.readPlan(nameInput.value);
-    });
+    const indexToggle = this.createCheckboxField(
+      contentEl,
+      t("programs.preview.writeIndex"),
+      plan.writeIndex,
+    );
+    const replan = () =>
+      void this.readPlan({ archiveName: nameInput.value, writeIndex: indexToggle.checked });
+    nameInput.addEventListener("input", replan);
+    indexToggle.addEventListener("change", replan);
     this.messageEl = contentEl.createDiv({ cls: "workout-program-archive-message" });
 
     const { primary } = Button.createModalActions(contentEl, {
@@ -70,14 +77,11 @@ export class StartNewProgramModal extends ModalBase {
     this.updateConfirm();
   }
 
-  /** Reads the plan (with the typed name) and draws it; null when it can't be read */
-  private async readPlan(archiveName?: string): Promise<ArchivePlan | null> {
+  /** Reads the plan (with the preview's choices) and draws it; null when it can't be read */
+  private async readPlan(options: PlanOptions = {}): Promise<ArchivePlan | null> {
     const request = ++this.request;
     try {
-      const plan = await this.archive.plan(
-        new Date(),
-        archiveName === undefined ? {} : { archiveName },
-      );
+      const plan = await this.archive.plan(new Date(), options);
       if (request !== this.request) return null;
       this.show(plan);
       return plan;
@@ -133,6 +137,27 @@ export class StartNewProgramModal extends ModalBase {
         cls: "workout-program-archive-legacy",
         text: t("programs.preview.legacySets", { count: plan.legacySets }),
       });
+    }
+
+    if (plan.indexNotes.length > 0) {
+      const index = this.createSection(
+        el,
+        t("programs.preview.indexNotes", { count: plan.indexNotes.length }),
+      );
+      const indexList = index.createEl("ul", { cls: "workout-program-archive-list" });
+      for (const note of plan.indexNotes) {
+        const head = indexList
+          .createEl("li", { cls: "workout-program-archive-note" })
+          .createDiv({ cls: "workout-program-archive-note-head" });
+        head.createSpan({
+          cls: "workout-program-archive-tag",
+          text:
+            note.kind === "archive"
+              ? t("programs.preview.indexCreate")
+              : t("programs.preview.indexRewrite"),
+        });
+        head.createSpan({ cls: "workout-program-archive-name", text: note.path });
+      }
     }
 
     if (plan.skipped.length > 0) {

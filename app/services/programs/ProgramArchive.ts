@@ -7,7 +7,11 @@ import { readWorkoutNote } from "@app/services/notes/WorkoutNote";
 import { idOf, workoutNoteId } from "@app/services/notes/WorkoutNoteId";
 import { isLegacySetOf, localDay, TrainingHistory } from "@app/services/history/TrainingHistory";
 import type { WorkoutIdAssignment } from "@app/services/data/WorkoutLogFile";
-import { readSessionPlan, stepExercises } from "@app/features/session/business/sessionPlan";
+import {
+  archiveIndexText,
+  currentIndexText,
+  noteExercises,
+} from "@app/services/programs/ProgramIndex";
 import { PathUtils } from "@app/utils/PathUtils";
 import { StringUtils } from "@app/utils/StringUtils";
 import { ErrorUtils } from "@app/utils/ErrorUtils";
@@ -17,6 +21,8 @@ export type ProgramSettings = Pick<
   | "currentProgramFolder"
   | "programArchiveFolder"
   | "programArchiveNamePattern"
+  | "programIndexNote"
+  | "writeProgramIndex"
   | "csvLogFilePath"
 >;
 
@@ -54,6 +60,14 @@ export interface SkippedEntry {
   reason: SkipReason;
 }
 
+/** An index note the plan writes, with its whole text */
+export interface IndexNote {
+  /** "archive": new, in the archive folder; "current": the current index note, rewritten */
+  kind: "archive" | "current";
+  path: string;
+  text: string;
+}
+
 /** Why there is nothing to archive at all */
 export type ArchiveProblem = "noCurrentFolder" | "currentFolderMissing";
 
@@ -72,6 +86,10 @@ export interface ArchivePlan {
   archiveFolder: string;
   notes: ArchivedNote[];
   skipped: SkippedEntry[];
+  /** Whether the index notes are written (the setting, or the preview's choice) */
+  writeIndex: boolean;
+  /** The index notes `apply` writes; none when `writeIndex` is off */
+  indexNotes: IndexNote[];
   /** Sets logged with no workout note id under the notes' workouts: they receive their note's id */
   legacySets: number;
   token: string;
@@ -80,6 +98,8 @@ export interface ArchivePlan {
 export interface PlanOptions {
   /** The archive folder's name in place of the pattern's ("Hypertrophy block A") */
   archiveName?: string;
+  /** Write the index notes or not, in place of the setting */
+  writeIndex?: boolean;
 }
 
 /** What `apply` did */
@@ -112,12 +132,15 @@ export class ProgramArchive {
     const sourceFolder = folderSetting(settings.currentProgramFolder);
     const archiveName =
       options.archiveName?.trim() || archiveNameFor(settings.programArchiveNamePattern, today);
+    const writeIndex = options.writeIndex ?? settings.writeProgramIndex;
     const base = {
       sourceFolder,
       archiveName,
       archiveFolder: "",
       notes: [],
       skipped: [],
+      writeIndex,
+      indexNotes: [],
       legacySets: 0,
     };
 
@@ -134,6 +157,7 @@ export class ProgramArchive {
     const history = new TrainingHistory(log);
     const notes: ArchivedNote[] = [];
     const skipped: SkippedEntry[] = [];
+    const exercisesOf = new Map<string, string[]>();
 
     for (const child of [...folder.children].sort(byPath)) {
       if (child instanceof TFolder) {
@@ -148,6 +172,8 @@ export class ProgramArchive {
         }
         const name = PathUtils.noteName(child.path);
         const id = idOf(app.metadataCache.getFileCache(child)?.frontmatter);
+        const exercises = noteExercises(content, this.deps.exercises);
+        exercisesOf.set(child.path, exercises);
         notes.push({
           path: child.path,
           name,
@@ -155,15 +181,18 @@ export class ProgramArchive {
           destination: joinPath(archiveFolder, child.name),
           sessions: history.sessions({ workout: id ? { workout: name, workoutId: id } : name })
             .length,
-          exercises: this.countExercises(content),
+          exercises: exercises.length,
         });
       }
     }
 
+    const indexNotes = writeIndex
+      ? this.indexNotes(archiveName, archiveFolder, notes, exercisesOf)
+      : [];
     const legacySets = log.filter((set) =>
       notes.some((note) => isLegacySetOf(set, note.name)),
     ).length;
-    return withToken({ ...base, archiveFolder, notes, skipped, legacySets });
+    return withToken({ ...base, archiveFolder, notes, skipped, indexNotes, legacySets });
   }
 
   /**
@@ -175,7 +204,10 @@ export class ProgramArchive {
    * Stops at the first failing step and says which notes already moved.
    */
   async apply(plan: ArchivePlan, today: Date = new Date()): Promise<ArchiveResult> {
-    const current = await this.plan(today, { archiveName: plan.archiveName });
+    const current = await this.plan(today, {
+      archiveName: plan.archiveName,
+      writeIndex: plan.writeIndex,
+    });
     if (current.token !== plan.token) return { status: "stale", plan: current };
     if (current.problem || current.notes.length === 0) {
       return { status: "nothing", plan: current };
@@ -227,6 +259,14 @@ export class ProgramArchive {
       moved.push(note.path);
     }
 
+    for (const index of current.indexNotes) {
+      try {
+        await writeIndexNote(app, index);
+      } catch (error) {
+        return failed(index.path, error);
+      }
+    }
+
     return { status: "done", archiveFolder, moved };
   }
 
@@ -239,12 +279,37 @@ export class ProgramArchive {
     return `${path} (${n})`;
   }
 
-  private countExercises(content: string): number {
-    const pages = this.deps.exercises;
-    const names = readSessionPlan(content)
-      .flatMap(stepExercises)
-      .map((name) => StringUtils.normalize(pages ? pages.canonicalName(name) : name));
-    return new Set(names).size;
+  /**
+   * The archive folder's index (named after the folder, beside no archived
+   * note's name) and the current index note, when one is set. The current
+   * index lists the workout notes left in the current-program folder: none,
+   * since they all move.
+   */
+  private indexNotes(
+    archiveName: string,
+    archiveFolder: string,
+    notes: ArchivedNote[],
+    exercisesOf: Map<string, string[]>,
+  ): IndexNote[] {
+    const taken = new Set(notes.map((note) => StringUtils.normalize(note.destination)));
+    const folderName = PathUtils.noteName(archiveFolder);
+    let path = joinPath(archiveFolder, `${folderName}.md`);
+    for (let n = 2; taken.has(StringUtils.normalize(path)); n++) {
+      path = joinPath(archiveFolder, `${folderName} (${n}).md`);
+    }
+    const archived = notes.map((note) => ({
+      path: note.destination,
+      name: note.name,
+      exercises: exercisesOf.get(note.path) ?? [],
+    }));
+    const index: IndexNote[] = [
+      { kind: "archive", path, text: archiveIndexText(archiveName, archived) },
+    ];
+    const currentPath = noteSetting(this.deps.settings.programIndexNote);
+    if (currentPath) {
+      index.push({ kind: "current", path: currentPath, text: currentIndexText([]) });
+    }
+    return index;
   }
 }
 
@@ -262,6 +327,29 @@ export function folderSetting(value: string | undefined): string {
   const trimmed = value?.trim() ?? "";
   if (!trimmed) return "";
   return normalizePath(trimmed).replace(/^\/+|\/+$/g, "");
+}
+
+/** A note setting as a vault path ending in `.md` ("" = none) */
+export function noteSetting(value: string | undefined): string {
+  const path = folderSetting(value);
+  if (!path) return "";
+  return /\.md$/i.test(path) ? path : `${path}.md`;
+}
+
+/**
+ * Writes an index note: a new one in the archive folder never replaces a
+ * note there (create fails instead); the current index note is rewritten,
+ * or created with its folders
+ */
+async function writeIndexNote(app: Pick<App, "vault">, index: IndexNote): Promise<void> {
+  const existing = app.vault.getAbstractFileByPath(index.path);
+  if (index.kind === "current" && existing instanceof TFile) {
+    await app.vault.process(existing, () => index.text);
+    return;
+  }
+  const folder = PathUtils.getFolderPath(index.path);
+  if (folder) await createFolders(app, folder);
+  await app.vault.create(index.path, index.text);
 }
 
 function joinPath(folder: string, name: string): string {

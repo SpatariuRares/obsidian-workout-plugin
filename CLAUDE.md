@@ -33,14 +33,6 @@ node scripts/find-hardcoded-strings.mjs  # Strict scan for literals that should 
 
 **Run single test**: `npm test -- app/utils/__tests__/DateUtils.test.ts`
 
-## Build System
-
-1. **CSS**: `node build-css.mjs` - Sass compiles `styles.source.scss` (which `@use`s partials in `app/styles/`) → `styles.css`
-2. **TypeScript**: `tsc -noEmit -skipLibCheck` - Type checking only (no emit)
-3. **Bundle**: esbuild bundles `main.ts` → `main.js` with Obsidian externals
-
-The build process is sequential and must complete in order. Development mode (`npm run dev`) watches for changes and rebuilds automatically.
-
 ## Project Architecture
 
 **Plugin Type**: Obsidian plugin for workout tracking with CSV data storage, visualizations (charts, tables, dashboards), timers, and exercise management.
@@ -56,42 +48,11 @@ The build process is sequential and must complete in order. Development mode (`n
 
 ### TypeScript Configuration
 
-```json
-{
-  "baseUrl": ".",
-  "noImplicitAny": true,
-  "paths": { "@app/*": ["app/*"] },
-  "strict": true,
-  "strictNullChecks": true
-}
-```
-
 **Always use `@app/*` imports instead of relative paths** (e.g., `@app/components/atoms` not `../../components/atoms`)
 
 **Small shared helpers** (use them, don't re-write them): `PathUtils.ensureFolder` / `ensureParentFolder` (create folders), `activeNoteLink(app)` / `toWikiLink(path)` / `linkTarget(path)` (note links), `getFolderPath`; `generateCodeBlockId(prefix?)` for every id; `withoutUndefined` (`app/utils/ObjectUtils.ts`); `StringUtils.findSimilar(needle, haystack, { max, min })` (typos, with distance) and `StringUtils.humanize` (snake_case → Title Case).
 
 ### Main Plugin (main.ts)
-
-```
-WorkoutChartsPlugin
-├── Services
-│   ├── WorkoutLogFile           # The workout log CSV: format, column order, cache, mutations
-│   ├── ExerciseDefinitionService # Exercise type definitions and field management
-│   ├── MuscleTagService          # Custom muscle tag mappings (CSV-backed, cached)
-│   ├── CommandHandlerService     # Registers Obsidian commands
-│   └── CodeBlockProcessorService # Registers code block processors
-│
-├── Embedded Views
-│   ├── EmbeddedChartView         # workout-chart (Chart.js visualizations)
-│   ├── EmbeddedTableView         # workout-log (sortable data tables)
-│   ├── EmbeddedTimerView         # workout-timer (countdown/interval)
-│   ├── EmbeddedSetsView          # workout-sets (today's sets as rows to fill in, for the phone)
-│   ├── EmbeddedDashboardView     # workout-dashboard (stats, analytics, heat maps)
-│   └── EmbeddedSessionView       # workout-session (guided session through the note's plan)
-│
-└── Public API
-    └── WorkoutPlannerAPI         # window.WorkoutPlannerAPI for Dataview integration
-```
 
 **Key Lifecycle:**
 
@@ -201,17 +162,6 @@ app/components/
 └── index.ts      # Barrel export (DO use for components)
 ```
 
-**Import patterns:**
-
-```typescript
-// Preferred: barrel import
-import { Button, Icon, Text } from "@app/components/atoms";
-import { StatCard, TrendIndicator } from "@app/components/molecules";
-
-// Alternative: direct import (better tree-shaking)
-import { Button } from "@app/components/atoms/Button";
-```
-
 **Component Principles:**
 
 - **Atoms**: No dependencies on other UI components, single responsibility
@@ -233,61 +183,6 @@ These stay in feature directories because they're domain-specific, not general-p
 
 ### Feature Modules (Domain-Driven)
 
-```
-app/features/
-├── common/
-│   ├── views/           # BaseView (parent of all embedded views)
-│   └── suggest/         # FileSuggest, FolderSuggest
-│
-├── charts/
-│   ├── components/      # ChartRenderer, TrendHeader
-│   ├── config/          # Chart.js configuration
-│   ├── business/        # ChartDataUtils (data transformation)
-│   ├── modals/          # InsertChartModal
-│   ├── ui/              # StatsBox (stats row), ChartLegendItem
-│   └── views/           # EmbeddedChartView
-│
-├── tables/              # workout-log and its phone version workout-sets (see "workout-sets")
-│   ├── components/      # TableActions, TableDataProcessor
-│   ├── business/        # TargetCalculator (progressive overload), setSheet (workout-sets rows)
-│   ├── modals/          # Insert/EditTableModal, Insert/EditSetsModal, components/PlanFields
-│   ├── ui/              # ActionButtons, TargetHeader, TargetSection, ExerciseActionSelect (⋮: go to exercise + edit)
-│   └── views/           # EmbeddedTableView, EmbeddedSetsView
-│
-├── dashboard/
-│   ├── ui/              # WidgetContainer, WidgetActionSelect, GridEditor
-│   ├── widgets/         # one folder per widget (quick-stats, volume-analytics, muscle-heat-map,
-│   │                    # protocol-*, recent-workouts, summary, duration-comparison, ...)
-│   ├── business/        # Dashboard calculation utilities
-│   ├── modals/          # InsertDashboardModal
-│   └── views/           # EmbeddedDashboardView
-│
-├── timer/
-│   ├── business/        # TimerCore
-│   ├── components/      # TimerControls, TimerDisplay, TimerAudio
-│   ├── modals/          # InsertTimerModal, EditTimerModal, components/TimerConfigurationSection
-│   └── views/           # EmbeddedTimerView
-│
-├── modals/              # Cross-feature modals (feature insert/edit modals live in their feature)
-│   ├── base/            # ModalBase, BaseInsertModal
-│   │   ├── logic/       # LogEntryDraft (log form as data: prefill, validate, set to save)
-│   │   └── services/    # RecentExercisesService
-│   ├── components/      # ExerciseAutocomplete
-│   ├── log/             # CreateLogModal, EditLogModal
-│   ├── exercise/        # AddExerciseBlockModal, CreateExercisePageModal,
-│   │                    # AuditExerciseNamesModal
-│   └── muscle/          # MuscleTagManagerModal, components, logic
-│
-├── settings/
-│   ├── WorkoutChartsSettings.ts              # Main settings tab
-│   └── components/                           # General, QuickLog, CustomProtocols,
-│                                             # ProgressiveOverload, Templates, Maintenance
-│
-├── canvas/              # Canvas export functionality
-├── duration/            # Workout duration estimation
-└── exercise-conversion/ # Convert exercises between types
-```
-
 **Feature Organization Rules:**
 
 - `components/` - Core feature components
@@ -297,32 +192,6 @@ app/features/
 - `modals/` - Feature-specific modals
 
 ### Constants (Modular Organization)
-
-```
-app/constants/
-├── index.ts                    # Barrel export + backward-compatible CONSTANTS object
-├── ui.constants.ts             # UI label groups (MODAL_UI, SETTINGS_UI, …) backed by t(), icons, emoji, unit maps
-├── defaults.constants.ts       # Default configs (DEFAULT_SETTINGS, DEFAULT_CHART_CONFIG, etc.)
-├── muscles.constants.ts        # CANONICAL_MUSCLE_GROUPS, MUSCLE_PARENT_GROUPS, MUSCLE_TAG_ENTRIES (single source; MUSCLE_TAGS/MUSCLE_TAG_MAP are derived)
-├── validation.constants.ts     # Error messages, validation rules
-└── exerciseTypes.constants.ts  # Exercise type definitions (STRENGTH, CARDIO, FLEXIBILITY)
-```
-
-**Import patterns:**
-
-```typescript
-// Barrel import (convenient)
-import {
-  ICONS,
-  DEFAULT_SETTINGS,
-  MUSCLE_TAGS,
-  ERROR_MESSAGES,
-} from "@app/constants";
-
-// Direct import (better tree-shaking for production)
-import { ICONS, MODAL_UI } from "@app/constants/ui.constants";
-import { DEFAULT_SETTINGS } from "@app/constants/defaults.constants";
-```
 
 **When adding constants:**
 
@@ -480,33 +349,11 @@ sets: 4 # planned sets, counted by workout-session; without limit the table show
 
 #### workout-sets
 
-```yaml
-exercise: Bench Press
-workout: Push Day # unset: the note's name
-sets: 4 # rows to fill in; unset: as many as last time (at least one)
-targetReps: 8 # hint when the exercise was never done
-targetWeight: 80
-rest: 90 # seconds after each set (interval: work per round); 0 = no timer; unset with no timer.* = the section's workout-timer (else the default preset)
-timer.type: interval # the rest timer's other options, no defaults: timer.preset, timer.type, timer.rest, timer.rounds, timer.showControls, timer.sound
-```
-
-The "Set sheet" in `CONTEXT.md`: the V2 of `workout-log`, made for logging on the phone. It lives in `app/features/tables/` and shares the table's pieces, so add a behavior to both blocks by changing the shared piece, not by copying it:
-
-- **Parameters**: `EXERCISE_FIELDS` and `PLAN_FIELDS` (`tables/exerciseBlockFields.ts`) are spread into both `tableBlock` and `setsBlock`; the forms read and fill the plan with `PlanFields` (`tables/modals/components/PlanFields.ts`).
-- **Columns and values**: headers from `TableColumnResolver.formatParameterHeader` + `mapColumnIdentifiersToLabels`; a logged set's cells from `TableRowProcessor.displayRow` (weight as entered, N/A).
-- **Protocol badge**: `ProtocolBadge.forProtocol(parent, catalog.resolve(id))`.
-- **Targets**: `renderTargetSection` (`tables/ui/TargetSection.ts`): target, progress bar, achievement badge that writes the next weight into the block with its own schema.
-- **Last time and target text**: `describeLastTime(history.previousDay(exercise, today), …)` ("Last time" in `CONTEXT.md`: the previous training day with all its sets) and `describeTarget(reps, weight, unit)` ("100 kg × 8", "8 reps", "100 kg"), next to `describeSet` in `modals/log/LogHistory.ts`. The set sheet, `TargetHeader`, the session card and the log form's history all use them; never format a set, a target or "last time" by hand.
-- **Menu**: the ⋮ of `workout-log`, always in the top right corner of the block's first row: `ExerciseActionSelect` (go to exercise + the processor's edit action), only edit when the block names no exercise, so the frame adds no second menu. The processor redraws the sheet like a table (`await sheet.render()`, then `refreshOnLogChange(… () => sheet.render().finally(syncMenu))`).
-- **Exercise fields**: `parametersOrNone(plugin, exercise)` (`ExerciseDefinitionService.ts`), the fields or none, as the session and the log modal's history read them.
-- **Rest**: `RestTimer` (`timer/views/RestTimer.ts`), the same as `workout-session`: a rest that names a `workout-timer` id runs on that block's timer (shared through `activeTimers`), else on the block's own. The rule is one, `stepRest(params, sectionRest)` (sessionPlan): none with `rest: 0`, else the block's own timer, else the section's; `restOf(params, note, match)` (setSheet) applies it with the `workout-timer` of the `##` section the block is written in (`sectionRestOf`, the block found by its id, else where it is written; never another block of the same exercise), and `readSessionPlan` with each section's. `blockRest(params)` / `restParams(timer)` (`setsBlock.ts`) turn `rest` + `timer.*` into the block's own timer and back; it wins over the section's. ⋮ → "Edit rest timer" (`restBlockAction(plugin, sourcePath, block, rest)` next to `EditRestTimerModal`, the one menu entry for the sets block and the session card; `EditRestTimerModal` is the timer form writing into the sets block; when the block had no timer of its own it writes every option, so it keeps resting the same way). It is drawn at the top and restarts on each tick, except after the last row to fill in.
-- **Logging**: a new set goes through `LogEntryDraft` (`readSetFields`, `validate`, `toEntry`) like the log form. A logged row has the same chevron and tick, no modal: its details change the set's protocol and notes in the log (`updateWorkoutLogEntry`), and its tick deletes the set, whose values (`draftFromSet`) become the first row to fill in; a notice offers Undo, which puts the very set back (`addWorkoutLogEntry(entry, { timestamp })`, same place in the set order, no record notice). Taking back the last set also stops the rest it started (`RestTimer.cancel`).
-
-What only the sets block has: `setRows` (`tables/business/setSheet.ts`, pure) gives the rows: today's sets of the exercise in this workout (`TrainingHistory.setsOn`) ticked, then rows to fill in, each with placeholders from the same set of `TrainingHistory.previousDay` (else the targets) and that set's protocol as suggestion; `rowToFormData` turns a row into the set to log (typed value, else placeholder). `EmbeddedSetsView` keeps the drafts of unticked rows in its `SetSheet` render child across the `log:*` redraws (a row is removed from the drafts before the add, so the `log:added` redraw already shows it logged). It finds sets with `TrainingHistory` (exact exercise name), not `DataFilter`: logging must never match a similar exercise. Insert: `InsertSetsModal` (`insert-workout-sets`), edit: `EditSetsModal`.
+`workout-sets` (the set sheet): see `app/features/tables/CLAUDE.md`.
 
 #### workout-session
 
-No parameters. `readSessionPlan` (`app/features/session/business/sessionPlan.ts`) reads the note's plan with `readWorkoutNote`: one step per `workout-log` or `workout-sets` block with an `exercise`, in note order (a section's table and sets of one exercise are one step), with its `sets`/`targetReps`/`targetWeight`, and the rest from `stepRest` (`rest: 0` on its `workout-sets` block = `step.rest` undefined, no rest; else that block's own timer, else the `workout-timer` in the same `##` section) (`step.restBlock` says where it is written: the card's ⋮ "Edit rest timer" opens `EditRestTimerModal` or `EditTimerModal` on it). The duration estimate (`WorkoutFileAnalyzer`) reads the same plan section by section (`readSectionPlan`): each step's `sets`, `targetReps` and rest (`timerRunSeconds`), with the heading/prose (`### 3 sets x 10 reps`) only filling in what the blocks leave out and timer-only sections (a warm-up) counted as they run. `sessionProgress` hands today's sets of this workout (`TrainingHistory.sessions({ workout: note name })`) to the steps; nothing is stored, so progress comes back from the log. `EmbeddedSessionView` shows the current step, logs through `CreateLogModal` (prefill: today's last set, else the last set with the targets on top, both through `prefillFromLast` in `LogEntryDraft`, as the table's Add log button) and starts the rest on `log:added` (not after the plan's last set). The rest runs on the section timer's own `EmbeddedTimerView` when that block has an `id` (shared through `activeTimers`, so the block and the card show one countdown), otherwise on the session's own timer. There is no weekly schedule: the user opens the note they want to train. The `insert-workout-session` command writes the empty block at the cursor; the example "Lower Body A" note has one right after its chart, before the exercises, and each exercise is one `workout-sets` block with `sets` and its own `rest`, without a `workout-timer` (the Yoga Flow keeps a timer per pose).
+`workout-session`: see `app/features/session/CLAUDE.md`.
 
 #### workout-duration
 
@@ -532,28 +379,7 @@ workout: Leg Day
 
 #### workout-dashboard
 
-```yaml
-title: Training overview
-dateRange: 30
-widgets: [summary, heatMap, volume, recentWorkouts] # order shown; unset = all (DASHBOARD_WIDGET_IDS)
-recentWorkoutsLimit: 5
-volumeTrendDays: 7
-```
-
-Grid ("inventory") layout, one line per widget (`column row width height`, 1-based; `widgets` is ignored):
-
-```yaml
-layout: grid
-columns: 3 # the columns the grid was made for
-grid.summary: 1 1 3 1
-grid.heatMap: 1 2 2 2
-```
-
-The grid rules (no overlap, inside the columns, at least the widget's `minColumns`, first-fit packing, reading order) are only in `app/features/dashboard/layout/gridLayout.ts` (pure); `dashboardGrid.ts` turns a block's `grid.<id>` lines into placements and back and its problems into messages. The view draws the placed widgets in reading order and sets `--workout-grid-columns` / `--workout-cell-column` / `--workout-cell-row`; the columns follow the dashboard's width (`columnsForWidth`, one `ResizeObserver` per dashboard): as saved when they fit, packed again (`fitColumns`) when narrower. `GridEditor` (`dashboard/ui/`) is the modal's grid: tiles, stash, pointer drag (listeners on the document) and keyboard; it calls only `gridLayout`.
-
-The widgets live in one registry, `app/features/dashboard/widgets/dashboardWidgets.ts` (`DASHBOARD_WIDGETS` with label, `minColumns`, render and `settings`; `resolveWidgets(params)`); the view loops over it. A widget's `settings` are what its ⋮ → `EditWidgetModal` shows; a number setting carries the schema's `min`, a `max` for the form only (not in `dashboardBlock`, so blocks already holding more keep rendering), a `step` and an optional `unit`; a choice or toggle has no default of its own (the schema's is the one). Their types are in `widgets/widgetSettings.ts`, and a widget that also draws a setting's options (the heat map's toggles, `muscle-heat-map/heatMapSettings.ts`) shares the setting object with the registry. Every form draws a setting with `createSettingControl` (`dashboard/modals/widgetSettingControl.ts`): the widget menu and the dashboard form (recent workouts limit, volume trend days, shown only while their widget is on the dashboard, checked before Insert/Update). Widgets read their defaults from `dashboardBlock.defaults` (typed: a parameter with a default is never undefined there; every enum widget option has one), never a literal. A widget's figures table is a `CardTable` (header and phone `data-label` from one label), its empty state `Feedback.renderEmpty(card, message, { append: true })`. `minColumnsOf(id, columns)` is a widget's minimum width clamped to the grid. `InsertDashboardModal` is the form (checkboxes + ↑/↓ order) and writes `widgets` only when it differs from the default, so untouched dashboards get later widgets; `EditDashboardModal` (the processor's edit action, in the ⋮ of every dashboard's header) patches the change. The old `showSummary`/`showQuickStats`/... flags were removed: the schema skips them, so such blocks show every widget. A block without an `id` is found by its body (`CodeBlockMatch { body, lines? }`: the processor's `source`, within `ctx.getSectionInfo`'s lines when Obsidian gives them, which it doesn't inside a callout in Live Preview; it must be the only match) and gets an `id` when saved. `EmbeddedDashboardParams` holds only block parameters; what the view knows besides them (its note and how to find it without an id, for the widget menus; its edit action; the protocol picked in the pie chart) is `DashboardViewState`, passed to `render`/`createDashboard` separately.
-
-Code blocks written by the insert modals also carry an `id`, used to find the block when it is edited.
+`workout-dashboard`: see `app/features/dashboard/CLAUDE.md`.
 
 ## Key Development Patterns
 
@@ -608,12 +434,7 @@ Code blocks written by the insert modals also carry an `id`, used to find the bl
 
 ### Adding or changing a setting
 
-The settings tab is declarative (Obsidian 1.13+ settings search). Every row comes from `getSettingDefinitions()` in `WorkoutChartsSettings.ts`, built from each section's `definitions()`; if that returns a non-empty array Obsidian never calls `display()`, so **no row may exist outside the definitions**. Older Obsidian (minAppVersion is 1.6.6) calls `display()`, which draws the same definitions through `renderSettingDefinitions`.
-
-- Add a row as `{ name, desc, render: (setting) => setting.addToggle(...) }` in a section's `definitions()`. Obsidian 1.13 calls whatever `render` returns as the row's cleanup; `getSettingDefinitions()` wraps every render (`withoutRenderResult`) so the returned `Setting` is dropped. Don't hand definitions to Obsidian any other way. Build definitions with the local types in `settingDefinitionTypes.ts`, not Obsidian's `SettingDefinition*` types (naming their 1.13-only members fails `obsidianmd/no-unsupported-api`), and never extend a 1.13-only class (`SettingPage`) at module level.
-- Entries the user adds/edits/deletes (timer presets, protocols) are a `type: "list"` built with `settingsListEditor<T>` (`app/features/settings/settingsListEditor.ts`): the section gives `keyOf`, `describe`, `blank`, `open` (its editor `Modal`, on a copy), `normalize`, `validate` (a message or null), `upsert`, `remove`; the editor owns the flow (copy, check → Notice, write, `saveSettings`, Notice, the section's `refresh`; delete behind `ConfirmModal`). `refresh` is the tab `update()` on 1.13+, `display()` before.
-- Number boxes, in the tab and in a settings modal, use `renderNumberField` (`parseWholeNumber`, `isPositive`, `isNonNegative`): an invalid value shows its error line and is never saved (the preset editor's Save stays blocked while one shows). A button that runs a long action uses `runWithBusyButton(button, { idle, busy?, done?, failed? }, fn)`.
-- Test a section by drawing its definitions with `renderSettingDefinitions` in a jsdom test and driving the shared `Setting` mock (`mockSettingNamed`, in `__mocks__/obsidian.ts`).
+See `app/features/settings/CLAUDE.md` (declarative settings tab, list editors, number fields).
 
 ### Beta features (opt-in releases)
 
@@ -626,11 +447,7 @@ A new user-facing feature ships off, behind a toggle in Settings → Beta featur
 
 ### Adding New Dashboard Widgets
 
-1. Create widget in `app/features/dashboard/widgets/[widget-name]/`
-2. Create business logic in `business/` subdirectory
-3. Draw it in a `WidgetContainer` (`app/features/dashboard/ui/`, a BlockCard) and build its content from the kit (`StatCard.row` for figures, `ChipGroup` for a choice; DESIGN.md "Dashboard")
-4. Add its id to `DASHBOARD_WIDGET_IDS` (`dashboard/types.ts`) and an entry to `DASHBOARD_WIDGETS` (`widgets/dashboardWidgets.ts`); the view and the modals read the registry
-5. Add widget UI strings as keys in `app/i18n/locales/en.json` and read them with `t()` (see "Internationalization")
+See `app/features/dashboard/CLAUDE.md`.
 
 ### Modifying Constants
 
@@ -643,13 +460,6 @@ A new user-facing feature ships off, behind a toggle in Settings → Beta featur
 
 **Framework**: Jest with ts-jest
 **Coverage**: measured over all of `app/`; `jest.config.js` thresholds are a floor at the current real level (~80%: statements 78, branches 75, functions 77, lines 78). Raise them when you add tests, never lower them. Prioritize logic that writes or transforms user data.
-
-```bash
-npm test                 # Run all tests
-npm run test:watch       # Watch mode
-npm run test:coverage    # With coverage report
-npm test -- path/to/file.test.ts  # Single file
-```
 
 **Test Organization:**
 
@@ -760,16 +570,6 @@ Feature folders have no barrels at any depth (`app/__tests__/structure.test.ts` 
 10. **Mobile layouts**: on phones each `workout-log` set is one grid row under one row of column labels (`TableRenderer` gives `th` and `td` the same column class and sets `--workout-log-fields`; exercise goes above the numbers, protocol and notes under them), and `workout-chart` deliberately shows a table instead of the chart. Use `@media (hover: hover)` for hover effects that move or resize elements, since touch keeps `:hover` after a tap. Check changes live with `app.emulateMobile(true)` plus a 390px viewport (see "Live Debugging")
 
 ## CSS Organization
-
-```
-styles.source.scss      # Entry point: @use's every partial below
-app/styles/
-├── _variables.scss     # Shared variables
-├── utilities/          # Utility classes (index partial)
-├── components/         # Shared component styles (index partial)
-├── dashboard/          # Dashboard + widget styles (index partial)
-└── _chart.scss, _table.scss, _timer.scss, _modal.scss, _settings.scss, _duration.scss
-```
 
 **Never use `:has()`**: it forces broad style invalidation on every DOM change under the matched elements. Add a class from the TypeScript that builds the element instead (e.g. `Button.create` adds `workout-btn-with-icon` when it draws an icon).
 

@@ -8,6 +8,9 @@ import { WorkoutEventBus } from "@app/services/events/WorkoutEventBus";
 import type { WorkoutEvent } from "@app/services/events/WorkoutEventTypes";
 import { TrainingHistory } from "@app/services/history/TrainingHistory";
 import { LocalizationService, t } from "@app/i18n";
+import { parseYaml } from "obsidian";
+import { readWorkoutNote } from "@app/services/notes/WorkoutNote";
+import { readSessionPlan } from "@app/features/session/business/sessionPlan";
 
 beforeAll(() => LocalizationService.initialize({} as never));
 
@@ -53,6 +56,7 @@ function setup(
     readLog: async () => options.logs ?? [],
     assignWorkoutIds: async () => 0,
     exercises: { canonicalName: (name) => aliases[name] ?? name },
+    newId: counterIds(),
   });
   return { vault, archive, settings };
 }
@@ -86,6 +90,12 @@ function setupWithLog(csv: string) {
     assignWorkoutIds: (assignments) => logFile.assignWorkoutIds(assignments),
   });
   return { vault, archive, storage, events, logFile };
+}
+
+/** A deterministic id generator: new-1, new-2 … */
+function counterIds(): () => string {
+  let n = 0;
+  return () => `new-${++n}`;
 }
 
 const HEADER = "date,exercise,reps,weight,volume,origine,workout,timestamp,notes,protocol";
@@ -243,6 +253,7 @@ describe("ProgramArchive.apply", () => {
       status: "done",
       archiveFolder: "Archive/Block A",
       moved: ["Workouts/Day 1.md", "Workouts/Day 2.md"],
+      created: [],
     });
     expect(rename).toHaveBeenCalledTimes(2);
     expect(vault.paths()).toEqual([
@@ -288,6 +299,7 @@ describe("ProgramArchive.apply", () => {
       status: "failed",
       archiveFolder: "Archive/2026-12-10",
       moved: ["Workouts/Day 1.md"],
+      created: [],
       failedAt: "Workouts/Day 2.md",
       error: "disk full",
     });
@@ -459,6 +471,7 @@ describe("ProgramArchive index notes", () => {
       status: "failed",
       archiveFolder: "Archive/2026-12-10",
       moved: ["Workouts/Day 1.md", "Workouts/Day 2.md"],
+      created: [],
       failedAt: "Program.md",
       error: "read-only",
     });
@@ -553,6 +566,7 @@ describe("ProgramArchive: sets logged before workout note ids", () => {
       status: "failed",
       archiveFolder: "Archive/2026-12-10",
       moved: [],
+      created: [],
       failedAt: "workout_logs.csv",
       error: "disk full",
     });
@@ -584,5 +598,189 @@ describe("ProgramArchive: sets logged before workout note ids", () => {
     expect(history.programWeek({ workout: "Day 1", workoutId: "new" }, TODAY)).toBe(1);
     expect(history.sessions({ workout: { workout: "Day 1", workoutId: "old" } })).toHaveLength(2);
     expect(history.sessions({ workout: { workout: "Day 1", workoutId: "new" } })).toHaveLength(1);
+  });
+});
+
+const SESSION_ONLY = [{ type: "workout-session" as const }];
+
+function day(name: string) {
+  return { name, blocks: SESSION_ONLY };
+}
+
+describe("ProgramArchive: the new plan's days", () => {
+  it("lists the notes to create in the current-program folder, and changes nothing", async () => {
+    const { vault, archive } = setup();
+    vault.note("Workouts/Day 1.md", DAY_1, { id: "a" });
+
+    const plan = await archive.plan(TODAY, { days: [day("Upper A"), day("Lower A")] });
+
+    expect(plan.days).toEqual([
+      { name: "Upper A", path: "Workouts/Upper A.md", blocks: SESSION_ONLY, errors: [] },
+      { name: "Lower A", path: "Workouts/Lower A.md", blocks: SESSION_ONLY, errors: [] },
+    ]);
+    expect(vault.paths()).toEqual(["Workouts/Day 1.md"]);
+  });
+
+  it("gives another token when the days change", async () => {
+    const { vault, archive } = setup();
+    vault.note("Workouts/Day 1.md", DAY_1, { id: "a" });
+
+    const none = await archive.plan(TODAY);
+    const one = await archive.plan(TODAY, { days: [day("Upper A")] });
+    const renamed = await archive.plan(TODAY, { days: [day("Upper B")] });
+
+    expect(none.days).toEqual([]);
+    expect(new Set([none.token, one.token, renamed.token]).size).toBe(3);
+    expect((await archive.plan(TODAY, { days: [day("Upper A")] })).token).toBe(one.token);
+  });
+
+  it("reports each name error and never changes a name", async () => {
+    const { vault, archive } = setup({
+      settings: { programIndexNote: "Workouts/Program.md", writeProgramIndex: true },
+    });
+    vault.note("Workouts/Day 1.md", DAY_1, { id: "a" });
+    vault.note("Workouts/Template.md", "No blocks");
+
+    const plan = await archive.plan(TODAY, {
+      days: [
+        day("  "),
+        day("Upper: A"),
+        day("Upper A"),
+        day("upper a"),
+        day("template"),
+        day("Program"),
+        day("Day 1"),
+      ],
+    });
+
+    expect(plan.days.map((d) => [d.name, d.errors])).toEqual([
+      ["", ["emptyName"]],
+      ["Upper: A", ["invalidName"]],
+      ["Upper A", []],
+      ["upper a", ["duplicateName"]],
+      ["template", ["nameTaken"]],
+      ["Program", ["nameTaken"]],
+      // Day 1 moves to the archive first, so the new Day 1 takes its place
+      ["Day 1", []],
+    ]);
+  });
+
+  it("refuses a plan with a day error and changes nothing", async () => {
+    const { vault, archive } = setup();
+    vault.note("Workouts/Day 1.md", DAY_1, { id: "a" });
+
+    const plan = await archive.plan(TODAY, { days: [day("Upper A"), day("UPPER A")] });
+    const result = await archive.apply(plan, TODAY);
+
+    expect(result.status).toBe("invalid");
+    expect(vault.paths()).toEqual(["Workouts/Day 1.md"]);
+  });
+});
+
+/** The frontmatter of a note's text, read as YAML */
+function frontmatterOf(text: string | undefined): unknown {
+  const yaml = /^---\n([\s\S]*?)\n---\n/.exec(text ?? "")?.[1];
+  return yaml === undefined ? undefined : parseYaml(yaml);
+}
+
+describe("ProgramArchive.apply: the new plan's day notes", () => {
+  it("moves the old notes, then creates each day with a new id and a session block, then the index notes", async () => {
+    const { vault, archive } = setup({
+      settings: { programIndexNote: "Program.md", writeProgramIndex: true },
+    });
+    vault.note("Workouts/Day 1.md", DAY_1, { id: "old" });
+    vault.note("Program.md", "old index");
+
+    const plan = await archive.plan(TODAY, {
+      archiveName: "Block A",
+      days: [day("Day 1"), day("Lower A")],
+    });
+    const result = await archive.apply(plan, TODAY);
+
+    expect(result).toEqual({
+      status: "done",
+      archiveFolder: "Archive/Block A",
+      moved: ["Workouts/Day 1.md"],
+      created: ["Workouts/Day 1.md", "Workouts/Lower A.md"],
+    });
+    expect(vault.frontmatter("Archive/Block A/Day 1.md")).toEqual({ id: "old" });
+    expect(vault.content("Archive/Block A/Day 1.md")).toBe(DAY_1);
+    for (const [path, id] of [
+      ["Workouts/Day 1.md", "new-1"],
+      ["Workouts/Lower A.md", "new-2"],
+    ]) {
+      const text = vault.content(path) ?? "";
+      expect(frontmatterOf(text)).toEqual({ id });
+      expect(readWorkoutNote(text).blocks.map((b) => [b.type, b.body])).toEqual([
+        ["workout-session", ""],
+      ]);
+      expect(readSessionPlan(text)).toEqual([]);
+    }
+    expect(vault.content("Program.md")).toBe(
+      currentIndex(["- [[Workouts/Day 1|Day 1]]", "- [[Workouts/Lower A|Lower A]]"]),
+    );
+  });
+
+  it("creates the days when there is nothing to archive, with no archive folder", async () => {
+    const { vault, archive } = setup({
+      settings: { programIndexNote: "Program.md", writeProgramIndex: true },
+    });
+
+    const plan = await archive.plan(TODAY, { days: [day("Upper A")] });
+    const result = await archive.apply(plan, TODAY);
+
+    expect(plan.indexNotes.map((n) => n.kind)).toEqual(["current"]);
+    expect(result).toMatchObject({ status: "done", moved: [], created: ["Workouts/Upper A.md"] });
+    expect(vault.paths()).toEqual(["Program.md", "Workouts/Upper A.md"]);
+    expect(vault.app.vault.getAbstractFileByPath("Archive/2026-12-10")).toBeNull();
+  });
+
+  it("never overwrites a file at a day's path: it stops and says what moved and what was created", async () => {
+    const { vault, archive } = setup();
+    vault.note("Workouts/Day 1.md", DAY_1, { id: "a" });
+    const plan = await archive.plan(TODAY, { days: [day("Upper A"), day("Lower A")] });
+    // A note appears while applying, after the plan was checked
+    const create = vault.app.vault.create;
+    jest.spyOn(vault.app.vault, "create").mockImplementation(async (path, text) => {
+      if (path === "Workouts/Lower A.md") vault.note(path, "mine");
+      return create(path, text);
+    });
+
+    const result = await archive.apply(plan, TODAY);
+
+    expect(result).toEqual({
+      status: "failed",
+      archiveFolder: "Archive/2026-12-10",
+      moved: ["Workouts/Day 1.md"],
+      created: ["Workouts/Upper A.md"],
+      failedAt: "Workouts/Lower A.md",
+      error: "File already exists: Workouts/Lower A.md",
+    });
+    expect(vault.content("Workouts/Lower A.md")).toBe("mine");
+  });
+
+  it("with no days, archives exactly as before", async () => {
+    const run = async (days?: never[]) => {
+      const { vault, archive } = setup({
+        settings: { programIndexNote: "Program.md", writeProgramIndex: true },
+      });
+      vault.note("Workouts/Day 1.md", DAY_1, { id: "a" });
+      vault.note("Workouts/Day 2.md", DAY_2);
+      const plan = await archive.plan(TODAY, { archiveName: "Block A", days });
+      const result = await archive.apply(plan, TODAY);
+      const notes = vault.paths().map((path) => [path, vault.content(path)]);
+      return { plan, result, notes };
+    };
+
+    const before = await run();
+    expect(await run([])).toEqual(before);
+    expect(before.result).toMatchObject({ status: "done", created: [] });
+    expect(before.notes).toContainEqual(["Program.md", currentIndex()]);
+    expect(before.notes.map(([path]) => path)).toEqual([
+      "Archive/Block A/Block A.md",
+      "Archive/Block A/Day 1.md",
+      "Archive/Block A/Day 2.md",
+      "Program.md",
+    ]);
   });
 });

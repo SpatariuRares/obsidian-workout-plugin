@@ -86,7 +86,10 @@ export interface IndexNote {
   text: string;
 }
 
-/** Why there is nothing to archive at all */
+/**
+ * Why there is nothing to archive at all. A missing current-program folder
+ * is one only without days: with days, `apply` creates it for them
+ */
 export type ArchiveProblem = "noCurrentFolder" | "currentFolderMissing";
 
 /**
@@ -171,8 +174,10 @@ export class ProgramArchive {
     };
 
     if (!sourceFolder) return withToken({ ...base, problem: "noCurrentFolder" });
-    const folder = app.vault.getAbstractFileByPath(sourceFolder);
-    if (!(folder instanceof TFolder)) {
+    const found = app.vault.getAbstractFileByPath(sourceFolder);
+    const folder = found instanceof TFolder ? found : null;
+    // A first program: the folder is created with the new plan's days
+    if (!folder && !options.days?.length) {
       return withToken({ ...base, problem: "currentFolderMissing" });
     }
 
@@ -185,7 +190,7 @@ export class ProgramArchive {
     const skipped: SkippedEntry[] = [];
     const exercisesOf = new Map<string, string[]>();
 
-    for (const child of [...folder.children].sort(byPath)) {
+    for (const child of [...(folder?.children ?? [])].sort(byPath)) {
       if (child instanceof TFolder) {
         skipped.push({ path: child.path, reason: "subfolder" });
       } else if (!(child instanceof TFile) || child.extension !== "md") {
@@ -295,6 +300,14 @@ export class ProgramArchive {
         return failed(note.path, error);
       }
       moved.push(note.path);
+    }
+
+    if (current.days.length > 0) {
+      try {
+        await PathUtils.ensureFolder(app, current.sourceFolder);
+      } catch (error) {
+        return failed(current.sourceFolder, error);
+      }
     }
 
     const newId = this.deps.newId ?? (() => generateCodeBlockId());

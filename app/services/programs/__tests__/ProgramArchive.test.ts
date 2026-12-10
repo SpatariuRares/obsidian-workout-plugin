@@ -670,6 +670,8 @@ describe("ProgramArchive: the new plan's days", () => {
       days: [
         day("  "),
         day("Upper: A"),
+        day("Push.md"),
+        day("Pull.MD"),
         day("Upper A"),
         day("upper a"),
         day("template"),
@@ -681,6 +683,9 @@ describe("ProgramArchive: the new plan's days", () => {
     expect(plan.days.map((d) => [d.name, d.errors])).toEqual([
       ["", ["emptyName"]],
       ["Upper: A", ["invalidName"]],
+      // A note name, not a file name: "Push.md" would become Push.md.md
+      ["Push.md", ["invalidName"]],
+      ["Pull.MD", ["invalidName"]],
       ["Upper A", []],
       ["upper a", ["duplicateName"]],
       ["template", ["nameTaken"]],
@@ -766,6 +771,40 @@ describe("ProgramArchive.apply: the new plan's day notes", () => {
     expect(result).toMatchObject({ status: "done", moved: [], created: ["Workouts/Upper A.md"] });
     expect(vault.paths()).toEqual(["Program.md", "Workouts/Upper A.md"]);
     expect(vault.app.vault.getAbstractFileByPath("Archive/2026-12-10")).toBeNull();
+  });
+
+  it("plans the days of a first program when the current-program folder does not exist yet, and creates the folder first", async () => {
+    const { vault, archive } = setup({ settings: { currentProgramFolder: "Plans/New plan" } });
+    const createFolder = jest.spyOn(vault.app.vault, "createFolder");
+    const create = jest.spyOn(vault.app.vault, "create");
+
+    const plan = await archive.plan(TODAY, { days: [day("Upper A"), day("upper a")] });
+    expect(plan.problem).toBeUndefined();
+    expect(plan.days.map((d) => [d.path, d.errors])).toEqual([
+      ["Plans/New plan/Upper A.md", []],
+      ["Plans/New plan/upper a.md", ["duplicateName"]],
+    ]);
+
+    const valid = await archive.plan(TODAY, { days: [day("Upper A")] });
+    const result = await archive.apply(valid, TODAY);
+
+    expect(result).toMatchObject({ status: "done", moved: [], created: ["Plans/New plan/Upper A.md"] });
+    expect(createFolder).toHaveBeenCalledWith("Plans/New plan");
+    expect(createFolder.mock.invocationCallOrder.at(-1)!).toBeLessThan(
+      create.mock.invocationCallOrder[0],
+    );
+    expect(vault.paths()).toEqual(["Plans/New plan/Upper A.md"]);
+  });
+
+  it("still does nothing without days when the current-program folder does not exist", async () => {
+    const { vault, archive } = setup({ settings: { currentProgramFolder: "Nowhere" } });
+
+    const plan = await archive.plan(TODAY, { days: [] });
+    const result = await archive.apply(plan, TODAY);
+
+    expect(plan.problem).toBe("currentFolderMissing");
+    expect(result.status).toBe("nothing");
+    expect(vault.paths()).toEqual([]);
   });
 
   it("never overwrites a file at a day's path: it stops and says what moved and what was created", async () => {

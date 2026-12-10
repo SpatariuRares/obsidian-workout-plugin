@@ -159,6 +159,12 @@ export interface WorkoutChartsSettings {
   betaFeatures: Record<string, boolean>;
   /** Exercise types the user made (Settings → Exercise types); see ExerciseTypeCatalog */
   exerciseTypes: CustomExerciseType[];
+  /** Folder of the program being trained ("" = not set): "Start new program" archives its notes */
+  currentProgramFolder: string;
+  /** Folder the archived programs go in ("" = the vault root) */
+  programArchiveFolder: string;
+  /** Name of a new archive folder; `{date}` is the local date, YYYY-MM-DD */
+  programArchiveNamePattern: string;
 }
 
 /**

@@ -37,7 +37,8 @@ export async function workoutNoteId(
   return id;
 }
 
-function idOf(frontmatter: Record<string, unknown> | undefined): string | undefined {
+/** A note's id as its frontmatter holds it, undefined when it has none */
+export function idOf(frontmatter: Record<string, unknown> | undefined): string | undefined {
   const value = frontmatter?.[ID_KEY];
   if (typeof value === "string" && value.trim()) return value.trim();
   if (typeof value === "number") return String(value);

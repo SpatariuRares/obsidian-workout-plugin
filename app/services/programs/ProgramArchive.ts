@@ -1,0 +1,264 @@
+// "Start new program": the workout notes of the current-program folder move
+// into a new archive folder (spec #146).
+import { normalizePath, TFile, TFolder, type App } from "obsidian";
+import type { WorkoutChartsSettings, WorkoutLogData } from "@app/types/WorkoutLogData";
+import type { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
+import { readWorkoutNote } from "@app/services/notes/WorkoutNote";
+import { idOf, workoutNoteId } from "@app/services/notes/WorkoutNoteId";
+import { localDay, TrainingHistory } from "@app/services/history/TrainingHistory";
+import { readSessionPlan, stepExercises } from "@app/features/session/business/sessionPlan";
+import { PathUtils } from "@app/utils/PathUtils";
+import { StringUtils } from "@app/utils/StringUtils";
+import { ErrorUtils } from "@app/utils/ErrorUtils";
+
+export type ProgramSettings = Pick<
+  WorkoutChartsSettings,
+  "currentProgramFolder" | "programArchiveFolder" | "programArchiveNamePattern"
+>;
+
+/** What the archive reads: the vault, the settings, the log and the exercise pages */
+export interface ProgramArchiveDeps {
+  app: Pick<App, "vault" | "fileManager" | "metadataCache">;
+  settings: ProgramSettings;
+  readLog(): Promise<WorkoutLogData[]>;
+  /** Exercise names count once per page (an alias is its page); without it, as written */
+  exercises?: Pick<ExerciseLibrary, "canonicalName">;
+}
+
+/** A workout note that moves to the archive folder */
+export interface ArchivedNote {
+  path: string;
+  /** The note's name, also its workout name */
+  name: string;
+  /** Its "Workout note id"; undefined when `apply` assigns one */
+  id?: string;
+  /** Where it goes */
+  destination: string;
+  /** Sessions logged under its workout */
+  sessions: number;
+  /** Distinct exercises its plan names */
+  exercises: number;
+}
+
+export type SkipReason = "noBlocks" | "subfolder" | "notMarkdown";
+
+/** Something in the current-program folder that stays where it is */
+export interface SkippedEntry {
+  path: string;
+  reason: SkipReason;
+}
+
+/** Why there is nothing to archive at all */
+export type ArchiveProblem = "noCurrentFolder" | "currentFolderMissing";
+
+/**
+ * Everything "Start new program" will do, as plain data: what the preview
+ * shows and what an agent confirms. `token` is derived from the rest, so a
+ * plan made before the folder changed is refused by `apply`.
+ */
+export interface ArchivePlan {
+  problem?: ArchiveProblem;
+  /** The current-program folder */
+  sourceFolder: string;
+  /** The archive name asked for (the pattern's when none was typed) */
+  archiveName: string;
+  /** The folder the notes go to: archive folder + name, with " (2)" … when taken */
+  archiveFolder: string;
+  notes: ArchivedNote[];
+  skipped: SkippedEntry[];
+  token: string;
+}
+
+export interface PlanOptions {
+  /** The archive folder's name in place of the pattern's ("Hypertrophy block A") */
+  archiveName?: string;
+}
+
+/** What `apply` did */
+export type ArchiveResult =
+  | { status: "stale"; plan: ArchivePlan }
+  | { status: "nothing"; plan: ArchivePlan }
+  | { status: "done"; archiveFolder: string; moved: string[] }
+  | {
+      status: "failed";
+      archiveFolder: string;
+      /** Notes already in the archive folder, by their old path */
+      moved: string[];
+      /** The note (or folder) the failing step was about */
+      failedAt: string;
+      error: string;
+    };
+
+export const DEFAULT_ARCHIVE_NAME_PATTERN = "{date}";
+
+/**
+ * The one module that archives a program: `plan` reads, `apply` writes.
+ * Later steps (backfill of old sets, index notes) join the same plan.
+ */
+export class ProgramArchive {
+  constructor(private readonly deps: ProgramArchiveDeps) {}
+
+  /** What archiving would do today; changes nothing */
+  async plan(today: Date, options: PlanOptions = {}): Promise<ArchivePlan> {
+    const { app, settings } = this.deps;
+    const sourceFolder = folderSetting(settings.currentProgramFolder);
+    const archiveName =
+      options.archiveName?.trim() || archiveNameFor(settings.programArchiveNamePattern, today);
+    const base = { sourceFolder, archiveName, archiveFolder: "", notes: [], skipped: [] };
+
+    if (!sourceFolder) return withToken({ ...base, problem: "noCurrentFolder" });
+    const folder = app.vault.getAbstractFileByPath(sourceFolder);
+    if (!(folder instanceof TFolder)) {
+      return withToken({ ...base, problem: "currentFolderMissing" });
+    }
+
+    const archiveFolder = this.freeFolder(
+      joinPath(folderSetting(settings.programArchiveFolder), archiveName),
+    );
+    const history = new TrainingHistory(await this.deps.readLog());
+    const notes: ArchivedNote[] = [];
+    const skipped: SkippedEntry[] = [];
+
+    for (const child of [...folder.children].sort(byPath)) {
+      if (child instanceof TFolder) {
+        skipped.push({ path: child.path, reason: "subfolder" });
+      } else if (!(child instanceof TFile) || child.extension !== "md") {
+        skipped.push({ path: child.path, reason: "notMarkdown" });
+      } else {
+        const content = await app.vault.cachedRead(child);
+        if (readWorkoutNote(content).blocks.length === 0) {
+          skipped.push({ path: child.path, reason: "noBlocks" });
+          continue;
+        }
+        const name = PathUtils.noteName(child.path);
+        notes.push({
+          path: child.path,
+          name,
+          id: idOf(app.metadataCache.getFileCache(child)?.frontmatter),
+          destination: joinPath(archiveFolder, child.name),
+          sessions: history.sessions({ workout: name }).length,
+          exercises: this.countExercises(content),
+        });
+      }
+    }
+
+    return withToken({ ...base, archiveFolder, notes, skipped });
+  }
+
+  /**
+   * Archives as `plan` said: refuses a plan that no longer matches the vault
+   * (nothing changes), otherwise gives each note an id, creates the archive
+   * folder and moves the notes with the file manager, so links keep working.
+   * Stops at the first failing step and says which notes already moved.
+   */
+  async apply(plan: ArchivePlan, today: Date = new Date()): Promise<ArchiveResult> {
+    const current = await this.plan(today, { archiveName: plan.archiveName });
+    if (current.token !== plan.token) return { status: "stale", plan: current };
+    if (current.problem || current.notes.length === 0) {
+      return { status: "nothing", plan: current };
+    }
+
+    const { app } = this.deps;
+    const { archiveFolder } = current;
+    const moved: string[] = [];
+    const failed = (failedAt: string, error: unknown): ArchiveResult => ({
+      status: "failed",
+      archiveFolder,
+      moved,
+      failedAt,
+      error: ErrorUtils.getErrorMessage(error),
+    });
+
+    for (const note of current.notes) {
+      if (note.id) continue;
+      try {
+        await workoutNoteId(app as App, note.path, note.name);
+      } catch (error) {
+        return failed(note.path, error);
+      }
+    }
+
+    try {
+      await createFolders(app, archiveFolder);
+    } catch (error) {
+      return failed(archiveFolder, error);
+    }
+
+    for (const note of current.notes) {
+      try {
+        const file = app.vault.getAbstractFileByPath(note.path);
+        if (!(file instanceof TFile)) throw new Error(`No note at ${note.path}`);
+        await app.fileManager.renameFile(file, note.destination);
+      } catch (error) {
+        return failed(note.path, error);
+      }
+      moved.push(note.path);
+    }
+
+    return { status: "done", archiveFolder, moved };
+  }
+
+  /** `path`, or `path (2)`, `path (3)` … : the first that nothing holds */
+  private freeFolder(path: string): string {
+    const taken = (p: string) => this.deps.app.vault.getAbstractFileByPath(p) !== null;
+    if (!taken(path)) return path;
+    let n = 2;
+    while (taken(`${path} (${n})`)) n++;
+    return `${path} (${n})`;
+  }
+
+  private countExercises(content: string): number {
+    const pages = this.deps.exercises;
+    const names = readSessionPlan(content)
+      .flatMap(stepExercises)
+      .map((name) => StringUtils.normalize(pages ? pages.canonicalName(name) : name));
+    return new Set(names).size;
+  }
+}
+
+/** The pattern's name for today: `{date}` is the local date, YYYY-MM-DD */
+export function archiveNameFor(pattern: string | undefined, today: Date): string {
+  const name = (pattern?.trim() || DEFAULT_ARCHIVE_NAME_PATTERN)
+    .split("{date}")
+    .join(localDay(today))
+    .trim();
+  return name || localDay(today);
+}
+
+/** A folder setting as a vault path: trimmed, normalized, no slash at either end ("" = none) */
+export function folderSetting(value: string | undefined): string {
+  const trimmed = value?.trim() ?? "";
+  if (!trimmed) return "";
+  return normalizePath(trimmed).replace(/^\/+|\/+$/g, "");
+}
+
+function joinPath(folder: string, name: string): string {
+  return normalizePath(folder ? `${folder}/${name}` : name);
+}
+
+function byPath(a: { path: string }, b: { path: string }): number {
+  return a.path.localeCompare(b.path);
+}
+
+/** Creates the folder and the folders above it that don't exist yet */
+async function createFolders(app: Pick<App, "vault">, path: string): Promise<void> {
+  const parts = path.split("/");
+  for (let i = 1; i <= parts.length; i++) {
+    await PathUtils.ensureFolder(app as App, parts.slice(0, i).join("/"));
+  }
+}
+
+function withToken(plan: Omit<ArchivePlan, "token">): ArchivePlan {
+  return { ...plan, token: tokenOf(plan) };
+}
+
+/** A short fingerprint of the plan (FNV-1a over its JSON): equal plans, equal tokens */
+function tokenOf(plan: Omit<ArchivePlan, "token">): string {
+  const text = JSON.stringify(plan);
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash.toString(36).padStart(7, "0");
+}

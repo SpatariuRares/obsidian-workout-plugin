@@ -79,6 +79,12 @@ export class FakeVault {
         this.emit("metadataCache", "changed", file);
       },
       trashFile: async (file: TFile): Promise<void> => this.remove(file.path),
+      /** Moves the note (Obsidian also updates links to it); fails when the path is taken */
+      renameFile: async (file: TFile, newPath: string): Promise<void> => {
+        if (!this.notes.has(file.path)) throw new Error(`No note at ${file.path}`);
+        if (this.notes.has(newPath)) throw new Error(`File already exists: ${newPath}`);
+        this.rename(file.path, newPath);
+      },
     },
     metadataCache: {
       getFileCache: (file: TFile) => {
@@ -104,6 +110,18 @@ export class FakeVault {
     if (!existing) this.emit("vault", "create", file);
     this.emit("metadataCache", "changed", file);
     return file;
+  }
+
+  /** Creates or replaces a note with its text and frontmatter, without events */
+  note(path: string, content: string, frontmatter?: Frontmatter): TFile {
+    const file = this.notes.get(path)?.file ?? this.makeFile(path);
+    this.notes.set(path, { file, frontmatter, content });
+    return file;
+  }
+
+  /** A folder that exists even without notes in it */
+  folderAt(path: string): void {
+    this.folders.add(path);
   }
 
   remove(path: string): void {

@@ -70,6 +70,10 @@ export const DEFAULT_SETTINGS: WorkoutChartsSettings = {
   betaFeatures: {},
   /** Only the built-in types (ExerciseTypeCatalog) until the user makes one */
   exerciseTypes: [],
+  /** No folder: "Start new program" asks for one */
+  currentProgramFolder: "",
+  programArchiveFolder: "Archive",
+  programArchiveNamePattern: "{date}",
 };
 
 /**

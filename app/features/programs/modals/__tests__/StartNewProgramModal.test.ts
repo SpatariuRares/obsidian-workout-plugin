@@ -1,0 +1,132 @@
+/** @jest-environment jsdom */
+import { Notice } from "obsidian";
+import { LocalizationService, t } from "@app/i18n";
+import { createObsidianContainer } from "@app/components/__tests__/obsidianDomMocks";
+import { StartNewProgramModal } from "@app/features/programs/modals/StartNewProgramModal";
+import type { ArchivePlan, ArchiveResult } from "@app/services/programs/ProgramArchive";
+
+beforeAll(() => LocalizationService.initialize({} as never));
+
+function planFor(archiveName = "2026-12-10"): ArchivePlan {
+  return {
+    sourceFolder: "Workouts",
+    archiveName,
+    archiveFolder: `Archive/${archiveName}`,
+    notes: [
+      {
+        path: "Workouts/Day 1.md",
+        name: "Day 1",
+        id: "day1id",
+        destination: `Archive/${archiveName}/Day 1.md`,
+        sessions: 12,
+        exercises: 5,
+      },
+      {
+        path: "Workouts/Day 2.md",
+        name: "Day 2",
+        destination: `Archive/${archiveName}/Day 2.md`,
+        sessions: 3,
+        exercises: 4,
+      },
+    ],
+    skipped: [{ path: "Workouts/Template.md", reason: "noBlocks" }],
+    token: `token-${archiveName}`,
+  };
+}
+
+async function openModal(apply: ArchiveResult = { status: "done", archiveFolder: "Archive/2026-12-10", moved: ["a", "b"] }) {
+  const archive = {
+    plan: jest.fn(async (_today: Date, options: { archiveName?: string } = {}) =>
+      planFor(options.archiveName),
+    ),
+    apply: jest.fn(async () => apply),
+  };
+  const modal = new StartNewProgramModal({} as never, archive);
+  const close = jest.fn();
+  Object.assign(modal, { contentEl: createObsidianContainer(), close });
+  await modal.load();
+  const el = modal.contentEl;
+  const buttons = () => [...el.querySelectorAll<HTMLButtonElement>(".workout-modal-actions button")];
+  return { modal, archive, close, el, buttons };
+}
+
+describe("StartNewProgramModal", () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  it("shows the destination first, then each note with its id and counts, then the skipped notes", async () => {
+    const { el } = await openModal();
+
+    const text = el.textContent ?? "";
+    expect(text).toContain("Archive/2026-12-10");
+    expect(text.indexOf("Archive/2026-12-10")).toBeLessThan(text.indexOf("Day 1"));
+    expect(text).toContain("day1id");
+    expect(text).toContain(t("programs.preview.idAssigned"));
+    expect(text).toContain(t("programs.preview.counts", { sessions: 12, exercises: 5 }));
+    expect(text).toContain("Workouts/Template.md");
+    expect(text).toContain(t("programs.preview.skipReasons.noBlocks"));
+  });
+
+  it("changes nothing on Cancel", async () => {
+    const { archive, close, buttons } = await openModal();
+
+    buttons().find((b) => b.textContent === t("modal.buttons.cancel"))?.click();
+
+    expect(close).toHaveBeenCalled();
+    expect(archive.apply).not.toHaveBeenCalled();
+  });
+
+  it("archives the plan shown and closes", async () => {
+    const { archive, close, buttons } = await openModal();
+
+    buttons().find((b) => b.textContent === t("programs.preview.confirm"))?.click();
+    await flush();
+
+    expect(archive.apply).toHaveBeenCalledWith(
+      expect.objectContaining({ token: "token-2026-12-10" }),
+    );
+    expect(close).toHaveBeenCalled();
+    expect(Notice).toHaveBeenCalledWith(
+      t("programs.messages.done", { count: 2, folder: "Archive/2026-12-10" }),
+    );
+  });
+
+  it("recomputes the plan when the archive name changes, and archives that one", async () => {
+    const { el, archive, buttons } = await openModal();
+    const input = el.querySelector<HTMLInputElement>("input")!;
+
+    input.value = "Block A";
+    input.dispatchEvent(new Event("input"));
+    await flush();
+
+    expect(archive.plan).toHaveBeenLastCalledWith(expect.any(Date), { archiveName: "Block A" });
+    expect(el.textContent).toContain("Archive/Block A");
+    buttons().find((b) => b.textContent === t("programs.preview.confirm"))?.click();
+    await flush();
+    expect(archive.apply).toHaveBeenCalledWith(
+      expect.objectContaining({ token: "token-Block A" }),
+    );
+  });
+
+  it("stays open and says which notes moved when a move fails", async () => {
+    const { el, close, buttons } = await openModal({
+      status: "failed",
+      archiveFolder: "Archive/2026-12-10",
+      moved: ["Workouts/Day 1.md"],
+      failedAt: "Workouts/Day 2.md",
+      error: "disk full",
+    });
+
+    buttons().find((b) => b.textContent === t("programs.preview.confirm"))?.click();
+    await flush();
+
+    expect(close).not.toHaveBeenCalled();
+    expect(el.textContent).toContain(
+      t("programs.messages.failed", { note: "Workouts/Day 2.md", error: "disk full" }),
+    );
+    expect(el.textContent).toContain("Workouts/Day 1.md");
+  });
+});
+
+async function flush(): Promise<void> {
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+}

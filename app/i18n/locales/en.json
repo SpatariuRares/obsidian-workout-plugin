@@ -50,7 +50,8 @@
     "migrateExerciseTypes": "Migrate exercise types",
     "openGettingStartedGuide": "Open getting started guide",
     "startTour": "Start the tour",
-    "showWhatsNew": "Show what's new"
+    "showWhatsNew": "Show what's new",
+    "startNewProgram": "Start new program"
   },
   "common": {
     "bpm": "bpm",
@@ -1037,7 +1038,8 @@
       "timerDeviceCues": "Timer device cues",
       "trainingParameters": "Training parameters",
       "gettingStarted": "Getting started",
-      "beta": "Beta features"
+      "beta": "Beta features",
+      "programs": "Programs"
     },
     "tooltips": {
       "deletePreset": "Delete preset",
@@ -1069,6 +1071,10 @@
       "unmatchedExerciseNames": {
         "name": "Ask about unknown exercise names",
         "desc": "When you log a set under a name that matches no exercise page, choose to add it as an alias of a page, create a new page, or keep it as typed."
+      },
+      "startNewProgram": {
+        "name": "Start new program",
+        "desc": "A command that moves the workout notes of your current-program folder into a new archive folder, after a preview, so the next program starts in an empty folder."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1381,50 @@
       "durationInvalid": "Enter a duration of at least 1 second",
       "restInvalid": "Enter a rest of 0 seconds or more",
       "roundsInvalid": "Enter at least 1 round"
+    }
+  },
+  "programs": {
+    "settings": {
+      "currentFolder": {
+        "name": "Current-program folder",
+        "desc": "The folder with the workout notes of the program you are training now. Start new program archives the notes in it."
+      },
+      "archiveFolder": {
+        "name": "Archive folder",
+        "desc": "Where archived programs go, each in a folder of its own. Leave empty for the vault root."
+      },
+      "namePattern": {
+        "name": "Archive name",
+        "desc": "The name of a new archive folder. {date} becomes the day you archive, as YYYY-MM-DD."
+      }
+    },
+    "preview": {
+      "title": "Start new program",
+      "destination": "Archive to",
+      "notes": "Notes to archive ({count})",
+      "noNotes": "No workout notes to archive in {folder}.",
+      "idAssigned": "id assigned now",
+      "id": "id {id}",
+      "counts": "{sessions} sessions · {exercises} exercises",
+      "move": "Move",
+      "skipped": "Left in place ({count})",
+      "skipReasons": {
+        "noBlocks": "No workout blocks",
+        "subfolder": "Subfolder",
+        "notMarkdown": "Not a note"
+      },
+      "archiveName": "Archive name",
+      "confirm": "Archive and start",
+      "moved": "Already moved: {notes}"
+    },
+    "messages": {
+      "noFolder": "Set the current-program folder first, in Settings → Programs.",
+      "folderMissing": "The current-program folder {folder} does not exist.",
+      "done": "Archived {count} notes to {folder}.",
+      "stale": "The folder changed since the preview. Check the updated plan and confirm again.",
+      "nothing": "There is nothing to archive.",
+      "failed": "Archiving stopped at {note}: {error}",
+      "error": "Could not read the current-program folder: {error}"
     }
   }
 }

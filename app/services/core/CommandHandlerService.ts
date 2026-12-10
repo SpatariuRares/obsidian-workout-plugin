@@ -31,6 +31,9 @@ import { allReleaseNotes } from "@app/services/onboarding/WhatsNew";
 import { WhatsNewModal } from "@app/features/modals/common/WhatsNewModal";
 import { durationBlock } from "@app/features/duration/durationBlock";
 import { sessionBlock } from "@app/features/session/sessionBlock";
+import { StartNewProgramModal } from "@app/features/programs/modals/StartNewProgramModal";
+import { ProgramArchive, folderSetting } from "@app/services/programs/ProgramArchive";
+import { betaEnabled, START_NEW_PROGRAM } from "@app/services/features/BetaFeatures";
 
 type CommandHandlerPlugin = WorkoutPluginContext & CommandRegistryPort & WorkoutAPIPort & TemplateGeneratorPort;
 
@@ -177,6 +180,17 @@ export class CommandHandlerService {
     });
 
     this.plugin.addCommand({
+      id: "start-new-program",
+      name: t("commands.startNewProgram"),
+      checkCallback: (checking) => {
+        if (!betaEnabled(this.plugin.settings, START_NEW_PROGRAM)) return false;
+        if (checking) return true;
+        this.startNewProgram();
+        return true;
+      },
+    });
+
+    this.plugin.addCommand({
       id: "add-exercise-block",
       name: t("commands.addExerciseBlock"),
       callback: () => {
@@ -306,5 +320,21 @@ export class CommandHandlerService {
         }
       },
     });
+  }
+
+  /** Opens the archive preview, or says where to set the folder it needs */
+  private startNewProgram(): void {
+    const { settings } = this.plugin;
+    if (!folderSetting(settings.currentProgramFolder)) {
+      new Notice(t("programs.messages.noFolder"));
+      return;
+    }
+    const archive = new ProgramArchive({
+      app: this.app,
+      settings,
+      readLog: () => this.plugin.getWorkoutLogData(),
+      exercises: this.plugin.getExerciseLibrary(),
+    });
+    new StartNewProgramModal(this.app, archive).open();
   }
 }

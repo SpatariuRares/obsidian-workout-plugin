@@ -8,6 +8,8 @@ import { WorkoutFileSuggestModal } from "@app/features/canvas/modals/WorkoutFile
 import { CanvasExportModal } from "@app/features/canvas/modals/CanvasExportModal";
 import { WorkoutEventBus } from "@app/services/events/WorkoutEventBus";
 import { openGettingStartedGuide } from "@app/services/examples/GettingStartedGuide";
+import { Notice } from "obsidian";
+import { StartNewProgramModal } from "@app/features/programs/modals/StartNewProgramModal";
 
 // Mocks
 jest.mock("@app/features/modals/log/CreateLogModal", () => ({
@@ -80,6 +82,11 @@ jest.mock(
 );
 jest.mock("@app/features/canvas/modals/WorkoutFileSuggestModal", () => ({
   WorkoutFileSuggestModal: jest
+    .fn()
+    .mockImplementation(() => ({ open: jest.fn() })),
+}));
+jest.mock("@app/features/programs/modals/StartNewProgramModal", () => ({
+  StartNewProgramModal: jest
     .fn()
     .mockImplementation(() => ({ open: jest.fn() })),
 }));
@@ -538,5 +545,48 @@ describe("CommandHandlerService", () => {
     );
     expect(find("create-example-notes").hotkeys).toBeUndefined();
     expect(find("open-getting-started-guide").hotkeys).toBeUndefined();
+  });
+
+  describe("start-new-program", () => {
+    function command() {
+      service.registerCommands();
+      return mockPlugin.addCommand.mock.calls.find(
+        (c: any) => c[0].id === "start-new-program",
+      )[0];
+    }
+
+    it("is hidden while the beta feature is off", () => {
+      mockPlugin.settings = { betaFeatures: {}, currentProgramFolder: "Workouts" };
+
+      const cmd = command();
+
+      expect(cmd.name).toBe(t("commands.startNewProgram"));
+      expect(cmd.checkCallback(true)).toBe(false);
+      expect(StartNewProgramModal).not.toHaveBeenCalled();
+    });
+
+    it("points to the setting and opens nothing without a current-program folder", () => {
+      mockPlugin.settings = { betaFeatures: { startNewProgram: true }, currentProgramFolder: "" };
+
+      const cmd = command();
+
+      expect(cmd.checkCallback(true)).toBe(true);
+      cmd.checkCallback(false);
+      expect(Notice).toHaveBeenCalledWith(t("programs.messages.noFolder"));
+      expect(StartNewProgramModal).not.toHaveBeenCalled();
+    });
+
+    it("opens the preview with the beta on and a folder set", () => {
+      mockPlugin.settings = {
+        betaFeatures: { startNewProgram: true },
+        currentProgramFolder: "Workouts",
+      };
+
+      command().checkCallback(false);
+
+      expect(StartNewProgramModal).toHaveBeenCalled();
+      const modal = (StartNewProgramModal as unknown as jest.Mock).mock.results[0].value;
+      expect(modal.open).toHaveBeenCalled();
+    });
   });
 });

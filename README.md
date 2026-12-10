@@ -454,6 +454,8 @@ Set the CSV and exercise folders, the default weight unit, the weight step of th
 
 Changing the weight unit doesn't relabel old sets: each set keeps the unit it was logged in.
 
+**Start new program** (turn it on in Settings → Beta features) archives the program you just finished. Under Settings → Programs, set the current-program folder (the notes you train from), the archive folder and the archive name (`{date}` becomes today's date). The command shows a preview first: the folder the notes go to, each workout note with its sessions and exercises, and the notes it leaves in place (notes without workout blocks, subfolders). You can rename the archive folder there. **Archive and start** moves the notes with Obsidian's file manager, so links to them keep working, and leaves the current-program folder empty for the next program. Your logged sets don't change.
+
 <details>
 <summary>All commands</summary>
 
@@ -476,6 +478,7 @@ Open the command palette (`Ctrl/Cmd + P`) and type the name.
 | Export workout to canvas                                           | Lay out the current workout on an Obsidian canvas                         |
 | Create CSV log file                                                | Create an empty log                                                       |
 | Import from Strong or Hevy                                         | Add the sets of a Strong or Hevy CSV export to the log                    |
+| Start new program                                                  | Archive the notes of the current-program folder, after a preview (beta)   |
 | Migrate exercise types, Add missing IDs to code blocks             | Maintenance after upgrading from older versions                           |
 
 </details>

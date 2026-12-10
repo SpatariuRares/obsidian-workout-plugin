@@ -16,7 +16,13 @@ import type { WorkoutChartsSettings } from "@app/types/WorkoutLogData";
  */
 export const UNMATCHED_EXERCISE_NAMES = "unmatchedExerciseNames";
 
-export const BETA_FEATURES = [UNMATCHED_EXERCISE_NAMES] as const;
+/**
+ * The "Start new program" command: archives the workout notes of the
+ * current-program folder after a preview
+ */
+export const START_NEW_PROGRAM = "startNewProgram";
+
+export const BETA_FEATURES = [UNMATCHED_EXERCISE_NAMES, START_NEW_PROGRAM] as const;
 
 /** A listed beta id: a check can only name one of `BETA_FEATURES` */
 export type BetaFeature = (typeof BETA_FEATURES)[number];

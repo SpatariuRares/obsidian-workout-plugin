@@ -19,6 +19,7 @@ import { QuickLogSettings } from "@app/features/settings/components/QuickLogSett
 import { MaintenanceSettings } from "@app/features/settings/components/MaintenanceSettings";
 import { BetaFeaturesSettings } from "@app/features/settings/components/BetaFeaturesSettings";
 import { ExerciseTypesSettings } from "@app/features/settings/components/ExerciseTypesSettings";
+import { ProgramsSettings } from "@app/features/programs/settings/ProgramsSettings";
 
 /** What the settings sections need from the plugin */
 type SettingsTabContext = Plugin &
@@ -39,6 +40,7 @@ export class WorkoutChartsSettingTab extends PluginSettingTab {
   private templates: TemplatesSettings;
   private maintenance: MaintenanceSettings;
   private beta: BetaFeaturesSettings;
+  private programs: ProgramsSettings;
 
   constructor(app: App, plugin: SettingsTabContext) {
     super(app, plugin);
@@ -62,6 +64,7 @@ export class WorkoutChartsSettingTab extends PluginSettingTab {
     this.templates = new TemplatesSettings(app, plugin);
     this.maintenance = new MaintenanceSettings(app, plugin);
     this.beta = new BetaFeaturesSettings(plugin);
+    this.programs = new ProgramsSettings(app, plugin);
     // A type made outside the tab (the create-exercise form): Obsidian 1.13
     // keeps the definitions it read until update(), so the list would miss it
     plugin.eventBus.on("settings:changed", ({ key }) => {
@@ -87,6 +90,8 @@ export class WorkoutChartsSettingTab extends PluginSettingTab {
       ...this.timerPresets.definitions(),
       ...this.customProtocols.definitions(),
       ...this.exerciseTypes.definitions(),
+      // Where "Start new program" reads and archives workout notes
+      ...this.programs.definitions(),
       // Training parameters
       ...this.durationEstimation.definitions(),
       // New features the user opts into

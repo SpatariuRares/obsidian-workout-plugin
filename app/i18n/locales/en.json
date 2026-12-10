@@ -664,7 +664,8 @@
       "updateTimer": "Update timer",
       "updateDashboard": "Update dashboard",
       "updateChart": "Update chart",
-      "insertSets": "Insert sets"
+      "insertSets": "Insert sets",
+      "addToDay": "Add to day"
     },
     "canvasLayout": "Layout",
     "canvasOptions": "Options",
@@ -1307,13 +1308,15 @@
     "blockUpdateFailed": "Failed to update the sets: the block was not found in its note. Reopen the note and try again.",
     "workoutLabel": "Workout",
     "workoutPlaceholder": "Empty: {note}",
+    "workoutPlaceholderPick": "Empty: the day's note",
     "restLabel": "Rest after each set (0 = the section's timer)",
     "wizard": {
       "planningFor": "Planning {exercise}",
       "review": "Review",
       "restSectionTimer": "The section's timer",
       "restValue": "{seconds}s after each set",
-      "workoutDefault": "{note} (this note)"
+      "workoutDefault": "{note} (this note)",
+      "workoutDefaultPick": "The day's note"
     }
   },
   "whatsNew": {
@@ -1323,6 +1326,7 @@
     "buyMeACoffee": "Buy me a coffee",
     "olderReleases": "Older versions on GitHub",
     "releases": {
+      "v3_8_0": "**Start a new program in one go.** The \"Start new program\" command (turn it on in Settings → Beta features) is now a wizard: check what will be archived, name the days of your new plan, fill each day with exercises, charts, timers, the session and the duration blocks, and confirm once. Drag a block by its grip (or select it and press ↑ or ↓) to put it where you train it, within its day. The old notes move to the archive, and each new day gets a note of its own that starts at Week 1. Nothing is written before you confirm.",
       "v3_7_0": "**The week of your program on workout cards.** The `workout-sets` and `workout-session` cards show \"Week N\": how many weeks (Monday to Sunday) you trained that workout, this one included, read from your log. Weeks you skip are not counted, so after a break you pick up where you left off. Turn it off in Settings → Week on workout cards.\n\n**Exercise aliases.** Give an exercise page other names in its `aliases` (for example \"BP\" or \"Panca piana\" for Bench Press). Typing an alias finds the page, sets are logged under the page's name, and `workout-log` and `workout-chart` blocks named by an alias show the page's sets. A name two pages both claim is reported instead of being picked at random.\n\n**Names with no page.** The exercise names audit now also lists names in your log that no page or alias finds, with how many sets each has, and lets you add one as an alias. In Settings → Beta features, \"Ask about unknown exercise names\" asks what to do when you log a name that finds no page: add it as an alias, create a page, or keep it.\n\n**MCP server for AI agents.** AI agents such as Claude Code can read your log with the plugin's own rules through the optional Workout Planner MCP server, a separate download for computers. Settings → Getting started has a link to it.",
       "v3_6_0": "Step-by-step forms now guide you through creating and editing workout logs, sets, charts, timers, and dashboards, as well as creating exercise pages.\n\nWarm-up sets are tracked separately from working sets. You can now group multiple exercises into a superset, set the number of rounds and rest between them, and follow the superset in a guided workout with an updated duration estimate.",
       "v3_5_0": "**Choose where your templates live.** Settings → Templates has a new \"Templates folder path\" option, so the exercise page template (`exercise-page.md`) no longer has to be in `Workout Templates`. Leave it empty to keep the default folder.\n\n**Exercise names are links.** The title of a `workout-sets` block now links to the exercise's page, like `[[Squat]]`: click it, or Mod/middle-click to open it in a new tab, and hover for Page Preview.\n\n**Support the plugin.** The What's new window has a \"Buy me a coffee\" button, if you'd like to say thanks.",
@@ -1415,6 +1419,68 @@
       "noNotes": "No workout notes yet.",
       "noExercises": "No exercises."
     },
+    "wizard": {
+      "archive": "Archive",
+      "days": "Days",
+      "blocks": "Blocks",
+      "summary": "Summary"
+    },
+    "days": {
+      "intro": "Name the days of the new plan. Each day becomes a note in {folder} with a session block.",
+      "none": "No days yet: only the current notes are archived.",
+      "add": "Add day",
+      "name": "Day name",
+      "placeholder": "e.g. Upper A",
+      "remove": "Remove day",
+      "errors": {
+        "emptyName": "Give the day a name.",
+        "invalidName": "A note name can't hold \\ / : * ? \" < > | # ^ [ ] or start or end with a dot.",
+        "duplicateName": "Another day already has this name.",
+        "nameTaken": "A note with this name stays in {folder}."
+      }
+    },
+    "blocks": {
+      "intro": "Fill each day with blocks. They are written in this order; each exercise starts a section of its own.",
+      "noDays": "No days to fill: add days in the previous step, or go on to only archive.",
+      "unnamed": "Unnamed day",
+      "empty": "No blocks yet.",
+      "addExercise": "+ Exercise",
+      "addChart": "+ Chart",
+      "addTimer": "+ Timer",
+      "addSession": "+ Session",
+      "addDuration": "+ Duration",
+      "edit": "Edit block",
+      "remove": "Remove block",
+      "move": "Move block",
+      "moveHint": "Drag a block by its grip, or select it and press ↑ or ↓, to move it within its day.",
+      "superset": "superset",
+      "sets": "{count} sets",
+      "times": "{count} × {value}",
+      "lastDays": "last {count} days",
+      "kinds": {
+        "workout-sets": "Exercise",
+        "workout-chart": "Chart",
+        "workout-timer": "Timer",
+        "workout-session": "Session",
+        "workout-duration": "Duration"
+      },
+      "errors": {
+        "secondSession": "A day can have only one session block.",
+        "secondDuration": "A day can have only one duration block."
+      },
+      "warnings": {
+        "noPage": "{exercise} has no exercise page.",
+        "nameConflict": "More than one exercise page answers to {exercise}.",
+        "missingPreset": "The timer preset {preset} no longer exists: the timer runs with the default values."
+      }
+    },
+    "summary": {
+      "create": "Notes to create ({count})",
+      "createTag": "Create",
+      "noDays": "No new notes: only the current notes are archived.",
+      "alreadyCreated": "Already created: {notes}",
+      "loading": "Reading the plan…"
+    },
     "preview": {
       "title": "Start new program",
       "destination": "Archive to",
@@ -1450,6 +1516,9 @@
       "noFolder": "Set the current-program folder first, in Settings → Programs.",
       "folderMissing": "The current-program folder {folder} does not exist.",
       "done": "Archived {count} notes to {folder}.",
+      "created": "Created {count} notes in {folder}.",
+      "createdOne": "Created 1 note in {folder}.",
+      "invalid": "Some days can't be created with their names. Go back to Days and fix them.",
       "stale": "The folder changed since the preview. Check the updated plan and confirm again.",
       "nothing": "There is nothing to archive.",
       "failed": "Archiving stopped at {note}: {error}",

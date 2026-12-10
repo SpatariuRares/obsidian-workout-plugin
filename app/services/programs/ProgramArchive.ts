@@ -12,6 +12,17 @@ import {
   currentIndexText,
   noteExercises,
 } from "@app/services/programs/ProgramIndex";
+import {
+  checkDays,
+  dayExercises,
+  dayNoteText,
+  daysHaveErrors,
+  type BlockContext,
+  type PlanDay,
+  type PlannedDay,
+} from "@app/services/programs/ProgramDays";
+import { timerPresets } from "@app/features/timer/business/timerPresets";
+import { generateCodeBlockId } from "@app/utils/IdUtils";
 import { PathUtils } from "@app/utils/PathUtils";
 import { StringUtils } from "@app/utils/StringUtils";
 import { ErrorUtils } from "@app/utils/ErrorUtils";
@@ -25,6 +36,7 @@ export type ProgramSettings = Pick<
   | "programIndexNote"
   | "writeProgramIndex"
   | "csvLogFilePath"
+  | "timerPresets"
 >;
 
 /** What the archive reads: the vault, the settings, the log and the exercise pages */
@@ -34,8 +46,13 @@ export interface ProgramArchiveDeps {
   readLog(): Promise<WorkoutLogData[]>;
   /** Backs up the log and gives sets with no workout id their note's (`WorkoutLogFile.assignWorkoutIds`) */
   assignWorkoutIds(assignments: WorkoutIdAssignment[]): Promise<number>;
-  /** Exercise names count once per page (an alias is its page); without it, as written */
-  exercises?: Pick<ExerciseLibrary, "canonicalName">;
+  /**
+   * Exercise names count once per page (an alias is its page), the new days'
+   * blocks name pages and are checked against them; without it, as written
+   */
+  exercises?: Pick<ExerciseLibrary, "canonicalName" | "find" | "conflictFor">;
+  /** New ids for the notes `apply` creates; the code block id generator when unset */
+  newId?: () => string;
 }
 
 /** A workout note that moves to the archive folder */
@@ -69,7 +86,10 @@ export interface IndexNote {
   text: string;
 }
 
-/** Why there is nothing to archive at all */
+/**
+ * Why there is nothing to archive at all. A missing current-program folder
+ * is one only without days: with days, `apply` creates it for them
+ */
 export type ArchiveProblem = "noCurrentFolder" | "currentFolderMissing";
 
 /**
@@ -93,6 +113,8 @@ export interface ArchivePlan {
   indexNotes: IndexNote[];
   /** Sets logged with no workout note id under the notes' workouts: they receive their note's id */
   legacySets: number;
+  /** The new plan's day notes, created in the current-program folder after the moves */
+  days: PlannedDay[];
   token: string;
 }
 
@@ -101,18 +123,24 @@ export interface PlanOptions {
   archiveName?: string;
   /** Write the index notes or not, in place of the setting */
   writeIndex?: boolean;
+  /** The new plan's days, in order; none = only archive */
+  days?: PlanDay[];
 }
 
 /** What `apply` did */
 export type ArchiveResult =
   | { status: "stale"; plan: ArchivePlan }
   | { status: "nothing"; plan: ArchivePlan }
-  | { status: "done"; archiveFolder: string; moved: string[] }
+  /** A day has an error (`ArchivePlan.days`): nothing was written */
+  | { status: "invalid"; plan: ArchivePlan }
+  | { status: "done"; archiveFolder: string; moved: string[]; created: string[] }
   | {
       status: "failed";
       archiveFolder: string;
       /** Notes already in the archive folder, by their old path */
       moved: string[];
+      /** Day notes already created, by path */
+      created: string[];
       /** The note (or folder) the failing step was about */
       failedAt: string;
       error: string;
@@ -142,11 +170,14 @@ export class ProgramArchive {
       writeIndex,
       indexNotes: [],
       legacySets: 0,
+      days: [],
     };
 
     if (!sourceFolder) return withToken({ ...base, problem: "noCurrentFolder" });
-    const folder = app.vault.getAbstractFileByPath(sourceFolder);
-    if (!(folder instanceof TFolder)) {
+    const found = app.vault.getAbstractFileByPath(sourceFolder);
+    const folder = found instanceof TFolder ? found : null;
+    // A first program: the folder is created with the new plan's days
+    if (!folder && !options.days?.length) {
       return withToken({ ...base, problem: "currentFolderMissing" });
     }
 
@@ -159,7 +190,7 @@ export class ProgramArchive {
     const skipped: SkippedEntry[] = [];
     const exercisesOf = new Map<string, string[]>();
 
-    for (const child of [...folder.children].sort(byPath)) {
+    for (const child of [...(folder?.children ?? [])].sort(byPath)) {
       if (child instanceof TFolder) {
         skipped.push({ path: child.path, reason: "subfolder" });
       } else if (!(child instanceof TFile) || child.extension !== "md") {
@@ -185,13 +216,20 @@ export class ProgramArchive {
       }
     }
 
+    const currentIndex = writeIndex ? noteSetting(settings.programIndexNote) : "";
+    const days = checkDays(
+      options.days ?? [],
+      sourceFolder,
+      stayingPaths(skipped, currentIndex),
+      this.blockContext(),
+    );
     const indexNotes = writeIndex
-      ? this.indexNotes(archiveName, archiveFolder, notes, exercisesOf)
+      ? this.indexNotes(archiveName, archiveFolder, notes, exercisesOf, days)
       : [];
     const legacySets = log.filter((set) =>
       notes.some((note) => isLegacySetOf(set, note.name)),
     ).length;
-    return withToken({ ...base, archiveFolder, notes, skipped, indexNotes, legacySets });
+    return withToken({ ...base, archiveFolder, notes, skipped, indexNotes, legacySets, days });
   }
 
   /**
@@ -206,19 +244,23 @@ export class ProgramArchive {
     const current = await this.plan(today, {
       archiveName: plan.archiveName,
       writeIndex: plan.writeIndex,
+      days: plan.days.map(({ name, blocks }) => ({ name, blocks })),
     });
     if (current.token !== plan.token) return { status: "stale", plan: current };
-    if (current.problem || current.notes.length === 0) {
+    if (daysHaveErrors(current.days)) return { status: "invalid", plan: current };
+    if (current.problem || (current.notes.length === 0 && current.days.length === 0)) {
       return { status: "nothing", plan: current };
     }
 
     const { app } = this.deps;
     const { archiveFolder } = current;
     const moved: string[] = [];
+    const created: string[] = [];
     const failed = (failedAt: string, error: unknown): ArchiveResult => ({
       status: "failed",
       archiveFolder,
       moved,
+      created,
       failedAt,
       error: ErrorUtils.getErrorMessage(error),
     });
@@ -241,10 +283,12 @@ export class ProgramArchive {
       }
     }
 
-    try {
-      await PathUtils.ensureFolder(app, archiveFolder);
-    } catch (error) {
-      return failed(archiveFolder, error);
+    if (current.notes.length > 0) {
+      try {
+        await PathUtils.ensureFolder(app, archiveFolder);
+      } catch (error) {
+        return failed(archiveFolder, error);
+      }
     }
 
     for (const note of current.notes) {
@@ -258,6 +302,25 @@ export class ProgramArchive {
       moved.push(note.path);
     }
 
+    if (current.days.length > 0) {
+      try {
+        await PathUtils.ensureFolder(app, current.sourceFolder);
+      } catch (error) {
+        return failed(current.sourceFolder, error);
+      }
+    }
+
+    const newId = this.deps.newId ?? (() => generateCodeBlockId());
+    for (const day of current.days) {
+      try {
+        // vault.create never replaces a note: a file already at the path fails
+        await app.vault.create(day.path, dayNoteText(day, newId));
+      } catch (error) {
+        return failed(day.path, error);
+      }
+      created.push(day.path);
+    }
+
     for (const index of current.indexNotes) {
       try {
         await writeIndexNote(app, index);
@@ -266,7 +329,33 @@ export class ProgramArchive {
       }
     }
 
-    return { status: "done", archiveFolder, moved };
+    return { status: "done", archiveFolder, moved, created };
+  }
+
+  /**
+   * The new plan's days checked against what an archive plan leaves in the
+   * current-program folder, as `plan` checks them (names, blocks, warnings):
+   * for a form that checks days as they are edited, before asking for a new plan
+   */
+  checkDays(
+    plan: Pick<ArchivePlan, "sourceFolder" | "skipped" | "indexNotes">,
+    days: PlanDay[],
+  ): PlannedDay[] {
+    const currentIndex = plan.indexNotes.find((index) => index.kind === "current")?.path;
+    return checkDays(
+      days,
+      plan.sourceFolder,
+      stayingPaths(plan.skipped, currentIndex),
+      this.blockContext(),
+    );
+  }
+
+  /** What the days' blocks are checked against: the exercise pages and the timer presets */
+  private blockContext(): BlockContext {
+    return {
+      exercises: this.deps.exercises,
+      presets: timerPresets(this.deps.settings),
+    };
   }
 
   /** `path`, or `path (2)`, `path (3)` … : the first that nothing holds */
@@ -280,16 +369,40 @@ export class ProgramArchive {
 
   /**
    * The archive folder's index (named after the folder, beside no archived
-   * note's name) and the current index note, when one is set. The current
-   * index lists the workout notes left in the current-program folder: none,
-   * since they all move.
+   * note's name; none when no note moves) and the current index note, when
+   * one is set. The current index lists the workout notes in the
+   * current-program folder afterwards: the new plan's days, since every
+   * archived note moves.
    */
   private indexNotes(
     archiveName: string,
     archiveFolder: string,
     notes: ArchivedNote[],
     exercisesOf: Map<string, string[]>,
+    days: PlannedDay[],
   ): IndexNote[] {
+    const index: IndexNote[] = [];
+    if (notes.length > 0) {
+      index.push(this.archiveIndex(archiveName, archiveFolder, notes, exercisesOf));
+    }
+    const currentPath = noteSetting(this.deps.settings.programIndexNote);
+    if (currentPath) {
+      const listed = days.map((day) => ({
+        path: day.path,
+        name: day.name,
+        exercises: dayExercises(day.blocks),
+      }));
+      index.push({ kind: "current", path: currentPath, text: currentIndexText(listed) });
+    }
+    return index;
+  }
+
+  private archiveIndex(
+    archiveName: string,
+    archiveFolder: string,
+    notes: ArchivedNote[],
+    exercisesOf: Map<string, string[]>,
+  ): IndexNote {
     const taken = new Set(notes.map((note) => StringUtils.normalize(note.destination)));
     const folderName = PathUtils.noteName(archiveFolder);
     let path = PathUtils.join(archiveFolder, `${folderName}.md`);
@@ -301,14 +414,7 @@ export class ProgramArchive {
       name: note.name,
       exercises: exercisesOf.get(note.path) ?? [],
     }));
-    const index: IndexNote[] = [
-      { kind: "archive", path, text: archiveIndexText(archiveName, archived) },
-    ];
-    const currentPath = noteSetting(this.deps.settings.programIndexNote);
-    if (currentPath) {
-      index.push({ kind: "current", path: currentPath, text: currentIndexText([]) });
-    }
-    return index;
+    return { kind: "archive", path, text: archiveIndexText(archiveName, archived) };
   }
 }
 
@@ -329,6 +435,13 @@ export function archiveNameFor(
   return (
     PathUtils.fileName(typed ?? "") || PathUtils.fileName(patterned) || localDay(today)
   );
+}
+
+/** What is still in the folder when the day notes are created: notes left in place, the current index */
+function stayingPaths(skipped: SkippedEntry[], currentIndex: string | undefined): string[] {
+  const paths = skipped.map((entry) => entry.path);
+  if (currentIndex) paths.push(currentIndex);
+  return paths;
 }
 
 /** A note setting as a vault path ending in `.md` ("" = none) */

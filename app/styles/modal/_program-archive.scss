@@ -1,4 +1,18 @@
-/* Start new program: the archive preview */
+/* Start new program: the archive preview (Archive and Summary steps) */
+.workout-program-archive-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--workout-space-md);
+}
+
+/* The panel's and the sections' gap spaces the paragraphs, not the browser's margins */
+.workout-program-archive-plan p,
+.workout-program-days-intro,
+.workout-program-days-none,
+.workout-program-blocks-empty {
+  margin: 0;
+}
+
 .workout-program-archive-destination {
   font-size: var(--workout-font-sm);
   overflow-wrap: anywhere;
@@ -42,4 +56,173 @@
 .workout-program-archive-message {
   color: var(--workout-text-error);
   font-size: var(--workout-font-sm);
+}
+
+/* Start new program: the Days step */
+.workout-program-days {
+  display: flex;
+  flex-direction: column;
+  gap: var(--workout-space-sm);
+}
+
+.workout-program-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--workout-space-xs) var(--workout-space-sm);
+
+  .workout-wizard-error {
+    grid-column: 1 / -1;
+  }
+}
+
+.workout-program-day .workout-program-day-name {
+  width: 100%;
+  min-width: 0;
+}
+
+.workout-program-days-intro,
+.workout-program-days-none {
+  color: var(--text-muted);
+  font-size: var(--workout-font-sm);
+}
+
+/* Start new program: the Blocks step (and the blocks of each note in Summary) */
+.workout-program-blocks {
+  display: flex;
+  flex-direction: column;
+  /* Days stand apart; a day's name, blocks and buttons stay together */
+  gap: var(--workout-space-2xl);
+}
+
+.workout-program-blocks-day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--workout-space-sm);
+}
+
+.workout-program-blocks-day-name {
+  font-weight: var(--workout-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.workout-program-block-list,
+.workout-program-summary-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--workout-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workout-program-block {
+  padding: var(--workout-space-xs) var(--workout-space-sm);
+  border: var(--workout-border-thin) solid var(--workout-border-color);
+  border-radius: var(--workout-radius-sm);
+  background: var(--background-secondary);
+
+  &:focus-visible {
+    outline: 2px solid var(--interactive-accent);
+    outline-offset: 1px;
+  }
+
+  &.is-dragging {
+    border-color: var(--interactive-accent);
+    box-shadow: var(--shadow-s);
+  }
+}
+
+/* Grip, kind, title, summary, ✎ (sets, chart, timer only), remove */
+.workout-program-block-list .workout-program-block-head {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: var(--workout-space-sm);
+  min-width: 0;
+
+  /* Remove stays in the last column on rows without ✎ */
+  > :last-child {
+    grid-column: -2 / -1;
+  }
+}
+
+.workout-program-block-grip {
+  display: flex;
+  color: var(--text-faint);
+  cursor: grab;
+  /* The pointer drags the row instead of scrolling the modal */
+  touch-action: none;
+}
+
+/* On phones the grip and ✎ are full touch targets, like the remove button */
+body.is-mobile .workout-program-block-list {
+  /* The 44px controls carry their own space, so the title keeps the room */
+  .workout-program-block {
+    padding-inline-start: 0;
+  }
+
+  .workout-program-block-head {
+    gap: var(--workout-space-xs);
+  }
+
+  .workout-program-block-grip {
+    min-width: var(--workout-touch-target-min, 44px);
+    min-height: var(--workout-touch-target-min, 44px);
+    align-items: center;
+    justify-content: center;
+  }
+
+  button.workout-program-block-edit {
+    min-width: var(--workout-touch-target-min, 44px);
+    min-height: var(--workout-touch-target-min, 44px);
+    justify-content: center;
+  }
+}
+
+.workout-program-blocks-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--workout-font-sm);
+}
+
+.workout-program-summary-block .workout-program-block-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--workout-space-sm);
+  min-width: 0;
+}
+
+.workout-program-block-kind {
+  font-size: var(--workout-font-xs);
+  color: var(--workout-text-accent);
+}
+
+.workout-program-block-title {
+  font-weight: var(--workout-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.workout-program-block-summary {
+  font-size: var(--workout-font-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.workout-program-block-warning {
+  font-size: var(--workout-font-sm);
+  color: var(--workout-text-warning);
+}
+
+.workout-program-blocks-empty {
+  color: var(--text-muted);
+  font-size: var(--workout-font-sm);
+}
+
+.workout-program-blocks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--workout-space-xs);
 }

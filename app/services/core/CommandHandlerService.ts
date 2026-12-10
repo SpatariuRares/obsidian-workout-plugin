@@ -337,6 +337,6 @@ export class CommandHandlerService {
       assignWorkoutIds: (assignments) => this.plugin.assignWorkoutIds(assignments),
       exercises: this.plugin.getExerciseLibrary(),
     });
-    new StartNewProgramModal(this.app, archive).open();
+    new StartNewProgramModal(this.app, archive, this.plugin).open();
   }
 }

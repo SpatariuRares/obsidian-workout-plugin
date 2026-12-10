@@ -86,12 +86,14 @@ export function generateExerciseChartBlock(
     dateRange?: number;
     showStats?: boolean;
     showTrendLine?: boolean;
+    thisWorkout?: boolean;
   },
 ): string {
   return chartBlock.serialize({
     chartType: CHART_TYPE.EXERCISE,
     type: dataType,
     exercise,
+    thisWorkout: opts?.thisWorkout,
     dateRange: opts?.dateRange ?? 30,
     limit: 50,
     showTrendLine: opts?.showTrendLine ?? true,

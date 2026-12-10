@@ -387,6 +387,8 @@
       "quickReferenceTitle": "Quick Reference",
       "strengthExerciseTitle": "Strength Exercise (Volume + Weight)",
       "tablesIntro": "Tables display your workout logs with sorting and editing capabilities.",
+      "thisWorkoutTitle": "Only this note's sets",
+      "thisWorkoutIntro": "With `thisWorkout: true` a table or chart shows only the sets logged from the note it is written in, also when another note has the same name (an archived program's \"Day 1\", for example). Without it, it shows the exercise's sets from every workout.",
       "tablesTitle": "2. Tables",
       "timedExerciseTitle": "Timed Exercise (Duration)",
       "timersTitle": "3. Timers",

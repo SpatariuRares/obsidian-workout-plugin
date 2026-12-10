@@ -16,6 +16,19 @@ export function generateWorkoutLogBlock(
   return tableBlock.serialize({ id: generateCodeBlockId(), workout, limit });
 }
 
+/** A `workout-log` with only the sets of the note it is written in */
+export function generateThisWorkoutLogBlock(
+  exercise: string,
+  limit: number,
+): string {
+  return tableBlock.serialize({
+    id: generateCodeBlockId(),
+    exercise,
+    thisWorkout: true,
+    limit,
+  });
+}
+
 export function generateCombinedLogBlock(
   exercise: string,
   workout: string,

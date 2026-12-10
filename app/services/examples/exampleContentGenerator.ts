@@ -18,6 +18,7 @@ import {
   generateWorkoutLogBlock,
   generateCombinedLogBlock,
   generateSetsBlock,
+  generateThisWorkoutLogBlock,
 } from "@app/features/tables/exampleTableGenerator";
 import {
   generateDashboardBlock,
@@ -181,6 +182,14 @@ ${generateWorkoutLogBlock(lowerBody, 15)}
 ### ${t("examples.featureShowcase.combinedTitle")}
 
 ${generateCombinedLogBlock(squatMultiPower, lowerBody, 10)}
+
+### ${t("examples.featureShowcase.thisWorkoutTitle")}
+
+${t("examples.featureShowcase.thisWorkoutIntro")}
+
+${generateThisWorkoutLogBlock(benchPress, 10)}
+
+${generateExerciseChartBlock(benchPress, CHART_DATA_TYPE.WEIGHT, { thisWorkout: true })}
 
 ### ${t("examples.featureShowcase.setsTitle")}
 

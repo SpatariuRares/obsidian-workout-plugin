@@ -18,7 +18,7 @@ import { t } from "@app/i18n";
  * code block on submit (matched by ID).
  */
 export class EditTimerModal extends InsertTimerModal {
-  protected readonly initialParams: EmbeddedTimerParams;
+  declare protected readonly initialParams: EmbeddedTimerParams;
   private formAtOpen?: EmbeddedTimerParams;
 
   /** @param where - The note the block is written in, and how to find it without an id */
@@ -28,8 +28,7 @@ export class EditTimerModal extends InsertTimerModal {
     params: EmbeddedTimerParams,
     protected readonly where: EditTarget,
   ) {
-    super(app, plugin);
-    this.initialParams = params;
+    super(app, plugin, params);
     this.quickSubmit = true;
   }
 
@@ -45,81 +44,12 @@ export class EditTimerModal extends InsertTimerModal {
     return t("modal.notices.timerUpdated");
   }
 
-  /**
-   * An interval block written with `duration` (before `work` existed) keeps
-   * that line, so editing the work never leaves two conflicting values
-   */
-  protected collectParams(): EmbeddedTimerParams {
-    const params = super.collectParams();
-    if (
-      params.work !== undefined &&
-      this.initialParams.work === undefined &&
-      this.initialParams.duration !== undefined
-    ) {
-      return { ...params, duration: params.work, work: undefined };
-    }
-    return params;
-  }
-
-  /** Also the preset the block names when it is no longer saved, so saving keeps it */
-  protected offeredPresets(): string[] {
-    const saved = super.offeredPresets();
-    const named = this.initialParams.preset;
-    return named && !saved.includes(named) ? [...saved, named] : saved;
-  }
-
   protected createConfigurationSections(
     container: HTMLElement,
   ): void {
     super.createConfigurationSections(container);
-    this.prefillFields();
     // Snapshot after the prefill so only what the user changes is patched
     this.formAtOpen = this.collectParams();
-    // The prefill sets values without events: unlock the stepper for them
-    this.refreshHeader();
-  }
-
-  /**
-   * Pre-fill all form fields with the current timer params
-   */
-  private prefillFields(): void {
-    const params = this.initialParams;
-
-    if (!this.timerElements || !this.timerHandlers) return;
-
-    // Apply preset values as base first, then override with explicit params.
-    // This ensures preset-only timers (e.g. `preset: rest90` with no explicit
-    // duration/type) show the correct preset values instead of form defaults.
-    if (params.preset) {
-      this.applyPresetValues(params.preset);
-    }
-
-    // Override with explicit params from the code block
-    if (params.type) {
-      this.timerHandlers.setTimerType(params.type);
-    }
-    this.showPresetsFor(this.timerElements.timerType.value(), params.preset);
-    // For intervals the duration field shows the work phase
-    const duration = params.work ?? params.duration;
-    if (duration !== undefined) {
-      this.timerElements.durationInput.value = duration.toString();
-    }
-    if (params.rest !== undefined) {
-      this.timerElements.restInput.value = params.rest.toString();
-    }
-    if (params.rounds !== undefined) {
-      this.timerElements.roundsInput.value = params.rounds.toString();
-    }
-    if (params.exercise) {
-      this.timerElements.exerciseInput.value = params.exercise;
-    }
-    if (params.showControls !== undefined) {
-      this.timerElements.showControlsToggle.checked =
-        params.showControls;
-    }
-    if (params.sound !== undefined) {
-      this.timerElements.soundToggle.checked = params.sound;
-    }
   }
 
   protected submit(): void {

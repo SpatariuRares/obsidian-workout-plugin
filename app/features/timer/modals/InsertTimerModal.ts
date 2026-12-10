@@ -30,8 +30,35 @@ export class InsertTimerModal extends WizardModal {
   /** The presets of the picked type; none picked = no preset */
   protected presetChoice?: ChipOptionalGroupResult;
 
-  constructor(app: App, plugin: WorkoutPluginContext) {
+  /** @param initialParams - A block's parameters to open the form filled in with */
+  constructor(
+    app: App,
+    plugin: WorkoutPluginContext,
+    protected readonly initialParams?: EmbeddedTimerParams,
+  ) {
     super(app, plugin);
+  }
+
+  /**
+   * The form in pick mode (optionally filled in with `params`): confirming
+   * resolves the block's parameters (no `id`), Cancel resolves null, and
+   * nothing is written to the editor
+   */
+  static pick(
+    app: App,
+    plugin: WorkoutPluginContext,
+    params?: EmbeddedTimerParams,
+  ): Promise<EmbeddedTimerParams | null> {
+    const modal = new InsertTimerModal(app, plugin, params);
+    return modal.openToPick(() => modal.collectParams());
+  }
+
+  protected createConfigurationSections(container: HTMLElement): void {
+    super.createConfigurationSections(container);
+    if (!this.initialParams) return;
+    this.prefillFields(this.initialParams);
+    // The prefill sets values without events: unlock the stepper for them
+    this.refreshHeader();
   }
 
   protected getModalTitle(): string {
@@ -120,10 +147,58 @@ export class InsertTimerModal extends WizardModal {
     this.showPresetsFor(timerElements.timerType.value(), picked);
   }
 
-  /** The presets the chips can offer, of any type: the Saved presets list */
+  /**
+   * The presets the chips can offer, of any type: the Saved presets list, and
+   * the preset the block names when it is no longer saved, so confirming keeps it
+   */
   protected offeredPresets(): string[] {
-    return this.plugin ? Object.keys(this.plugin.settings.timerPresets) : [];
+    const saved = this.plugin ? Object.keys(this.plugin.settings.timerPresets) : [];
+    const named = this.initialParams?.preset;
+    return named && !saved.includes(named) ? [...saved, named] : saved;
   }
+
+  /**
+   * Pre-fill all form fields with the current timer params
+   */
+  private prefillFields(params: EmbeddedTimerParams): void {
+
+    if (!this.timerElements || !this.timerHandlers) return;
+
+    // Apply preset values as base first, then override with explicit params.
+    // This ensures preset-only timers (e.g. `preset: rest90` with no explicit
+    // duration/type) show the correct preset values instead of form defaults.
+    if (params.preset) {
+      this.applyPresetValues(params.preset);
+    }
+
+    // Override with explicit params from the code block
+    if (params.type) {
+      this.timerHandlers.setTimerType(params.type);
+    }
+    this.showPresetsFor(this.timerElements.timerType.value(), params.preset);
+    // For intervals the duration field shows the work phase
+    const duration = params.work ?? params.duration;
+    if (duration !== undefined) {
+      this.timerElements.durationInput.value = duration.toString();
+    }
+    if (params.rest !== undefined) {
+      this.timerElements.restInput.value = params.rest.toString();
+    }
+    if (params.rounds !== undefined) {
+      this.timerElements.roundsInput.value = params.rounds.toString();
+    }
+    if (params.exercise) {
+      this.timerElements.exerciseInput.value = params.exercise;
+    }
+    if (params.showControls !== undefined) {
+      this.timerElements.showControlsToggle.checked =
+        params.showControls;
+    }
+    if (params.sound !== undefined) {
+      this.timerElements.soundToggle.checked = params.sound;
+    }
+  }
+
 
   /**
    * Offers only the presets of this type (the group hides when there are
@@ -184,7 +259,7 @@ export class InsertTimerModal extends WizardModal {
     const values = TimerConfigurationSection.getValues(this.timerElements);
     const type = values.type as TIMER_TYPE;
 
-    return {
+    const params: EmbeddedTimerParams = {
       preset: this.presetChoice?.value(),
       type,
       duration: values.duration || undefined,
@@ -198,5 +273,15 @@ export class InsertTimerModal extends WizardModal {
       showControls: values.showControls,
       sound: values.sound,
     };
+    // An interval block written with `duration` (before `work` existed) keeps
+    // that line, so editing the work never leaves two conflicting values
+    if (
+      params.work !== undefined &&
+      this.initialParams?.work === undefined &&
+      this.initialParams?.duration !== undefined
+    ) {
+      return { ...params, duration: params.work, work: undefined };
+    }
+    return params;
   }
 }

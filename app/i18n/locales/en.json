@@ -1418,6 +1418,7 @@
     "wizard": {
       "archive": "Archive",
       "days": "Days",
+      "blocks": "Blocks",
       "summary": "Summary"
     },
     "days": {
@@ -1432,6 +1433,32 @@
         "invalidName": "A note name can't hold \\ / : * ? \" < > | # ^ [ ] or start or end with a dot.",
         "duplicateName": "Another day already has this name.",
         "nameTaken": "A note with this name stays in {folder}."
+      }
+    },
+    "blocks": {
+      "intro": "Fill each day with blocks. They are written in this order; each exercise starts a section of its own.",
+      "noDays": "No days to fill: add days in the previous step, or go on to only archive.",
+      "unnamed": "Unnamed day",
+      "empty": "No blocks yet.",
+      "addExercise": "+ Exercise",
+      "addChart": "+ Chart",
+      "addTimer": "+ Timer",
+      "edit": "Edit block",
+      "remove": "Remove block",
+      "superset": "superset",
+      "sets": "{count} sets",
+      "times": "{count} × {value}",
+      "lastDays": "last {count} days",
+      "kinds": {
+        "workout-sets": "Exercise",
+        "workout-chart": "Chart",
+        "workout-timer": "Timer",
+        "workout-session": "Session"
+      },
+      "warnings": {
+        "noPage": "{exercise} has no exercise page.",
+        "nameConflict": "More than one exercise page answers to {exercise}.",
+        "missingPreset": "The timer preset {preset} no longer exists: the timer runs with the default values."
       }
     },
     "summary": {

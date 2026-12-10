@@ -4,13 +4,17 @@ import { LocalizationService, t } from "@app/i18n";
 import { createObsidianContainer } from "@app/components/__tests__/obsidianDomMocks";
 import { wizardHandles } from "@app/features/modals/base/__tests__/wizardHarness";
 import { StartNewProgramModal } from "@app/features/programs/modals/StartNewProgramModal";
-import type {
-  ArchivePlan,
-  ArchiveResult,
-  PlanOptions,
+import {
+  ProgramArchive,
+  type ArchivePlan,
+  type ArchiveResult,
+  type PlanOptions,
 } from "@app/services/programs/ProgramArchive";
+import type { PlanDay } from "@app/services/programs/ProgramDays";
 
 beforeAll(() => LocalizationService.initialize({} as never));
+
+const checker = new ProgramArchive({ settings: { timerPresets: {} } } as never);
 
 function planFor(options: PlanOptions = {}, legacySets = 0): ArchivePlan {
   const archiveName = options.archiveName ?? "2026-12-10";
@@ -19,6 +23,7 @@ function planFor(options: PlanOptions = {}, legacySets = 0): ArchivePlan {
     ...day,
     path: `Workouts/${day.name}.md`,
     errors: [],
+    problems: day.blocks.map(() => ({ errors: [], warnings: [] })),
   }));
   return {
     sourceFolder: "Workouts",
@@ -66,6 +71,7 @@ async function openModal(apply: ArchiveResult = DONE, legacySets = 0) {
   const archive = {
     plan: jest.fn(async (_today: Date, options: PlanOptions = {}) => planFor(options, legacySets)),
     apply: jest.fn(async () => apply),
+    checkDays: (plan: ArchivePlan, days: PlanDay[]) => checker.checkDays(plan, days),
   };
   const modal = new StartNewProgramModal({} as never, archive);
   const close = jest.fn();
@@ -139,6 +145,7 @@ describe("StartNewProgramModal: Archive step", () => {
         return plan;
       }),
       apply: jest.fn(),
+      checkDays: jest.fn(() => []),
     };
     const modal = new StartNewProgramModal({} as never, archive);
     Object.assign(modal, { contentEl: createObsidianContainer(), close: jest.fn() });

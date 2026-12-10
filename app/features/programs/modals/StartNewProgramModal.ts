@@ -3,7 +3,6 @@ import { ModalBase } from "@app/features/modals/base/ModalBase";
 import { WizardShell, type WizardStep } from "@app/features/modals/base/WizardShell";
 import { Button, BUTTONVARIANT, DeleteButton } from "@app/components/atoms";
 import {
-  checkPlanDays,
   type ArchivePlan,
   type ArchiveResult,
   type PlanOptions,
@@ -42,7 +41,7 @@ export class StartNewProgramModal extends ModalBase {
 
   constructor(
     app: App,
-    private readonly archive: Pick<ProgramArchive, "plan" | "apply">,
+    private readonly archive: Pick<ProgramArchive, "plan" | "apply" | "checkDays">,
   ) {
     super(app);
   }
@@ -227,7 +226,7 @@ export class StartNewProgramModal extends ModalBase {
   /** Each day's errors against the Archive step's plan (nothing to check before it is read) */
   private dayErrors() {
     if (!this.archivePlan) return this.days.map(() => []);
-    return checkPlanDays(this.archivePlan, this.days).map((day) => day.errors);
+    return this.archive.checkDays(this.archivePlan, this.days).map((day) => day.errors);
   }
 
   /** Shows each day's first error under its name and focuses the first; false when any */

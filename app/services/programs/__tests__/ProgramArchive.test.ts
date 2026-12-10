@@ -11,6 +11,11 @@ import { LocalizationService, t } from "@app/i18n";
 import { parseYaml } from "obsidian";
 import { readWorkoutNote } from "@app/services/notes/WorkoutNote";
 import { readSessionPlan } from "@app/features/session/business/sessionPlan";
+import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
+import { setsBlock } from "@app/features/tables/setsBlock";
+import { chartBlock } from "@app/features/charts/chartBlock";
+import { timerBlock } from "@app/features/timer/timerBlock";
+import { TIMER_TYPE } from "@app/types/WorkoutConfigTypes";
 
 beforeAll(() => LocalizationService.initialize({} as never));
 
@@ -35,6 +40,8 @@ function setup(
     logs?: WorkoutLogData[];
     /** Alias → page name */
     aliases?: Record<string, string>;
+    /** Exercise pages by name, with their aliases */
+    pages?: Record<string, string[]>;
   } = {},
 ) {
   const vault = new FakeVault();
@@ -47,18 +54,34 @@ function setup(
     programIndexNote: "",
     writeProgramIndex: false,
     csvLogFilePath: "workout_logs.csv",
+    timerPresets: {},
     ...options.settings,
   };
-  const aliases = options.aliases ?? {};
   const archive = new ProgramArchive({
     app: vault.app as never,
     settings,
     readLog: async () => options.logs ?? [],
     assignWorkoutIds: async () => 0,
-    exercises: { canonicalName: (name) => aliases[name] ?? name },
+    exercises: exerciseLibrary(options.aliases ?? {}, options.pages ?? {}),
     newId: counterIds(),
   });
   return { vault, archive, settings };
+}
+
+/**
+ * The exercise pages, in a vault of their own so they never show among the
+ * program's notes: one page per alias target and per entry of `pages`
+ */
+function exerciseLibrary(aliases: Record<string, string>, pages: Record<string, string[]>) {
+  const named: Record<string, string[]> = { ...pages };
+  for (const [alias, page] of Object.entries(aliases)) {
+    named[page] = [...(named[page] ?? []), alias];
+  }
+  const vault = new FakeVault();
+  for (const [name, list] of Object.entries(named)) {
+    vault.note(`Exercises/${name}.md`, "", { aliases: list });
+  }
+  return new ExerciseLibrary(vault.app as never, { exerciseFolderPath: "Exercises" });
 }
 
 /** The archive over a real log: WorkoutLogFile on InMemoryLogStorage */
@@ -85,6 +108,7 @@ function setupWithLog(csv: string) {
       programIndexNote: "",
       writeProgramIndex: false,
       csvLogFilePath: "workout_logs.csv",
+      timerPresets: {},
     },
     readLog: () => logFile.read(),
     assignWorkoutIds: (assignments) => logFile.assignWorkoutIds(assignments),
@@ -602,6 +626,7 @@ describe("ProgramArchive: sets logged before workout note ids", () => {
 });
 
 const SESSION_ONLY = [{ type: "workout-session" as const }];
+const NO_PROBLEMS = [{ errors: [], warnings: [] }];
 
 function day(name: string) {
   return { name, blocks: SESSION_ONLY };
@@ -615,8 +640,8 @@ describe("ProgramArchive: the new plan's days", () => {
     const plan = await archive.plan(TODAY, { days: [day("Upper A"), day("Lower A")] });
 
     expect(plan.days).toEqual([
-      { name: "Upper A", path: "Workouts/Upper A.md", blocks: SESSION_ONLY, errors: [] },
-      { name: "Lower A", path: "Workouts/Lower A.md", blocks: SESSION_ONLY, errors: [] },
+      { name: "Upper A", path: "Workouts/Upper A.md", blocks: SESSION_ONLY, errors: [], problems: NO_PROBLEMS },
+      { name: "Lower A", path: "Workouts/Lower A.md", blocks: SESSION_ONLY, errors: [], problems: NO_PROBLEMS },
     ]);
     expect(vault.paths()).toEqual(["Workouts/Day 1.md"]);
   });
@@ -782,5 +807,177 @@ describe("ProgramArchive.apply: the new plan's day notes", () => {
       "Archive/Block A/Day 2.md",
       "Program.md",
     ]);
+  });
+});
+
+/** A note's plugin blocks read back and parsed with their schemas, with its section headings */
+function blocksOf(text: string) {
+  const schemas = [setsBlock, chartBlock, timerBlock];
+  const note = readWorkoutNote(text);
+  return {
+    blocks: note.blocks.map((block) => {
+      const schema = schemas.find((s) => s.type === block.type);
+      return schema ? { type: block.type, params: schema.parse(block.body).params } : { type: block.type };
+    }),
+    headings: note.sections.map((section) => section.heading),
+  };
+}
+
+describe("ProgramArchive: the blocks of the new plan's days", () => {
+  const SQUAT = { exercise: "Squat", sets: 4, targetReps: 8, rest: 120 };
+  const PAIR = { exercises: ["Pull-up", "Dips"], sets: 3, targetReps: 10 };
+  const CHART = { exercise: "Squat", type: "e1rm" as const, dateRange: 180 };
+  const TIMER = { type: "countdown" as const, duration: 300 };
+
+  it("writes each block with its schema, in order, with a new id, each sets block opening its section", async () => {
+    const { vault, archive } = setup({ pages: { Squat: [], "Pull-up": [], Dips: [] } });
+
+    const plan = await archive.plan(TODAY, {
+      days: [
+        {
+          name: "Upper A",
+          blocks: [
+            { type: "workout-session" },
+            { type: "workout-timer", params: TIMER },
+            { type: "workout-sets", params: SQUAT },
+            { type: "workout-chart", params: CHART },
+            { type: "workout-sets", params: PAIR },
+          ],
+        },
+      ],
+    });
+    const result = await archive.apply(plan, TODAY);
+
+    expect(result).toMatchObject({ status: "done", created: ["Workouts/Upper A.md"] });
+    const text = vault.content("Workouts/Upper A.md") ?? "";
+    expect(frontmatterOf(text)).toEqual({ id: "new-1" });
+    expect(blocksOf(text)).toEqual({
+      blocks: [
+        { type: "workout-session" },
+        { type: "workout-timer", params: { id: "new-2", ...TIMER } },
+        { type: "workout-sets", params: { id: "new-3", ...SQUAT } },
+        { type: "workout-chart", params: { id: "new-4", ...CHART } },
+        { type: "workout-sets", params: { id: "new-5", ...PAIR } },
+      ],
+      headings: [null, "Squat", "Pull-up + Dips"],
+    });
+    expect(plan.days[0].problems).toEqual(plan.days[0].blocks.map(() => ({ errors: [], warnings: [] })));
+  });
+
+  it("makes a timer in an exercise's section that exercise's rest when its sets block has none", async () => {
+    const { vault, archive } = setup({ pages: { Squat: [] } });
+    const plan = await archive.plan(TODAY, {
+      days: [
+        {
+          name: "Lower A",
+          blocks: [
+            { type: "workout-session" },
+            { type: "workout-sets", params: { exercise: "Squat", sets: 3 } },
+            { type: "workout-timer", params: { duration: 90 } },
+          ],
+        },
+      ],
+    });
+    await archive.apply(plan, TODAY);
+
+    const [step] = readSessionPlan(vault.content("Workouts/Lower A.md") ?? "");
+    expect(step).toMatchObject({ exercise: "Squat", sets: 3, rest: { duration: 90 } });
+  });
+
+  it("writes an alias, in a sets block, a superset and a chart, as its page's name, and drops a given id", async () => {
+    const { vault, archive } = setup({ aliases: { squats: "Squat", pullup: "Pull-up" }, pages: { Dips: [] } });
+    const plan = await archive.plan(TODAY, {
+      days: [
+        {
+          name: "Upper A",
+          blocks: [
+            { type: "workout-sets", params: { id: "given", exercise: "squats" } },
+            { type: "workout-sets", params: { exercises: ["pullup", "Dips"] } },
+            { type: "workout-chart", params: { exercise: "squats" } },
+          ],
+        },
+      ],
+    });
+
+    expect(plan.days[0].blocks).toEqual([
+      { type: "workout-sets", params: { exercise: "Squat" } },
+      { type: "workout-sets", params: { exercises: ["Pull-up", "Dips"] } },
+      { type: "workout-chart", params: { exercise: "Squat" } },
+    ]);
+    await archive.apply(plan, TODAY);
+    expect(blocksOf(vault.content("Workouts/Upper A.md") ?? "").headings).toEqual([
+      null,
+      "Squat",
+      "Pull-up + Dips",
+    ]);
+  });
+
+  it("reports parameters a block's schema rejects and refuses the plan", async () => {
+    const { vault, archive } = setup({ pages: { Squat: [] } });
+    const plan = await archive.plan(TODAY, {
+      days: [
+        {
+          name: "Upper A",
+          blocks: [
+            { type: "workout-sets", params: { exercise: "Squat", sets: 0 } },
+            { type: "workout-timer", params: { type: "tabata" as never } },
+            { type: "workout-chart", params: { exercise: "Squat" } },
+          ],
+        },
+      ],
+    });
+
+    const [sets, timer, chart] = plan.days[0].problems;
+    expect(sets.errors).toHaveLength(1);
+    expect(timer.errors).toHaveLength(1);
+    expect(chart.errors).toEqual([]);
+    expect(await archive.apply(plan, TODAY)).toMatchObject({ status: "invalid" });
+    expect(vault.paths()).toEqual([]);
+  });
+
+  it("warns, without blocking, about an exercise with no page, a name two pages claim and a missing timer preset", async () => {
+    const { vault, archive } = setup({
+      pages: { "Back Squat": ["sq"], "Front Squat": ["sq"], Dips: [] },
+      settings: {
+        timerPresets: {
+          rest: { name: "rest", type: TIMER_TYPE.COUNTDOWN, duration: 90, showControls: true, sound: true },
+        },
+      },
+    });
+    const plan = await archive.plan(TODAY, {
+      days: [
+        {
+          name: "Upper A",
+          blocks: [
+            { type: "workout-sets", params: { exercises: ["Lunge", "Dips"] } },
+            { type: "workout-chart", params: { exercise: "sq" } },
+            { type: "workout-timer", params: { preset: "gone" } },
+            { type: "workout-timer", params: { preset: "rest" } },
+            { type: "workout-timer", params: { preset: "Tabata" } },
+          ],
+        },
+      ],
+    });
+
+    expect(plan.days[0].problems.map((p) => p.warnings)).toEqual([
+      [{ kind: "noPage", exercise: "Lunge" }],
+      [{ kind: "nameConflict", exercise: "sq" }],
+      [{ kind: "missingPreset", preset: "gone" }],
+      [],
+      [],
+    ]);
+    expect(await archive.apply(plan, TODAY)).toMatchObject({ status: "done" });
+    expect(vault.paths()).toEqual(["Workouts/Upper A.md"]);
+  });
+
+  it("gives another token when a block changes", async () => {
+    const { archive } = setup();
+    const withSets = (sets: number) =>
+      archive.plan(TODAY, {
+        days: [{ name: "A", blocks: [{ type: "workout-sets", params: { exercise: "Squat", sets } }] }],
+      });
+
+    expect((await withSets(3)).token).not.toBe((await withSets(4)).token);
+    expect((await withSets(3)).token).toBe((await withSets(3)).token);
   });
 });

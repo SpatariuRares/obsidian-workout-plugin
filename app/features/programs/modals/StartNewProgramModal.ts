@@ -183,7 +183,7 @@ export class StartNewProgramModal extends ModalBase {
 
   // Archive step
 
-  /** Reads the plan without days (with the step's choices) and draws it; null when it can't be read */
+  /** Reads the plan without days (with the step's choices) and draws it; null when it can't be read or a newer one was asked for */
   private async readArchivePlan(): Promise<ArchivePlan | null> {
     const plan = await this.readPlan("archive", this.choices(), this.archiveEl);
     if (plan) {
@@ -206,6 +206,7 @@ export class StartNewProgramModal extends ModalBase {
       if (el) this.showPlan(el, plan);
       return plan;
     } catch (error) {
+      if (request !== this.requests[step]) return null;
       el?.empty();
       el?.createEl("p", {
         text: t("programs.messages.error", { error: ErrorUtils.getErrorMessage(error) }),
@@ -258,6 +259,7 @@ export class StartNewProgramModal extends ModalBase {
       input.addEventListener("input", () => {
         this.days[index] = { ...this.days[index], name: input.value };
         this.clearDayError(row);
+        this.shell?.refreshHeader();
       });
       DeleteButton.create(row, {
         label: t("programs.days.remove"),
@@ -510,7 +512,9 @@ export class StartNewProgramModal extends ModalBase {
     el?.empty();
     el?.createEl("p", { text: t("programs.summary.loading") });
     const days = this.days.map((day) => ({ name: day.name, blocks: day.blocks }));
-    this.summaryPlan = await this.readPlan("summary", { ...this.choices(), days }, el);
+    const plan = await this.readPlan("summary", { ...this.choices(), days }, el);
+    // null is also an older request's answer: the latest one's plan stays
+    if (plan) this.summaryPlan = plan;
   }
 
   private async confirm(): Promise<void> {

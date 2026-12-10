@@ -287,6 +287,20 @@ describe("StartNewProgramModal: Days step", () => {
     expect(visible()).toEqual(["summary"]);
   });
 
+  it("unlocks the next steps in the stepper as soon as a day's name is fixed", async () => {
+    const { next, addDay, dayInputs, tab } = await openModal();
+    next();
+    addDay("Upper: A");
+    expect(tab(3).disabled).toBe(true);
+
+    const input = dayInputs()[0];
+    input.value = "Upper A";
+    input.dispatchEvent(new Event("input"));
+
+    expect(tab(3).disabled).toBe(false);
+    expect(tab(4).disabled).toBe(false);
+  });
+
   it("goes on with no days, as an archive only", async () => {
     const { next, visible, panel } = await openModal();
     next();
@@ -371,6 +385,33 @@ describe("StartNewProgramModal: Summary and confirm", () => {
     );
     expect(text).toContain(t("programs.preview.moved", { notes: "Workouts/Day 1.md" }));
     expect(text).toContain(t("programs.summary.alreadyCreated", { notes: "Workouts/Upper A.md" }));
+  });
+
+  it("keeps the latest summary plan when an older one is read after it", async () => {
+    const { next, back, addDay, confirmButton, archive, panel } = await openModal();
+    const pending: Array<(plan: ArchivePlan) => void> = [];
+    archive.plan.mockImplementation(
+      (_today: Date, _options?: PlanOptions) =>
+        new Promise<ArchivePlan>((resolve) => pending.push(resolve)),
+    );
+    next();
+    addDay("Upper A");
+    next();
+    next(); // Summary: the first plan is asked for
+    back();
+    next(); // Summary again: a second plan is asked for
+
+    pending[1](planFor({ archiveName: "Newer", days: [{ name: "Upper A", blocks: [] }] }));
+    await flush();
+    pending[0](planFor({ archiveName: "Older" }));
+    await flush();
+
+    expect(panel("summary").textContent).toContain("Archive/Newer");
+    confirmButton()!.click();
+    await flush();
+    expect(archive.apply).toHaveBeenCalledWith(
+      expect.objectContaining({ archiveName: "Newer" }),
+    );
   });
 
   it("shows the new plan and says so when the folder changed since the summary", async () => {

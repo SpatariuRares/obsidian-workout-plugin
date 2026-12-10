@@ -73,3 +73,88 @@
   color: var(--text-muted);
   font-size: var(--workout-font-sm);
 }
+
+/* Start new program: the Blocks step (and the blocks of each note in Summary) */
+.workout-program-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--workout-space-md);
+}
+
+.workout-program-blocks-day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--workout-space-xs);
+}
+
+.workout-program-blocks-day-name {
+  font-weight: var(--workout-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.workout-program-block-list,
+.workout-program-summary-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--workout-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workout-program-block {
+  padding: var(--workout-space-xs) var(--workout-space-sm);
+  border: var(--workout-border-thin) solid var(--workout-border-color);
+  border-radius: var(--workout-radius-sm);
+  background: var(--background-secondary);
+
+  &:focus-visible {
+    outline: 2px solid var(--interactive-accent);
+    outline-offset: 1px;
+  }
+}
+
+.workout-program-block-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: var(--workout-space-sm);
+  min-width: 0;
+}
+
+.workout-program-summary-block .workout-program-block-head {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.workout-program-block-kind {
+  font-size: var(--workout-font-xs);
+  color: var(--workout-text-accent);
+}
+
+.workout-program-block-title {
+  font-weight: var(--workout-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.workout-program-block-summary {
+  font-size: var(--workout-font-sm);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.workout-program-block-warning {
+  font-size: var(--workout-font-sm);
+  color: var(--workout-text-warning);
+}
+
+.workout-program-blocks-empty {
+  color: var(--text-muted);
+  font-size: var(--workout-font-sm);
+}
+
+.workout-program-blocks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--workout-space-xs);
+}

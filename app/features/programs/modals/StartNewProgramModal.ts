@@ -2,25 +2,47 @@ import { App, Notice } from "obsidian";
 import { ModalBase } from "@app/features/modals/base/ModalBase";
 import { WizardShell, type WizardStep } from "@app/features/modals/base/WizardShell";
 import { Button, BUTTONVARIANT, DeleteButton } from "@app/components/atoms";
-import {
-  checkPlanDays,
-  type ArchivePlan,
-  type ArchiveResult,
-  type PlanOptions,
-  type ProgramArchive,
+import type {
+  ArchivePlan,
+  ArchiveResult,
+  PlanOptions,
+  ProgramArchive,
 } from "@app/services/programs/ProgramArchive";
-import type { PlanDay } from "@app/services/programs/ProgramDays";
+import type {
+  BlockProblems,
+  DayBlock,
+  PlanDay,
+  PlannedDay,
+} from "@app/services/programs/ProgramDays";
+import { blockSummary, warningText } from "@app/features/programs/business/blockSummary";
+import { InsertSetsModal } from "@app/features/tables/modals/InsertSetsModal";
+import { InsertChartModal } from "@app/features/charts/modals/InsertChartModal";
+import { InsertTimerModal } from "@app/features/timer/modals/InsertTimerModal";
+import type { WorkoutPluginContext } from "@app/types/PluginPorts";
+import { ICONS } from "@app/constants/ui.constants";
+import { DomUtils } from "@app/utils/DomUtils";
 import { ErrorUtils } from "@app/utils/ErrorUtils";
 import { t } from "@app/i18n";
 
-type StepId = "archive" | "days" | "summary";
+type StepId = "archive" | "days" | "blocks" | "summary";
+
+/** The blocks a form adds and edits (not the session block) */
+type FormBlock = Exclude<DayBlock, { type: "workout-session" }>;
+
+/** The "+" buttons of a day, in order, with their labels */
+const ADD_BUTTONS: Array<[FormBlock["type"], string]> = [
+  ["workout-sets", "programs.blocks.addExercise"],
+  ["workout-chart", "programs.blocks.addChart"],
+  ["workout-timer", "programs.blocks.addTimer"],
+];
 
 /**
- * "Start new program": a wizard of three steps. Archive shows the archive
+ * "Start new program": a wizard of four steps. Archive shows the archive
  * plan (destination first, the notes that move, the ones left in place, the
- * archive name and the index toggle); Days names the new plan's days; Summary
- * shows the plan recomputed with the days, and "Archive and start" applies
- * it. It only draws plans: ProgramArchive reads and writes.
+ * archive name and the index toggle); Days names the new plan's days; Blocks
+ * fills each day with the insert forms in pick mode; Summary shows the plan
+ * recomputed with the days, and "Archive and start" applies it. It only
+ * draws plans: ProgramArchive reads, checks and writes.
  */
 export class StartNewProgramModal extends ModalBase {
   private shell?: WizardShell;
@@ -33,6 +55,7 @@ export class StartNewProgramModal extends ModalBase {
   private days: PlanDay[] = [];
   private archiveEl: HTMLElement | null = null;
   private dayListEl: HTMLElement | null = null;
+  private blocksEl: HTMLElement | null = null;
   private summaryEl: HTMLElement | null = null;
   private messageEl: HTMLElement | null = null;
   private dayIntroEl: HTMLElement | null = null;
@@ -42,7 +65,9 @@ export class StartNewProgramModal extends ModalBase {
 
   constructor(
     app: App,
-    private readonly archive: Pick<ProgramArchive, "plan" | "apply">,
+    private readonly archive: Pick<ProgramArchive, "plan" | "apply" | "checkDays">,
+    /** What the sets, chart and timer forms need; without it the Blocks step only shows the blocks */
+    private readonly plugin?: WorkoutPluginContext,
   ) {
     super(app);
   }
@@ -118,6 +143,15 @@ export class StartNewProgramModal extends ModalBase {
         render: (panel) => this.renderDays(panel),
         isComplete: () => this.dayErrors().every((errors) => errors.length === 0),
         validate: () => this.showDayErrors(),
+      },
+      {
+        id: "blocks",
+        label: label("blocks"),
+        render: (panel) => {
+          panel.createEl("p", { cls: "workout-program-days-intro", text: t("programs.blocks.intro") });
+          this.blocksEl = panel.createDiv({ cls: "workout-program-blocks" });
+        },
+        onEnter: () => this.drawBlocks(),
       },
       {
         id: "summary",
@@ -224,10 +258,14 @@ export class StartNewProgramModal extends ModalBase {
     });
   }
 
-  /** Each day's errors against the Archive step's plan (nothing to check before it is read) */
+  /** The days checked against the Archive step's plan; null before it is read */
+  private checkedDays(): PlannedDay[] | null {
+    return this.archivePlan ? this.archive.checkDays(this.archivePlan, this.days) : null;
+  }
+
+  /** Each day's name errors (none before the Archive step's plan is read) */
   private dayErrors() {
-    if (!this.archivePlan) return this.days.map(() => []);
-    return checkPlanDays(this.archivePlan, this.days).map((day) => day.errors);
+    return this.checkedDays()?.map((day) => day.errors) ?? this.days.map(() => []);
   }
 
   /** Shows each day's first error under its name and focuses the first; false when any */
@@ -258,6 +296,158 @@ export class StartNewProgramModal extends ModalBase {
   private clearDayError(row: HTMLElement): void {
     row.querySelector(".workout-wizard-error")?.remove();
     row.querySelector("input")?.removeAttribute("aria-invalid");
+  }
+
+  // Blocks step
+
+  /** Each day with its blocks as rows, their warnings and the "+" buttons; `focusKey` is focused again */
+  private drawBlocks(focusKey?: string): void {
+    const el = this.blocksEl;
+    if (!el) return;
+    el.empty();
+    if (this.days.length === 0) {
+      el.createEl("p", { cls: "workout-program-days-none", text: t("programs.blocks.noDays") });
+      return;
+    }
+    const checked = this.checkedDays();
+    this.days.forEach((day, dayIndex) => {
+      const dayEl = el.createDiv({ cls: "workout-program-blocks-day" });
+      dayEl.createDiv({
+        cls: "workout-program-blocks-day-name",
+        text: day.name.trim() || t("programs.blocks.unnamed"),
+      });
+      const list = dayEl.createEl("ul", { cls: "workout-program-block-list" });
+      if (day.blocks.length === 0) {
+        list.createEl("li", { cls: "workout-program-blocks-empty", text: t("programs.blocks.empty") });
+      }
+      day.blocks.forEach((block, index) => {
+        const planned = checked?.[dayIndex];
+        this.blockRow(list, dayIndex, index, block, planned?.blocks[index], planned?.problems[index]);
+      });
+      if (this.plugin) {
+        const actions = dayEl.createDiv({ cls: "workout-program-blocks-actions" });
+        for (const [type, key] of ADD_BUTTONS) {
+          const button = Button.create(actions, {
+            text: t(key),
+            variant: BUTTONVARIANT.SECONDARY,
+            className: "workout-program-blocks-add",
+          });
+          Button.onClick(button, () => void this.addBlock(dayIndex, type));
+        }
+      }
+    });
+    if (focusKey) DomUtils.focusByKey(el, focusKey);
+  }
+
+  /**
+   * A block's row: kind, what it names (as the plan writes it), summary, ✎
+   * and remove; a double click or Enter on the row edits it too
+   */
+  private blockRow(
+    list: HTMLElement,
+    dayIndex: number,
+    index: number,
+    block: DayBlock,
+    shown: DayBlock = block,
+    problems?: BlockProblems,
+  ): void {
+    const row = list.createEl("li", { cls: "workout-program-block", attr: { tabindex: "0" } });
+    DomUtils.setFocusKey(row, blockKey(dayIndex, index));
+    const head = row.createDiv({ cls: "workout-program-block-head" });
+    this.blockText(head, shown);
+
+    if (block.type !== "workout-session") {
+      if (this.plugin) {
+        const edit = Button.create(head, {
+          icon: ICONS.ACTIONS.EDIT,
+          ariaLabel: t("programs.blocks.edit"),
+          variant: BUTTONVARIANT.SECONDARY,
+          className: "workout-program-block-edit clickable-icon",
+        });
+        Button.onClick(edit, () => void this.editBlock(dayIndex, index));
+        row.addEventListener("dblclick", (event) => {
+          if ((event.target as HTMLElement).closest("button")) return;
+          void this.editBlock(dayIndex, index);
+        });
+        row.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" || event.target !== row) return;
+          event.preventDefault();
+          void this.editBlock(dayIndex, index);
+        });
+      }
+      DeleteButton.create(head, {
+        label: t("programs.blocks.remove"),
+        onClick: () => {
+          this.setBlocks(dayIndex, (blocks) => blocks.filter((_, i) => i !== index));
+          this.drawBlocks();
+        },
+      });
+    }
+    this.blockProblems(row, problems);
+  }
+
+  private blockText(parent: HTMLElement, block: DayBlock): void {
+    const summary = blockSummary(block);
+    parent.createSpan({ cls: "workout-program-block-kind", text: summary.kind });
+    parent.createSpan({ cls: "workout-program-block-title", text: summary.title });
+    parent.createSpan({ cls: "workout-program-block-summary", text: summary.detail });
+  }
+
+  /** A block's schema errors and warnings, under its row */
+  private blockProblems(parent: HTMLElement, problems?: BlockProblems): void {
+    for (const error of problems?.errors ?? []) {
+      parent.createDiv({ cls: "workout-wizard-error", text: error });
+    }
+    for (const warning of problems?.warnings ?? []) {
+      parent.createDiv({ cls: "workout-program-block-warning", text: warningText(warning) });
+    }
+  }
+
+  private async addBlock(dayIndex: number, type: FormBlock["type"]): Promise<void> {
+    const day = this.days[dayIndex];
+    const block = await this.pickBlock(type);
+    // The day may have gone while the form was open
+    if (!block || this.days[dayIndex] !== day) return;
+    this.setBlocks(dayIndex, (blocks) => [...blocks, block]);
+    this.drawBlocks(blockKey(dayIndex, day.blocks.length));
+  }
+
+  /** Opens the block's form with its parameters: confirm replaces it in place, cancel keeps it */
+  private async editBlock(dayIndex: number, index: number): Promise<void> {
+    const current = this.days[dayIndex]?.blocks[index];
+    if (!current || current.type === "workout-session") return;
+    const block = await this.pickBlock(current.type, current);
+    if (!block || this.days[dayIndex]?.blocks[index] !== current) return;
+    this.setBlocks(dayIndex, (blocks) => blocks.map((b, i) => (i === index ? block : b)));
+    this.drawBlocks(blockKey(dayIndex, index));
+  }
+
+  /** The block a form gives (null on cancel), opened with `current`'s parameters */
+  private async pickBlock(type: FormBlock["type"], current?: FormBlock): Promise<FormBlock | null> {
+    const plugin = this.plugin;
+    if (!plugin) return null;
+    switch (type) {
+      case "workout-sets": {
+        const prefill = current?.type === type ? current.params : undefined;
+        const params = await InsertSetsModal.pick(this.app, plugin, prefill);
+        return params ? { type, params } : null;
+      }
+      case "workout-chart": {
+        const prefill = current?.type === type ? current.params : undefined;
+        const params = await InsertChartModal.pick(this.app, plugin, prefill);
+        return params ? { type, params } : null;
+      }
+      case "workout-timer": {
+        const prefill = current?.type === type ? current.params : undefined;
+        const params = await InsertTimerModal.pick(this.app, plugin, prefill);
+        return params ? { type, params } : null;
+      }
+    }
+  }
+
+  private setBlocks(dayIndex: number, change: (blocks: DayBlock[]) => DayBlock[]): void {
+    const day = this.days[dayIndex];
+    this.days[dayIndex] = { ...day, blocks: change(day.blocks) };
   }
 
   // Summary step
@@ -459,6 +649,12 @@ export class StartNewProgramModal extends ModalBase {
           text: t(`programs.days.errors.${error}`, { folder: plan.sourceFolder }),
         });
       }
+      const blocks = item.createEl("ul", { cls: "workout-program-summary-blocks" });
+      day.blocks.forEach((block, index) => {
+        const row = blocks.createEl("li", { cls: "workout-program-summary-block" });
+        this.blockText(row.createDiv({ cls: "workout-program-block-head" }), block);
+        this.blockProblems(row, day.problems[index]);
+      });
     }
   }
 
@@ -474,4 +670,10 @@ export class StartNewProgramModal extends ModalBase {
     el.empty();
     for (const line of lines) el.createEl("p", { text: line });
   }
+}
+
+/** The focus key of a block row, to focus it again after the step is drawn anew */
+function blockKey(dayIndex: number, index: number): string {
+  // eslint-disable-next-line i18next/no-literal-string -- a DOM key, not UI text
+  return `block-${dayIndex}-${index}`;
 }

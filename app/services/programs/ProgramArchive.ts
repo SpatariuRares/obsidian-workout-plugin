@@ -16,9 +16,11 @@ import {
   checkDays,
   dayNoteText,
   daysHaveErrors,
+  type BlockContext,
   type PlanDay,
   type PlannedDay,
 } from "@app/services/programs/ProgramDays";
+import { timerPresets } from "@app/features/timer/business/timerPresets";
 import { generateCodeBlockId } from "@app/utils/IdUtils";
 import { PathUtils } from "@app/utils/PathUtils";
 import { StringUtils } from "@app/utils/StringUtils";
@@ -33,6 +35,7 @@ export type ProgramSettings = Pick<
   | "programIndexNote"
   | "writeProgramIndex"
   | "csvLogFilePath"
+  | "timerPresets"
 >;
 
 /** What the archive reads: the vault, the settings, the log and the exercise pages */
@@ -42,8 +45,11 @@ export interface ProgramArchiveDeps {
   readLog(): Promise<WorkoutLogData[]>;
   /** Backs up the log and gives sets with no workout id their note's (`WorkoutLogFile.assignWorkoutIds`) */
   assignWorkoutIds(assignments: WorkoutIdAssignment[]): Promise<number>;
-  /** Exercise names count once per page (an alias is its page); without it, as written */
-  exercises?: Pick<ExerciseLibrary, "canonicalName">;
+  /**
+   * Exercise names count once per page (an alias is its page), the new days'
+   * blocks name pages and are checked against them; without it, as written
+   */
+  exercises?: Pick<ExerciseLibrary, "canonicalName" | "find" | "conflictFor">;
   /** New ids for the notes `apply` creates; the code block id generator when unset */
   newId?: () => string;
 }
@@ -205,7 +211,12 @@ export class ProgramArchive {
     }
 
     const currentIndex = writeIndex ? noteSetting(settings.programIndexNote) : "";
-    const days = checkDays(options.days ?? [], sourceFolder, stayingPaths(skipped, currentIndex));
+    const days = checkDays(
+      options.days ?? [],
+      sourceFolder,
+      stayingPaths(skipped, currentIndex),
+      this.blockContext(),
+    );
     const indexNotes = writeIndex
       ? this.indexNotes(archiveName, archiveFolder, notes, exercisesOf, days)
       : [];
@@ -307,6 +318,32 @@ export class ProgramArchive {
     return { status: "done", archiveFolder, moved, created };
   }
 
+  /**
+   * The new plan's days checked against what an archive plan leaves in the
+   * current-program folder, as `plan` checks them (names, blocks, warnings):
+   * for a form that checks days as they are edited, before asking for a new plan
+   */
+  checkDays(
+    plan: Pick<ArchivePlan, "sourceFolder" | "skipped" | "indexNotes">,
+    days: PlanDay[],
+  ): PlannedDay[] {
+    const currentIndex = plan.indexNotes.find((index) => index.kind === "current")?.path;
+    return checkDays(
+      days,
+      plan.sourceFolder,
+      stayingPaths(plan.skipped, currentIndex),
+      this.blockContext(),
+    );
+  }
+
+  /** What the days' blocks are checked against: the exercise pages and the timer presets */
+  private blockContext(): BlockContext {
+    return {
+      exercises: this.deps.exercises,
+      presets: timerPresets(this.deps.settings),
+    };
+  }
+
   /** `path`, or `path (2)`, `path (3)` … : the first that nothing holds */
   private freeFolder(path: string): string {
     const taken = (p: string) => this.deps.app.vault.getAbstractFileByPath(p) !== null;
@@ -380,19 +417,6 @@ export function archiveNameFor(
   return (
     PathUtils.fileName(typed ?? "") || PathUtils.fileName(patterned) || localDay(today)
   );
-}
-
-/**
- * The new plan's days checked against what an archive plan leaves in the
- * current-program folder, as `plan` checks them: for a form that checks
- * names as they are typed, before asking for a new plan
- */
-export function checkPlanDays(
-  plan: Pick<ArchivePlan, "sourceFolder" | "skipped" | "indexNotes">,
-  days: PlanDay[],
-): PlannedDay[] {
-  const currentIndex = plan.indexNotes.find((index) => index.kind === "current")?.path;
-  return checkDays(days, plan.sourceFolder, stayingPaths(plan.skipped, currentIndex));
 }
 
 /** What is still in the folder when the day notes are created: notes left in place, the current index */

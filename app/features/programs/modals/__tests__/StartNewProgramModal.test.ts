@@ -4,22 +4,39 @@ import { LocalizationService, t } from "@app/i18n";
 import { createObsidianContainer } from "@app/components/__tests__/obsidianDomMocks";
 import { wizardHandles } from "@app/features/modals/base/__tests__/wizardHarness";
 import { StartNewProgramModal } from "@app/features/programs/modals/StartNewProgramModal";
-import type {
-  ArchivePlan,
-  ArchiveResult,
-  PlanOptions,
+import {
+  ProgramArchive,
+  type ArchivePlan,
+  type ArchiveResult,
+  type PlanOptions,
 } from "@app/services/programs/ProgramArchive";
+import { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
+import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
+import { InsertSetsModal } from "@app/features/tables/modals/InsertSetsModal";
+import { InsertChartModal } from "@app/features/charts/modals/InsertChartModal";
+import { InsertTimerModal } from "@app/features/timer/modals/InsertTimerModal";
+import { FormatUtils } from "@app/utils/FormatUtils";
 
 beforeAll(() => LocalizationService.initialize({} as never));
+
+/** The real day checks (names, blocks, warnings) over two exercise pages, Squat and Dips */
+function dayChecker() {
+  const pages = new FakeVault();
+  pages.note("Exercises/Squat.md", "", { aliases: ["squats"] });
+  pages.note("Exercises/Dips.md", "");
+  return new ProgramArchive({
+    settings: { timerPresets: {} },
+    exercises: new ExerciseLibrary(pages.app as never, { exerciseFolderPath: "Exercises" }),
+  } as never);
+}
 
 function planFor(options: PlanOptions = {}, legacySets = 0): ArchivePlan {
   const archiveName = options.archiveName ?? "2026-12-10";
   const writeIndex = options.writeIndex ?? true;
-  const days = (options.days ?? []).map((day) => ({
-    ...day,
-    path: `Workouts/${day.name}.md`,
-    errors: [],
-  }));
+  const days = dayChecker().checkDays(
+    { sourceFolder: "Workouts", skipped: [], indexNotes: [] },
+    options.days ?? [],
+  );
   return {
     sourceFolder: "Workouts",
     archiveName,
@@ -63,11 +80,13 @@ const DONE: ArchiveResult = {
 };
 
 async function openModal(apply: ArchiveResult = DONE, legacySets = 0) {
+  const checker = dayChecker();
   const archive = {
     plan: jest.fn(async (_today: Date, options: PlanOptions = {}) => planFor(options, legacySets)),
     apply: jest.fn(async () => apply),
+    checkDays: checker.checkDays.bind(checker),
   };
-  const modal = new StartNewProgramModal({} as never, archive);
+  const modal = new StartNewProgramModal({} as never, archive, {} as never);
   const close = jest.fn();
   const contentEl = createObsidianContainer();
   document.body.appendChild(contentEl);
@@ -90,7 +109,7 @@ async function openModal(apply: ArchiveResult = DONE, legacySets = 0) {
 describe("StartNewProgramModal: Archive step", () => {
   beforeEach(() => jest.clearAllMocks());
 
-  it("is the first of three steps: Archive, Days, Summary", async () => {
+  it("is the first of four steps: Archive, Days, Blocks, Summary", async () => {
     const { el, visible } = await openModal();
 
     expect(
@@ -98,6 +117,7 @@ describe("StartNewProgramModal: Archive step", () => {
     ).toEqual([
       t("programs.wizard.archive"),
       t("programs.wizard.days"),
+      t("programs.wizard.blocks"),
       t("programs.wizard.summary"),
     ]);
     expect(visible()).toEqual(["archive"]);
@@ -139,8 +159,9 @@ describe("StartNewProgramModal: Archive step", () => {
         return plan;
       }),
       apply: jest.fn(),
+      checkDays: jest.fn(() => []),
     };
-    const modal = new StartNewProgramModal({} as never, archive);
+    const modal = new StartNewProgramModal({} as never, archive, {} as never);
     Object.assign(modal, { contentEl: createObsidianContainer(), close: jest.fn() });
     await modal.load();
     const el = modal.contentEl;
@@ -209,6 +230,8 @@ describe("StartNewProgramModal: Days step", () => {
     expect(dayInputs().map((i) => i.value)).toEqual(["Upper A", "Lower A"]);
 
     next();
+    expect(visible()).toEqual(["blocks"]);
+    next();
     await flush();
 
     expect(visible()).toEqual(["summary"]);
@@ -259,6 +282,7 @@ describe("StartNewProgramModal: Days step", () => {
     second.value = "Upper B";
     second.dispatchEvent(new Event("input", { bubbles: true }));
     next();
+    next();
     await flush();
     expect(visible()).toEqual(["summary"]);
   });
@@ -268,6 +292,7 @@ describe("StartNewProgramModal: Days step", () => {
     next();
     expect(panel("days").textContent).toContain(t("programs.days.none"));
 
+    next();
     next();
     await flush();
 
@@ -279,11 +304,12 @@ describe("StartNewProgramModal: Days step", () => {
 describe("StartNewProgramModal: Summary and confirm", () => {
   beforeEach(() => jest.clearAllMocks());
 
-  it.each([0, 1, 2])("changes nothing on Cancel at step %i", async (steps) => {
+  it.each([0, 1, 2, 3])("changes nothing on Cancel at step %i", async (steps) => {
     const { next, cancel, archive, close, addDay } = await openModal();
     if (steps > 0) next();
     if (steps > 0) addDay("Upper A");
     if (steps > 1) next();
+    if (steps > 2) next();
     await flush();
 
     cancel();
@@ -299,6 +325,7 @@ describe("StartNewProgramModal: Summary and confirm", () => {
     });
     next();
     addDay("Upper A");
+    next();
     next();
     await flush();
 
@@ -331,6 +358,7 @@ describe("StartNewProgramModal: Summary and confirm", () => {
     addDay("Upper A");
     addDay("Lower A");
     next();
+    next();
     await flush();
 
     confirmButton()!.click();
@@ -350,6 +378,7 @@ describe("StartNewProgramModal: Summary and confirm", () => {
     const { next, confirmButton, close, panel } = await openModal({ status: "stale", plan: stale });
     next();
     next();
+    next();
     await flush();
 
     confirmButton()!.click();
@@ -358,6 +387,183 @@ describe("StartNewProgramModal: Summary and confirm", () => {
     expect(close).not.toHaveBeenCalled();
     expect(panel("summary").textContent).toContain("Archive/2026-12-10 (2)");
     expect(panel("summary").textContent).toContain(t("programs.messages.stale"));
+  });
+});
+
+describe("StartNewProgramModal: Blocks step", () => {
+  const SQUAT = { exercise: "Squat", sets: 4, targetReps: 8, rest: 120 };
+  const PAIR = { exercises: ["Squat", "Dips"], sets: 3, targetReps: 10 };
+  const CHART = { exercise: "Squat", type: "e1rm" as const };
+  const TIMER = { duration: 90 };
+
+  beforeEach(() => jest.restoreAllMocks());
+
+  /** The pick forms stubbed: each resolves the values queued on it */
+  function stubPicks() {
+    return {
+      sets: jest.spyOn(InsertSetsModal, "pick"),
+      chart: jest.spyOn(InsertChartModal, "pick"),
+      timer: jest.spyOn(InsertTimerModal, "pick"),
+    };
+  }
+
+  async function openBlocks(...days: string[]) {
+    const ctx = await openModal();
+    ctx.next();
+    for (const day of days) ctx.addDay(day);
+    ctx.next();
+    const step = () => ctx.panel("blocks");
+    const dayEl = (n: number) =>
+      step().querySelectorAll<HTMLElement>(".workout-program-blocks-day")[n];
+    const rows = (n: number) => [
+      ...dayEl(n).querySelectorAll<HTMLElement>(".workout-program-block"),
+    ];
+    const rowText = (n: number) =>
+      rows(n).map((row) =>
+        [
+          ".workout-program-block-kind",
+          ".workout-program-block-title",
+          ".workout-program-block-summary",
+        ]
+          .map((cls) => row.querySelector(cls)?.textContent ?? "")
+          .join("|"),
+      );
+    const add = (n: number, key: "addExercise" | "addChart" | "addTimer") =>
+      [...dayEl(n).querySelectorAll("button")]
+        .find((b) => b.textContent === t(`programs.blocks.${key}`))!
+        .click();
+    const plannedDays = () => (ctx.archive.plan.mock.calls.at(-1)?.[1] as PlanOptions).days;
+    return { ...ctx, step, dayEl, rows, rowText, add, plannedDays };
+  }
+
+  it("adds exercise, chart and timer blocks after the session, and plans them in order on Summary", async () => {
+    const picks = stubPicks();
+    picks.sets.mockResolvedValueOnce(SQUAT).mockResolvedValueOnce(PAIR);
+    picks.chart.mockResolvedValueOnce(CHART);
+    picks.timer.mockResolvedValueOnce(TIMER);
+    const { visible, add, rowText, next, plannedDays, panel } = await openBlocks(
+      "Upper A",
+      "Lower A",
+    );
+    expect(visible()).toEqual(["blocks"]);
+
+    add(0, "addExercise");
+    await flush();
+    add(0, "addTimer");
+    await flush();
+    add(0, "addExercise");
+    await flush();
+    add(1, "addChart");
+    await flush();
+
+    expect(picks.sets).toHaveBeenCalledWith({}, {}, undefined);
+    expect(rowText(0)).toEqual([
+      `${t("programs.blocks.kinds.workout-session")}||`,
+      `${t("programs.blocks.kinds.workout-sets")}|Squat|4 × 8 · ${FormatUtils.formatDuration(120)}`,
+      `${t("programs.blocks.kinds.workout-timer")}|${t("timer.countdown")}|${FormatUtils.formatDuration(90)}`,
+      `${t("programs.blocks.kinds.workout-sets")}|Squat + Dips|${t("programs.blocks.superset")} · 3 × 10`,
+    ]);
+    expect(rowText(1)).toEqual([
+      `${t("programs.blocks.kinds.workout-session")}||`,
+      `${t("programs.blocks.kinds.workout-chart")}|Squat|${t("charts.types.e1rm")}`,
+    ]);
+
+    next();
+    await flush();
+    expect(plannedDays()).toEqual([
+      {
+        name: "Upper A",
+        blocks: [
+          { type: "workout-session" },
+          { type: "workout-sets", params: SQUAT },
+          { type: "workout-timer", params: TIMER },
+          { type: "workout-sets", params: PAIR },
+        ],
+      },
+      {
+        name: "Lower A",
+        blocks: [{ type: "workout-session" }, { type: "workout-chart", params: CHART }],
+      },
+    ]);
+    const summary = panel("summary").textContent ?? "";
+    expect(summary).toContain("Squat + Dips");
+    expect(summary).toContain(`${t("programs.blocks.superset")} · 3 × 10`);
+    expect(summary).toContain(t("charts.types.e1rm"));
+  });
+
+  it("adds nothing when a pick form is cancelled", async () => {
+    stubPicks().sets.mockResolvedValueOnce(null);
+    const { add, rows } = await openBlocks("Upper A");
+
+    add(0, "addExercise");
+    await flush();
+
+    expect(rows(0)).toHaveLength(1);
+  });
+
+  it("edits a block in place by ✎, double click and Enter, and keeps it when the edit is cancelled", async () => {
+    const picks = stubPicks();
+    picks.sets.mockResolvedValueOnce(SQUAT);
+    picks.timer.mockResolvedValueOnce(TIMER);
+    const { add, rows, rowText } = await openBlocks("Upper A");
+    add(0, "addExercise");
+    await flush();
+    add(0, "addTimer");
+    await flush();
+
+    picks.sets.mockResolvedValueOnce({ ...SQUAT, sets: 5 });
+    rows(0)[1]
+      .querySelector<HTMLButtonElement>(`[aria-label="${t("programs.blocks.edit")}"]`)!
+      .click();
+    await flush();
+    expect(picks.sets).toHaveBeenLastCalledWith({}, {}, SQUAT);
+    expect(rowText(0)[1]).toContain("5 × 8");
+
+    picks.timer.mockResolvedValueOnce({ duration: 60 });
+    rows(0)[2].dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    await flush();
+    expect(picks.timer).toHaveBeenLastCalledWith({}, {}, TIMER);
+    expect(rowText(0)[2]).toContain(FormatUtils.formatDuration(60));
+
+    picks.sets.mockResolvedValueOnce(null);
+    rows(0)[1].dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    await flush();
+    expect(picks.sets).toHaveBeenLastCalledWith({}, {}, { ...SQUAT, sets: 5 });
+    expect(rowText(0)[1]).toContain("5 × 8");
+    expect(rowText(0)).toHaveLength(3);
+  });
+
+  it("has no edit on the session row, and removes a block with its delete button", async () => {
+    stubPicks().chart.mockResolvedValueOnce(CHART);
+    const { add, rows } = await openBlocks("Upper A");
+    add(0, "addChart");
+    await flush();
+
+    const [session, chart] = rows(0);
+    expect(session.querySelector(`[aria-label="${t("programs.blocks.edit")}"]`)).toBeNull();
+    session.dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    expect(InsertChartModal.pick).toHaveBeenCalledTimes(1);
+
+    chart
+      .querySelector<HTMLButtonElement>(`[aria-label="${t("programs.blocks.remove")}"]`)!
+      .click();
+    expect(rows(0)).toHaveLength(1);
+  });
+
+  it("warns about an exercise with no page and shows an alias as its page, on Blocks and Summary, without blocking", async () => {
+    stubPicks().sets.mockResolvedValueOnce({ exercises: ["squats", "Lunge"] });
+    const { add, step, next, visible, panel, rowText } = await openBlocks("Upper A");
+    add(0, "addExercise");
+    await flush();
+
+    const warning = t("programs.blocks.warnings.noPage", { exercise: "Lunge" });
+    expect(step().querySelector(".workout-program-block-warning")?.textContent).toBe(warning);
+    expect(rowText(0)[1]).toContain("Squat + Lunge");
+
+    next();
+    await flush();
+    expect(visible()).toEqual(["summary"]);
+    expect(panel("summary").textContent).toContain(warning);
   });
 });
 

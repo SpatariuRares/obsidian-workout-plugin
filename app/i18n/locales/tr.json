@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Başlangıç kılavuzunu aç",
     "startTour": "Turu başlat",
     "importWorkouts": "Strong veya Hevy'den içe aktar",
-    "showWhatsNew": "Yenilikleri göster"
+    "showWhatsNew": "Yenilikleri göster",
+    "startNewProgram": "Yeni program başlat"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "Komut paletinden **{command}** komutunu çalıştırın ve uygulamanın dışa aktardığı CSV'yi seçin. Günlüğünüzde zaten bulunan setler atlanır ve günlük önce yedeklenir.",
       "setsTitle": "Telefonunuzdaki kayıtları yönetme",
       "setsIntro": "`workout-sets` bloğu, bugünkü setleri satır satır gösterir. Gri sayılar aynı setin geçen seferki değeridir: Bir satırı işaretleyerek değerleri olduğu gibi kaydedin ya da yaptığınızı yazın. Protokol ve notlar için oka, kaydedilmiş bir seti düzenlemek için satırına dokunun.",
-      "codeBlockWorkoutSets": "Bugünün setlerini satır satır kaydedin"
+      "codeBlockWorkoutSets": "Bugünün setlerini satır satır kaydedin",
+      "thisWorkoutTitle": "Sadece bu notun ayarları",
+      "thisWorkoutIntro": "`thisWorkout: true` seçeneği kullanıldığında, tablo veya grafik yalnızca notta belirtilen setleri gösterir. Aynı isimdeki başka bir not (örneğin, arşivlenmiş bir programın \"1. Gün\") varsa, bu seçenek kullanılmaz ve egzersizin tüm antrenmanlardaki setleri gösterilir."
     },
     "fileNames": {
       "dashboard": "Gösterge paneli",
@@ -677,7 +680,8 @@
       "showTrendLine": "Trend çizgisini göster",
       "sound": "Ses",
       "useCurrentWorkout": "Geçerli antrenmanı kullan",
-      "useCurrentWorkoutFile": "Geçerli antrenman dosyasını kullan"
+      "useCurrentWorkoutFile": "Geçerli antrenman dosyasını kullan",
+      "thisWorkout": "Sadece bu notun ayarları"
     },
     "confirmAction": "Eylemi onayla",
     "csvExercise": "CSV egzersizi",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Başlangıç",
       "timerDeviceCues": "Zamanlayıcı cihaz uyarıları",
       "customProtocols": "Protokoller",
-      "beta": "Beta özellikleri"
+      "beta": "Beta özellikleri",
+      "programs": "Programlar"
     },
     "tooltips": {
       "deletePreset": "Ön ayarı sil",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Bilinmeyen egzersiz adlarını sor",
         "desc": "Bir egzersiz sayfasıyla eşleşmeyen bir ad altında set kaydettiğinizde, bunu bir sayfanın takma adı olarak eklemeyi, yeni bir sayfa oluşturmayı veya yazıldığı gibi tutmayı seçebilirsiniz."
+      },
+      "startNewProgram": {
+        "name": "Yeni program başlat",
+        "desc": "Bu komut, mevcut programınızın antrenman notlarını yeni bir arşiv klasörüne taşır, böylece bir ön izleme yapıldıktan sonra, bir sonraki program boş bir klasörden başlar."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Ad ve tür",
       "musclesAndFolder": "Kaslar ve klasör"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Öncelikle, Ayarlar → Programlar bölümünde mevcut programın klasörünü ayarlayın.",
+      "folderMissing": "Mevcut program klasörü {folder} mevcut değil.",
+      "done": "{count} notları {folder}'e arşivlendi.",
+      "stale": "Klasör, ön izleme ile değişiklik göstermiştir. Güncellenmiş planı kontrol edin ve tekrar onaylayın.",
+      "nothing": "Arşivlenilecek bir şey yok.",
+      "failed": "Arşivleme {note} noktasında durdu: {error}",
+      "noteMissing": "{path} notu artık mevcut değil.",
+      "error": "Mevcut program klasörünü okuyamadı: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Mevcut program klasörü",
+        "desc": "Şu anda antrenman yaptığınız programın antrenman notlarının bulunduğu klasör. Yeni bir program oluştururken, notları bu klasöre kaydedin."
+      },
+      "archiveFolder": {
+        "name": "Arşiv klasörü",
+        "desc": "Arşivlenen programların nereye gideceği, her birinin kendi klasöründe. Korumanın kökü için boş bırakın."
+      },
+      "namePattern": {
+        "name": "Arşiv adı",
+        "desc": "Yeni bir arşiv klasörünün adı. {date}, arşivlediğiniz günü, YYYY-MM-DD formatında gösterir."
+      },
+      "indexNote": {
+        "name": "Mevcut indeks notu",
+        "desc": "Mevcut programın antrenman notlarını listeleyen bir not. Yeni bir program başlatıldığında, bu not güncellenir. Hiçbir not yoksa boş bırakın.",
+        "placeholder": "örneğin: Egzersizler/Program.md"
+      },
+      "writeIndex": {
+        "name": "Arşivdeki indeksi oluştur",
+        "desc": "Yeni bir program başlatırken, arşiv klasöründe her bir arşivlenmiş notu egzersitleriyle birlikte listeleyen bir indeks notu oluşturun ve mevcut indeks notunu yeniden yazın."
+      }
+    },
+    "index": {
+      "currentTitle": "Mevcut program",
+      "noNotes": "Henüz herhangi bir antrenman notu bulunmamaktadır.",
+      "noExercises": "Egzersiz yok."
+    },
+    "preview": {
+      "title": "Yeni program başlat",
+      "destination": "Arşivle",
+      "notes": "Arşivlemek için notlar ({count})",
+      "noNotes": "{folder} içinde arşivlenecek herhangi bir antrenman notu bulunmamaktadır.",
+      "legacySets": "{count} numaralı setler, antrenman notlarının bir ID'si oluşturulmadan önce kaydedildiğinde, kendi notlarının ID'sini alacaklardır. Antrenman kaydı öncelikle yedeklenir.",
+      "legacySetOne": "Egzersiz notları bir ID edinmeden önce 1 set kaydedildiğinde, bu setin notunun ID'si alınacaktır. Egzersiz kaydı öncelikle yedeklenir.",
+      "idAssigned": "Kimlik atandı",
+      "id": "ID {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} oturumlar",
+      "sessionOne": "1 oturum",
+      "exercises": "{count} egzersizler",
+      "exerciseOne": "1. egzersiz",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Taşı",
+      "skipped": "{count} konumunda bırakıldı",
+      "skipReasons": {
+        "noBlocks": "Egzersiz blokları yok",
+        "subfolder": "Alt klasör",
+        "notMarkdown": "Not a note"
+      },
+      "archiveName": "Arşiv adı",
+      "writeIndex": "İndeks notlarını kaydet",
+      "indexNotes": "İndeks notları ({count})",
+      "indexCreate": "Oluştur",
+      "indexRewrite": "Yeniden yaz",
+      "confirm": "Kaydet ve başlat",
+      "moved": "Zaten taşınmış: {notes}"
     }
   }
 }

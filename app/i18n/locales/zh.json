@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "打开入门指南",
     "startTour": "开始导览",
     "importWorkouts": "从 Strong 或 Hevy 导入",
-    "showWhatsNew": "查看新功能"
+    "showWhatsNew": "查看新功能",
+    "startNewProgram": "开始新程序"
   },
   "common": {
     "bpm": "次/分钟",
@@ -416,7 +417,9 @@
       "importIntro": "从命令面板运行 **{command}**，然后选择应用导出的 CSV。日志中已有的组会被跳过，日志会先备份。",
       "setsTitle": "在手机上记录组",
       "setsIntro": "一个 `workout-sets` 代码块以行的形式显示今天的组。灰色数字是上次同一组的数值：勾选一行即可按原样记录，也可以输入您实际完成的数值。点击箭头可查看该组的训练方案和备注，点击已记录的组即可编辑。",
-      "codeBlockWorkoutSets": "逐行记录今天的组"
+      "codeBlockWorkoutSets": "逐行记录今天的组",
+      "thisWorkoutTitle": "仅限此笔记中的训练计划",
+      "thisWorkoutIntro": "如果 `thisWorkout: true`，则表格或图表只会显示来自该笔记中记录的训练组，即使另一个笔记也使用了相同的名称（例如，已存档的“第一天”），也会显示相同的训练组。如果没有这个选项，则会显示所有训练中的训练组。"
     },
     "fileNames": {
       "dashboard": "仪表盘",
@@ -677,7 +680,8 @@
       "showTrendLine": "显示趋势线",
       "sound": "声音",
       "useCurrentWorkout": "使用当前训练",
-      "useCurrentWorkoutFile": "使用当前训练文件"
+      "useCurrentWorkoutFile": "使用当前训练文件",
+      "thisWorkout": "仅限此笔记中的设置"
     },
     "confirmAction": "确认操作",
     "csvExercise": "CSV 训练动作",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "入门",
       "timerDeviceCues": "计时器设备提示",
       "customProtocols": "训练方案",
-      "beta": "测试版功能"
+      "beta": "测试版功能",
+      "programs": "程序"
     },
     "tooltips": {
       "deletePreset": "删除预设",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "询问未知的训练动作名称",
         "desc": "当您以与任何训练动作页面都不匹配的名称记录组时，可以选择将其添加为某个页面的别名、创建新页面，或保持原样。"
+      },
+      "startNewProgram": {
+        "name": "开始新程序",
+        "desc": "一个命令，将您当前程序的锻炼记录移动到一个新的归档文件夹中，并在预览后执行，以便下一个程序从一个空文件夹开始。"
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "姓名和类型",
       "musclesAndFolder": "肌肉和文件夹"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "首先，在“设置”→“程序”中，设置当前程序的文件夹。",
+      "folderMissing": "当前程序文件夹 {folder} 不存在。",
+      "done": "已归档 {count} 笔记，保存至 {folder}。",
+      "stale": "该文件夹在预览之后已经更改。请检查更新后的计划，并再次确认。",
+      "nothing": "没有需要存档的内容。",
+      "failed": "归档已停止于：{note}：{error}",
+      "noteMissing": "该备注 {path} 已经消失了。",
+      "error": "无法读取当前程序文件夹：{error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "当前程序文件夹",
+        "desc": "包含您当前正在使用的训练计划的锻炼笔记的文件夹。开始创建新计划，并将笔记保存到该文件夹中。"
+      },
+      "archiveFolder": {
+        "name": "归档文件夹",
+        "desc": "已归档的程序将存储在各自的文件夹中。请留空以指定存储根目录。"
+      },
+      "namePattern": {
+        "name": "归档名称",
+        "desc": "新存档文件夹的名称。 {date} 将显示您存档的日期，格式为 YYYY-MM-DD。"
+      },
+      "indexNote": {
+        "name": "当前索引笔记",
+        "desc": "一个记录当前训练计划训练笔记的列表。\n启动新计划时，会重写该计划。\n如果需要，可以留空，表示没有索引。",
+        "placeholder": "例如：锻炼/程序.md"
+      },
+      "writeIndex": {
+        "name": "将索引保存到存档",
+        "desc": "当您启动一个新的程序时，请在存档文件夹中创建一个索引，列出每个存档的笔记及其练习，并重新编写当前的索引笔记。"
+      }
+    },
+    "index": {
+      "currentTitle": "当前程序",
+      "noNotes": "目前还没有记录任何锻炼内容。",
+      "noExercises": "没有练习。"
+    },
+    "preview": {
+      "title": "开始新程序",
+      "destination": "归档到",
+      "notes": "存档说明 ({count})",
+      "noNotes": "在 {folder} 中，没有需要存档的锻炼记录。",
+      "legacySets": "{count} 类型的记录，在锻炼笔记没有 ID 之前创建，将获得笔记的 ID。 首先备份锻炼记录。",
+      "legacySetOne": "在锻炼记录之前，如果已记录了 1 组，则会获得该记录的 ID。 锻炼记录会首先进行备份。",
+      "idAssigned": "已分配ID",
+      "id": "ID：{id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} 会议",
+      "sessionOne": "1 节",
+      "exercises": "{count} 练习",
+      "exerciseOne": "1 练习",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "移动",
+      "skipped": "保留原样 ({count})",
+      "skipReasons": {
+        "noBlocks": "没有锻炼计划",
+        "subfolder": "子文件夹",
+        "notMarkdown": "不是笔记"
+      },
+      "archiveName": "归档名称",
+      "writeIndex": "记录索引笔记",
+      "indexNotes": "索引笔记 ({count})",
+      "indexCreate": "创建",
+      "indexRewrite": "重写",
+      "confirm": "归档并开始",
+      "moved": "已移动：{notes}"
     }
   }
 }

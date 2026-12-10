@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Buka panduan memulai",
     "startTour": "Mulai tur",
     "importWorkouts": "Impor dari Strong atau Hevy",
-    "showWhatsNew": "Tampilkan yang baru"
+    "showWhatsNew": "Tampilkan yang baru",
+    "startNewProgram": "Mulai program baru"
   },
   "common": {
     "bpm": "BPM",
@@ -416,7 +417,9 @@
       "importIntro": "Jalankan **{command}** dari palet perintah lalu pilih CSV yang diekspor aplikasi. Set yang sudah ada di log dilewati, dan log dicadangkan terlebih dahulu.",
       "setsTitle": "Mencatat set di ponsel Anda",
       "setsIntro": "Sebuah blok `workout-sets` menampilkan set hari ini dalam bentuk baris. Angka abu-abu adalah set yang sama pada latihan sebelumnya: centang baris untuk mencatatnya apa adanya, atau ketik apa yang Anda lakukan. Ketuk panah untuk protokol dan catatan set, dan untuk mengedit set yang sudah dicatat.",
-      "codeBlockWorkoutSets": "Catat setiap set yang dilakukan hari ini, satu per satu"
+      "codeBlockWorkoutSets": "Catat setiap set yang dilakukan hari ini, satu per satu",
+      "thisWorkoutTitle": "Hanya set dari catatan ini",
+      "thisWorkoutIntro": "Dengan `thisWorkout: true`, sebuah tabel atau grafik hanya menampilkan set yang tercatat dari catatan yang ditulis, bahkan ketika catatan lain memiliki nama yang sama (misalnya, \"Hari 1\" dari program yang diarsipkan). Tanpa pengaturan ini, ia akan menampilkan semua set latihan dari setiap sesi latihan."
     },
     "fileNames": {
       "dashboard": "Dasbor",
@@ -677,7 +680,8 @@
       "showTrendLine": "Tampilkan garis tren",
       "sound": "Suara",
       "useCurrentWorkout": "Gunakan latihan saat ini",
-      "useCurrentWorkoutFile": "Gunakan file latihan saat ini"
+      "useCurrentWorkoutFile": "Gunakan file latihan saat ini",
+      "thisWorkout": "Hanya set catatan ini"
     },
     "confirmAction": "Konfirmasi tindakan",
     "csvExercise": "Latihan di CSV",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Memulai",
       "timerDeviceCues": "Petunjuk perangkat timer",
       "customProtocols": "Protokol",
-      "beta": "Fitur Beta"
+      "beta": "Fitur Beta",
+      "programs": "Program"
     },
     "tooltips": {
       "deletePreset": "Hapus preset",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Tanyakan tentang nama latihan yang tidak dikenal",
         "desc": "Saat Anda mencatat set dengan nama yang tidak cocok dengan halaman latihan mana pun, pilih untuk menambahkannya sebagai alias dari sebuah halaman, membuat halaman baru, atau menyimpannya seperti yang diketik."
+      },
+      "startNewProgram": {
+        "name": "Mulai program baru",
+        "desc": "Perintah yang memindahkan catatan latihan dari folder program Anda saat ini ke folder arsip baru, setelah melihat pratinjau, sehingga program berikutnya dimulai di folder yang kosong."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Nama dan jenis",
       "musclesAndFolder": "Otot dan folder"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Atur folder program saat ini terlebih dahulu, di Pengaturan → Program.",
+      "folderMissing": "Folder untuk program saat ini {folder} tidak ada.",
+      "done": "Simpan catatan {count} ke dalam {folder}.",
+      "stale": "Folder ini telah berubah sejak tampilan pratinjau. Periksa rencana yang telah diperbarui dan konfirmasikan kembali.",
+      "nothing": "Tidak ada yang perlu diarsipkan.",
+      "failed": "Penyimpanan dihentikan pada {note}: {error}",
+      "noteMissing": "Catatan {path} tidak lagi tersedia.",
+      "error": "Tidak dapat membaca folder program saat ini: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Folder program saat ini",
+        "desc": "Folder yang berisi catatan latihan dari program yang sedang Anda latih. Mulai arsipkan catatan baru."
+      },
+      "archiveFolder": {
+        "name": "Folder arsip",
+        "desc": "Lokasi program yang diarsipkan, masing-masing berada dalam folder sendiri. Kosongkan untuk direktori utama."
+      },
+      "namePattern": {
+        "name": "Nama arsip",
+        "desc": "Nama untuk folder arsip baru. {date} akan menjadi tanggal Anda membuat arsip, dalam format YYYY-MM-DD."
+      },
+      "indexNote": {
+        "name": "Catatan indeks saat ini",
+        "desc": "Catatan yang mencantumkan catatan latihan untuk program saat ini. Memulai program baru akan menimpa catatan ini. Biarkan kosong jika tidak ada catatan.",
+        "placeholder": "misalnya: Latihan/Program.md"
+      },
+      "writeIndex": {
+        "name": "Buat indeks arsip",
+        "desc": "Saat Anda memulai program baru, buat catatan indeks di folder arsip yang mencantumkan setiap catatan yang telah diarsipkan beserta latihan yang terkait, dan buat ulang catatan indeks saat ini."
+      }
+    },
+    "index": {
+      "currentTitle": "Program yang sedang berjalan",
+      "noNotes": "Belum ada catatan latihan.",
+      "noExercises": "Tidak ada latihan."
+    },
+    "preview": {
+      "title": "Mulai program baru",
+      "destination": "Simpan ke",
+      "notes": "Catatan untuk arsip ({count})",
+      "noNotes": "Tidak ada catatan latihan yang perlu diarsipkan di {folder}.",
+      "legacySets": "{count} set yang dicatat sebelum catatan latihan memiliki ID akan menerima ID untuk catatan mereka. Catatan latihan dicadangkan terlebih dahulu.",
+      "legacySetOne": "Jika 1 set catatan latihan dibuat sebelum catatan latihan memiliki ID, maka catatan tersebut akan menerima ID-nya. Catatan latihan disimpan terlebih dahulu.",
+      "idAssigned": "Sudah ditetapkan",
+      "id": "id {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} sesi",
+      "sessionOne": "1 sesi",
+      "exercises": "{count} latihan",
+      "exerciseOne": "1 latihan",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Pindahkan",
+      "skipped": "Tetap berada di tempat ({count})",
+      "skipReasons": {
+        "noBlocks": "Tidak ada blok latihan",
+        "subfolder": "Subfolder",
+        "notMarkdown": "Bukan catatan"
+      },
+      "archiveName": "Nama arsip",
+      "writeIndex": "Catatan indeks",
+      "indexNotes": "Catatan indeks ({count})",
+      "indexCreate": "Buat",
+      "indexRewrite": "Perbarui",
+      "confirm": "Simpan dan mulai",
+      "moved": "Sudah dipindahkan: {notes}"
     }
   }
 }

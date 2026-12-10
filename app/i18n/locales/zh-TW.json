@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "開啟入門指南",
     "startTour": "開始導覽",
     "showWhatsNew": "顯示更新內容",
-    "importWorkouts": "從 Strong 或 Hevy 匯入"
+    "importWorkouts": "從 Strong 或 Hevy 匯入",
+    "startNewProgram": "開始新的程式"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "從命令面板執行 **{command}**，然後選擇應用程式匯出的 CSV。紀錄中已有的組會被略過，紀錄會先備份。",
       "setsTitle": "在手機上紀錄您的組",
       "setsIntro": "`workout-sets` 區塊會以列的形式顯示今日的組。灰色數字是上次做同一組的數值：勾選該列即可照原樣紀錄，或直接輸入您實際做的數字。點擊箭頭可查看該組的訓練法與備註，點擊已紀錄的組則可編輯。",
-      "codeBlockWorkoutSets": "逐列紀錄今日的訓練組"
+      "codeBlockWorkoutSets": "逐列紀錄今日的訓練組",
+      "thisWorkoutTitle": "僅限此筆記中的訓練組",
+      "thisWorkoutIntro": "如果設定 `thisWorkout: true`，則表格或圖表只會顯示來自該筆記記錄的訓練組數，即使另一個筆記也使用了相同的名稱（例如，已存档的「第一天」），也會顯示。如果沒有設定，則會顯示所有訓練的訓練組數。"
     },
     "fileNames": {
       "dashboard": "儀表板",
@@ -677,7 +680,8 @@
       "showTrendLine": "顯示趨勢線",
       "sound": "音效",
       "useCurrentWorkout": "使用目前的運動",
-      "useCurrentWorkoutFile": "使用目前的運動檔案"
+      "useCurrentWorkoutFile": "使用目前的運動檔案",
+      "thisWorkout": "僅限此筆記中的設定"
     },
     "confirmAction": "確認操作",
     "csvExercise": "CSV 動作",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "開始使用",
       "timerDeviceCues": "計時器裝置提示",
       "customProtocols": "訓練法",
-      "beta": "β 版本功能"
+      "beta": "β 版本功能",
+      "programs": "程式"
     },
     "tooltips": {
       "deletePreset": "刪除預設",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "詢問未知的動作名稱",
         "desc": "當您以不符合任何動作頁面的名稱紀錄組時，可以選擇將它新增為某個頁面的別名、建立新的頁面，或保留您輸入的名稱。"
+      },
+      "startNewProgram": {
+        "name": "開始新的程式",
+        "desc": "一個指令，將您當前程式的訓練記錄移動到一個新的檔案夾中，在預覽後，以便下一個程式從一個空的檔案夾開始。"
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "名稱和類型",
       "musclesAndFolder": "肌肉和資料夾"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "首先，在「設定」→「程式」中，設定目前使用的資料夾。",
+      "folderMissing": "目前使用的程式的資料夾 {folder} 尚不存在。",
+      "done": "將已歸檔的 {count} 記錄儲存至 {folder}。",
+      "stale": "此資料夾已更新。請檢查更新後的計畫，並再次確認。",
+      "nothing": "沒有任何需要歸檔的內容。",
+      "failed": "儲存已停止於 {note}：{error}",
+      "noteMissing": "這則備註 {path} 已經消失。",
+      "error": "無法讀取目前程式的資料夾：{error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "目前使用的程式資料夾",
+        "desc": "包含您目前正在使用的訓練計畫的運動記錄資料夾。開始建立新的訓練計畫，並將記錄資料儲存在此。"
+      },
+      "archiveFolder": {
+        "name": "歸檔資料夾",
+        "desc": "已歸檔的程式會儲存在各自的資料夾中。 留空則表示為根資料夾。"
+      },
+      "namePattern": {
+        "name": "檔案名稱",
+        "desc": "新建立的檔案夾名稱。 {date} 代表您建立檔案夾的日期，格式為 YYYY-MM-DD。"
+      },
+      "indexNote": {
+        "name": "目前索引說明",
+        "desc": "一個記錄目前訓練計畫的訓練筆記。 重新建立新的訓練計畫。 若要移除索引，請留空。",
+        "placeholder": "例如：運動/課程.md"
+      },
+      "writeIndex": {
+        "name": "將索引儲存至檔案",
+        "desc": "當您開始一個新程式時，請在檔案夾中記錄一個索引，列出所有已歸檔的筆記及其練習，然後重新撰寫當前的索引筆記。"
+      }
+    },
+    "index": {
+      "currentTitle": "目前正在運行的程式",
+      "noNotes": "目前還沒有運動記錄。",
+      "noExercises": "沒有運動項目。"
+    },
+    "preview": {
+      "title": "開始新的程式",
+      "destination": "歸檔至",
+      "notes": "備份說明：({count})",
+      "noNotes": "在 {folder} 中，沒有任何需要儲存的運動記錄。",
+      "legacySets": "{count} 預覽的舊式設定，在運動記錄建立之前，將會獲得其自身的 ID。 運動記錄會先進行備份。",
+      "legacySetOne": "如果在運動記錄中，在記錄筆記之前已經記錄過 1 份，則該筆記會獲得其筆記的 ID。 運動記錄會先進行備份。",
+      "idAssigned": "已分配 ID",
+      "id": "ID：{id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} 課程",
+      "sessionOne": "第一堂",
+      "exercises": "{count} 練習",
+      "exerciseOne": "1 練習",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "移動",
+      "skipped": "保留原樣 ({count})",
+      "skipReasons": {
+        "noBlocks": "沒有運動計畫",
+        "subfolder": "子資料夾",
+        "notMarkdown": "非備註"
+      },
+      "archiveName": "檔案名稱",
+      "writeIndex": "記錄索引說明",
+      "indexNotes": "索引說明 ({count})",
+      "indexCreate": "建立",
+      "indexRewrite": "重新整理",
+      "confirm": "歸檔並開始",
+      "moved": "已移動：{notes}"
     }
   }
 }

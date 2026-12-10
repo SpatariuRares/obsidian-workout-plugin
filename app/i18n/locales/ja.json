@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "はじめにガイドを開く",
     "startTour": "ツアーを開始する",
     "showWhatsNew": "新機能を表示",
-    "importWorkouts": "Strong または Hevy からインポート"
+    "importWorkouts": "Strong または Hevy からインポート",
+    "startNewProgram": "新しいプログラムを開始する"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "**{command}** をコマンドパレットから実行し、アプリがエクスポートした CSV を選びます。ログにすでにあるセットはスキップされ、ログは先にバックアップされます。",
       "setsTitle": "電話でセットを記録する",
       "setsIntro": "`workout-sets`ブロックは、今日のワークアウトを「セット」として表示します。灰色で表示されている数字は、以前のセットと同じです。行を選択して記録するか、行った内容を入力します。セットのプロトコルとメモを確認するには、矢印をタップします。また、記録されたセットを編集することも可能です。",
-      "codeBlockWorkoutSets": "今日のセットを1行ずつ記録します"
+      "codeBlockWorkoutSets": "今日のセットを1行ずつ記録します",
+      "thisWorkoutTitle": "このメモに記載されているエクササイズのセットのみ",
+      "thisWorkoutIntro": "`thisWorkout: true` を設定すると、テーブルまたはグラフには、記録されたセットのみが表示されます。これは、記録されたノートに記述されたセットのみを表示し、同じ名前の別のノート（例えば、アーカイブされたプログラムの「1日目」など）が存在する場合でも、そのセットは表示されません。そうでない場合、すべてのワークアウトの運動のセットが表示されます。"
     },
     "fileNames": {
       "dashboard": "ダッシュボード",
@@ -677,7 +680,8 @@
       "showTrendLine": "トレンドラインを表示",
       "sound": "音",
       "useCurrentWorkout": "現在のワークアウトを使用",
-      "useCurrentWorkoutFile": "現在のワークアウトファイルを使用"
+      "useCurrentWorkoutFile": "現在のワークアウトファイルを使用",
+      "thisWorkout": "このメモにのみ適用"
     },
     "confirmAction": "確認",
     "csvExercise": "CSVのエクササイズ",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "開始",
       "timerDeviceCues": "タイマーのデバイス通知",
       "customProtocols": "プロトコル",
-      "beta": "ベータ機能"
+      "beta": "ベータ機能",
+      "programs": "プログラム"
     },
     "tooltips": {
       "deletePreset": "プリセットを削除",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "不明なエクササイズ名について確認する",
         "desc": "どのエクササイズページにも一致しない名前でセットを記録したとき、ページの別名として追加するか、新しいページを作成するか、入力どおりに残すかを選べます。"
+      },
+      "startNewProgram": {
+        "name": "新しいプログラムを開始する",
+        "desc": "現在のプログラムのワークアウトノートを、プレビュー後に新しいアーカイブフォルダに移動するコマンドです。これにより、次のプログラムは空のフォルダから開始されます。"
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "名前と種類",
       "musclesAndFolder": "筋肉とフォルダ"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "まず、設定 → プログラム で現在のプログラムのフォルダを設定してください。",
+      "folderMissing": "現在実行中のプログラムのフォルダ {folder} は存在しません。",
+      "done": "{count} のメモを {folder} に保存しました。",
+      "stale": "フォルダはプレビュー時と変更されています。最新の計画を確認し、再度確認してください。",
+      "nothing": "保存するものは何もありません。",
+      "failed": "アーカイブ処理は {note} で停止しました: {error}",
+      "noteMissing": "メモ {path} はもう表示されません。",
+      "error": "現在のプログラムフォルダを読み取ることができません: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "現在実行中のプログラムのフォルダ",
+        "desc": "現在トレーニングしているプログラムのワークアウト記録が保存されているフォルダ。新しいプログラムを開始し、その記録を保存します。"
+      },
+      "archiveFolder": {
+        "name": "アーカイブフォルダ",
+        "desc": "保存されたプログラムが保存される場所。それぞれ、個別のフォルダに保存されます。保管場所のルートには、空欄としてください。"
+      },
+      "namePattern": {
+        "name": "アーカイブ名",
+        "desc": "新しいアーカイブフォルダの名前。 {date} は、YYYY-MM-DD 形式で、アーカイブする日付を表します。"
+      },
+      "indexNote": {
+        "name": "現在のインデックスノート",
+        "desc": "現在のプログラムのワークアウト記録をまとめたメモ。新しいプログラムを作成すると、このメモが書き換えられます。記録がない場合は、空欄のままにしておいてください。",
+        "placeholder": "例：ワークアウト/プログラム.md"
+      },
+      "writeIndex": {
+        "name": "アーカイブ内のインデックスを作成",
+        "desc": "新しいプログラムを開始する際、アーカイブフォルダに、各アーカイブされたメモとそのエクササイズをリストアップしたメモを作成し、現在のインデックスメモを書き換えてください。"
+      }
+    },
+    "index": {
+      "currentTitle": "現在実行中のプログラム",
+      "noNotes": "ワークアウトの記録はまだありません。",
+      "noExercises": "エクササイズはありません。"
+    },
+    "preview": {
+      "title": "新しいプログラムを開始する",
+      "destination": "Archive to",
+      "notes": "{count} をアーカイブする際のメモ",
+      "noNotes": "{folder} に保存するワークアウトのメモはありません。",
+      "legacySets": "{count} が、ワークアウトの記録を作成する前にIDを取得した場合は、その記録にIDが割り当てられます。まず、ワークアウトの記録がバックアップされます。",
+      "legacySetOne": "1つのセットがワークアウトのメモを作成する前に記録される場合、そのメモにIDが割り当てられます。ワークアウトの記録は最初にバックアップされます。",
+      "idAssigned": "IDが割り当てられました",
+      "id": "ID {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} セッション",
+      "sessionOne": "1セッション",
+      "exercises": "{count} 演習",
+      "exerciseOne": "1 練習",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "移動",
+      "skipped": "{count} を残す",
+      "skipReasons": {
+        "noBlocks": "ワークアウトの分割をスキップしない",
+        "subfolder": "サブフォルダ",
+        "notMarkdown": "メモではありません"
+      },
+      "archiveName": "アーカイブ名",
+      "writeIndex": "インデックスのメモを書き込む",
+      "indexNotes": "インデックスのメモ（{count}）",
+      "indexCreate": "作成",
+      "indexRewrite": "書き換え",
+      "confirm": "保存して開始する",
+      "moved": "すでに移動済み: {notes}"
     }
   }
 }

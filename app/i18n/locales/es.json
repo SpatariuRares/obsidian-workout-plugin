@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Abrir la guía de inicio",
     "startTour": "Iniciar la visita guiada",
     "showWhatsNew": "Mostrar novedades",
-    "importWorkouts": "Importar desde Strong o Hevy"
+    "importWorkouts": "Importar desde Strong o Hevy",
+    "startNewProgram": "Iniciar nuevo programa"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "Ejecuta **{command}** desde la paleta de comandos y elige el CSV que exportó la app. Las series que ya están en tu registro se omiten, y el registro se respalda antes.",
       "setsTitle": "Registrar series desde el teléfono",
       "setsIntro": "Un bloque `workout-sets` muestra las series de hoy en filas. Los números en gris son la misma serie de la última vez: marca una fila para registrarla tal cual, o escribe lo que hiciste. Toca la flecha para ver el protocolo y las notas de la serie, y una serie registrada para editarla.",
-      "codeBlockWorkoutSets": "Registra las series de hoy, una a una."
+      "codeBlockWorkoutSets": "Registra las series de hoy, una a una.",
+      "thisWorkoutTitle": "Solo los ejercicios incluidos en esta nota.",
+      "thisWorkoutIntro": "Con `thisWorkout: true`, una tabla o gráfico muestra solo los ejercicios registrados en la nota correspondiente, incluso cuando otra nota tenga el mismo nombre (por ejemplo, el \"Día 1\" de un programa archivado). Sin esta opción, muestra los ejercicios de cada entrenamiento."
     },
     "fileNames": {
       "dashboard": "Panel de control",
@@ -677,7 +680,8 @@
       "showTrendLine": "Mostrar línea de tendencia",
       "sound": "Sonido",
       "useCurrentWorkout": "Usar entrenamiento actual",
-      "useCurrentWorkoutFile": "Usar archivo del entrenamiento actual"
+      "useCurrentWorkoutFile": "Usar archivo del entrenamiento actual",
+      "thisWorkout": "Solo los conjuntos de esta nota."
     },
     "confirmAction": "Confirmar acción",
     "csvExercise": "Ejercicio CSV",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Cómo empezar",
       "timerDeviceCues": "Indicaciones para dispositivos de temporizador",
       "customProtocols": "Protocolos",
-      "beta": "Funciones de prueba"
+      "beta": "Funciones de prueba",
+      "programs": "Programas"
     },
     "tooltips": {
       "deletePreset": "Eliminar preajuste",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Preguntar por nombres de ejercicio desconocidos",
         "desc": "Cuando registres una serie con un nombre que no coincide con ninguna página de ejercicio, elige añadirlo como alias de una página, crear una página nueva o mantenerlo tal como lo escribiste."
+      },
+      "startNewProgram": {
+        "name": "Iniciar nuevo programa",
+        "desc": "Un comando que mueve las notas del entrenamiento de la carpeta de tu programa actual a una nueva carpeta de archivo, después de una vista previa, para que el siguiente programa comience en una carpeta vacía."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Nombre y tipo",
       "musclesAndFolder": "Músculos y carpeta"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Primero, configure la carpeta del programa actual en la sección \"Configuración\" → \"Programas\".",
+      "folderMissing": "La carpeta del programa actual {folder} no existe.",
+      "done": "Archivado {count} notas en {folder}.",
+      "stale": "La carpeta ha cambiado desde la vista previa. Consulte el plan actualizado y confirme nuevamente.",
+      "nothing": "No hay nada que archivar.",
+      "failed": "La copia de seguridad se detuvo en: {note}. {error}",
+      "noteMissing": "La nota {path} ya no está presente.",
+      "error": "No se pudo leer el directorio del programa actual: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Carpeta del programa actual",
+        "desc": "La carpeta que contiene las notas del entrenamiento del programa que estás utilizando actualmente. Crea un nuevo archivo y guarda las notas allí."
+      },
+      "archiveFolder": {
+        "name": "Carpeta de archivos",
+        "desc": "Dónde se guardan los programas archivados, cada uno en su propia carpeta. Dejar en blanco para la carpeta raíz del almacén."
+      },
+      "namePattern": {
+        "name": "Nombre del archivo",
+        "desc": "El nombre de una nueva carpeta de archivo. {date} se convierte en la fecha en la que se archiva, en formato YYYY-MM-DD."
+      },
+      "indexNote": {
+        "name": "Nota actual del índice",
+        "desc": "Una nota que enumera las notas del entrenamiento del programa actual. Para iniciar un nuevo programa, se debe reescribir. Dejar en blanco para indicar que no hay ninguna nota de índice.",
+        "placeholder": "ej. Entrenamientos/Programa.md"
+      },
+      "writeIndex": {
+        "name": "Crear índice en archivo",
+        "desc": "Cuando inicie un nuevo programa, cree una nota de índice en la carpeta de archivos, listando cada nota archivada junto con sus ejercicios, y reescriba la nota de índice actual."
+      }
+    },
+    "index": {
+      "currentTitle": "Programa actual",
+      "noNotes": "Aún no hay notas de entrenamiento.",
+      "noExercises": "Sin ejercicios."
+    },
+    "preview": {
+      "title": "Iniciar un nuevo programa",
+      "destination": "Guardar en",
+      "notes": "Notas para archivar ({count})",
+      "noNotes": "No hay notas de entrenamiento para archivar en {folder}.",
+      "legacySets": "{count} conjuntos registrados antes de que las notas del entrenamiento tuvieran un ID, recibirán el ID de su nota. Primero se realiza una copia de seguridad del registro del entrenamiento.",
+      "legacySetOne": "Si se registra un conjunto antes de que las notas del ejercicio tengan un ID, recibirá el ID de la nota. Primero se realiza una copia de seguridad del registro del ejercicio.",
+      "idAssigned": "ID asignado ahora",
+      "id": "id {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} sesiones",
+      "sessionOne": "1 sesión",
+      "exercises": "{count} ejercicios",
+      "exerciseOne": "1 ejercicio",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Mover",
+      "skipped": "Se mantiene en su lugar ({count})",
+      "skipReasons": {
+        "noBlocks": "Sin bloques de entrenamiento",
+        "subfolder": "Subcarpeta",
+        "notMarkdown": "No es una nota"
+      },
+      "archiveName": "Nombre del archivo",
+      "writeIndex": "Anotaciones del índice",
+      "indexNotes": "Notas del índice ({count})",
+      "indexCreate": "Crear",
+      "indexRewrite": "Reescribir",
+      "confirm": "Guardar y comenzar",
+      "moved": "Ya movido: {notes}"
     }
   }
 }

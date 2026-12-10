@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Abrir guia de início rápido",
     "startTour": "Iniciar o tour",
     "showWhatsNew": "Mostrar novidades",
-    "importWorkouts": "Importar de Strong ou Hevy"
+    "importWorkouts": "Importar de Strong ou Hevy",
+    "startNewProgram": "Iniciar novo programa"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "Execute **{command}** pela paleta de comandos e escolha o CSV exportado pelo app. Séries que já estão no seu registro são ignoradas, e o registro é salvo antes como backup.",
       "setsTitle": "Registrar séries no celular",
       "setsIntro": "Um bloco `workout-sets` mostra as séries de hoje como linhas. Os números em cinza são a mesma série da última vez: marque uma linha para registrá-la como está, ou digite o que você fez. Toque na seta para ver o protocolo e as notas da série, e em uma série registrada para editá-la.",
-      "codeBlockWorkoutSets": "Registre as séries de hoje, linha por linha"
+      "codeBlockWorkoutSets": "Registre as séries de hoje, linha por linha",
+      "thisWorkoutTitle": "Apenas os conjuntos deste exemplo",
+      "thisWorkoutIntro": "Com `thisWorkout: true`, uma tabela ou gráfico mostra apenas os exercícios registrados na anotação em que foram escritos, mesmo quando outra anotação tem o mesmo nome (por exemplo, o \"Dia 1\" de um programa arquivado). Sem isso, mostra os exercícios de todos os treinos."
     },
     "fileNames": {
       "dashboard": "Painel de controle",
@@ -677,7 +680,8 @@
       "showTrendLine": "Mostrar linha de tendência",
       "sound": "Som",
       "useCurrentWorkout": "Usar treino atual",
-      "useCurrentWorkoutFile": "Usar arquivo do treino atual"
+      "useCurrentWorkoutFile": "Usar arquivo do treino atual",
+      "thisWorkout": "Apenas os conjuntos desta anotação"
     },
     "confirmAction": "Confirmar ação",
     "csvExercise": "Exercício com CSV",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Como começar",
       "timerDeviceCues": "Sinais do temporizador no aparelho",
       "customProtocols": "Protocolos",
-      "beta": "Recursos beta"
+      "beta": "Recursos beta",
+      "programs": "Programas"
     },
     "tooltips": {
       "deletePreset": "Excluir predefinição",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Perguntar sobre nomes de exercício desconhecidos",
         "desc": "Quando você registra uma série com um nome que não corresponde a nenhuma página de exercício, pode escolher adicioná-lo como apelido de uma página, criar uma página nova ou mantê-lo como digitado."
+      },
+      "startNewProgram": {
+        "name": "Iniciar novo programa",
+        "desc": "Um comando que move as anotações do seu treino do diretório da programação atual para uma nova pasta de arquivo, após uma visualização, para que o próximo programa comece em uma pasta vazia."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Nome e tipo",
       "musclesAndFolder": "Músculos e pasta"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Defina a pasta do programa atual primeiro, em Configurações → Programas.",
+      "folderMissing": "A pasta do programa atual {folder} não existe.",
+      "done": "Arquivadas as notas {count} para {folder}.",
+      "stale": "A pasta foi alterada desde a visualização. Verifique o plano atualizado e confirme novamente.",
+      "nothing": "Não há nada para arquivar.",
+      "failed": "O processo de arquivamento foi interrompido em {note}: {error}",
+      "noteMissing": "A anotação {path} não está mais presente.",
+      "error": "Não foi possível ler a pasta do programa atual: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Pasta do programa atual",
+        "desc": "A pasta com as anotações do treino do programa que você está treinando atualmente. Inicie um novo programa e salve as anotações nele."
+      },
+      "archiveFolder": {
+        "name": "Pasta de arquivos",
+        "desc": "Onde os programas arquivados são armazenados, cada um em sua própria pasta. Deixe em branco para a pasta raiz do cofre."
+      },
+      "namePattern": {
+        "name": "Nome do arquivo",
+        "desc": "O nome de uma nova pasta de arquivo. {date} se torna o dia em que você arquiva, no formato AAAA-MM-DD."
+      },
+      "indexNote": {
+        "name": "Nota atual do índice",
+        "desc": "Uma nota que lista as anotações do treino do programa atual. Iniciar um novo programa o modifica. Deixar em branco para não ter índice.",
+        "placeholder": "ex: Treinos/Programa.md"
+      },
+      "writeIndex": {
+        "name": "Criar índice no arquivo",
+        "desc": "Ao iniciar um novo programa, crie uma anotação de índice na pasta de arquivos, listando cada anotação arquivada com seus exercícios, e reescreva a anotação de índice atual."
+      }
+    },
+    "index": {
+      "currentTitle": "Programa atual",
+      "noNotes": "Ainda não há anotações para o treino.",
+      "noExercises": "Sem exercícios."
+    },
+    "preview": {
+      "title": "Iniciar novo programa",
+      "destination": "Arquivar para",
+      "notes": "Observações para arquivar ({count})",
+      "noNotes": "Não há anotações de treino para arquivar em {folder}.",
+      "legacySets": "{count} conjuntos são registrados antes de as anotações do treino terem um ID, e receberão o ID da sua anotação. O registro do treino é feito primeiro.",
+      "legacySetOne": "Se um conjunto de anotações for registrado antes de as anotações do treino terem um ID, ele receberá o ID das anotações. O registro do treino é feito primeiro.",
+      "idAssigned": "ID atribuído agora",
+      "id": "ID {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} sessões",
+      "sessionOne": "1 sessão",
+      "exercises": "{count} exercícios",
+      "exerciseOne": "1 exercício",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Mover",
+      "skipped": "Deixado no lugar ({count})",
+      "skipReasons": {
+        "noBlocks": "Sem blocos de treino",
+        "subfolder": "Subpasta",
+        "notMarkdown": "Não é uma anotação"
+      },
+      "archiveName": "Nome do arquivo",
+      "writeIndex": "Adicionar anotações ao índice",
+      "indexNotes": "Notas do índice ({count})",
+      "indexCreate": "Criar",
+      "indexRewrite": "Reescrever",
+      "confirm": "Arquivar e iniciar",
+      "moved": "Já movido: {notes}"
     }
   }
 }

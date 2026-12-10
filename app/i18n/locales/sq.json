@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Hap udhëzuesin e fillimit",
     "startTour": "Fillo turin",
     "importWorkouts": "Importo nga Strong ose Hevy",
-    "showWhatsNew": "Shfaq çfarë është e re"
+    "showWhatsNew": "Shfaq çfarë është e re",
+    "startNewProgram": "Filloni një program të ri"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "Ekzekuto **{command}** nga paleta e komandave dhe zgjidh CSV-në që aplikacioni eksportoi. Seritë që janë tashmë në regjistrin tënd kapërcehen, dhe regjistri kopjohet së pari.",
       "setsTitle": "Regjistrimi i serive në telefonin tuaj",
       "setsIntro": "Një bllok `workout-sets` shfaq seritë e ditës si rreshta. Numrat gri janë e njëjta seri herën e fundit: shëno një rresht për ta regjistruar ashtu siç është, ose shkruaj çfarë ke bërë. Prek shigjetën për protokollin dhe shënimet e serisë, dhe një seri të regjistruar për ta redaktuar.",
-      "codeBlockWorkoutSets": "Regjistro seritë e ditës rresht për rresht"
+      "codeBlockWorkoutSets": "Regjistro seritë e ditës rresht për rresht",
+      "thisWorkoutTitle": "Vet për këto serit",
+      "thisWorkoutIntro": "Me `thisWorkout: true`, një tabelë ose diagram tregon vetëm serit që janë regjistruar nga nota, dhe gjithashtu, kur një tjetër notë ka të njëjtin emër (si \"Dita 1\" e një programi të arkivuar, për shembull), ai do të tregon serit e ushtrimit nga çdo stërdhime. Pa këtë, ai do të tregon serit e ushtrimit nga të gjitha stërdhimet."
     },
     "fileNames": {
       "dashboard": "Paneli",
@@ -677,7 +680,8 @@
       "showTrendLine": "Shfaq vijën e tendencës",
       "sound": "Tingulli",
       "useCurrentWorkout": "Përdor stërvitjen aktuale",
-      "useCurrentWorkoutFile": "Përdor skedarin e stërvitjes aktuale"
+      "useCurrentWorkoutFile": "Përdor skedarin e stërvitjes aktuale",
+      "thisWorkout": "Vet për këto opsione"
     },
     "confirmAction": "Konfirmo veprimin",
     "csvExercise": "Ushtrim CSV",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Fillimi",
       "timerDeviceCues": "Sinjalet e timerit në pajisje",
       "customProtocols": "Protokollet",
-      "beta": "Funksionet beta"
+      "beta": "Funksionet beta",
+      "programs": "Programat"
     },
     "tooltips": {
       "deletePreset": "Fshi paracaktimin",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Pyet për emra ushtrimesh të panjohur",
         "desc": "Kur regjistroni një seri me një emër që nuk përputhet me asnjë faqe ushtrimi, zgjidhni ta shtoni si alias të një faqeje, të krijoni një faqe të re, ose ta mbani siç u shkrua."
+      },
+      "startNewProgram": {
+        "name": "Filloni një program të ri",
+        "desc": "Një komandë që transferon notat e stilit të programit të aktual, në një folder të ri arkivi, pas një paraqitjeje, në mënyrë që programi i ardhëm të fillojë në një folder të bosh."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Emër dhe tip",
       "musclesAndFolder": "Zorrë dhe folder"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Parakohë folderin e programit aktual, në menut \"Settings\" → \"Programs\".",
+      "folderMissing": "Dosja e programit aktual {folder} nuk ekziston.",
+      "done": "Arkivuar {count} notat në {folder}.",
+      "stale": "Kartela ka ndërruar që prej paraqitjes. Kontrolloni planin e ri dhe konfirmoni përsëri.",
+      "nothing": "S'ka asgjë për të arkivuar.",
+      "failed": "Arkivimi u ndërpre në {note}: {error}",
+      "noteMissing": "Noti {path} nuk është më prezent.",
+      "error": "Nuk ishte e mundur të lexohej dosja e programit aktual: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Dosja e programit aktual",
+        "desc": "Dosja me notat e stilit të programit të cilin po trajtoni. Filloni një arkivin të ri dhe ruani notat brenda tij."
+      },
+      "archiveFolder": {
+        "name": "Dosja për arkivin",
+        "desc": "Këtu, programet e arkivuara vendosen, secilën në një folder të vetëm. Lëshoni të boş për folderin kryesor."
+      },
+      "namePattern": {
+        "name": "Emri i arkivimit",
+        "desc": "Emri i një dosjeje të re të arkivimit. {date} do të jetë data kur arkivohet, në formatin YYYY-MM-DD."
+      },
+      "indexNote": {
+        "name": "Notat aktuale",
+        "desc": "Një notë që përmban notat e stilit të programit aktual. Fillimi i një programi të ri, e riformeton. Lëshoni si bosh për të mos shfaqur indeks.",
+        "placeholder": "p.sh. Stabilitet/Program.md"
+      },
+      "writeIndex": {
+        "name": "Krijo indeks në arkivin",
+        "desc": "Kur filloni një program të re, krijoni një notë indeks në folderin e arkivin, ku përmbledhni çdo notë të arkivuar me veprimtoret e saj, dhe riformetoni notën e indeksit aktual."
+      }
+    },
+    "index": {
+      "currentTitle": "Programi aktual",
+      "noNotes": "Endaj nuk ka nota stërtore.",
+      "noExercises": "Nuk ka ushtrime."
+    },
+    "preview": {
+      "title": "Filloni një program të re",
+      "destination": "Arkiv në",
+      "notes": "Shënime për arkivin ({count})",
+      "noNotes": "Nuk ka nota stëmbël për të arkivuar në {folder}.",
+      "legacySets": "{count} serit që janë regjistruar para se notat e stilit të ushtrimit të kishin një ID, do të marrin ID-n e notës së tyre. Fillimisht, registrohet stili i ushtrimit.",
+      "legacySetOne": "Nëse një set është regjistruar para se të krihen notat e stilit, ajo do të marrë ID-n e notës së saj. Fillimisht, registrohet lozi stili.",
+      "idAssigned": "ID është atribuuar tashmë",
+      "id": "ID {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} seancë",
+      "sessionOne": "1 seancë",
+      "exercises": "{count} veçori",
+      "exerciseOne": "1 stërmor",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Migjoso",
+      "skipped": "Mbetur në vend ({count})",
+      "skipReasons": {
+        "noBlocks": "Nuk ka bloke stërdhimi",
+        "subfolder": "Subfolder",
+        "notMarkdown": "Jo një shënim"
+      },
+      "archiveName": "Emri i arkivin",
+      "writeIndex": "Shërimi i notave",
+      "indexNotes": "Notat e indekse ({count})",
+      "indexCreate": "Krijo",
+      "indexRewrite": "Ridisen",
+      "confirm": "Arkiv dhe fillo",
+      "moved": "Më veten: {notes}"
     }
   }
 }

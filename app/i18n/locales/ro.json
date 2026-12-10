@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Deschide ghidul de pornire",
     "startTour": "Începe turul",
     "importWorkouts": "Importă din Strong sau Hevy",
-    "showWhatsNew": "Afișează ce e nou"
+    "showWhatsNew": "Afișează ce e nou",
+    "startNewProgram": "Începe un nou program"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "Rulează **{command}** din paleta de comenzi și alege fișierul CSV exportat de aplicație. Seriile deja din jurnal sunt sărite, iar jurnalul se salvează întâi.",
       "setsTitle": "Înregistrarea seriilor de pe telefon",
       "setsIntro": "Un bloc `workout-sets` afișează seriile de azi sub formă de rânduri. Numerele gri sunt aceeași serie de data trecută: bifează un rând ca s-o înregistrezi așa cum este sau scrie ce ai făcut. Atinge săgeata pentru protocolul și notele seriei, ori pentru a edita o serie deja înregistrată.",
-      "codeBlockWorkoutSets": "Înregistrează fiecare serie din ziua de azi, pas cu pas."
+      "codeBlockWorkoutSets": "Înregistrează fiecare serie din ziua de azi, pas cu pas.",
+      "thisWorkoutTitle": "Numai seturile din această notă",
+      "thisWorkoutIntro": "Cu `thisWorkout: true`, o tabelă sau un grafic afișează doar seturile înregistrate din nota în care este scris, chiar și atunci când o altă notă are același nume (de exemplu, \"Ziua 1\" a unui program arhivat). În absența acestei opțiuni, afișează seturile exercițiului din fiecare antrenament."
     },
     "fileNames": {
       "dashboard": "Tablou de bord",
@@ -677,7 +680,8 @@
       "showTrendLine": "Afișează linia de tendință",
       "sound": "Sunet",
       "useCurrentWorkout": "Folosește antrenamentul curent",
-      "useCurrentWorkoutFile": "Folosește fișierul antrenamentului curent"
+      "useCurrentWorkoutFile": "Folosește fișierul antrenamentului curent",
+      "thisWorkout": "Numai seturile acestui not"
     },
     "confirmAction": "Confirmă acțiunea",
     "csvExercise": "Exercițiu din CSV",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Începe",
       "timerDeviceCues": "Semnale ale temporizatorului pe dispozitiv",
       "customProtocols": "Protocoale",
-      "beta": "Funcționalități Beta"
+      "beta": "Funcționalități Beta",
+      "programs": "Programe"
     },
     "tooltips": {
       "deletePreset": "Șterge preset",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Întreabă despre nume de exerciții necunoscute",
         "desc": "Când înregistrezi o serie sub un nume care nu se potrivește cu nicio pagină de exerciții, poți alege să-l adaugi ca alias al unei pagini, să creezi o pagină nouă sau să-l păstrezi cum e scris."
+      },
+      "startNewProgram": {
+        "name": "Începe un nou program",
+        "desc": "O comandă care mută notele antrenamentelor din folderul programului curent într-un nou folder de arhivă, după vizualizarea prealabilă, astfel încât următorul program să înceapă într-un folder gol."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Nume și tip",
       "musclesAndFolder": "Mușchi și folder"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Înainte de a începe, setați folderul pentru programul curent, în meniul Setări → Programe.",
+      "folderMissing": "Folderul asociat programului curent {folder} nu există.",
+      "done": "Arhivează {count} note pentru {folder}.",
+      "stale": "Folderul s-a modificat față de versiunea de prezentare. Verificați planul actualizat și confirmați din nou.",
+      "nothing": "Nu există nimic de arhivat.",
+      "failed": "Arhivarea a fost întreruptă la {note}: {error}",
+      "noteMissing": "Notăa {path} nu mai este prezentă.",
+      "error": "Nu a putut citi folderul curent al programului: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Folderul curent al programului",
+        "desc": "Dosarul cu notele de antrenament ale programului pe care îl executați în prezent. Salvați nou program, arhivați notele în acesta."
+      },
+      "archiveFolder": {
+        "name": "Dosar de arhivare",
+        "desc": "Unde sunt stocate programele, fiecare într-un folder separat. Lăsați acest câmp gol pentru folderul principal al arhivei."
+      },
+      "namePattern": {
+        "name": "Numele arhivei",
+        "desc": "Numele unui nou folder de arhivă. {date} reprezintă ziua în care se face arhivarea, în formatul YYYY-MM-DD."
+      },
+      "indexNote": {
+        "name": "Notă curentă",
+        "desc": "O notă care listează notele pentru antrenamentul curent al programului. Redenumirea unui nou program îl rescrie. Lăsați gol pentru a indica lipsa unei note.",
+        "placeholder": "de exemplu, Antrenamente/Program.md"
+      },
+      "writeIndex": {
+        "name": "Crează un index pentru arhivă",
+        "desc": "Când începeți un nou program, creați o notă de index în folderul de arhivă, enumerând fiecare notă arhivată împreună cu exercițiile aferente, și rescrieți nota de index actuală."
+      }
+    },
+    "index": {
+      "currentTitle": "Programul curent",
+      "noNotes": "Nu există încă note pentru antrenament.",
+      "noExercises": "Nu există exerciții."
+    },
+    "preview": {
+      "title": "Începe un nou program",
+      "destination": "Arhivă către",
+      "notes": "Note pentru arhivare ({count})",
+      "noNotes": "Nu există note de antrenament de arhivat în {folder}.",
+      "legacySets": "{count} seturile vor primi un ID pentru notă, chiar dacă acestea au fost înregistrate înainte ca notele de antrenament să aibă un ID. Înregistrarea antrenamentului este făcută prima.",
+      "legacySetOne": "Dacă se înregistrează un set înainte ca notele de antrenament să aibă un ID, acesta va primi ID-ul notei sale. Înregistrarea antrenamentului este făcută prima.",
+      "idAssigned": "ID atribuit acum",
+      "id": "ID: {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} sesiuni",
+      "sessionOne": "1 sesiune",
+      "exercises": "{count} exerciții",
+      "exerciseOne": "1 exercițiu",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Mută",
+      "skipped": "Lăsat în loc ({count})",
+      "skipReasons": {
+        "noBlocks": "Nu există blocări de exerciții.",
+        "subfolder": "Subfolder",
+        "notMarkdown": "Nu este o notă"
+      },
+      "archiveName": "Numele arhivei",
+      "writeIndex": "Notează indexul",
+      "indexNotes": "Note de index ({count})",
+      "indexCreate": "Creează",
+      "indexRewrite": "Re-scriere",
+      "confirm": "Arhivează și începe",
+      "moved": "Deja mutat: {notes}"
     }
   }
 }

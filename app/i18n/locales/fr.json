@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Ouvrir le guide de démarrage",
     "startTour": "Commencer la visite",
     "showWhatsNew": "Afficher les nouveautés",
-    "importWorkouts": "Importer depuis Strong ou Hevy"
+    "importWorkouts": "Importer depuis Strong ou Hevy",
+    "startNewProgram": "Démarrer un nouveau programme"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "Lancez **{command}** depuis la palette de commandes et choisissez le CSV exporté par l'application. Les séries déjà présentes dans votre journal sont ignorées, et le journal est sauvegardé au préalable.",
       "setsTitle": "Enregistrer les séries sur votre téléphone",
       "setsIntro": "Un bloc `workout-sets` affiche les séries disponibles aujourd'hui sous forme de lignes. Les chiffres gris correspondent à la même série lors de la dernière séance : cochez une ligne pour enregistrer les informations, ou saisissez ce que vous avez fait. Appuyez sur la flèche pour consulter le protocole et les notes de la série, et pour modifier une série enregistrée.",
-      "codeBlockWorkoutSets": "Enregistrez les séries du jour, une par une"
+      "codeBlockWorkoutSets": "Enregistrez les séries du jour, une par une",
+      "thisWorkoutTitle": "Seules les séries de cet entraînement.",
+      "thisWorkoutIntro": "Avec `thisWorkout: true`, une table ou un graphique affiche uniquement les séries enregistrées dans la note, même si une autre note a le même nom (par exemple, le \"Jour 1\" d'un programme archivé). Sans cela, il affiche les séries de l'exercice pour chaque séance."
     },
     "fileNames": {
       "dashboard": "Tableau de bord",
@@ -677,7 +680,8 @@
       "showTrendLine": "Afficher la ligne de tendance",
       "sound": "Son",
       "useCurrentWorkout": "Utiliser l'entraînement actuel",
-      "useCurrentWorkoutFile": "Utiliser le fichier d'entraînement actuel"
+      "useCurrentWorkoutFile": "Utiliser le fichier d'entraînement actuel",
+      "thisWorkout": "Seulement les ensembles de cette note"
     },
     "confirmAction": "Confirmer l'action",
     "csvExercise": "Exercice CSV",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Premiers pas",
       "timerDeviceCues": "Signaux du minuteur sur l'appareil",
       "customProtocols": "Protocoles",
-      "beta": "Fonctionnalités bêta"
+      "beta": "Fonctionnalités bêta",
+      "programs": "Programmes"
     },
     "tooltips": {
       "deletePreset": "Supprimer le préréglage",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Demander pour les noms d'exercices inconnus",
         "desc": "Lorsque vous enregistrez une série sous un nom qui ne correspond à aucune page d'exercice, choisissez de l'ajouter comme alias d'une page, de créer une nouvelle page ou de le garder tel quel."
+      },
+      "startNewProgram": {
+        "name": "Démarrer un nouveau programme",
+        "desc": "Une commande qui déplace les notes de votre programme actuel vers un nouveau dossier d'archives, après avoir consulté un aperçu, afin que le prochain programme démarre dans un dossier vide."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Nom et type",
       "musclesAndFolder": "Muscles et dossier"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Définissez d'abord le dossier du programme actuel, dans les Paramètres → Programmes.",
+      "folderMissing": "Le dossier correspondant au programme actuel {folder} n'existe pas.",
+      "done": "Notes archivées {count} vers {folder}.",
+      "stale": "Le dossier a été modifié depuis la prévisualisation. Vérifiez le plan mis à jour et confirmez à nouveau.",
+      "nothing": "Il n'y a rien à archiver.",
+      "failed": "L'archivage s'est arrêté à {note} : {error}",
+      "noteMissing": "La note {path} n'est plus présente.",
+      "error": "Impossible de lire le dossier du programme actuel : {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Dossier du programme actuel",
+        "desc": "Le dossier contenant les notes de l'entraînement du programme que vous suivez actuellement. Créez un nouvel archiv pour les notes."
+      },
+      "archiveFolder": {
+        "name": "Dossier d'archives",
+        "desc": "Où sont stockées les applications archivées, chacune dans son propre dossier. Laisser vide pour le dossier racine du coffre-fort."
+      },
+      "namePattern": {
+        "name": "Nom du fichier archivé",
+        "desc": "Le nom d'un nouveau dossier d'archive. {date} correspond à la date d'archivage, au format AAAA-MM-JJ."
+      },
+      "indexNote": {
+        "name": "Note actuelle",
+        "desc": "Une note qui répertorie les notes d'entraînement du programme actuel. Démarrer un nouveau programme le réécrit. Laisser vide pour ne pas afficher d'index.",
+        "placeholder": "par exemple, Entraînement/Programme.md"
+      },
+      "writeIndex": {
+        "name": "Créer un index sur l'archive",
+        "desc": "Lorsque vous démarrez un nouveau programme, créez une note d'index dans le dossier d'archives, en listant chaque note archivée avec ses exercices, et réécrivez la note d'index actuelle."
+      }
+    },
+    "index": {
+      "currentTitle": "Programme actuel",
+      "noNotes": "Aucune note d'entraînement enregistrée pour le moment.",
+      "noExercises": "Aucun exercice."
+    },
+    "preview": {
+      "title": "Démarrer un nouveau programme",
+      "destination": "Archiver vers",
+      "notes": "Notes pour l'archivage ({count})",
+      "noNotes": "Aucune note d'entraînement à archiver dans {folder}.",
+      "legacySets": "{count} ensembles seront enregistrés avant que les notes d'entraînement n'aient un identifiant, et recevront l'identifiant de leur note. Les notes d'entraînement sont sauvegardées en premier.",
+      "legacySetOne": "Si un ensemble est enregistré avant que les notes d'entraînement n'aient un ID, il recevra l'ID de ses notes. Les notes d'entraînement sont sauvegardées en premier.",
+      "idAssigned": "Identifiant attribué",
+      "id": "id {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} sessions",
+      "sessionOne": "1 session",
+      "exercises": "{count} exercices",
+      "exerciseOne": "1 exercice",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Déplacer",
+      "skipped": "Laisser en place ({count})",
+      "skipReasons": {
+        "noBlocks": "Aucun bloc d'entraînement",
+        "subfolder": "Sous-dossier",
+        "notMarkdown": "Ce n'est pas une note"
+      },
+      "archiveName": "Nom de l'archive",
+      "writeIndex": "Notes sur la création de l'index",
+      "indexNotes": "Notes de l'index ({count})",
+      "indexCreate": "Créer",
+      "indexRewrite": "Réécriture",
+      "confirm": "Archiver et démarrer",
+      "moved": "Déjà déplacé : {notes}"
     }
   }
 }

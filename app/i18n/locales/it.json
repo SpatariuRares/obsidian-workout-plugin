@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Apri la guida per iniziare",
     "startTour": "Inizia il tour",
     "showWhatsNew": "Mostra novità",
-    "importWorkouts": "Importa da Strong o Hevy"
+    "importWorkouts": "Importa da Strong o Hevy",
+    "startNewProgram": "Avvia nuovo programma"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "Esegui **{command}** dalla palette dei comandi e scegli il CSV esportato dall'app. Le serie già presenti nel registro vengono saltate, e il registro viene prima salvato in backup.",
       "setsTitle": "Registrare le serie dal telefono",
       "setsIntro": "Un blocco chiamato `workout-sets` mostra le serie di oggi sotto forma di righe. I numeri grigi sono le stesse serie dell'ultima volta: spunta una riga per registrarla così com'è, oppure digita cosa hai fatto. Tocca la freccia per il protocollo e le note della serie, e per modificare una serie già registrata.",
-      "codeBlockWorkoutSets": "Registra ogni serie eseguita oggi, una alla volta."
+      "codeBlockWorkoutSets": "Registra ogni serie eseguita oggi, una alla volta.",
+      "thisWorkoutTitle": "Solo gli esercizi contenuti in questa nota",
+      "thisWorkoutIntro": "Con `thisWorkout: true`, una tabella o un grafico mostra solo gli allenamenti registrati nella nota in cui sono stati inseriti, anche quando un'altra nota ha lo stesso nome (ad esempio, il \"Giorno 1\" di un programma archiviato). In assenza di questa impostazione, mostra gli allenamenti per ogni workout."
     },
     "fileNames": {
       "dashboard": "Dashboard",
@@ -677,7 +680,8 @@
       "showTrendLine": "Mostra linea di tendenza",
       "sound": "Suono",
       "useCurrentWorkout": "Usa allenamento corrente",
-      "useCurrentWorkoutFile": "Usa file dell'allenamento corrente"
+      "useCurrentWorkoutFile": "Usa file dell'allenamento corrente",
+      "thisWorkout": "Solo le opzioni di questa nota"
     },
     "confirmAction": "Conferma azione",
     "csvExercise": "Esercizio con file CSV",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Per iniziare",
       "timerDeviceCues": "Segnali del timer sul dispositivo",
       "customProtocols": "Protocolli",
-      "beta": "Funzionalità beta"
+      "beta": "Funzionalità beta",
+      "programs": "Programmi"
     },
     "tooltips": {
       "deletePreset": "Elimina preset",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Chiedi per i nomi di esercizio sconosciuti",
         "desc": "Quando registri una serie con un nome che non corrisponde a nessuna pagina esercizio, puoi scegliere di aggiungerlo come alias di una pagina, creare una nuova pagina o tenerlo così com'è."
+      },
+      "startNewProgram": {
+        "name": "Avvia nuovo programma",
+        "desc": "Un comando che sposta le note dell'allenamento dalla cartella del programma corrente in una nuova cartella di archivio, dopo aver visualizzato un'anteprima, in modo che il programma successivo inizi in una cartella vuota."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Nome e tipo",
       "musclesAndFolder": "Muscoli e cartella"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Impostare prima la cartella del programma corrente, nelle impostazioni → Programmi.",
+      "folderMissing": "La cartella del programma corrente {folder} non esiste.",
+      "done": "Archiviate le note {count} a {folder}.",
+      "stale": "La cartella è stata modificata rispetto alla versione precedente. Controlla il piano aggiornato e conferma nuovamente.",
+      "nothing": "Non ci sono elementi da archiviare.",
+      "failed": "L'archiviazione è stata interrotta a {note}: {error}",
+      "noteMissing": "La nota {path} non è più presente.",
+      "error": "Impossibile leggere la cartella del programma corrente: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Cartella del programma corrente",
+        "desc": "La cartella contenente le note relative all'allenamento del programma che stai seguendo. Avvia un nuovo programma e salva le note al suo interno."
+      },
+      "archiveFolder": {
+        "name": "Cartella di archiviazione",
+        "desc": "Dove vengono archiviati i programmi, ognuno in una cartella dedicata. Lasciare vuoto per la cartella principale del vault."
+      },
+      "namePattern": {
+        "name": "Nome dell'archivio",
+        "desc": "Nome di una nuova cartella di archiviazione. {date} rappresenta il giorno in cui si effettua l'archiviazione, nel formato AAAA-MM-GG."
+      },
+      "indexNote": {
+        "name": "Nota corrente",
+        "desc": "Un riepilogo che elenca le note dell'allenamento per il programma corrente. Iniziare un nuovo programma lo sovrascrive. Lasciare vuoto per non avere un indice.",
+        "placeholder": "ad esempio, Allenamenti/Program.md"
+      },
+      "writeIndex": {
+        "name": "Scrivi indice sull'archivio",
+        "desc": "Quando si avvia un nuovo programma, creare una nota di indice nella cartella di archiviazione, elencando ogni nota archiviata insieme agli esercizi, e riscrivere la nota di indice corrente."
+      }
+    },
+    "index": {
+      "currentTitle": "Programma corrente",
+      "noNotes": "Al momento non ci sono note sull'allenamento.",
+      "noExercises": "Nessun esercizio."
+    },
+    "preview": {
+      "title": "Avvia un nuovo programma",
+      "destination": "Archivia in",
+      "notes": "Note per l'archiviazione ({count})",
+      "noNotes": "Non ci sono note di allenamento da archiviare in {folder}.",
+      "legacySets": "{count} insiemi vengono registrati prima che le note dell'allenamento abbiano un ID, e quindi ricevono l'ID della loro nota. Prima viene eseguita la copia di backup del registro dell'allenamento.",
+      "legacySetOne": "Se viene registrato un set prima che le note dell'allenamento abbiano un ID, riceverà l'ID delle note. Prima viene eseguita la copia di backup del registro dell'allenamento.",
+      "idAssigned": "ID assegnato ora",
+      "id": "ID {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} sessioni",
+      "sessionOne": "1 sessione",
+      "exercises": "{count} esercizi",
+      "exerciseOne": "1 esercizio",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Sposta",
+      "skipped": "Mantenuto in posizione ({count})",
+      "skipReasons": {
+        "noBlocks": "Nessuna sessione di allenamento suddivisa",
+        "subfolder": "Sottocartella",
+        "notMarkdown": "Non è una nota"
+      },
+      "archiveName": "Nome archivio",
+      "writeIndex": "Aggiungi note all'indice",
+      "indexNotes": "Note dell'indice ({count})",
+      "indexCreate": "Crea",
+      "indexRewrite": "Riscrivi",
+      "confirm": "Archivia e avvia",
+      "moved": "Già spostato: {notes}"
     }
   }
 }

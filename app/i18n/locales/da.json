@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Åbn vejledningen",
     "startTour": "Start turen",
     "importWorkouts": "Importer fra Strong eller Hevy",
-    "showWhatsNew": "Vis hvad der er nyt"
+    "showWhatsNew": "Vis hvad der er nyt",
+    "startNewProgram": "Start nyt program"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "Kør **{command}** fra kommandopaletten, og vælg den CSV-fil appen har eksporteret. Sæt, der allerede er i din log, springes over, og loggen sikkerhedskopieres først.",
       "setsTitle": "Registrér sæt på din telefon",
       "setsIntro": "En `workout-sets`-blok viser dagens sæt som rækker. De grå tal repræsenterer det samme sæt fra sidste gang: marker en række for at registrere det som det er, eller skriv, hvad du har gjort. Tryk på pilen for at få adgang til sættets protokol og noter, og for at redigere et registreret sæt.",
-      "codeBlockWorkoutSets": "Registrér dagens sæt, række for række."
+      "codeBlockWorkoutSets": "Registrér dagens sæt, række for række.",
+      "thisWorkoutTitle": "Kun disse sæt",
+      "thisWorkoutIntro": "Med `thisWorkout: true` vises kun de sæt, der er registreret i den note, hvor træningen er noteret, i en tabel eller et diagram. Dette gælder også, selvom en anden note har det samme navn (f.eks. \"Dag 1\" fra et arkiveret program). Uden denne indstilling vises alle sæt for øvelsen fra hver træning."
     },
     "fileNames": {
       "dashboard": "Dashboard",
@@ -677,7 +680,8 @@
       "showTrendLine": "Vis tendenslinje",
       "sound": "Lyd",
       "useCurrentWorkout": "Brug aktuel træning",
-      "useCurrentWorkoutFile": "Brug aktuel træningsfil"
+      "useCurrentWorkoutFile": "Brug aktuel træningsfil",
+      "thisWorkout": "Kun disse sæt"
     },
     "confirmAction": "Bekræft handling",
     "csvExercise": "CSV-øvelse",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Sådan kommer du i gang",
       "timerDeviceCues": "Signaler fra timeren",
       "customProtocols": "Protokoller",
-      "beta": "Funktioner i beta"
+      "beta": "Funktioner i beta",
+      "programs": "Programmer"
     },
     "tooltips": {
       "deletePreset": "Slet forudindstilling",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Spørg om ukendte øvelsesnavne",
         "desc": "Når du registrerer et sæt under et navn, der ikke passer til nogen øvelsesside, kan du vælge at tilføje det som alias for en side, oprette en ny side eller beholde det som skrevet."
+      },
+      "startNewProgram": {
+        "name": "Start et nyt program",
+        "desc": "En kommando, der flytter noterne fra din aktuelle træningsprogrammavers til en ny arkivmappe, efter at du har gennemgået den, så det næste program starter i en tom mappe."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Navn og type",
       "musclesAndFolder": "Muskler og mappe"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Angiv mappen for det aktuelle program først, i Indstillinger → Programmer.",
+      "folderMissing": "Den aktuelle programmafoldér {folder} findes ikke.",
+      "done": "Arkiverede {count} noter til {folder}.",
+      "stale": "Mappen er blevet ændret siden forhåndsvisningen. Tjek den opdaterede plan og bekræft igen.",
+      "nothing": "Der er intet, der skal arkiveres.",
+      "failed": "Arkivering stoppet ved {note}: {error}",
+      "noteMissing": "Noten {path} findes ikke længere.",
+      "error": "Kunne ikke læse den aktuelle programmappe: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Aktuel programmafold",
+        "desc": "Mappen med træningsnoterne for det program, du træner nu. Opret et nyt program og gem noterne i det."
+      },
+      "archiveFolder": {
+        "name": "Arkivmappe",
+        "desc": "Hvor de arkiverede programmer gemmes, i hver deres mappe. Lad feltet stå tomt for at angive roden af arkivet."
+      },
+      "namePattern": {
+        "name": "Arkivets navn",
+        "desc": "Navnet på en ny arkivmappe. {date} bliver datoen, hvor du arkiverer, i formatet YYYY-MM-DD."
+      },
+      "indexNote": {
+        "name": "Nuværende note",
+        "desc": "En note, der viser træningsnoterne for det aktuelle program. Start af et nyt program omskriver den. Lad feltet stå tomt for at angive, at der ikke er nogen index.",
+        "placeholder": "f.eks. Træningsplaner/Program.md"
+      },
+      "writeIndex": {
+        "name": "Opret indeks på arkiv",
+        "desc": "Når du starter et nyt program, skal du oprette en indeksnotat i arkivmappen, der viser alle arkiverede noter sammen med deres øvelser, og derefter oprette et nyt indeksnotat."
+      }
+    },
+    "index": {
+      "currentTitle": "Aktuel program",
+      "noNotes": "Ingen træningsnoter er registreret endnu.",
+      "noExercises": "Ingen øvelser."
+    },
+    "preview": {
+      "title": "Start et nyt program",
+      "destination": "Arkiver til",
+      "notes": "Noter til arkivering ({count})",
+      "noNotes": "Ingen træningsnoter, der skal gemmes i {folder}.",
+      "legacySets": "{count} sæt vil få deres notats ID, selvom notaterne blev oprettet, før de fik et ID. Træningsloggen sikkerhedskopieres først.",
+      "legacySetOne": "1 sæt registreres før træningsnoterne har en ID, og vil derefter modtage notens ID. Træningsloggen sikkerhedskopieres først.",
+      "idAssigned": "ID er nu tildelt",
+      "id": "id {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} sessioner",
+      "sessionOne": "1 session",
+      "exercises": "{count} øvelser",
+      "exerciseOne": "1 øvelse",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Flyt",
+      "skipped": "Beholdt ({count})",
+      "skipReasons": {
+        "noBlocks": "Ingen træningsblokke",
+        "subfolder": "Undermappe",
+        "notMarkdown": "Ikke en notat"
+      },
+      "archiveName": "Arkivets navn",
+      "writeIndex": "Noter til at oprette indeks",
+      "indexNotes": "Noter for indekset ({count})",
+      "indexCreate": "Opret",
+      "indexRewrite": "Omskriv",
+      "confirm": "Arkiver og start",
+      "moved": "Reddet: {notes}"
     }
   }
 }

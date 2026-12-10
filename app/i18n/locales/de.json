@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Anleitung für den Einstieg öffnen",
     "startTour": "Tour starten",
     "showWhatsNew": "Neuigkeiten anzeigen",
-    "importWorkouts": "Import von Strong oder Hevy"
+    "importWorkouts": "Import von Strong oder Hevy",
+    "startNewProgram": "Neues Programm starten"
   },
   "common": {
     "bpm": "BPM",
@@ -416,7 +417,9 @@
       "importIntro": "Führe **{command}** in der Befehlspalette aus und wähle die CSV-Datei, die die App exportiert hat. Sätze, die schon in deinem Protokoll stehen, werden übersprungen, und das Protokoll wird vorher gesichert.",
       "setsTitle": "Sätze auf dem Handy protokollieren",
       "setsIntro": "Ein Block mit `workout-sets` zeigt die heutigen Sätze als Zeilen. Die grauen Zahlen sind derselbe Satz beim letzten Mal: Markiere eine Zeile, um ihn so zu protokollieren, oder gib ein, was du gemacht hast. Tippe auf den Pfeil für Protokoll und Notizen des Satzes und auf einen protokollierten Satz, um ihn zu bearbeiten.",
-      "codeBlockWorkoutSets": "Erfasse heute deine Sätze, Zeile für Zeile"
+      "codeBlockWorkoutSets": "Erfasse heute deine Sätze, Zeile für Zeile",
+      "thisWorkoutTitle": "Nur die Übungen in diesem Set",
+      "thisWorkoutIntro": "Mit `thisWorkout: true` zeigt eine Tabelle oder ein Diagramm nur die Sätze an, die aus dem jeweiligen Notiz erfasst wurden, auch wenn ein anderes Notiz den gleichen Namen hat (z. B. das \"Tag 1\" eines archivierten Programms). Ohne diese Einstellung werden alle Sätze für die Übung aus allen Trainingseinheiten angezeigt."
     },
     "fileNames": {
       "dashboard": "Dashboard",
@@ -677,7 +680,8 @@
       "showTrendLine": "Trendlinie anzeigen",
       "sound": "Ton",
       "useCurrentWorkout": "Aktuelles Training verwenden",
-      "useCurrentWorkoutFile": "Aktuelle Trainingsdatei verwenden"
+      "useCurrentWorkoutFile": "Aktuelle Trainingsdatei verwenden",
+      "thisWorkout": "Nur die Einstellungen für diesen Notiz"
     },
     "confirmAction": "Aktion bestätigen",
     "csvExercise": "CSV-Übung",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Erste Schritte",
       "timerDeviceCues": "Hinweise für Timer-Geräte",
       "customProtocols": "Protokolle",
-      "beta": "Funktionen für die Beta-Version"
+      "beta": "Funktionen für die Beta-Version",
+      "programs": "Programme"
     },
     "tooltips": {
       "deletePreset": "Voreinstellung löschen",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Nach unbekannten Übungsnamen fragen",
         "desc": "Wenn du einen Satz unter einem Namen protokollierst, zu dem keine Übungsseite passt, kannst du wählen, ob du ihn als Alias einer Seite hinzufügst, eine neue Übungsseite erstellst oder den Namen so behältst, wie er eingegeben wurde."
+      },
+      "startNewProgram": {
+        "name": "Neues Programm starten",
+        "desc": "Ein Befehl, der die Trainingsnotizen Ihres aktuellen Programms in einen neuen Archivordner verschiebt, nachdem eine Vorschau erfolgt ist, sodass das nächste Programm in einem leeren Ordner startet."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Name und Typ",
       "musclesAndFolder": "Muskeln und Ordner"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Richten Sie zuerst den Ordner für das aktuelle Programm in den Einstellungen → Programmen ein.",
+      "folderMissing": "Das aktuelle Programm-Ordner {folder} existiert nicht.",
+      "done": "Gespeicherte {count} Notizen in {folder}.",
+      "stale": "Der Ordner hat sich seit der Vorschau geändert. Überprüfen Sie den aktualisierten Plan und bestätigen Sie erneut.",
+      "nothing": "Es gibt keine Inhalte zum Archivieren.",
+      "failed": "Das Archivieren wurde bei {note} gestoppt: {error}",
+      "noteMissing": "Die Notiz {path} ist nicht mehr vorhanden.",
+      "error": "Es konnte nicht auf das aktuelle Programmverzeichnis zugegriffen werden: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Aktuelles Programmordner",
+        "desc": "Der Ordner mit den Trainingsnotizen für das Programm, das Sie gerade ausführen. Starten Sie eine neue Archivierung und speichern Sie die Notizen darin."
+      },
+      "archiveFolder": {
+        "name": "Ordner für archivierte Dateien",
+        "desc": "Wo die archivierten Programme gespeichert werden, jeweils in einem eigenen Ordner. Für das Stammverzeichnis des Archivs leer lassen."
+      },
+      "namePattern": {
+        "name": "Name der Archivdatei",
+        "desc": "Der Name eines neuen Archivordners. {date} entspricht dem Tag, an dem Sie das Archiv erstellen, im Format YYYY-MM-DD."
+      },
+      "indexNote": {
+        "name": "Aktuelle Notiz",
+        "desc": "Eine Notiz, die die Trainingsnotizen des aktuellen Programms auflistet. Startet ein neues Programm, werden diese Notizen neu geschrieben. Für keine Notizen leer lassen.",
+        "placeholder": "z.B. Trainings/Programm.md"
+      },
+      "writeIndex": {
+        "name": "Index erstellen für Archiv",
+        "desc": "Wenn Sie ein neues Programm starten, erstellen Sie eine Index-Notiz im Archivordner, in der Sie jede archivierte Notiz mit ihren Übungen auflisten und die aktuelle Index-Notiz neu schreiben."
+      }
+    },
+    "index": {
+      "currentTitle": "Aktuelles Programm",
+      "noNotes": "Noch keine Trainingsnotizen vorhanden.",
+      "noExercises": "Keine Übungen."
+    },
+    "preview": {
+      "title": "Neues Programm starten",
+      "destination": "Archivieren nach",
+      "notes": "Hinweise für die Archivierung ({count})",
+      "noNotes": "Keine Trainingsnotizen zum Archivieren in {folder}.",
+      "legacySets": "{count} Datensätze, die vor der Erstellung von Trainingsnotizen erstellt wurden und noch keine ID hatten, erhalten die ID ihrer zugehörigen Trainingsnotiz. Zuerst wird der Trainingsprotokoll gesichert.",
+      "legacySetOne": "1 Set wird vor dem Speichern der Trainingsnotizen erstellt und erhält dann die ID der Notiz. Zuerst wird der Trainingsverlauf gesichert.",
+      "idAssigned": "ID wurde zugewiesen",
+      "id": "ID {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} Sitzungen",
+      "sessionOne": "1 Sitzung",
+      "exercises": "{count} Übungen",
+      "exerciseOne": "1 Übung",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Verschieben",
+      "skipped": "Beibehalten ({count})",
+      "skipReasons": {
+        "noBlocks": "Keine Trainingsphasen",
+        "subfolder": "Unterordner",
+        "notMarkdown": "Keine Notiz"
+      },
+      "archiveName": "Name der Archivdatei",
+      "writeIndex": "Notizen zum Erstellen des Index",
+      "indexNotes": "Anmerkungen zum Index ({count})",
+      "indexCreate": "Erstellen",
+      "indexRewrite": "Neubearbeitung",
+      "confirm": "Archivieren und starten",
+      "moved": "Bereits verschoben: {notes}"
     }
   }
 }

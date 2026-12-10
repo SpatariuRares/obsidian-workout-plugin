@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Zobrazit návod pro začátek",
     "startTour": "Spustit prohlídku",
     "importWorkouts": "Import z Strong nebo Hevy",
-    "showWhatsNew": "Zobrazit novinky"
+    "showWhatsNew": "Zobrazit novinky",
+    "startNewProgram": "Spustit nový program"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "Spusťte **{command}** z panelu příkazů a vyberte CSV, které aplikace exportovala. Série, které už jsou v deníku, se přeskočí a deník se nejprve zálohuje.",
       "setsTitle": "Záznamy aktivit na vašem telefonu",
       "setsIntro": "Blok `workout-sets` zobrazuje dnešní série jako řádky. Šedá čísla představují stejnou sérii z předchozího dne: zaškrtněte řádek, abyste ji zapsali tak, jak je, nebo zadejte, co jste skutečně udělali. Klepnutím na šipku otevřete protokol a poznámky dané série; zapsanou sérii lze upravit.",
-      "codeBlockWorkoutSets": "Zaznamenejte si dnešní série postupně, řádek po řádku"
+      "codeBlockWorkoutSets": "Zaznamenejte si dnešní série postupně, řádek po řádku",
+      "thisWorkoutTitle": "Pouze sady, které jsou v tomto poznámce.",
+      "thisWorkoutIntro": "S `thisWorkout: true` zobrazí tabulka nebo graf pouze série zaznamenané v dané poznámce, a to i v případě, že má jiná poznámka stejný název (například \"Den 1\" archivovaného programu). Bez této možnosti zobrazí všechny série pro daný cvik z každého tréninku."
     },
     "fileNames": {
       "dashboard": "Přehled",
@@ -677,7 +680,8 @@
       "showTrendLine": "Zobrazit spojnici trendu",
       "sound": "Zvuk",
       "useCurrentWorkout": "Použít aktuální trénink",
-      "useCurrentWorkoutFile": "Použít soubor aktuálního tréninku"
+      "useCurrentWorkoutFile": "Použít soubor aktuálního tréninku",
+      "thisWorkout": "Pouze sady, které jsou definovány v této poznámce."
     },
     "confirmAction": "Potvrdit akci",
     "csvExercise": "CSV cvičení",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Začít",
       "timerDeviceCues": "Upozornění zařízení pro časovač",
       "customProtocols": "Protokoly",
-      "beta": "Funkce pro testování (beta)"
+      "beta": "Funkce pro testování (beta)",
+      "programs": "Programy"
     },
     "tooltips": {
       "deletePreset": "Smazat předvolbu",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Ptát se na neznámé názvy cvičení",
         "desc": "Když zapíšete sérii pod názvem, který neodpovídá žádné stránce cvičení, můžete zvolit, zda ho přidat jako alternativní název stránky, vytvořit novou stránku, nebo ponechat tak, jak je zadán."
+      },
+      "startNewProgram": {
+        "name": "Spustit nový program",
+        "desc": "Příkaz, který přesune poznámky z vašeho aktuálního programu do nové archiva, po zobrazení náhledu, takže další program začne v prázdném složku."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Název a typ",
       "musclesAndFolder": "Svaly a složka"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Nejprve nastavte složku pro aktuální program v Nastavení → Programy.",
+      "folderMissing": "Soubor s aktuálním programem {folder} neexistuje.",
+      "done": "Uložené {count} poznámky jsou uloženy v {folder}.",
+      "stale": "Seznam adresářů se změnil od předchozí verze. Zkontrolujte aktualizovaný plán a znovu ho potvrďte.",
+      "nothing": "Neexistuje nic, co by bylo třeba archivovat.",
+      "failed": "Archivace zastavena na {note}: {error}",
+      "noteMissing": "Poznámka {path} již není k dispozici.",
+      "error": "Nemožno číst složku aktuálního programu: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Soubor s aktuálně spuštěným programem",
+        "desc": "Složka s poznámkami k tréninku programu, který právě používáte. Vytvořte nový archiv a uložte do něj poznámky."
+      },
+      "archiveFolder": {
+        "name": "Seznam pro archiv",
+        "desc": "Kde jsou uloženy programy, každý ve svém vlastním adresáři. Nechte prázdné pro kořenový adresář úložiště."
+      },
+      "namePattern": {
+        "name": "Název archivu",
+        "desc": "Název nového archivačního složkového. {date} se stává dnem, kdy je archivováno, ve formátu YYYY-MM-DD."
+      },
+      "indexNote": {
+        "name": "Současná poznámka v indexu",
+        "desc": "Poznámka, která obsahuje poznámky k tréninku pro aktuální program. Začátek nového programu ho přepíše. Nechte prázdné pro žádné poznámky.",
+        "placeholder": "např. Tréninky/Program.md"
+      },
+      "writeIndex": {
+        "name": "Vytvořit index v archivu",
+        "desc": "Při spuštění nového programu vytvořte záznam v archivačním složku, ve kterém bude uveden seznam všech archivovaných záznamů spolu s jejich cvičeními, a poté přepište aktuální záznam."
+      }
+    },
+    "index": {
+      "currentTitle": "Aktuální program",
+      "noNotes": "V tuto chvíli nejsou uloženy žádné poznámky k tréninku.",
+      "noExercises": "Žádné cvičení."
+    },
+    "preview": {
+      "title": "Spustit nový program",
+      "destination": "Uložit do archivu",
+      "notes": "Poznámky pro archiv ({count})",
+      "noNotes": "Neexistují žádné poznámky k tréninku, které je třeba uložit v {folder}.",
+      "legacySets": "{count} sady, které byly zaznamenány předtím, než byly vytvořeny poznámky k tréninku, obdrží ID svých poznámek. Nejprve je provede záznam tréninku.",
+      "legacySetOne": "Pokud je 1 záznam zaznamenán před přidáním poznámek k tréninku, získá záznam ID. Nejprve se provede záloha záznamu o tréninku.",
+      "idAssigned": "ID bylo přiřazeno",
+      "id": "ID {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} sezení",
+      "sessionOne": "1 sezení",
+      "exercises": "{count} cvičení",
+      "exerciseOne": "1 cvičení",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Přesun",
+      "skipped": "Zůstává na místě ({count})",
+      "skipReasons": {
+        "noBlocks": "Žádné bloky tréninku",
+        "subfolder": "Podadresář",
+        "notMarkdown": "Není to poznámka"
+      },
+      "archiveName": "Název archivu",
+      "writeIndex": "Zapisovat poznámky k indexu",
+      "indexNotes": "Poznámky k indexu ({count})",
+      "indexCreate": "Vytvoř",
+      "indexRewrite": "Znovu napsat",
+      "confirm": "Uložit a spustit",
+      "moved": "Už přesunuto: {notes}"
     }
   }
 }

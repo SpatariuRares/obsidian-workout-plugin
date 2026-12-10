@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Otwórz przewodnik „Jak zacząć”",
     "startTour": "Rozpocznij wycieczkę",
     "importWorkouts": "Importuj z Strong lub Hevy",
-    "showWhatsNew": "Pokaż, co nowego"
+    "showWhatsNew": "Pokaż, co nowego",
+    "startNewProgram": "Rozpocznij nowy program"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "Uruchom **{command}** z palety poleceń i wybierz plik CSV wyeksportowany przez aplikację. Serie, które są już w dzienniku, zostaną pominięte, a dziennik zostanie najpierw skopiowany.",
       "setsTitle": "Zapisywanie zestawów na swoim telefonie",
       "setsIntro": "Blok `workout-sets` wyświetla dzisiejsze serie jako wiersze. Szare liczby oznaczają tę samą serię z poprzedniej sesji: zaznacz wiersz, aby zapisać, co zrobiłeś, lub wpisz to. Dotknij strzałki, aby zobaczyć protokół i notatki dla danej serii, a także edytować zapisaną serię.",
-      "codeBlockWorkoutSets": "Zapisz dzisiejsze serie wiersz po wierszu"
+      "codeBlockWorkoutSets": "Zapisz dzisiejsze serie wiersz po wierszu",
+      "thisWorkoutTitle": "Tylko zestawy z tego notatnika",
+      "thisWorkoutIntro": "Przy ustawieniu `thisWorkout: true` tabela lub wykres wyświetla tylko serie, które zostały zarejestrowane w danym notatniku, nawet jeśli inny notatnik ma tę samą nazwę (np. \"Dzień 1\" z archiwizowanego programu). Bez tego, wyświetlane są serie ćwiczeń z każdego treningu."
     },
     "fileNames": {
       "dashboard": "Panel kontrolny",
@@ -677,7 +680,8 @@
       "showTrendLine": "Pokaż linię trendu",
       "sound": "Dźwięk",
       "useCurrentWorkout": "Użyj bieżącego treningu",
-      "useCurrentWorkoutFile": "Użyj bieżącego pliku treningu"
+      "useCurrentWorkoutFile": "Użyj bieżącego pliku treningu",
+      "thisWorkout": "Tylko zestawy z tej notatki"
     },
     "confirmAction": "Potwierdź działanie",
     "csvExercise": "Ćwiczenie z pliku CSV",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Jak zacząć",
       "timerDeviceCues": "Przypomnienia dotyczące urządzenia timera",
       "customProtocols": "Protokoły",
-      "beta": "Funkcje beta"
+      "beta": "Funkcje beta",
+      "programs": "Programy"
     },
     "tooltips": {
       "deletePreset": "Usuń ustawienie",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Pytaj o nieznane nazwy ćwiczeń",
         "desc": "Gdy zapiszesz serię pod nazwą, która nie pasuje do żadnej strony ćwiczenia, możesz wybrać: dodać ją jako alias strony, utworzyć nową stronę albo zachować wpisaną nazwę."
+      },
+      "startNewProgram": {
+        "name": "Rozpocznij nowy program",
+        "desc": "Polecenie, które przenosi notatki z treningu z obecnego folderu programu do nowego folderu archiwum, po wyświetleniu próbki, dzięki czemu następny program rozpocznie się w pustym folderze."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Nazwa i typ",
       "musclesAndFolder": "Męśnie i folder"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Najpierw ustaw folder dla bieżącego programu, w ustawieniach → Programy.",
+      "folderMissing": "Obecny folder dla programu {folder} nie istnieje.",
+      "done": "Zarchiwizowane notatki {count} zapisane w {folder}.",
+      "stale": "Katalog uległ zmianie od czasu wyświetlenia. Sprawdź zaktualizowany plan i potwierdź ponownie.",
+      "nothing": "Nie ma niczego do archiwizacji.",
+      "failed": "Archiwizacja zatrzymana w {note}: {error}",
+      "noteMissing": "Notatka {path} nie istnieje już.",
+      "error": "Nie udało się odczytać folderu bieżącego programu: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Obecny folder programu",
+        "desc": "Folder zawierający notatki dotyczące treningu programu, którego obecnie wykonujesz. Utwórz nową archiwum, w którym zostaną zapisane notatki."
+      },
+      "archiveFolder": {
+        "name": "Folder archiwalny",
+        "desc": "Gdzie przechowuje się archiwizowane programy, każdy w oddzielnym folderze. Zostaw puste, aby wskazać główny folder repozytorium."
+      },
+      "namePattern": {
+        "name": "Nazwa archiwum",
+        "desc": "Nazwa nowego folderu archiwum. {date} oznacza dzień, w którym archiwizujesz, w formacie YYYY-MM-DD."
+      },
+      "indexNote": {
+        "name": "Obecna notatka w indeksie",
+        "desc": "Informacja, która zawiera notatki dotyczące bieżącego programu treningowego. Rozpoczęcie nowego programu powoduje jego ponowne zapisanie. Zostaw puste, jeśli nie ma notatek.",
+        "placeholder": "np. Treningi/Program.md"
+      },
+      "writeIndex": {
+        "name": "Zapisz indeks w archiwum",
+        "desc": "Gdy rozpoczynasz nowy program, dodaj notę indeksową w folderze archiwum, w której wymienisz wszystkie archiwizowane noty wraz z ćwiczeniami, a następnie zaktualizuj aktualną notę indeksową."
+      }
+    },
+    "index": {
+      "currentTitle": "Obecny program",
+      "noNotes": "Brak notatek dotyczących treningu.",
+      "noExercises": "Brak ćwiczeń."
+    },
+    "preview": {
+      "title": "Rozpocznij nowy program",
+      "destination": "Zapisz w archiwum",
+      "notes": "Uwagi dotyczące archiwizacji ({count})",
+      "noNotes": "Brak notatek dotyczących treningu do zapisania w {folder}.",
+      "legacySets": "{count} zestawy zostaną oznaczone przed dodaniem notatek do treningu, a otrzymają wtedy identyfikator notatki. Najpierw tworzona jest kopia zapasowa dziennika treningowego.",
+      "legacySetOne": "Jeśli zostanie zarejestrowany 1 zestaw przed dodaniem notatek do treningu, otrzyma on identyfikator notat. Najpierw tworzona jest kopia zapasowa dziennika treningu.",
+      "idAssigned": "ID przypisane",
+      "id": "id {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} sesje",
+      "sessionOne": "1 sesja",
+      "exercises": "{count} ćwiczenia",
+      "exerciseOne": "1 ćwiczenie",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Przenieś",
+      "skipped": "Pozostawione w miejscu ({count})",
+      "skipReasons": {
+        "noBlocks": "Brak bloków treningowych",
+        "subfolder": "Podkatalog",
+        "notMarkdown": "Nie jest to notatka"
+      },
+      "archiveName": "Nazwa archiwum",
+      "writeIndex": "Zapisz notatki dotyczące indeksu",
+      "indexNotes": "Notatki indeksowe ({count})",
+      "indexCreate": "Utwórz",
+      "indexRewrite": "Zaktualizuj",
+      "confirm": "Zarchiwizuj i rozpocznij",
+      "moved": "Już przeniesione: {notes}"
     }
   }
 }

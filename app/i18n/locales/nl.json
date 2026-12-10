@@ -50,7 +50,8 @@
     "openGettingStartedGuide": "Open handleiding",
     "startTour": "Begin de tour",
     "importWorkouts": "Importeren vanuit Strong of Hevy",
-    "showWhatsNew": "Toon wat er nieuw is"
+    "showWhatsNew": "Toon wat er nieuw is",
+    "startNewProgram": "Nieuw programma starten"
   },
   "common": {
     "bpm": "bpm",
@@ -416,7 +417,9 @@
       "importIntro": "Voer **{command}** uit via het opdrachtenpalet en kies de CSV die de app heeft geëxporteerd. Series die al in je logboek staan worden overgeslagen, en het logboek wordt eerst geback-upt.",
       "setsTitle": "Series registreren op je telefoon",
       "setsIntro": "Een blok met `workout-sets` toont de series van vandaag als rijen. De grijze getallen zijn dezelfde serie de vorige keer: vink een rij aan om deze te registreren zoals ze zijn, of typ wat je hebt gedaan. Tik op de pijl voor het protocol en de notities van de serie, en op een geregistreerde serie om die te bewerken.",
-      "codeBlockWorkoutSets": "Registreer de series van vandaag rij voor rij"
+      "codeBlockWorkoutSets": "Registreer de series van vandaag rij voor rij",
+      "thisWorkoutTitle": "Alleen de oefeningen in deze notering",
+      "thisWorkoutIntro": "Met `thisWorkout: true` toont een tabel of grafiek alleen de sets die zijn vastgelegd in de notitie, ook als een andere notitie dezelfde naam heeft (bijvoorbeeld het \"Dag 1\" van een archiefprogramma). Zonder deze instelling toont het de sets van de oefening uit elke training."
     },
     "fileNames": {
       "dashboard": "Dashboard",
@@ -677,7 +680,8 @@
       "showTrendLine": "Trendlijn tonen",
       "sound": "Geluid",
       "useCurrentWorkout": "Huidige training gebruiken",
-      "useCurrentWorkoutFile": "Huidig trainingsbestand gebruiken"
+      "useCurrentWorkoutFile": "Huidig trainingsbestand gebruiken",
+      "thisWorkout": "Alleen de instellingen van deze notitie"
     },
     "confirmAction": "Actie bevestigen",
     "csvExercise": "Oefening met CSV",
@@ -1037,7 +1041,8 @@
       "gettingStarted": "Beginnen",
       "timerDeviceCues": "Timersignalen op het apparaat",
       "customProtocols": "Protocollen",
-      "beta": "Bètafuncties"
+      "beta": "Bètafuncties",
+      "programs": "Programma's"
     },
     "tooltips": {
       "deletePreset": "Voorinstelling verwijderen",
@@ -1069,6 +1074,10 @@
       "unmatchedExerciseNames": {
         "name": "Vragen bij onbekende oefeningsnamen",
         "desc": "Als je een serie logt onder een naam die bij geen enkele oefeningspagina hoort, kun je kiezen: die toevoegen als alias van een pagina, een nieuwe pagina maken, of zoals getypt bewaren."
+      },
+      "startNewProgram": {
+        "name": "Nieuw programma starten",
+        "desc": "Een commando dat de trainingsnotities van de huidige programma-map naar een nieuwe archiefmap verplaatst, na een preview, zodat het volgende programma in een lege map begint."
       }
     },
     "exerciseTypes": {
@@ -1375,6 +1384,77 @@
     "steps": {
       "nameAndType": "Naam en type",
       "musclesAndFolder": "Spieren en map"
+    }
+  },
+  "programs": {
+    "messages": {
+      "noFolder": "Stel eerst de map voor het huidige programma in, via Instellingen → Programma's.",
+      "folderMissing": "The current-program folder {folder} does not exist.",
+      "done": "Archieverde {count} notities naar {folder}.",
+      "stale": "De map is veranderd sinds de preview. Controleer de bijgewerkte planning en bevestig dit opnieuw.",
+      "nothing": "Er is niets om te archiveren.",
+      "failed": "Het archiveren is gestopt op {note}: {error}",
+      "noteMissing": "De notatie {path} is niet meer aanwezig.",
+      "error": "Kon de huidige programma-map niet openen: {error}"
+    },
+    "settings": {
+      "currentFolder": {
+        "name": "Huidige programma-map",
+        "desc": "De map met de trainingsnotities van het programma dat u momenteel volgt. Start een nieuw archief en sla de notities daarop op."
+      },
+      "archiveFolder": {
+        "name": "Mappen voor archivering",
+        "desc": "Waar de opgeslagen programma's naartoe gaan, elk in hun eigen map. Laat dit veld leeg, zodat het de root van de opslagruimte is."
+      },
+      "namePattern": {
+        "name": "Naam archief",
+        "desc": "De naam van een nieuw archiefmap. {date} wordt dan de datum waarop u het archiveert, in het formaat YYYY-MM-DD."
+      },
+      "indexNote": {
+        "name": "Huidige notitie",
+        "desc": "Een notitie waarin de trainingsnotities van het huidige programma staan. Starten van een nieuw programma schrijft deze opnieuw. Laat leeg voor geen notitie.",
+        "placeholder": "bijvoorbeeld: Workouts/Program.md"
+      },
+      "writeIndex": {
+        "name": "Index opslaan op archief",
+        "desc": "Wanneer u een nieuw programma start, noteer dan een index in de archiefmap, waarin u alle archievereeksten met hun bijbehorende oefeningen vermeldt, en herschrijf de huidige index."
+      }
+    },
+    "index": {
+      "currentTitle": "Huidig programma",
+      "noNotes": "Er zijn nog geen trainingsnotities.",
+      "noExercises": "Geen oefeningen."
+    },
+    "preview": {
+      "title": "Nieuw programma starten",
+      "destination": "Opslaan in",
+      "notes": "Opmerkingen voor archivering ({count})",
+      "noNotes": "Geen trainingsnotities om op te slaan in {folder}.",
+      "legacySets": "{count} sets die zijn vastgelegd voordat de trainingsnotities een ID hebben, krijgen een ID voor hun notitie. Eerst wordt de trainingslogie geback-upt.",
+      "legacySetOne": "Als een set is vastgelegd voordat de trainingsnotities een ID hebben, ontvangt deze de ID van de notities. Eerst wordt de trainingslog opgeslagen.",
+      "idAssigned": "ID is nu toegewezen",
+      "id": "ID {id}",
+      "counts": "{sessions} · {exercises}",
+      "sessions": "{count} sessies",
+      "sessionOne": "1 sessie",
+      "exercises": "{count} oefeningen",
+      "exerciseOne": "1 oefening",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
+      "move": "Verplaats",
+      "skipped": "Blijven staan ({count})",
+      "skipReasons": {
+        "noBlocks": "Geen trainingsblokken",
+        "subfolder": "Submap",
+        "notMarkdown": "Geen notitie"
+      },
+      "archiveName": "Naam archief",
+      "writeIndex": "Notities voor het schrijven van index",
+      "indexNotes": "Notities voor de index ({count})",
+      "indexCreate": "Maak",
+      "indexRewrite": "Herzien",
+      "confirm": "Opslaan en starten",
+      "moved": "Al verplaatst: {notes}"
     }
   }
 }

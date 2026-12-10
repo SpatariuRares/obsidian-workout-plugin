@@ -4263,6 +4263,52 @@ body.is-mobile button.workout-superset-add-btn {
   color: var(--text-muted);
 }
 
+/* Start new program: the archive preview */
+.workout-program-archive-destination {
+  font-size: var(--workout-font-sm);
+  overflow-wrap: anywhere;
+}
+
+.workout-program-archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--workout-space-sm);
+}
+
+.workout-program-archive-note-head {
+  display: flex;
+  align-items: center;
+  gap: var(--workout-space-sm);
+  min-width: 0;
+}
+
+.workout-program-archive-name {
+  font-weight: var(--workout-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.workout-program-archive-tag {
+  flex: none;
+  padding: var(--workout-space-3xs) var(--workout-space-xs);
+  border-radius: var(--workout-radius-sm);
+  font-size: var(--workout-font-xs);
+  color: var(--workout-text-accent);
+  border: var(--workout-border-thin) solid var(--workout-border-color);
+}
+
+.workout-program-archive-detail {
+  font-size: var(--workout-font-sm);
+  color: var(--text-muted);
+}
+
+.workout-program-archive-message {
+  color: var(--workout-text-error);
+  font-size: var(--workout-font-sm);
+}
+
 /* ============================================================================
    WORKOUT CHARTS PLUGIN - STYLES
    Modern styles using Obsidian CSS Variables

@@ -27,6 +27,8 @@ export const tableBlock = defineCodeBlock("workout-log", {
   columns: { kind: "list" },
   ...PLAN_FIELDS,
   showProtocol: { kind: "boolean", default: true },
+  /** Only the sets of the note the block is written in (by its workout note id); an explicit `workout` wins */
+  thisWorkout: { kind: "boolean", default: false },
 });
 
 /** Workouts a table with planned `sets` shows when it has no `limit` */

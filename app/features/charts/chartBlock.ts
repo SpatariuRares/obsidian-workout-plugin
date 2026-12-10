@@ -27,6 +27,8 @@ export const chartBlock = defineCodeBlock("workout-chart", {
   showTrend: { kind: "boolean", default: true },
   showStats: { kind: "boolean", default: true },
   exactMatch: { kind: "boolean" },
+  /** Only the sets of the note the block is written in (by its workout note id); an explicit `workout` wins */
+  thisWorkout: { kind: "boolean", default: false },
   title: { kind: "string" },
   /** Pixels or a CSS length such as 50vh; unset keeps a 4:3 ratio */
   height: { kind: "size" },

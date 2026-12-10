@@ -315,6 +315,7 @@ chartType: exercise # exercise = daily average; workout/combined/all = daily tot
 dateRange: 30
 limit: 50
 exactMatch: false
+thisWorkout: false # true: only the sets of the note the block is written in (see below); an explicit workout wins
 showTrendLine: false # default false
 showTrend: true # trend header, default true
 showStats: true # default true
@@ -342,6 +343,7 @@ still default to volume. API `getExerciseStats` adds
 exercise: Bench Press
 workout: Push Day
 exactMatch: false
+thisWorkout: false # true: only this note's sets (see below); an explicit workout wins
 dateRange: 14
 limit: 50 # unset: sets × 2 (the last two workouts) when sets is given, else 50
 sortBy: date # date, exercise, weight, reps, volume
@@ -353,6 +355,8 @@ targetWeight: 100 # with targetReps: progressive overload header
 targetReps: 8
 sets: 4 # planned sets, counted by workout-session; without limit the table shows sets × 2 rows
 ```
+
+`thisWorkout` (only `workout-log` and `workout-chart`; `workout-sets` already follows its note): `noteWorkoutFilter(app, sourcePath, params)` (`WorkoutNoteId.ts`) gives the note's workout (`blockWorkout`: name and id), undefined without `thisWorkout` or with an explicit `workout:`. `BaseView.filterData(rows, params, sourcePath)` hands it to `DataFilter` as `noteWorkout` (`isSameWorkout`: the note's sets by id plus older sets of its name), and the processor's redraw filter reads it at each log change (`ViewFilter.noteWorkout`). The form toggle is in `AdvancedOptionsSection`.
 
 #### workout-sets
 

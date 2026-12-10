@@ -61,6 +61,20 @@ export function blockWorkout(
   return id ? { workout, workoutId: id } : { workout };
 }
 
+/**
+ * The workout a `workout-log` or `workout-chart` block with `thisWorkout`
+ * keeps its sets to: its note's (`blockWorkout`). Undefined without
+ * `thisWorkout`, with an explicit `workout:` (which wins) or with no note.
+ */
+export function noteWorkoutFilter(
+  app: App,
+  notePath: string | undefined,
+  params: { workout?: string; thisWorkout?: boolean },
+): WorkoutRef | undefined {
+  if (!params.thisWorkout || params.workout || !notePath) return undefined;
+  return blockWorkout(app, notePath, undefined);
+}
+
 /** A note's id as its frontmatter holds it, undefined when it has none */
 export function idOf(frontmatter: Record<string, unknown> | undefined): string | undefined {
   const value = frontmatter?.[ID_KEY];

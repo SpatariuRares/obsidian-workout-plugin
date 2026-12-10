@@ -1,5 +1,6 @@
 import { chartBlock } from "@app/features/charts/chartBlock";
 import { tableBlock } from "@app/features/tables/tableBlock";
+import { setsBlock } from "@app/features/tables/setsBlock";
 import { timerBlock } from "@app/features/timer/timerBlock";
 import { dashboardBlock } from "@app/features/dashboard/dashboardBlock";
 import { durationBlock } from "@app/features/duration/durationBlock";
@@ -78,7 +79,27 @@ describe("block schemas", () => {
         showTrendLine: false,
         showTrend: true,
         showStats: true,
+        thisWorkout: false,
       });
+    });
+  });
+
+  describe("thisWorkout", () => {
+    it.each([
+      ["workout-chart", chartBlock],
+      ["workout-log", tableBlock],
+    ] as const)("is a %s option, off by default", (_name, block) => {
+      expect(block.defaults).toMatchObject({ thisWorkout: false });
+      expect(block.parse("thisWorkout: true")).toEqual({
+        params: { thisWorkout: true },
+        errors: [],
+        invalidKeys: [],
+      });
+    });
+
+    it("is not a workout-sets option: that block already follows its note", () => {
+      expect(setsBlock.parse("thisWorkout: true").params).toEqual({});
+      expect(setsBlock.defaults).not.toHaveProperty("thisWorkout");
     });
   });
 

@@ -686,6 +686,7 @@ describe("EmbeddedTableView", () => {
       expect(filterSpy).toHaveBeenCalledWith(
         expect.any(Array),
         expect.objectContaining({ exactMatch: false }),
+        "",
       );
       expect(TableDataProcessor.processTableData).toHaveBeenCalledWith(
         expect.any(Array),

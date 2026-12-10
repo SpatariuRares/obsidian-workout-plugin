@@ -126,6 +126,13 @@ describe("example notes", () => {
     expect(sets[0].params).toMatchObject({ exercise: expect.any(String), sets: 4 });
   });
 
+  it("shows a workout-log and a workout-chart kept to this note's sets", () => {
+    const thisWorkout = blocksOf(notes.showcase)
+      .filter((b) => (b.params as { thisWorkout?: boolean }).thisWorkout === true)
+      .map((b) => b.type);
+    expect(thisWorkout).toEqual(["workout-log", "workout-chart"]);
+  });
+
   it("keeps headings out of indented code in the workout note", () => {
     expect(notes.workout).not.toMatch(/^ {4}#/m);
   });

@@ -32,7 +32,10 @@ import { EmbeddedSetsView } from "@app/features/tables/views/EmbeddedSetsView";
 import { EditSetsModal } from "@app/features/tables/modals/EditSetsModal";
 import type { CodeBlockSchema } from "@app/services/codeblocks/CodeBlockSchema";
 import { renderInvalidParams } from "@app/features/common/views/BaseView";
-import { EventAwareRenderChild } from "@app/services/core/EventAwareRenderChild";
+import {
+  EventAwareRenderChild,
+  type ViewFilter,
+} from "@app/services/core/EventAwareRenderChild";
 import type {
   MarkdownCodeBlockProcessorPort,
   WorkoutPluginContext,
@@ -44,7 +47,7 @@ import {
 import { WorkoutEventBus } from "@app/services/events/WorkoutEventBus";
 import { normalizeExercise } from "@app/services/events/WorkoutEventTypes";
 import { isSameWorkout, type WorkoutRef } from "@app/services/history/TrainingHistory";
-import { blockWorkout } from "@app/services/notes/WorkoutNoteId";
+import { blockWorkout, noteWorkoutFilter } from "@app/services/notes/WorkoutNoteId";
 
 type CodeBlockProcessorPlugin = WorkoutPluginContext &
   MarkdownCodeBlockProcessorPort;
@@ -224,7 +227,7 @@ export class CodeBlockProcessorService {
           );
         await render();
         // Also on an empty log: the chart fills in with the first set
-        this.refreshOnLogChange(ctx, body, this.byPageName(params), () =>
+        this.refreshOnLogChange(ctx, body, this.blockFilter(params, ctx), () =>
           render().finally(syncMenu),
         );
       },
@@ -252,7 +255,7 @@ export class CodeBlockProcessorService {
         const render = () =>
           this.embeddedTableView.refreshTable(body, params, ctx.sourcePath, editAction);
         await render();
-        this.refreshOnLogChange(ctx, body, this.byPageName(params), () =>
+        this.refreshOnLogChange(ctx, body, this.blockFilter(params, ctx), () =>
           render().finally(syncMenu),
         );
       },
@@ -447,16 +450,29 @@ export class CodeBlockProcessorService {
     return { ...params, exercise };
   }
 
+  /**
+   * What redraws a `workout-log` or `workout-chart`: its exercise by page
+   * name, its `workout:`, and with `thisWorkout` its note's workout (read at
+   * each change: the note gets its id when its first set is logged)
+   */
+  private blockFilter(
+    params: { exercise?: string; workout?: string; exactMatch?: boolean; thisWorkout?: boolean },
+    ctx: MarkdownPostProcessorContext,
+  ): ViewFilter {
+    const { exercise, workout, exactMatch } = this.byPageName(params);
+    return {
+      exercise,
+      workout,
+      exactMatch,
+      noteWorkout: () => noteWorkoutFilter(this.plugin.app, ctx.sourcePath, params),
+    };
+  }
+
   // Re-draw a block when a set it shows is logged, changed or deleted
   private refreshOnLogChange(
     ctx: MarkdownPostProcessorContext,
     body: HTMLElement,
-    filter: {
-      exercise?: string;
-      exercises?: string[];
-      workout?: string;
-      exactMatch?: boolean;
-    },
+    filter: Omit<ViewFilter, "muscleTagsAware">,
     refresh: () => Promise<void>,
   ): void {
     ctx.addChild(
@@ -468,6 +484,7 @@ export class CodeBlockProcessorService {
           exercises: filter.exercises,
           workout: filter.workout,
           exactMatch: filter.exactMatch,
+          noteWorkout: filter.noteWorkout,
           muscleTagsAware: false,
         },
         refresh,

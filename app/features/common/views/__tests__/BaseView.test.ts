@@ -80,3 +80,55 @@ describe("BaseView.filterData", () => {
     },
   );
 });
+
+describe("BaseView.filterData with thisWorkout", () => {
+  class NoteView extends BaseView {
+    weights(
+      logData: WorkoutLogData[],
+      params: { exercise?: string; workout?: string; thisWorkout?: boolean },
+      sourcePath: string,
+    ) {
+      return this.filterData(logData, params, sourcePath).filteredData.map((r) => r.weight);
+    }
+  }
+  const vault = new FakeVault({
+    "Program/Day 1.md": { id: "new" },
+    "Archive/2026-11-30/Day 1.md": { id: "old" },
+    "Program/Day 2.md": {},
+  });
+  const library = new ExerciseLibrary(vault.app as never, { exerciseFolderPath: "Exercises" });
+  library.watch(() => {});
+  const view = new NoteView({
+    app: vault.app,
+    getExerciseLibrary: () => library,
+  } as unknown as WorkoutPluginContext);
+  const logged = [
+    logRow({ workout: "Day 1", weight: 70 }),
+    logRow({ workout: "Day 1", workoutId: "old", weight: 80 }),
+    logRow({ workout: "Day 1", workoutId: "new", weight: 90 }),
+    logRow({ workout: "Day 2", weight: 60 }),
+  ];
+
+  it("shows only the note's sets plus legacy sets of its name", () => {
+    expect(view.weights(logged, { thisWorkout: true }, "Program/Day 1.md")).toEqual([70, 90]);
+    expect(view.weights(logged, { thisWorkout: true }, "Archive/2026-11-30/Day 1.md")).toEqual([
+      70, 80,
+    ]);
+  });
+
+  it("falls back to the note's name in a note without an id", () => {
+    expect(view.weights(logged, { thisWorkout: true }, "Program/Day 2.md")).toEqual([60]);
+  });
+
+  it("lets an explicit workout win", () => {
+    expect(
+      view.weights(logged, { workout: "Day 1", thisWorkout: true }, "Program/Day 2.md"),
+    ).toEqual([70, 80, 90]);
+  });
+
+  it("shows every workout's sets without thisWorkout, as before", () => {
+    expect(view.weights(logged, { exercise: "Bench Press" }, "Program/Day 1.md")).toEqual([
+      70, 80, 90, 60,
+    ]);
+  });
+});

@@ -519,6 +519,44 @@ describe("CodeBlockProcessorService", () => {
       await expect(redrawsOnPageSet(handler, source, render)).resolves.toBe(1);
     });
 
+    it.each([
+      ["handleWorkoutLog", "refreshTable"],
+      ["handleWorkoutChart", "render"],
+    ] as const)(
+      "%s with thisWorkout redraws only on sets of its note (by id, else legacy by name)",
+      async (handler, method) => {
+        mockPlugin.app = new FakeVault({ "Program/Day 1.md": { id: "new" } }).app;
+        const render: jest.Mock =
+          handler === "handleWorkoutLog" ? mockTableView[method] : mockChartView[method];
+        const children: any[] = [];
+        const ctx = {
+          addChild: jest.fn((child) => children.push(child)),
+          sourcePath: "Program/Day 1.md",
+        } as unknown as MarkdownPostProcessorContext;
+        await (service as any)[handler](
+          "exercise: Squat\nthisWorkout: true",
+          createObsidianContainer(),
+          ctx,
+        );
+        children.find((c) => c instanceof EventAwareRenderChild).onload();
+        render.mockClear();
+        const logged = (workoutId?: string) =>
+          eventBus.emit({
+            type: "log:added",
+            payload: {
+              entry: { exercise: "Squat", workout: "Day 1", workoutId } as never,
+              context: { exercise: "Squat", workout: "Day 1" },
+            },
+          });
+
+        logged("old"); // an archived "Day 1"
+        expect(render).not.toHaveBeenCalled();
+        logged("new");
+        logged(undefined);
+        expect(render).toHaveBeenCalledTimes(2);
+      },
+    );
+
     it("still ignores a set of another exercise", async () => {
       await expect(
         redrawsOnPageSet("handleWorkoutLog", "exercise: Squat\nexactMatch: true", mockTableView.refreshTable),

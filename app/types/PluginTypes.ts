@@ -8,4 +8,6 @@ export interface EmbeddedViewParams {
   dateRange?: number;
   chartType?: CHART_TYPE;
   protocol?: string | string[];
+  /** Only the sets of the note the block is written in (workout-log, workout-chart) */
+  thisWorkout?: boolean;
 }

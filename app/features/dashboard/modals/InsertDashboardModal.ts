@@ -17,6 +17,7 @@ import {
 } from "@app/components/atoms/Button";
 import { Icon } from "@app/components/atoms/Icon";
 import { GridEditor } from "@app/features/dashboard/ui/GridEditor";
+import { RowReorder } from "@app/features/common/ui/RowReorder";
 import {
   columnsForWidth,
   gridColumns,
@@ -71,8 +72,8 @@ export class InsertDashboardModal extends WizardModal {
   private listEl!: HTMLElement;
   private gridAreaEl!: HTMLElement;
   private widgetsHintEl!: HTMLElement;
-  /** The document listeners of a drag in progress */
-  private dragListeners: AbortController | null = null;
+  /** List layout: drags a row by its grip, moves it with the arrows */
+  private reorder: RowReorder | null = null;
   private layout: "list" | "grid";
   /** Grid layout: the widgets on the grid */
   protected placements: Placement[] = [];
@@ -108,7 +109,7 @@ export class InsertDashboardModal extends WizardModal {
   }
 
   onClose(): void {
-    this.dragListeners?.abort();
+    this.reorder?.destroy();
     this.gridEditor?.destroy();
     super.onClose();
   }
@@ -211,6 +212,14 @@ export class InsertDashboardModal extends WizardModal {
     });
     this.listEl = widgets.createDiv({
       cls: "workout-dashboard-widget-list",
+    });
+    this.reorder?.destroy();
+    this.reorder = new RowReorder(this.listEl, {
+      key: (row) => row.dataset.widget ?? "",
+      onReorder: (order) => {
+        this.order = order as DashboardWidgetId[];
+        this.renderWidgetList();
+      },
     });
     this.gridAreaEl = widgets.createDiv({
       cls: "workout-dashboard-grid-area",
@@ -447,9 +456,7 @@ export class InsertDashboardModal extends WizardModal {
         cls: "workout-dashboard-widget-grip",
       });
       Icon.create(grip, { name: ICONS.ACTIONS.DRAG });
-      grip.addEventListener("pointerdown", (event) =>
-        this.dragRow(row, grip, event),
-      );
+      this.reorder?.attach(row, grip);
 
       const checkbox = this.createCheckbox(
         row,
@@ -486,11 +493,7 @@ export class InsertDashboardModal extends WizardModal {
           disabled: target < 0 || target >= this.order.length,
         });
         Button.onClick(button, () => {
-          [this.order[index], this.order[target]] = [
-            this.order[target],
-            this.order[index],
-          ];
-          this.renderWidgetList();
+          this.reorder?.move(row, move.by);
           // Keep the keyboard on the moved widget: the same arrow, or the
           // other one when it reached the end of the list
           const buttons = Array.from(
@@ -504,48 +507,6 @@ export class InsertDashboardModal extends WizardModal {
       });
     });
     this.updateWidgetSettings();
-  }
-
-  /**
-   * Moves the row under the pointer while it is dragged by its grip, then
-   * reads the new order from the list. The listeners sit on the document:
-   * moving the row in the DOM drops any pointer capture on the grip.
-   */
-  private dragRow(
-    row: HTMLElement,
-    grip: HTMLElement,
-    event: PointerEvent,
-  ): void {
-    event.preventDefault();
-    const doc = grip.ownerDocument;
-    // Aborted on drop or when the modal closes mid-drag
-    this.dragListeners?.abort();
-    const listeners = new AbortController();
-    this.dragListeners = listeners;
-    const { signal } = listeners;
-    row.addClass("is-dragging");
-
-    const onMove = (move: PointerEvent) => {
-      const rows = Array.from(this.listEl.children) as HTMLElement[];
-      const before = rows.find((other) => {
-        if (other === row) return false;
-        const box = other.getBoundingClientRect();
-        return move.clientY < box.top + box.height / 2;
-      });
-      if (row.nextElementSibling !== (before ?? null)) {
-        this.listEl.insertBefore(row, before ?? null);
-      }
-    };
-    const onEnd = () => {
-      listeners.abort();
-      this.order = (
-        Array.from(this.listEl.children) as HTMLElement[]
-      ).map((el) => el.dataset.widget as DashboardWidgetId);
-      this.renderWidgetList();
-    };
-    doc.addEventListener("pointermove", onMove, { signal });
-    doc.addEventListener("pointerup", onEnd, { signal });
-    doc.addEventListener("pointercancel", onEnd, { signal });
   }
 
   /** A widget's setting shows only while that widget is on the dashboard */

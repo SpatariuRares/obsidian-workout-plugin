@@ -35,6 +35,7 @@ import { betweenRest, blockExercises, canonicalExercises, isSupersetBlock, setsB
 import {
   TrainingHistory,
   localDay,
+  type WorkoutRef,
 } from "@app/services/history/TrainingHistory";
 import { fieldFor } from "@app/services/exercise/ExerciseFields";
 import {
@@ -59,7 +60,7 @@ import { ICONS, mapColumnIdentifiersToLabels } from "@app/constants";
 import { DomUtils } from "@app/utils/DomUtils";
 import { ErrorUtils } from "@app/utils/ErrorUtils";
 import { PathUtils } from "@app/utils/PathUtils";
-import { workoutNoteId } from "@app/services/notes/WorkoutNoteId";
+import { blockWorkout, workoutNoteId } from "@app/services/notes/WorkoutNoteId";
 import type { ParameterDefinition } from "@app/types/ExerciseTypes";
 import type { LogFormData } from "@app/types/ModalTypes";
 import type { LogEntryInput, WorkoutLogData } from "@app/types/WorkoutLogData";
@@ -264,6 +265,11 @@ export class SetSheet extends MarkdownRenderChild {
     this.restTimer.destroy();
   }
 
+  /** The workout whose sets the block shows: the note's (by id) or its explicit `workout:` */
+  private shownWorkout(): WorkoutRef {
+    return blockWorkout(this.plugin.app, this.sourcePath, this.params.workout);
+  }
+
   /** How to find this block in its note: its id, else where it is written */
   private blockMatch(): CodeBlockMatch | undefined {
     return this.params.id ? { id: this.params.id } : this.location?.matchWithoutId();
@@ -307,7 +313,7 @@ export class SetSheet extends MarkdownRenderChild {
       // With an id, the block keeps its own sets: two blocks of the same
       // exercise in one workout don't show each other's
       const block = this.params.id;
-      const todaysSets = history.setsOn(exercise, today, { workout: this.workout, block });
+      const todaysSets = history.setsOn(exercise, today, { workout: this.shownWorkout(), block });
       const previous = history.previousDay(exercise, today, { block });
       const input = {
         parameters,
@@ -344,7 +350,7 @@ export class SetSheet extends MarkdownRenderChild {
       const sheet = this.renderCard({
         title: exercise,
         exerciseForLink: exercise,
-        badge: programWeekBadge(this.plugin.settings, history, this.workout),
+        badge: programWeekBadge(this.plugin.settings, history, this.shownWorkout()),
         progress,
         rest: drawn.rest,
       });
@@ -433,7 +439,7 @@ export class SetSheet extends MarkdownRenderChild {
     const exerciseInputs = exercises.map((exercise, index) => ({
       exercise,
       parameters: parameterLists[index],
-      today: history.setsOn(exercise, today, { workout: this.workout, block }),
+      today: history.setsOn(exercise, today, { workout: this.shownWorkout(), block }),
       previous: history.previousDay(exercise, today, { block })?.sets ?? [],
     }));
 
@@ -496,7 +502,7 @@ export class SetSheet extends MarkdownRenderChild {
     const progress = t("sets.supersetProgress", { done: doneRounds, rounds: plannedWorking });
     const sheet = this.renderCard({
       title: exercises.join(" + "),
-      badge: programWeekBadge(this.plugin.settings, history, this.workout),
+      badge: programWeekBadge(this.plugin.settings, history, this.shownWorkout()),
       progress,
       rest: roundRest,
     });

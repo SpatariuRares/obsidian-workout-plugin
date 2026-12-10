@@ -4,7 +4,10 @@
 import { TFile, type App } from "obsidian";
 import { generateCodeBlockId } from "@app/utils/IdUtils";
 import { PathUtils } from "@app/utils/PathUtils";
-import { sameWorkout } from "@app/services/history/TrainingHistory";
+import {
+  sameWorkout,
+  type WorkoutRef,
+} from "@app/services/history/TrainingHistory";
 
 const ID_KEY = "id";
 
@@ -35,6 +38,27 @@ export async function workoutNoteId(
     frontmatter[ID_KEY] = id;
   });
   return id;
+}
+
+/**
+ * The workout a block written in `notePath` shows (sets block, session,
+ * timer): with an explicit `workout:` only that name (the name rule); else
+ * the note's name and, once it has one, its id. Reads only: the id is
+ * written when a set is logged (`workoutNoteId`).
+ */
+export function blockWorkout(
+  app: App,
+  notePath: string,
+  explicit: string | undefined,
+): WorkoutRef {
+  if (explicit) return { workout: explicit };
+  const workout = PathUtils.noteName(notePath);
+  const file = app.vault.getAbstractFileByPath(notePath);
+  const id =
+    file instanceof TFile
+      ? idOf(app.metadataCache.getFileCache(file)?.frontmatter)
+      : undefined;
+  return id ? { workout, workoutId: id } : { workout };
 }
 
 function idOf(frontmatter: Record<string, unknown> | undefined): string | undefined {

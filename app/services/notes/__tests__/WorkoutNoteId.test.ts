@@ -1,5 +1,7 @@
 import type { App } from "obsidian";
-import { workoutNoteId } from "@app/services/notes/WorkoutNoteId";
+import { blockWorkout, workoutNoteId } from "@app/services/notes/WorkoutNoteId";
+import { TrainingHistory } from "@app/services/history/TrainingHistory";
+import { logRow } from "@app/types/__tests__/logRow";
 import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
 
 function appOf(vault: FakeVault): App {
@@ -54,5 +56,46 @@ describe("workoutNoteId", () => {
     expect(await workoutNoteId(appOf(vault), "", "Day 1")).toBeUndefined();
     expect(await workoutNoteId(appOf(vault), "Missing.md", "Missing")).toBeUndefined();
     expect(vault.paths()).toEqual([]);
+  });
+});
+
+describe("blockWorkout", () => {
+  const day = "2026-12-07";
+  const sets = [
+    logRow({ date: day, workout: "Day 1", workoutId: "old", weight: 90 }),
+    logRow({ date: day, workout: "Day 1", weight: 80 }),
+    logRow({ date: day, workout: "Day 1", workoutId: "new", weight: 100 }),
+    logRow({ date: day, workout: "Day 1 B", workoutId: "other", weight: 70 }),
+  ];
+  const shown = (workout: ReturnType<typeof blockWorkout>) =>
+    new TrainingHistory(sets).setsOn("Bench Press", day, { workout }).map((s) => s.weight);
+
+  it("is the note's name and id for a block with no workout", () => {
+    const vault = new FakeVault({ "Program/Day 1.md": { id: "new" } });
+
+    const workout = blockWorkout(appOf(vault), "Program/Day 1.md", undefined);
+
+    expect(workout).toEqual({ workout: "Day 1", workoutId: "new" });
+    // The note's sets plus legacy sets of its name
+    expect(shown(workout)).toEqual([80, 100]);
+  });
+
+  it("is only the note's name while the note has no id, and writes nothing", () => {
+    const vault = new FakeVault({ "Program/Day 1.md": {} });
+
+    const workout = blockWorkout(appOf(vault), "Program/Day 1.md", "");
+
+    expect(workout).toEqual({ workout: "Day 1" });
+    expect(shown(workout)).toEqual([90, 80, 100]);
+    expect(vault.frontmatter("Program/Day 1.md")).toEqual({});
+  });
+
+  it("keeps the name rule for a block with an explicit workout, whatever the note's id", () => {
+    const vault = new FakeVault({ "Program/Day 1.md": { id: "new" } });
+
+    const workout = blockWorkout(appOf(vault), "Program/Day 1.md", "Day 1");
+
+    expect(workout).toEqual({ workout: "Day 1" });
+    expect(shown(workout)).toEqual([90, 80, 100]);
   });
 });

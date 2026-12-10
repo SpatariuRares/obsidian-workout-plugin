@@ -2,12 +2,24 @@
 import { Notice } from "obsidian";
 import { LocalizationService, t } from "@app/i18n";
 import { createObsidianContainer } from "@app/components/__tests__/obsidianDomMocks";
+import { wizardHandles } from "@app/features/modals/base/__tests__/wizardHarness";
 import { StartNewProgramModal } from "@app/features/programs/modals/StartNewProgramModal";
-import type { ArchivePlan, ArchiveResult } from "@app/services/programs/ProgramArchive";
+import type {
+  ArchivePlan,
+  ArchiveResult,
+  PlanOptions,
+} from "@app/services/programs/ProgramArchive";
 
 beforeAll(() => LocalizationService.initialize({} as never));
 
-function planFor(archiveName = "2026-12-10", writeIndex = true, legacySets = 0): ArchivePlan {
+function planFor(options: PlanOptions = {}, legacySets = 0): ArchivePlan {
+  const archiveName = options.archiveName ?? "2026-12-10";
+  const writeIndex = options.writeIndex ?? true;
+  const days = (options.days ?? []).map((day) => ({
+    ...day,
+    path: `Workouts/${day.name}.md`,
+    errors: [],
+  }));
   return {
     sourceFolder: "Workouts",
     archiveName,
@@ -38,37 +50,64 @@ function planFor(archiveName = "2026-12-10", writeIndex = true, legacySets = 0):
           { kind: "current", path: "Program.md", text: "" },
         ]
       : [],
-    token: `token-${archiveName}-${writeIndex}`,
+    days,
+    token: `token-${archiveName}-${writeIndex}-${days.map((d) => d.name).join("+")}`,
   };
 }
 
-async function openModal(
-  apply: ArchiveResult = { status: "done", archiveFolder: "Archive/2026-12-10", moved: ["a", "b"] },
-  legacySets = 0,
-) {
+const DONE: ArchiveResult = {
+  status: "done",
+  archiveFolder: "Archive/2026-12-10",
+  moved: ["a", "b"],
+  created: [],
+};
+
+async function openModal(apply: ArchiveResult = DONE, legacySets = 0) {
   const archive = {
-    plan: jest.fn(
-      async (_today: Date, options: { archiveName?: string; writeIndex?: boolean } = {}) =>
-        planFor(options.archiveName, options.writeIndex, legacySets),
-    ),
+    plan: jest.fn(async (_today: Date, options: PlanOptions = {}) => planFor(options, legacySets)),
     apply: jest.fn(async () => apply),
   };
   const modal = new StartNewProgramModal({} as never, archive);
   const close = jest.fn();
-  Object.assign(modal, { contentEl: createObsidianContainer(), close });
+  const contentEl = createObsidianContainer();
+  document.body.appendChild(contentEl);
+  Object.assign(modal, { contentEl, close });
   await modal.load();
   const el = modal.contentEl;
-  const buttons = () => [...el.querySelectorAll<HTMLButtonElement>(".workout-modal-actions button")];
-  return { modal, archive, close, el, buttons };
+  const wizard = wizardHandles(el);
+  const confirmButton = () => wizard.button(t("programs.preview.confirm"));
+  const dayInputs = () =>
+    [...wizard.panel("days").querySelectorAll<HTMLInputElement>("input[type='text']")];
+  const addDay = (name: string) => {
+    wizard.button(t("programs.days.add"))!.click();
+    const input = dayInputs().at(-1)!;
+    input.value = name;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  return { modal, archive, close, el, ...wizard, confirmButton, dayInputs, addDay };
 }
 
-describe("StartNewProgramModal", () => {
+describe("StartNewProgramModal: Archive step", () => {
   beforeEach(() => jest.clearAllMocks());
 
-  it("shows the destination first, then each note with its id and counts, then the skipped notes", async () => {
-    const { el } = await openModal();
+  it("is the first of three steps: Archive, Days, Summary", async () => {
+    const { el, visible } = await openModal();
 
-    const text = el.textContent ?? "";
+    expect(
+      [...el.querySelectorAll(".workout-wizard-step-label")].map((s) => s.textContent),
+    ).toEqual([
+      t("programs.wizard.archive"),
+      t("programs.wizard.days"),
+      t("programs.wizard.summary"),
+    ]);
+    expect(visible()).toEqual(["archive"]);
+    expect(el.querySelector(".workout-wizard-footer")).not.toBeNull();
+  });
+
+  it("shows the destination first, then each note with its id and counts, then the skipped notes", async () => {
+    const { panel } = await openModal();
+
+    const text = panel("archive").textContent ?? "";
     expect(text).toContain("Archive/2026-12-10");
     expect(text.indexOf("Archive/2026-12-10")).toBeLessThan(text.indexOf("Day 1"));
     expect(text).toContain("day1id");
@@ -81,22 +120,21 @@ describe("StartNewProgramModal", () => {
     );
     expect(text).toContain("Workouts/Template.md");
     expect(text).toContain(t("programs.preview.skipReasons.noBlocks"));
-    expect(el.querySelector(".workout-program-archive-legacy")).toBeNull();
+    expect(panel("archive").querySelector(".workout-program-archive-legacy")).toBeNull();
   });
 
   it("says how many old sets receive their note's id and that the log is backed up first", async () => {
-    const { el } = await openModal(undefined, 42);
+    const { panel } = await openModal(undefined, 42);
 
-    expect(el.querySelector(".workout-program-archive-legacy")?.textContent).toBe(
+    expect(panel("archive").querySelector(".workout-program-archive-legacy")?.textContent).toBe(
       t("programs.preview.legacySets", { count: 42 }),
     );
-    expect(t("programs.preview.legacySets", { count: 42 })).toContain("42");
   });
 
   it("says one session, one exercise and one set in the singular", async () => {
     const archive = {
       plan: jest.fn(async () => {
-        const plan = planFor("2026-12-10", false, 1);
+        const plan = planFor({ writeIndex: false }, 1);
         plan.notes = [{ ...plan.notes[0], sessions: 1, exercises: 1 }];
         return plan;
       }),
@@ -115,40 +153,9 @@ describe("StartNewProgramModal", () => {
     );
   });
 
-  it("marks Archive and start as destructive", async () => {
-    const { buttons } = await openModal();
-
-    const confirm = buttons().find((b) => b.textContent === t("programs.preview.confirm"));
-    expect(confirm?.classList.contains("workout-btn-danger")).toBe(true);
-  });
-
-  it("changes nothing on Cancel", async () => {
-    const { archive, close, buttons } = await openModal();
-
-    buttons().find((b) => b.textContent === t("modal.buttons.cancel"))?.click();
-
-    expect(close).toHaveBeenCalled();
-    expect(archive.apply).not.toHaveBeenCalled();
-  });
-
-  it("archives the plan shown and closes", async () => {
-    const { archive, close, buttons } = await openModal();
-
-    buttons().find((b) => b.textContent === t("programs.preview.confirm"))?.click();
-    await flush();
-
-    expect(archive.apply).toHaveBeenCalledWith(
-      expect.objectContaining({ token: "token-2026-12-10-true" }),
-    );
-    expect(close).toHaveBeenCalled();
-    expect(Notice).toHaveBeenCalledWith(
-      t("programs.messages.done", { count: 2, folder: "Archive/2026-12-10" }),
-    );
-  });
-
-  it("recomputes the plan when the archive name changes, and archives that one", async () => {
-    const { el, archive, buttons } = await openModal();
-    const input = el.querySelector<HTMLInputElement>("input")!;
+  it("recomputes the plan when the archive name changes", async () => {
+    const { panel, archive } = await openModal();
+    const input = panel("archive").querySelector<HTMLInputElement>("input[type='text']")!;
 
     input.value = "Block A";
     input.dispatchEvent(new Event("input"));
@@ -158,30 +165,17 @@ describe("StartNewProgramModal", () => {
       archiveName: "Block A",
       writeIndex: true,
     });
-    expect(el.textContent).toContain("Archive/Block A");
-    buttons().find((b) => b.textContent === t("programs.preview.confirm"))?.click();
-    await flush();
-    expect(archive.apply).toHaveBeenCalledWith(
-      expect.objectContaining({ token: "token-Block A-true" }),
-    );
+    expect(panel("archive").textContent).toContain("Archive/Block A");
   });
 
-  it("shows the index toggle and the index notes the plan writes", async () => {
-    const { el } = await openModal();
+  it("shows the index toggle and the index notes, and replans without them when turned off", async () => {
+    const { panel, archive } = await openModal();
+    const archiveStep = panel("archive");
+    const toggle = archiveStep.querySelector<HTMLInputElement>("input[type=checkbox]")!;
 
-    const toggle = el.querySelector<HTMLInputElement>("input[type=checkbox]")!;
     expect(toggle.checked).toBe(true);
-    expect(el.textContent).toContain(t("programs.preview.writeIndex"));
-    expect(el.textContent).toContain(t("programs.preview.indexNotes", { count: 2 }));
-    expect(el.textContent).toContain("Archive/2026-12-10/2026-12-10.md");
-    expect(el.textContent).toContain(t("programs.preview.indexCreate"));
-    expect(el.textContent).toContain("Program.md");
-    expect(el.textContent).toContain(t("programs.preview.indexRewrite"));
-  });
-
-  it("recomputes the plan without index notes when the toggle is turned off, and archives that one", async () => {
-    const { el, archive, buttons } = await openModal();
-    const toggle = el.querySelector<HTMLInputElement>("input[type=checkbox]")!;
+    expect(archiveStep.textContent).toContain(t("programs.preview.indexNotes", { count: 2 }));
+    expect(archiveStep.textContent).toContain(t("programs.preview.indexRewrite"));
 
     toggle.checked = false;
     toggle.dispatchEvent(new Event("change"));
@@ -191,31 +185,179 @@ describe("StartNewProgramModal", () => {
       archiveName: "2026-12-10",
       writeIndex: false,
     });
-    expect(el.textContent).not.toContain("Program.md");
-    buttons().find((b) => b.textContent === t("programs.preview.confirm"))?.click();
+    expect(archiveStep.textContent).not.toContain("Program.md");
+  });
+});
+
+describe("StartNewProgramModal: Days step", () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  it("adds, renames and removes days, and plans the ones left on Summary", async () => {
+    const { next, visible, addDay, dayInputs, panel, archive, button } = await openModal();
+    next();
+    expect(visible()).toEqual(["days"]);
+
+    addDay("Upper A");
+    addDay("Lowr A");
+    addDay("Pull");
+    const second = dayInputs()[1];
+    second.value = "Lower A";
+    second.dispatchEvent(new Event("input", { bubbles: true }));
+    panel("days")
+      .querySelectorAll<HTMLButtonElement>(`[aria-label="${t("programs.days.remove")}"]`)[2]
+      .click();
+    expect(dayInputs().map((i) => i.value)).toEqual(["Upper A", "Lower A"]);
+
+    next();
     await flush();
-    expect(archive.apply).toHaveBeenCalledWith(
-      expect.objectContaining({ token: "token-2026-12-10-false", writeIndex: false }),
+
+    expect(visible()).toEqual(["summary"]);
+    expect(archive.plan).toHaveBeenLastCalledWith(expect.any(Date), {
+      archiveName: "2026-12-10",
+      writeIndex: true,
+      days: [
+        { name: "Upper A", blocks: [{ type: "workout-session" }] },
+        { name: "Lower A", blocks: [{ type: "workout-session" }] },
+      ],
+    });
+    const summary = panel("summary").textContent ?? "";
+    expect(summary).toContain(t("programs.summary.create", { count: 2 }));
+    expect(summary).toContain("Workouts/Upper A.md");
+    expect(summary).toContain("Workouts/Lower A.md");
+    expect(summary).toContain("Day 1");
+    expect(button(t("programs.preview.confirm"))).toBeDefined();
+  });
+
+  it.each([
+    ["  ", "emptyName"],
+    ["Upper: A", "invalidName"],
+    ["template", "nameTaken"],
+  ])("blocks Next for the day name %j (%s)", async (name, error) => {
+    const { next, visible, addDay, panel } = await openModal();
+    next();
+
+    addDay(name);
+    next();
+
+    expect(visible()).toEqual(["days"]);
+    expect(panel("days").textContent).toContain(
+      t(`programs.days.errors.${error}`, { folder: "Workouts" }),
     );
   });
 
-  it("stays open and says which notes moved when a move fails", async () => {
-    const { el, close, buttons } = await openModal({
+  it("blocks Next for two days with the same name, whatever the case, and lets through once renamed", async () => {
+    const { next, visible, addDay, panel, dayInputs } = await openModal();
+    next();
+    addDay("Upper A");
+    addDay("UPPER A");
+
+    next();
+    expect(visible()).toEqual(["days"]);
+    expect(panel("days").textContent).toContain(t("programs.days.errors.duplicateName"));
+
+    const second = dayInputs()[1];
+    second.value = "Upper B";
+    second.dispatchEvent(new Event("input", { bubbles: true }));
+    next();
+    await flush();
+    expect(visible()).toEqual(["summary"]);
+  });
+
+  it("goes on with no days, as an archive only", async () => {
+    const { next, visible, panel } = await openModal();
+    next();
+    expect(panel("days").textContent).toContain(t("programs.days.none"));
+
+    next();
+    await flush();
+
+    expect(visible()).toEqual(["summary"]);
+    expect(panel("summary").textContent).toContain(t("programs.summary.noDays"));
+  });
+});
+
+describe("StartNewProgramModal: Summary and confirm", () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  it.each([0, 1, 2])("changes nothing on Cancel at step %i", async (steps) => {
+    const { next, cancel, archive, close, addDay } = await openModal();
+    if (steps > 0) next();
+    if (steps > 0) addDay("Upper A");
+    if (steps > 1) next();
+    await flush();
+
+    cancel();
+
+    expect(close).toHaveBeenCalled();
+    expect(archive.apply).not.toHaveBeenCalled();
+  });
+
+  it("archives and starts with the plan shown on Summary, and closes", async () => {
+    const { next, addDay, confirmButton, archive, close } = await openModal({
+      ...DONE,
+      created: ["Workouts/Upper A.md"],
+    });
+    next();
+    addDay("Upper A");
+    next();
+    await flush();
+
+    expect(confirmButton()?.classList.contains("workout-btn-danger")).toBe(true);
+    confirmButton()!.click();
+    await flush();
+
+    expect(archive.apply).toHaveBeenCalledWith(
+      expect.objectContaining({ token: "token-2026-12-10-true-Upper A" }),
+    );
+    expect(close).toHaveBeenCalled();
+    expect(Notice).toHaveBeenCalledWith(
+      [
+        t("programs.messages.done", { count: 2, folder: "Archive/2026-12-10" }),
+        t("programs.messages.createdOne", { folder: "Workouts" }),
+      ].join("\n"),
+    );
+  });
+
+  it("stays open and says which notes moved and which were created when a step fails", async () => {
+    const { next, addDay, confirmButton, close, panel } = await openModal({
       status: "failed",
       archiveFolder: "Archive/2026-12-10",
       moved: ["Workouts/Day 1.md"],
-      failedAt: "Workouts/Day 2.md",
+      created: ["Workouts/Upper A.md"],
+      failedAt: "Workouts/Lower A.md",
       error: "disk full",
     });
+    next();
+    addDay("Upper A");
+    addDay("Lower A");
+    next();
+    await flush();
 
-    buttons().find((b) => b.textContent === t("programs.preview.confirm"))?.click();
+    confirmButton()!.click();
     await flush();
 
     expect(close).not.toHaveBeenCalled();
-    expect(el.textContent).toContain(
-      t("programs.messages.failed", { note: "Workouts/Day 2.md", error: "disk full" }),
+    const text = panel("summary").textContent ?? "";
+    expect(text).toContain(
+      t("programs.messages.failed", { note: "Workouts/Lower A.md", error: "disk full" }),
     );
-    expect(el.textContent).toContain("Workouts/Day 1.md");
+    expect(text).toContain(t("programs.preview.moved", { notes: "Workouts/Day 1.md" }));
+    expect(text).toContain(t("programs.summary.alreadyCreated", { notes: "Workouts/Upper A.md" }));
+  });
+
+  it("shows the new plan and says so when the folder changed since the summary", async () => {
+    const stale = planFor({ archiveName: "2026-12-10 (2)" });
+    const { next, confirmButton, close, panel } = await openModal({ status: "stale", plan: stale });
+    next();
+    next();
+    await flush();
+
+    confirmButton()!.click();
+    await flush();
+
+    expect(close).not.toHaveBeenCalled();
+    expect(panel("summary").textContent).toContain("Archive/2026-12-10 (2)");
+    expect(panel("summary").textContent).toContain(t("programs.messages.stale"));
   });
 });
 

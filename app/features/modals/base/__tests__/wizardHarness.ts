@@ -41,8 +41,11 @@ function wizardHost(
   return { app, plugin, inserted };
 }
 
-/** The handles the wizard tests use, on a modal's content */
-function wizardHandles(contentEl: HTMLElement) {
+/**
+ * The handles the wizard tests use, on a modal's content (also for a modal
+ * a test opens itself, whose constructor takes more than the plugin)
+ */
+export function wizardHandles(contentEl: HTMLElement) {
   const button = (text: string) =>
     [...contentEl.querySelectorAll("button")].find((b) => b.textContent === text) as
       | HTMLButtonElement
@@ -54,13 +57,15 @@ function wizardHandles(contentEl: HTMLElement) {
       .map((p) => p.dataset.stepId);
   const exercise = () => panel("exercise").querySelector<HTMLInputElement>("input[type='text']")!;
   const next = () => button(t("wizard.next"))!.click();
+  const back = () => button(t("wizard.back"))!.click();
+  const cancel = () => button(t("modal.buttons.cancel"))!.click();
   const field = (label: string) =>
     [...contentEl.querySelectorAll(".workout-field-with-adjust")]
       .find((el) => el.textContent?.includes(label))!
       .querySelector("input")!;
   const tab = (n: number) =>
     contentEl.querySelectorAll<HTMLButtonElement>(".workout-wizard-step")[n - 1];
-  return { button, panel, visible, exercise, next, field, tab };
+  return { button, panel, visible, exercise, next, back, cancel, field, tab };
 }
 
 /**

@@ -1415,6 +1415,32 @@
       "noNotes": "No workout notes yet.",
       "noExercises": "No exercises."
     },
+    "wizard": {
+      "archive": "Archive",
+      "days": "Days",
+      "summary": "Summary"
+    },
+    "days": {
+      "intro": "Name the days of the new plan. Each day becomes a note in {folder} with a session block.",
+      "none": "No days yet: only the current notes are archived.",
+      "add": "Add day",
+      "name": "Day name",
+      "placeholder": "e.g. Upper A",
+      "remove": "Remove day",
+      "errors": {
+        "emptyName": "Give the day a name.",
+        "invalidName": "A note name can't hold \\ / : * ? \" < > | # ^ [ ] or start or end with a dot.",
+        "duplicateName": "Another day already has this name.",
+        "nameTaken": "A note with this name stays in {folder}."
+      }
+    },
+    "summary": {
+      "create": "Notes to create ({count})",
+      "createTag": "Create",
+      "noDays": "No new notes: only the current notes are archived.",
+      "alreadyCreated": "Already created: {notes}",
+      "loading": "Reading the plan…"
+    },
     "preview": {
       "title": "Start new program",
       "destination": "Archive to",
@@ -1450,6 +1476,9 @@
       "noFolder": "Set the current-program folder first, in Settings → Programs.",
       "folderMissing": "The current-program folder {folder} does not exist.",
       "done": "Archived {count} notes to {folder}.",
+      "created": "Created {count} notes in {folder}.",
+      "createdOne": "Created 1 note in {folder}.",
+      "invalid": "Some days can't be created with their names. Go back to Days and fix them.",
       "stale": "The folder changed since the preview. Check the updated plan and confirm again.",
       "nothing": "There is nothing to archive.",
       "failed": "Archiving stopped at {note}: {error}",

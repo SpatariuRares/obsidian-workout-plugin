@@ -43,3 +43,33 @@
   color: var(--workout-text-error);
   font-size: var(--workout-font-sm);
 }
+
+/* Start new program: the Days step */
+.workout-program-days {
+  display: flex;
+  flex-direction: column;
+  gap: var(--workout-space-sm);
+  margin-bottom: var(--workout-space-sm);
+}
+
+.workout-program-day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--workout-space-xs) var(--workout-space-sm);
+
+  .workout-wizard-error {
+    grid-column: 1 / -1;
+  }
+}
+
+.workout-program-day .workout-program-day-name {
+  width: 100%;
+  min-width: 0;
+}
+
+.workout-program-days-intro,
+.workout-program-days-none {
+  color: var(--text-muted);
+  font-size: var(--workout-font-sm);
+}

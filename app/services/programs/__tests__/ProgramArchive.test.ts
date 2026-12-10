@@ -158,6 +158,22 @@ describe("ProgramArchive.plan details", () => {
     expect(plan.notes[0].destination).toBe("Archive/2026-12-10 (3)/Day 1.md");
   });
 
+  it("never nests folders from a typed name: characters a file name can't hold become dashes", async () => {
+    const { vault, archive } = setup();
+    vault.note("Workouts/Day 1.md", DAY_1);
+    vault.folderAt("Archive/Block A-B");
+
+    const plan = await archive.plan(TODAY, { archiveName: ' Block A/B ' });
+    const odd = await archive.plan(TODAY, { archiveName: 'Q1: "push|pull"?' });
+    const onlyIllegal = await archive.plan(TODAY, { archiveName: "///" });
+
+    expect(plan.archiveName).toBe("Block A-B");
+    expect(plan.archiveFolder).toBe("Archive/Block A-B (2)");
+    expect(plan.notes[0].destination).toBe("Archive/Block A-B (2)/Day 1.md");
+    expect(odd.archiveFolder).toBe("Archive/Q1- -push-pull--");
+    expect(onlyIllegal.archiveFolder).toBe("Archive/2026-12-10");
+  });
+
   it("names the folder from the pattern, or from the name typed in the preview", async () => {
     const { vault, archive } = setup({
       settings: { programArchiveNamePattern: "Program {date}" },

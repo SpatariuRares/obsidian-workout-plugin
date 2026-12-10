@@ -1,11 +1,11 @@
 import type { App, Setting } from "obsidian";
 import { t } from "@app/i18n";
+import { PathUtils } from "@app/utils/PathUtils";
 import type { DefinitionItem } from "@app/features/settings/settingDefinitionTypes";
 import { FolderSuggest } from "@app/features/common/suggest/FolderSuggest";
 import type { SettingsPort } from "@app/types/PluginPorts";
 import {
   DEFAULT_ARCHIVE_NAME_PATTERN,
-  folderSetting,
   noteSetting,
 } from "@app/services/programs/ProgramArchive";
 
@@ -62,7 +62,7 @@ export class ProgramsSettings {
         .setPlaceholder(t("forms.enterFolderPath"))
         .setValue(this.plugin.settings[key])
         .onChange(async (value) => {
-          this.plugin.settings[key] = folderSetting(value);
+          this.plugin.settings[key] = PathUtils.vaultPath(value);
           await this.plugin.saveSettings();
         });
     });

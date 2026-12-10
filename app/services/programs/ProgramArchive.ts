@@ -1,10 +1,10 @@
 // "Start new program": the workout notes of the current-program folder move
 // into a new archive folder (spec #146).
-import { normalizePath, TFile, TFolder, type App } from "obsidian";
+import { TFile, TFolder, type App } from "obsidian";
 import type { WorkoutChartsSettings, WorkoutLogData } from "@app/types/WorkoutLogData";
 import type { ExerciseLibrary } from "@app/services/exercise/ExerciseLibrary";
 import { readWorkoutNote } from "@app/services/notes/WorkoutNote";
-import { idOf, workoutNoteId } from "@app/services/notes/WorkoutNoteId";
+import { idOf, noteWorkout, workoutNoteId } from "@app/services/notes/WorkoutNoteId";
 import { isLegacySetOf, localDay, TrainingHistory } from "@app/services/history/TrainingHistory";
 import type { WorkoutIdAssignment } from "@app/services/data/WorkoutLogFile";
 import {
@@ -15,6 +15,7 @@ import {
 import { PathUtils } from "@app/utils/PathUtils";
 import { StringUtils } from "@app/utils/StringUtils";
 import { ErrorUtils } from "@app/utils/ErrorUtils";
+import { t } from "@app/i18n";
 
 export type ProgramSettings = Pick<
   WorkoutChartsSettings,
@@ -129,9 +130,8 @@ export class ProgramArchive {
   /** What archiving would do today; changes nothing */
   async plan(today: Date, options: PlanOptions = {}): Promise<ArchivePlan> {
     const { app, settings } = this.deps;
-    const sourceFolder = folderSetting(settings.currentProgramFolder);
-    const archiveName =
-      options.archiveName?.trim() || archiveNameFor(settings.programArchiveNamePattern, today);
+    const sourceFolder = PathUtils.vaultPath(settings.currentProgramFolder);
+    const archiveName = archiveNameFor(settings.programArchiveNamePattern, today, options.archiveName);
     const writeIndex = options.writeIndex ?? settings.writeProgramIndex;
     const base = {
       sourceFolder,
@@ -151,7 +151,7 @@ export class ProgramArchive {
     }
 
     const archiveFolder = this.freeFolder(
-      joinPath(folderSetting(settings.programArchiveFolder), archiveName),
+      PathUtils.join(PathUtils.vaultPath(settings.programArchiveFolder), archiveName),
     );
     const log = await this.deps.readLog();
     const history = new TrainingHistory(log);
@@ -178,9 +178,8 @@ export class ProgramArchive {
           path: child.path,
           name,
           id,
-          destination: joinPath(archiveFolder, child.name),
-          sessions: history.sessions({ workout: id ? { workout: name, workoutId: id } : name })
-            .length,
+          destination: PathUtils.join(archiveFolder, child.name),
+          sessions: history.sessions({ workout: noteWorkout(name, id) }).length,
           exercises: exercises.length,
         });
       }
@@ -243,7 +242,7 @@ export class ProgramArchive {
     }
 
     try {
-      await createFolders(app, archiveFolder);
+      await PathUtils.ensureFolder(app, archiveFolder);
     } catch (error) {
       return failed(archiveFolder, error);
     }
@@ -251,7 +250,7 @@ export class ProgramArchive {
     for (const note of current.notes) {
       try {
         const file = app.vault.getAbstractFileByPath(note.path);
-        if (!(file instanceof TFile)) throw new Error(`No note at ${note.path}`);
+        if (!(file instanceof TFile)) throw new Error(t("programs.messages.noteMissing", { path: note.path }));
         await app.fileManager.renameFile(file, note.destination);
       } catch (error) {
         return failed(note.path, error);
@@ -293,9 +292,9 @@ export class ProgramArchive {
   ): IndexNote[] {
     const taken = new Set(notes.map((note) => StringUtils.normalize(note.destination)));
     const folderName = PathUtils.noteName(archiveFolder);
-    let path = joinPath(archiveFolder, `${folderName}.md`);
+    let path = PathUtils.join(archiveFolder, `${folderName}.md`);
     for (let n = 2; taken.has(StringUtils.normalize(path)); n++) {
-      path = joinPath(archiveFolder, `${folderName} (${n}).md`);
+      path = PathUtils.join(archiveFolder, `${folderName} (${n}).md`);
     }
     const archived = notes.map((note) => ({
       path: note.destination,
@@ -313,25 +312,28 @@ export class ProgramArchive {
   }
 }
 
-/** The pattern's name for today: `{date}` is the local date, YYYY-MM-DD */
-export function archiveNameFor(pattern: string | undefined, today: Date): string {
-  const name = (pattern?.trim() || DEFAULT_ARCHIVE_NAME_PATTERN)
+/**
+ * The archive folder's name: the one typed in the preview, else the
+ * pattern's for today (`{date}` is the local date, YYYY-MM-DD), as one
+ * folder name (`PathUtils.fileName`: a "/" never nests folders); the date
+ * when nothing is left.
+ */
+export function archiveNameFor(
+  pattern: string | undefined,
+  today: Date,
+  typed?: string,
+): string {
+  const patterned = (pattern?.trim() || DEFAULT_ARCHIVE_NAME_PATTERN)
     .split("{date}")
-    .join(localDay(today))
-    .trim();
-  return name || localDay(today);
-}
-
-/** A folder setting as a vault path: trimmed, normalized, no slash at either end ("" = none) */
-export function folderSetting(value: string | undefined): string {
-  const trimmed = value?.trim() ?? "";
-  if (!trimmed) return "";
-  return normalizePath(trimmed).replace(/^\/+|\/+$/g, "");
+    .join(localDay(today));
+  return (
+    PathUtils.fileName(typed ?? "") || PathUtils.fileName(patterned) || localDay(today)
+  );
 }
 
 /** A note setting as a vault path ending in `.md` ("" = none) */
 export function noteSetting(value: string | undefined): string {
-  const path = folderSetting(value);
+  const path = PathUtils.vaultPath(value);
   if (!path) return "";
   return /\.md$/i.test(path) ? path : `${path}.md`;
 }
@@ -347,25 +349,12 @@ async function writeIndexNote(app: Pick<App, "vault">, index: IndexNote): Promis
     await app.vault.process(existing, () => index.text);
     return;
   }
-  const folder = PathUtils.getFolderPath(index.path);
-  if (folder) await createFolders(app, folder);
+  await PathUtils.ensureParentFolder(app, index.path);
   await app.vault.create(index.path, index.text);
-}
-
-function joinPath(folder: string, name: string): string {
-  return normalizePath(folder ? `${folder}/${name}` : name);
 }
 
 function byPath(a: { path: string }, b: { path: string }): number {
   return a.path.localeCompare(b.path);
-}
-
-/** Creates the folder and the folders above it that don't exist yet */
-async function createFolders(app: Pick<App, "vault">, path: string): Promise<void> {
-  const parts = path.split("/");
-  for (let i = 1; i <= parts.length; i++) {
-    await PathUtils.ensureFolder(app as App, parts.slice(0, i).join("/"));
-  }
 }
 
 function withToken(plan: Omit<ArchivePlan, "token">): ArchivePlan {

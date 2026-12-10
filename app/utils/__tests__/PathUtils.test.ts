@@ -60,6 +60,12 @@ describe("PathUtils.ensureFolder", () => {
     expect(createFolder).toHaveBeenCalledWith("Workouts/Logs");
   });
 
+  it("creates the missing folders above it too", async () => {
+    const { app, createFolder } = fakeApp({ Archive: new TFolder() });
+    await PathUtils.ensureFolder(app, "Archive/2026/Block A");
+    expect(createFolder.mock.calls).toEqual([["Archive/2026"], ["Archive/2026/Block A"]]);
+  });
+
   it("leaves an existing folder alone", async () => {
     const { app, createFolder } = fakeApp({ Workouts: new TFolder() });
     await PathUtils.ensureFolder(app, "Workouts");
@@ -97,5 +103,29 @@ describe("PathUtils.activeNoteLink", () => {
   it("is empty without an active note", () => {
     expect(PathUtils.activeNoteLink(fakeApp().app)).toBe("");
     expect(PathUtils.activeNoteLink(fakeApp({}, null).app)).toBe("");
+  });
+});
+
+describe("PathUtils.fileName", () => {
+  it("turns characters a name can't hold into dashes, so a name never nests folders", () => {
+    expect(PathUtils.fileName(" Block A/B ")).toBe("Block A-B");
+    expect(PathUtils.fileName('a\\b:c*d?e"f<g>h|i#j^k[l]')).toBe("a-b-c-d-e-f-g-h-i-j-k-l-");
+  });
+
+  it("drops dots and spaces at the ends, and is empty when nothing is left", () => {
+    expect(PathUtils.fileName("..hidden. ")).toBe("hidden");
+    expect(PathUtils.fileName(" / : ")).toBe("");
+  });
+});
+
+describe("PathUtils.vaultPath and join", () => {
+  it("reads a typed path as a vault path", () => {
+    expect(PathUtils.vaultPath(" /Workouts/Current/ ")).toBe("Workouts/Current");
+    expect(PathUtils.vaultPath("  ")).toBe("");
+  });
+
+  it("joins a name to a folder, or to the vault root", () => {
+    expect(PathUtils.join("Archive", "Day 1.md")).toBe("Archive/Day 1.md");
+    expect(PathUtils.join("", "Day 1.md")).toBe("Day 1.md");
   });
 });

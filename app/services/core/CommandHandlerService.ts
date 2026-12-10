@@ -32,7 +32,8 @@ import { WhatsNewModal } from "@app/features/modals/common/WhatsNewModal";
 import { durationBlock } from "@app/features/duration/durationBlock";
 import { sessionBlock } from "@app/features/session/sessionBlock";
 import { StartNewProgramModal } from "@app/features/programs/modals/StartNewProgramModal";
-import { ProgramArchive, folderSetting } from "@app/services/programs/ProgramArchive";
+import { ProgramArchive } from "@app/services/programs/ProgramArchive";
+import { PathUtils } from "@app/utils/PathUtils";
 import { betaEnabled, START_NEW_PROGRAM } from "@app/services/features/BetaFeatures";
 
 type CommandHandlerPlugin = WorkoutPluginContext & CommandRegistryPort & WorkoutAPIPort & TemplateGeneratorPort;
@@ -325,7 +326,7 @@ export class CommandHandlerService {
   /** Opens the archive preview, or says where to set the folder it needs */
   private startNewProgram(): void {
     const { settings } = this.plugin;
-    if (!folderSetting(settings.currentProgramFolder)) {
+    if (!PathUtils.vaultPath(settings.currentProgramFolder)) {
       new Notice(t("programs.messages.noFolder"));
       return;
     }

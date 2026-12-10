@@ -1446,6 +1446,7 @@
       "stale": "The folder changed since the preview. Check the updated plan and confirm again.",
       "nothing": "There is nothing to archive.",
       "failed": "Archiving stopped at {note}: {error}",
+      "noteMissing": "The note {path} is no longer there.",
       "error": "Could not read the current-program folder: {error}"
     }
   }

@@ -1,4 +1,8 @@
-import { App, MarkdownView, TFolder } from "obsidian";
+import { App, MarkdownView, normalizePath, TFolder } from "obsidian";
+
+// What a file or folder name can't hold: path separators, the characters
+// Windows/macOS refuse, and those that break an Obsidian link (# ^ [ ] |)
+const ILLEGAL_NAME_CHARS = /[\\/:*?"<>|#^[\]]/g;
 
 /**
  * Utility for path computation and folder management related to CSV files.
@@ -47,16 +51,51 @@ export class PathUtils {
   }
 
   /**
-   * Ensures a folder exists, creating it if necessary.
-   * @throws when a file already holds the path
+   * Ensures a folder exists, creating it and the folders above it that are
+   * missing.
+   * @throws when a file already holds the path or a folder above it
    */
-  static async ensureFolder(app: App, path: string): Promise<void> {
-    const existing = app.vault.getAbstractFileByPath(path);
-    if (!existing) {
-      await app.vault.createFolder(path);
-    } else if (!(existing instanceof TFolder)) {
-      throw new Error(`Path '${path}' exists but is not a folder.`);
+  static async ensureFolder(app: Pick<App, "vault">, path: string): Promise<void> {
+    const parts = path.split("/");
+    for (let i = 1; i <= parts.length; i++) {
+      const folder = parts.slice(0, i).join("/");
+      const existing = app.vault.getAbstractFileByPath(folder);
+      if (!existing) {
+        await app.vault.createFolder(folder);
+      } else if (!(existing instanceof TFolder)) {
+        throw new Error(`Path '${folder}' exists but is not a folder.`);
+      }
     }
+  }
+
+  /**
+   * A folder or note path typed in a setting as a vault path: trimmed,
+   * normalized, no slash at either end ("" = none).
+   */
+  static vaultPath(value: string | undefined): string {
+    const trimmed = value?.trim() ?? "";
+    if (!trimmed) return "";
+    return normalizePath(trimmed).replace(/^\/+|\/+$/g, "");
+  }
+
+  /** `name` inside `folder` ("" = the vault root), normalized */
+  static join(folder: string, name: string): string {
+    return normalizePath(folder ? `${folder}/${name}` : name);
+  }
+
+  /**
+   * A typed name made safe for one file or folder: every character a name
+   * can't hold (`/` included, so it never nests folders) becomes "-", and
+   * spaces and dots at either end go. "" when nothing is left.
+   */
+  static fileName(name: string): string {
+    if (!name.replace(ILLEGAL_NAME_CHARS, "").trim()) return "";
+    return name
+      .replace(ILLEGAL_NAME_CHARS, "-")
+      .trim()
+      .replace(/^\.+/, "")
+      .replace(/[\s.]+$/, "")
+      .trim();
   }
 
   /**
@@ -64,7 +103,7 @@ export class PathUtils {
    * @throws when a file already holds the folder's path
    */
   static async ensureParentFolder(
-    app: App,
+    app: Pick<App, "vault">,
     filePath: string,
   ): Promise<void> {
     const folder = this.getFolderPath(filePath);

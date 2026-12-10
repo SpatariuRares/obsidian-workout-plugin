@@ -19,7 +19,8 @@ import { restBlockAction } from "@app/features/tables/modals/restBlockAction";
 import {
   TrainingHistory,
   localDay,
-  sameWorkout,
+  isSameWorkout,
+  type WorkoutRef,
 } from "@app/services/history/TrainingHistory";
 import type { WorkoutLogData } from "@app/types/WorkoutLogData";
 import { betweenRest } from "@app/features/tables/setsBlock";
@@ -40,6 +41,7 @@ import {
 import { StringUtils } from "@app/utils/StringUtils";
 import { t } from "@app/i18n";
 import { programWeekBadge } from "@app/features/common/ui/programWeekBadge";
+import { blockWorkout } from "@app/services/notes/WorkoutNoteId";
 import { canonicalExercises } from "@app/features/tables/setsBlock";
 
 /**
@@ -99,6 +101,11 @@ class SessionRenderChild extends MarkdownRenderChild {
     this.restTimer = new RestTimer(plugin, activeTimers);
   }
 
+  /** This note's workout: its name and, once it has one, its id */
+  private shownWorkout(): WorkoutRef {
+    return blockWorkout(this.plugin.app, this.sourcePath, undefined);
+  }
+
   onload(): void {
     const { eventBus, app } = this.plugin;
     const refresh = () => void this.render();
@@ -131,9 +138,9 @@ class SessionRenderChild extends MarkdownRenderChild {
       exercise: string;
       workout?: string;
     },
-    entry: Pick<WorkoutLogData, "block" | "protocol">,
+    entry: Pick<WorkoutLogData, "block" | "protocol" | "workoutId">,
   ): Promise<void> {
-    if (!sameWorkout(context.workout, this.workout)) {
+    if (!isSameWorkout({ workout: context.workout, workoutId: entry.workoutId }, this.shownWorkout())) {
       await this.render();
       return;
     }
@@ -194,7 +201,7 @@ class SessionRenderChild extends MarkdownRenderChild {
     const today = localDay(new Date());
     const todaysSets =
       new TrainingHistory(logs)
-        .sessions({ workout: this.workout })
+        .sessions({ workout: this.shownWorkout() })
         .find((session) => session.day === today)?.sets ?? [];
     const { done } = sessionProgress(plan, todaysSets);
     const progress = supersetProgress(step, done[stepIndex] ?? []);
@@ -237,10 +244,10 @@ class SessionRenderChild extends MarkdownRenderChild {
 
       const today = localDay(new Date());
       const history = new TrainingHistory(logs);
-      const badge = programWeekBadge(this.plugin.settings, history, this.workout);
+      const badge = programWeekBadge(this.plugin.settings, history, this.shownWorkout());
       const todaysSets =
         history
-          .sessions({ workout: this.workout })
+          .sessions({ workout: this.shownWorkout() })
           .find((session) => session.day === today)?.sets ?? [];
       const { done, current } = sessionProgress(steps, todaysSets);
       const index =

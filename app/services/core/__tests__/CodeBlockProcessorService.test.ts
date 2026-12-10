@@ -748,6 +748,44 @@ describe("CodeBlockProcessorService", () => {
       cleanups.forEach((fn) => fn());
     });
 
+    it("with no workout, starts only on sets of its note's id or of its name with no id", async () => {
+      mockPlugin.app = new FakeVault({ "Program/Day 1.md": { id: "new" } }).app;
+      const ctx = {
+        addChild: jest.fn(),
+        sourcePath: "Program/Day 1.md",
+      } as unknown as MarkdownPostProcessorContext;
+
+      await (service as any).handleWorkoutTimer(
+        "duration: 60\nexercise: Squat",
+        createObsidianContainer(),
+        ctx,
+      );
+      const child = (ctx.addChild as jest.Mock).mock.calls[0][0];
+      const cleanups: Array<() => void> = [];
+      child.register = (fn: () => void) => cleanups.push(fn);
+      child.onload();
+      const timerView = Array.from(activeTimers.values())[0];
+      jest.spyOn(timerView, "reset").mockImplementation(() => {});
+      const start = jest.spyOn(timerView, "start").mockImplementation(() => {});
+      const logged = (workoutId?: string) =>
+        eventBus.emit({
+          type: "log:added",
+          payload: {
+            entry: { exercise: "Squat", workout: "Day 1", workoutId } as never,
+            context: { exercise: "Squat", workout: "Day 1" },
+          },
+        });
+
+      // An archived "Day 1"
+      logged("old");
+      expect(start).not.toHaveBeenCalled();
+      logged("new");
+      expect(start).toHaveBeenCalledTimes(1);
+      logged(undefined);
+      expect(start).toHaveBeenCalledTimes(2);
+      cleanups.forEach((fn) => fn());
+    });
+
     it("should create timer and register child", async () => {
       const el = createObsidianContainer();
       const ctx = {

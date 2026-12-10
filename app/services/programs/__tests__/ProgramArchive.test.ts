@@ -82,6 +82,21 @@ describe("ProgramArchive.plan details", () => {
     expect(plan.notes[0]).toMatchObject({ name: "Day 1", sessions: 2, exercises: 2 });
   });
 
+  it("counts only the sessions of the note's id when it has one", async () => {
+    const { vault, archive } = setup({
+      logs: [
+        logRow({ date: "2026-12-01T10:00:00", workout: "Day 1", workoutId: "new" }),
+        logRow({ date: "2026-11-01T10:00:00", workout: "Day 1", workoutId: "old" }),
+        logRow({ date: "2026-10-01T10:00:00", workout: "Day 1" }),
+      ],
+    });
+    vault.note("Workouts/Day 1.md", DAY_1, { id: "new" });
+
+    const plan = await archive.plan(TODAY);
+
+    expect(plan.notes[0].sessions).toBe(2);
+  });
+
   it("adds a suffix when the archive folder is taken", async () => {
     const { vault, archive } = setup();
     vault.note("Workouts/Day 1.md", DAY_1);

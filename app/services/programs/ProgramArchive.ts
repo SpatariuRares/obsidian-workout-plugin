@@ -131,12 +131,14 @@ export class ProgramArchive {
           continue;
         }
         const name = PathUtils.noteName(child.path);
+        const id = idOf(app.metadataCache.getFileCache(child)?.frontmatter);
         notes.push({
           path: child.path,
           name,
-          id: idOf(app.metadataCache.getFileCache(child)?.frontmatter),
+          id,
           destination: joinPath(archiveFolder, child.name),
-          sessions: history.sessions({ workout: name }).length,
+          sessions: history.sessions({ workout: id ? { workout: name, workoutId: id } : name })
+            .length,
           exercises: this.countExercises(content),
         });
       }

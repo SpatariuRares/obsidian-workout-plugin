@@ -18,7 +18,6 @@ import { EmbeddedTimerView } from "@app/features/timer/views/EmbeddedTimerView";
 import { EmbeddedDashboardView } from "@app/features/dashboard/views/EmbeddedDashboardView";
 import { EmbeddedDurationView } from "@app/features/duration/views/EmbeddedDurationView";
 import { ErrorUtils } from "@app/utils/ErrorUtils";
-import { PathUtils } from "@app/utils/PathUtils";
 import { EmbeddedTimerParams } from "@app/features/timer/types";
 import { DashboardViewState } from "@app/features/dashboard/types";
 import { chartBlock } from "@app/features/charts/chartBlock";
@@ -44,7 +43,8 @@ import {
 } from "obsidian";
 import { WorkoutEventBus } from "@app/services/events/WorkoutEventBus";
 import { normalizeExercise } from "@app/services/events/WorkoutEventTypes";
-import { sameWorkout } from "@app/services/history/TrainingHistory";
+import { isSameWorkout, type WorkoutRef } from "@app/services/history/TrainingHistory";
+import { blockWorkout } from "@app/services/notes/WorkoutNoteId";
 
 type CodeBlockProcessorPlugin = WorkoutPluginContext &
   MarkdownCodeBlockProcessorPort;
@@ -56,7 +56,8 @@ class TimerRenderChild extends MarkdownRenderChild {
     private activeTimers: Map<string, EmbeddedTimerView>,
     private persistentId?: string,
     private exercise?: string,
-    private workout?: string,
+    /** The workout whose sets start the timer, read when a set is logged */
+    private workout?: () => WorkoutRef,
     private eventBus?: WorkoutEventBus,
   ) {
     super(containerEl);
@@ -70,11 +71,11 @@ class TimerRenderChild extends MarkdownRenderChild {
 
     // Only auto-start on log:added, not on edit/delete
     this.register(
-      this.eventBus.on("log:added", ({ context }) => {
+      this.eventBus.on("log:added", ({ entry, context }) => {
         if (
           normalizeExercise(context.exercise) === exerciseNorm &&
           context.workout &&
-          sameWorkout(context.workout, workout) &&
+          isSameWorkout({ workout: context.workout, workoutId: entry.workoutId }, workout()) &&
           !this.timerView.isTimerRunning()
         ) {
           this.timerView.reset();
@@ -302,9 +303,10 @@ export class CodeBlockProcessorService {
       this.activeTimers.set(timerView.getId(), timerView);
     }
 
-    // Resolve workout: fallback to current file title if not in code block
+    // Resolve workout: the block's `workout:`, else the note's (by its id)
     const timerExercise = params.exercise;
-    const timerWorkout = params.workout || PathUtils.noteName(ctx.sourcePath);
+    const timerWorkout = () =>
+      blockWorkout(this.plugin.app, ctx.sourcePath, params.workout);
 
     // Register lifecycle manager + auto-start listener on log-added
     ctx.addChild(

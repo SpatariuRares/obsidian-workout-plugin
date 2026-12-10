@@ -117,6 +117,7 @@ function setup(
   activeTimers = new Map<string, EmbeddedTimerView>(),
   settings: { showProgramWeek?: boolean } = {},
   library: ExerciseLibrary = exerciseLibrary(),
+  frontmatter: Record<string, unknown> = {},
 ) {
   const file = Object.assign(new TFile(), { path: NOTE_PATH });
   let onModify: ((f: unknown) => void) | undefined;
@@ -132,6 +133,9 @@ function setup(
           onModify = handler;
           return {};
         },
+      },
+      metadataCache: {
+        getFileCache: (f: unknown) => (f === file ? { frontmatter } : null),
       },
     },
     settings: { ...settings, weightUnit: "kg", timerPresets: {}, defaultTimerPreset: null },
@@ -697,6 +701,20 @@ describe("EmbeddedSessionView program week", () => {
     await flush();
 
     expect(badge(el)).toBe(t("common.programWeek", { week: 1 }));
+  });
+
+  it("counts only the weeks of the note's id, not of an archived note with its name", async () => {
+    const archived = (day: string) => ({ ...set("Squat", 100, day), workoutId: "old" });
+    const rows = [archived(weeksAgo(3)), archived(weeksAgo(2)), set("Squat", 100, weeksAgo(1))];
+
+    const fresh = setup(rows, NOTE, undefined, {}, undefined, { id: "new" });
+    await flush();
+    // The legacy set (no id) of its name counts, the archived note's don't
+    expect(badge(fresh.el)).toBe(t("common.programWeek", { week: 2 }));
+
+    const old = setup(rows, NOTE, undefined, {}, undefined, { id: "old" });
+    await flush();
+    expect(badge(old.el)).toBe(t("common.programWeek", { week: 4 }));
   });
 
   it("shows nothing once the setting is turned off", async () => {

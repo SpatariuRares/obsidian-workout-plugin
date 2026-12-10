@@ -1,5 +1,5 @@
 import { t } from "@app/i18n";
-import type { TrainingHistory } from "@app/services/history/TrainingHistory";
+import type { TrainingHistory, WorkoutRef } from "@app/services/history/TrainingHistory";
 import type { WorkoutChartsSettings } from "@app/types/WorkoutLogData";
 
 /**
@@ -10,7 +10,7 @@ import type { WorkoutChartsSettings } from "@app/types/WorkoutLogData";
 export function programWeekBadge(
   settings: Partial<Pick<WorkoutChartsSettings, "showProgramWeek">>,
   history: TrainingHistory,
-  workout: string,
+  workout: string | WorkoutRef,
   today: Date = new Date(),
 ): string | undefined {
   if (settings.showProgramWeek === false) return undefined;

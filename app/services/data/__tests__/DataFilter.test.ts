@@ -206,6 +206,23 @@ describe("DataFilter", () => {
         expect(result.filteredData).toHaveLength(1);
         expect(result.filteredData[0].exercise).toBe("Deadlift");
       });
+
+      it("keeps the loose name rule for an explicit workout, whatever the sets' workout note ids", () => {
+        const sets: WorkoutLogData[] = [
+          { ...mockLogData[0], workout: "Day 1", workoutId: "old" },
+          { ...mockLogData[0], workout: "Day 1", workoutId: "new" },
+          { ...mockLogData[0], workout: "[[Day 1 B]]" },
+          { ...mockLogData[0], workout: "Day 2", workoutId: "new" },
+        ];
+
+        const result = DataFilter.filterData(sets, { workout: "day 1" });
+
+        expect(result.filteredData.map((s) => s.workout)).toEqual([
+          "Day 1",
+          "Day 1",
+          "[[Day 1 B]]",
+        ]);
+      });
     });
 
     describe("Exercise Filtering (Exact Match)", () => {

@@ -88,6 +88,13 @@ describe("StartNewProgramModal", () => {
     expect(t("programs.preview.legacySets", { count: 42 })).toContain("42");
   });
 
+  it("marks Archive and start as destructive", async () => {
+    const { buttons } = await openModal();
+
+    const confirm = buttons().find((b) => b.textContent === t("programs.preview.confirm"));
+    expect(confirm?.classList.contains("workout-btn-danger")).toBe(true);
+  });
+
   it("changes nothing on Cancel", async () => {
     const { archive, close, buttons } = await openModal();
 

@@ -1,6 +1,6 @@
 import { App, Notice } from "obsidian";
 import { ModalBase } from "@app/features/modals/base/ModalBase";
-import { Button } from "@app/components/atoms";
+import { Button, BUTTONVARIANT } from "@app/components/atoms";
 import type {
   ArchivePlan,
   ArchiveResult,
@@ -69,6 +69,8 @@ export class StartNewProgramModal extends ModalBase {
     const { primary } = Button.createModalActions(contentEl, {
       primary: {
         text: t("programs.preview.confirm"),
+        // Destructive: moves the notes and rewrites the log
+        variant: BUTTONVARIANT.DANGER,
         onClick: () => this.confirm(),
       },
       onCancel: () => this.close(),
@@ -103,7 +105,7 @@ export class StartNewProgramModal extends ModalBase {
     const destination = this.createSection(el, t("programs.preview.destination"));
     destination.createEl("code", {
       cls: "workout-program-archive-destination",
-      text: plan.archiveFolder || "—",
+      text: plan.archiveFolder || t("programs.preview.noDestination"),
     });
 
     const notes = this.createSection(
@@ -125,10 +127,10 @@ export class StartNewProgramModal extends ModalBase {
       head.createSpan({ cls: "workout-program-archive-name", text: note.name });
       item.createDiv({
         cls: "workout-program-archive-detail",
-        text: [
-          note.id ? t("programs.preview.id", { id: note.id }) : t("programs.preview.idAssigned"),
-          t("programs.preview.counts", { sessions: note.sessions, exercises: note.exercises }),
-        ].join(" · "),
+        text: t("programs.preview.noteDetail", {
+          id: note.id ? t("programs.preview.id", { id: note.id }) : t("programs.preview.idAssigned"),
+          counts: t("programs.preview.counts", { sessions: note.sessions, exercises: note.exercises }),
+        }),
       });
     }
 

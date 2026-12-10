@@ -40,19 +40,15 @@ export function noteExercises(
   });
 }
 
+/** The blocks that name exercises, as BlockIdMigration finds a block's schema */
+const EXERCISE_BLOCKS = [setsBlock, tableBlock, chartBlock];
+
 /** The exercise fields of a block, read with its schema; null for other or invalid blocks */
 function blockParams(
   type: string,
   body: string,
 ): { exercise?: string; exercises?: string[] } | null {
-  const schema =
-    type === setsBlock.type
-      ? setsBlock
-      : type === tableBlock.type
-        ? tableBlock
-        : type === chartBlock.type
-          ? chartBlock
-          : null;
+  const schema = EXERCISE_BLOCKS.find((s) => s.type === type);
   if (!schema) return null;
   const { params, errors } = schema.parse(body);
   return errors.length > 0 ? null : params;

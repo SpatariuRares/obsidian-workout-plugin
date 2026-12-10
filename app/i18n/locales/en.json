@@ -1424,6 +1424,8 @@
       "idAssigned": "id assigned now",
       "id": "id {id}",
       "counts": "{sessions} sessions · {exercises} exercises",
+      "noteDetail": "{id} · {counts}",
+      "noDestination": "—",
       "move": "Move",
       "skipped": "Left in place ({count})",
       "skipReasons": {

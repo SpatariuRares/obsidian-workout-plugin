@@ -6,6 +6,7 @@ import type { SettingsPort } from "@app/types/PluginPorts";
 import {
   DEFAULT_ARCHIVE_NAME_PATTERN,
   folderSetting,
+  noteSetting,
 } from "@app/services/programs/ProgramArchive";
 
 /** Settings → Programs: where "Start new program" reads and archives notes */
@@ -36,6 +37,16 @@ export class ProgramsSettings {
             desc: t("programs.settings.namePattern.desc"),
             render: (setting) => this.renderNamePattern(setting),
           },
+          {
+            name: t("programs.settings.indexNote.name"),
+            desc: t("programs.settings.indexNote.desc"),
+            render: (setting) => this.renderIndexNote(setting),
+          },
+          {
+            name: t("programs.settings.writeIndex.name"),
+            desc: t("programs.settings.writeIndex.desc"),
+            render: (setting) => this.renderWriteIndex(setting),
+          },
         ],
       },
     ];
@@ -55,6 +66,27 @@ export class ProgramsSettings {
           await this.plugin.saveSettings();
         });
     });
+  }
+
+  private renderWriteIndex(setting: Setting): void {
+    setting.addToggle((toggle) =>
+      toggle.setValue(this.plugin.settings.writeProgramIndex).onChange(async (value) => {
+        this.plugin.settings.writeProgramIndex = value;
+        await this.plugin.saveSettings();
+      }),
+    );
+  }
+
+  private renderIndexNote(setting: Setting): void {
+    setting.addText((text) =>
+      text
+        .setPlaceholder(t("programs.settings.indexNote.placeholder"))
+        .setValue(this.plugin.settings.programIndexNote)
+        .onChange(async (value) => {
+          this.plugin.settings.programIndexNote = noteSetting(value);
+          await this.plugin.saveSettings();
+        }),
+    );
   }
 
   private renderNamePattern(setting: Setting): void {

@@ -2,6 +2,9 @@ import { FakeVault } from "@app/services/exercise/__tests__/FakeVault";
 import { logRow } from "@app/types/__tests__/logRow";
 import type { WorkoutLogData } from "@app/types/WorkoutLogData";
 import { ProgramArchive, type ProgramSettings } from "@app/services/programs/ProgramArchive";
+import { LocalizationService, t } from "@app/i18n";
+
+beforeAll(() => LocalizationService.initialize({} as never));
 
 const TODAY = new Date(2026, 11, 10, 9, 30);
 
@@ -22,6 +25,8 @@ function setup(
   options: {
     settings?: Partial<ProgramSettings>;
     logs?: WorkoutLogData[];
+    /** Alias → page name */
+    aliases?: Record<string, string>;
   } = {},
 ) {
   const vault = new FakeVault();
@@ -31,12 +36,16 @@ function setup(
     currentProgramFolder: "Workouts",
     programArchiveFolder: "Archive",
     programArchiveNamePattern: "{date}",
+    programIndexNote: "",
+    writeProgramIndex: false,
     ...options.settings,
   };
+  const aliases = options.aliases ?? {};
   const archive = new ProgramArchive({
     app: vault.app as never,
     settings,
     readLog: async () => options.logs ?? [],
+    exercises: { canonicalName: (name) => aliases[name] ?? name },
   });
   return { vault, archive, settings };
 }
@@ -241,5 +250,162 @@ describe("ProgramArchive.apply", () => {
 
     expect(result.status).toBe("nothing");
     expect(vault.paths()).toEqual(["Workouts/Template.md"]);
+  });
+});
+
+const DAY_2 = [
+  "```workout-sets",
+  "exercises: [Pull-up, Dips]",
+  "```",
+  "",
+  "> ```workout-chart",
+  "> exercise: Barbell row",
+  "> ```",
+  "",
+  "```workout-log",
+  "exercise: pullup",
+  "```",
+].join("\n");
+
+const ARCHIVE_INDEX = [
+  "# Block A",
+  "",
+  "## [[Archive/Block A/Day 1|Day 1]]",
+  "",
+  "- [[Squat]]",
+  "- [[Bench Press]]",
+  "",
+  "## [[Archive/Block A/Day 2|Day 2]]",
+  "",
+  "- [[Pull-up]]",
+  "- [[Dips]]",
+  "- [[Barbell Row]]",
+  "",
+].join("\n");
+
+function indexSetup(settings: Partial<ProgramSettings> = {}) {
+  const ctx = setup({
+    settings: { programIndexNote: "Program.md", writeProgramIndex: true, ...settings },
+    aliases: { pullup: "Pull-up", "Barbell row": "Barbell Row" },
+  });
+  ctx.vault.note("Workouts/Day 1.md", DAY_1, { id: "a" });
+  ctx.vault.note("Workouts/Day 2.md", DAY_2, { id: "b" });
+  return ctx;
+}
+
+function currentIndex(lines: string[] = [t("programs.index.noNotes")]): string {
+  return [`# ${t("programs.index.currentTitle")}`, "", ...lines, ""].join("\n");
+}
+
+describe("ProgramArchive index notes", () => {
+  it("plans an archive index with each note's exercises, aliases under their page's name, and the current index", async () => {
+    const { archive } = indexSetup();
+
+    const plan = await archive.plan(TODAY, { archiveName: "Block A" });
+
+    expect(plan.writeIndex).toBe(true);
+    expect(plan.indexNotes).toEqual([
+      { kind: "archive", path: "Archive/Block A/Block A.md", text: ARCHIVE_INDEX },
+      { kind: "current", path: "Program.md", text: currentIndex() },
+    ]);
+    expect(plan.notes.map((n) => n.exercises)).toEqual([2, 3]);
+  });
+
+  it("plans no index notes with the toggle off, and the preview can turn it on or off", async () => {
+    const { archive } = indexSetup({ writeProgramIndex: false });
+
+    const off = await archive.plan(TODAY);
+    expect(off.writeIndex).toBe(false);
+    expect(off.indexNotes).toEqual([]);
+
+    const on = await archive.plan(TODAY, { writeIndex: true });
+    expect(on.indexNotes.map((n) => n.path)).toEqual([
+      "Archive/2026-12-10/2026-12-10.md",
+      "Program.md",
+    ]);
+    expect(on.token).not.toBe(off.token);
+    expect((await archive.plan(TODAY, { writeIndex: false })).indexNotes).toEqual([]);
+  });
+
+  it("writes only the archive index when no current index note is set", async () => {
+    const { archive } = indexSetup({ programIndexNote: " " });
+
+    const plan = await archive.plan(TODAY);
+
+    expect(plan.indexNotes.map((n) => n.path)).toEqual(["Archive/2026-12-10/2026-12-10.md"]);
+  });
+
+  it("names the archive index so that it takes no archived note's place", async () => {
+    const { vault, archive } = indexSetup();
+    vault.note("Workouts/2026-12-10.md", DAY_1);
+
+    const plan = await archive.plan(TODAY);
+
+    expect(plan.indexNotes[0].path).toBe("Archive/2026-12-10/2026-12-10 (2).md");
+  });
+
+  it("writes the archive index and rewrites the current index after moving the notes", async () => {
+    const { vault, archive } = indexSetup();
+    vault.note("Program.md", "- [[Day 1]]\n- [[Day 2]]\n");
+
+    const plan = await archive.plan(TODAY, { archiveName: "Block A" });
+    const result = await archive.apply(plan, TODAY);
+
+    expect(result.status).toBe("done");
+    expect(vault.content("Archive/Block A/Block A.md")).toBe(ARCHIVE_INDEX);
+    expect(vault.content("Program.md")).toBe(currentIndex());
+  });
+
+  it("creates the current index note, and its folder, when it does not exist", async () => {
+    const { vault, archive } = indexSetup({ programIndexNote: "Programs/Current.md" });
+
+    await archive.apply(await archive.plan(TODAY), TODAY);
+
+    expect(vault.content("Programs/Current.md")).toBe(currentIndex());
+  });
+
+  it("writes neither note with the toggle off", async () => {
+    const { vault, archive } = indexSetup({ writeProgramIndex: false });
+    vault.note("Program.md", "My index");
+
+    await archive.apply(await archive.plan(TODAY), TODAY);
+
+    expect(vault.content("Program.md")).toBe("My index");
+    expect(vault.paths()).toEqual([
+      "Archive/2026-12-10/Day 1.md",
+      "Archive/2026-12-10/Day 2.md",
+      "Program.md",
+    ]);
+  });
+
+  it("never overwrites a note already in the archive folder", async () => {
+    const { vault, archive } = indexSetup();
+    const plan = await archive.plan(TODAY);
+    vault.note("Archive/2026-12-10/2026-12-10.md", "Mine");
+
+    const result = await archive.apply(plan, TODAY);
+
+    expect(result.status).toBe("stale");
+    expect(vault.content("Archive/2026-12-10/2026-12-10.md")).toBe("Mine");
+  });
+
+  it("stops and reports a failed index note after the notes moved", async () => {
+    const { vault, archive } = indexSetup();
+    const create = vault.app.vault.create;
+    jest.spyOn(vault.app.vault, "create").mockImplementation(async (path, text) => {
+      if (path === "Program.md") throw new Error("read-only");
+      return create(path, text);
+    });
+
+    const result = await archive.apply(await archive.plan(TODAY), TODAY);
+
+    expect(result).toEqual({
+      status: "failed",
+      archiveFolder: "Archive/2026-12-10",
+      moved: ["Workouts/Day 1.md", "Workouts/Day 2.md"],
+      failedAt: "Program.md",
+      error: "read-only",
+    });
+    expect(vault.content("Archive/2026-12-10/2026-12-10.md")).toEqual(expect.any(String));
   });
 });

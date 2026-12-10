@@ -1399,7 +1399,21 @@
       "namePattern": {
         "name": "Archive name",
         "desc": "The name of a new archive folder. {date} becomes the day you archive, as YYYY-MM-DD."
+      },
+      "indexNote": {
+        "name": "Current index note",
+        "desc": "A note that lists the workout notes of the current program. Start new program rewrites it. Leave empty for no index.",
+        "placeholder": "e.g. Workouts/Program.md"
+      },
+      "writeIndex": {
+        "name": "Write index on archive",
+        "desc": "When you start a new program, write an index note in the archive folder listing each archived note with its exercises, and rewrite the current index note."
       }
+    },
+    "index": {
+      "currentTitle": "Current program",
+      "noNotes": "No workout notes yet.",
+      "noExercises": "No exercises."
     },
     "preview": {
       "title": "Start new program",
@@ -1417,6 +1431,10 @@
         "notMarkdown": "Not a note"
       },
       "archiveName": "Archive name",
+      "writeIndex": "Write index notes",
+      "indexNotes": "Index notes ({count})",
+      "indexCreate": "Create",
+      "indexRewrite": "Rewrite",
       "confirm": "Archive and start",
       "moved": "Already moved: {notes}"
     },

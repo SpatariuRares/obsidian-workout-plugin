@@ -454,9 +454,16 @@ Set the CSV and exercise folders, the default weight unit, the weight step of th
 
 Changing the weight unit doesn't relabel old sets: each set keeps the unit it was logged in.
 
-**Start new program** (turn it on in Settings → Beta features) archives the program you just finished. Under Settings → Programs, set the current-program folder (the notes you train from), the archive folder and the archive name (`{date}` becomes today's date). The command shows a preview first: the folder the notes go to, each workout note with its sessions and exercises, and the notes it leaves in place (notes without workout blocks, subfolders). You can rename the archive folder there. **Archive and start** moves the notes with Obsidian's file manager, so links to them keep working, and leaves the current-program folder empty for the next program. No set is deleted, and charts and the dashboard keep your whole history. Older sets of the archived notes, logged before notes had an id, are given their note's id, so a new note with the same name starts at Week 1; the log is backed up first, and the preview says how many sets get one.
+**Start new program** (turn it on in Settings → Beta features) archives the program you just finished and creates the notes of the next one. Under Settings → Programs, set the current-program folder (the notes you train from), the archive folder and the archive name (`{date}` becomes today's date). The command is a wizard of four steps, and nothing is written before the last one; Cancel at any step changes nothing:
 
-To keep an index of your programs, set **Current index note** and turn on **Write index on archive** (the preview can turn it on or off each time). Archiving then writes an index note in the archive folder, with a section per archived note listing the exercises it links, and rewrites the current index note to list the workout notes left in the current-program folder. A note already in the archive folder is never overwritten.
+1. **Archive**: the folder the notes go to, each workout note with its sessions and exercises, and the notes it leaves in place (notes without workout blocks, subfolders). You can rename the archive folder here.
+2. **Days**: name the days of the new plan ("Upper A", "Day 1"). A name that is empty, can't be a file name, is used twice or is the name of a note that stays in the folder stops you here. With no days, the command only archives.
+3. **Blocks**: fill each day with **+ Exercise**, **+ Chart** and **+ Timer** (the forms of the insert commands), **+ Session** and **+ Duration** (once a day; a new day starts with the session block, which you can remove). Edit a block with ✎, a double click or Enter, remove it with ×, and move it within its day by dragging its grip or with ↑/↓. An exercise with no page, a name two pages claim and a timer preset that no longer exists are warnings, not errors.
+4. **Summary**: everything that will happen. **Archive and start** moves the notes with Obsidian's file manager, so links to them keep working, then creates one note per day in the current-program folder, with its blocks in the order you gave them (each exercise opens a section of its own) and ids of its own, so every new day starts at Week 1.
+
+No set is deleted, and charts and the dashboard keep your whole history. Older sets of the archived notes, logged before notes had an id, are given their note's id, so a new note with the same name starts at Week 1; the log is backed up first, and the preview says how many sets get one.
+
+To keep an index of your programs, set **Current index note** and turn on **Write index on archive** (the preview can turn it on or off each time). Archiving then writes an index note in the archive folder, with a section per archived note listing the exercises it links, and rewrites the current index note to list the new plan's days, each with the exercises it links. A note already in the archive folder is never overwritten.
 
 <details>
 <summary>All commands</summary>
@@ -480,7 +487,7 @@ Open the command palette (`Ctrl/Cmd + P`) and type the name.
 | Export workout to canvas                                           | Lay out the current workout on an Obsidian canvas                         |
 | Create CSV log file                                                | Create an empty log                                                       |
 | Import from Strong or Hevy                                         | Add the sets of a Strong or Hevy CSV export to the log                    |
-| Start new program                                                  | Archive the notes of the current-program folder, after a preview (beta)   |
+| Start new program                                                  | Archive the current program and create the new plan's day notes (beta)    |
 | Migrate exercise types, Add missing IDs to code blocks             | Maintenance after upgrading from older versions                           |
 
 </details>

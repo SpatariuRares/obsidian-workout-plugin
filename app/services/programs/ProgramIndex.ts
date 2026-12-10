@@ -59,22 +59,34 @@ export function archiveIndexText(
   archiveName: string,
   notes: Array<IndexedNote & { exercises: string[] }>,
 ): string {
-  const lines = [heading(1, archiveName)];
+  return notesWithExercises(archiveName, notes);
+}
+
+/**
+ * The current index note: the workout notes now in the current-program
+ * folder (the new plan's days), each with the exercises it links, as the
+ * archive index lists the archived notes
+ */
+export function currentIndexText(notes: Array<IndexedNote & { exercises: string[] }>): string {
+  const title = t("programs.index.currentTitle");
+  if (notes.length === 0) {
+    return `${[heading(1, title), "", t("programs.index.noNotes")].join("\n")}\n`;
+  }
+  return notesWithExercises(title, notes);
+}
+
+/** A title, then one section per note with the exercises it links */
+function notesWithExercises(
+  title: string,
+  notes: Array<IndexedNote & { exercises: string[] }>,
+): string {
+  const lines = [heading(1, title)];
   for (const note of notes) {
     lines.push("", heading(2, noteLink(note)), "");
     if (note.exercises.length === 0) lines.push(t("programs.index.noExercises"));
     for (const exercise of note.exercises) lines.push(listItem(PathUtils.toWikiLink(exercise)));
   }
   return `${lines.join("\n")}\n`;
-}
-
-/** The current index note: the workout notes now in the current-program folder */
-export function currentIndexText(notes: IndexedNote[]): string {
-  const items =
-    notes.length === 0
-      ? [t("programs.index.noNotes")]
-      : notes.map((note) => listItem(noteLink(note)));
-  return `${[heading(1, t("programs.index.currentTitle")), "", ...items].join("\n")}\n`;
 }
 
 /** A link to the note by its full path, so a same-named note elsewhere can't take it */

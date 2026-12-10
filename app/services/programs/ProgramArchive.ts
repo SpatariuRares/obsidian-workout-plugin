@@ -14,6 +14,7 @@ import {
 } from "@app/services/programs/ProgramIndex";
 import {
   checkDays,
+  dayExercises,
   dayNoteText,
   daysHaveErrors,
   type BlockContext,
@@ -373,7 +374,11 @@ export class ProgramArchive {
     }
     const currentPath = noteSetting(this.deps.settings.programIndexNote);
     if (currentPath) {
-      const listed = days.map((day) => ({ path: day.path, name: day.name }));
+      const listed = days.map((day) => ({
+        path: day.path,
+        name: day.name,
+        exercises: dayExercises(day.blocks),
+      }));
       index.push({ kind: "current", path: currentPath, text: currentIndexText(listed) });
     }
     return index;

@@ -67,6 +67,8 @@ export interface Session {
   day: string;
   /** Workout name as the first set wrote it; undefined for sets without one */
   workout?: string;
+  /** The workout note id of its sets; undefined when none carries one */
+  workoutId?: string;
   /** In the order they were logged */
   sets: WorkoutLogData[];
   /** First and last set timestamps (ms); undefined when no set has one */
@@ -148,25 +150,27 @@ export interface PersonalRecord {
 export class TrainingHistory {
   constructor(private readonly logs: WorkoutLogData[]) {}
 
-  /** Sessions in set order (training day, then first set), optionally only one workout's. */
-  sessions(filter: { workout?: string } = {}): Session[] {
-    const wanted =
-      filter.workout === undefined
-        ? undefined
-        : workoutKey(filter.workout);
-    const groups = new Map<string, WorkoutLogData[]>();
-
+  /**
+   * Sessions in set order (training day, then first set), optionally only one
+   * workout's: sets of one training day that are the same workout
+   * (`isSameWorkout`). A set without a workout note id joins the session of
+   * its name's only id that day; with several ids it stays on its own.
+   */
+  sessions(filter: { workout?: string | WorkoutRef } = {}): Session[] {
+    const wanted = filter.workout === undefined ? undefined : workoutRef(filter.workout);
+    // Day + name first: sets with different names are never the same workout
+    const byName = new Map<string, WorkoutLogData[]>();
     for (const log of this.logs) {
-      const key = workoutKey(log.workout);
-      if (wanted !== undefined && key !== wanted) continue;
+      if (wanted !== undefined && !isSameWorkout(log, wanted)) continue;
       // The unnamed key is "", which no real workout name normalizes to
-      const sessionKey = `${trainingDay(log.date)}\u0000${key}`;
-      const group = groups.get(sessionKey);
+      const nameKey = `${trainingDay(log.date)}\u0000${workoutKey(log.workout)}`;
+      const group = byName.get(nameKey);
       if (group) group.push(log);
-      else groups.set(sessionKey, [log]);
+      else byName.set(nameKey, [log]);
     }
 
-    return Array.from(groups.values())
+    return Array.from(byName.values())
+      .flatMap(splitByWorkoutId)
       .map(toSession)
       .sort(sessionOrder);
   }
@@ -306,12 +310,13 @@ export class TrainingHistory {
   setsOn(
     exercise: string,
     day: string,
-    { workout, block }: { workout?: string; block?: string } = {},
+    { workout, block }: { workout?: string | WorkoutRef; block?: string } = {},
   ): WorkoutLogData[] {
+    const wanted = workout === undefined ? undefined : workoutRef(workout);
     return this.setsOf(exercise).filter(
       (log) =>
         trainingDay(log.date) === day &&
-        (workout === undefined || sameWorkout(log.workout, workout)) &&
+        (wanted === undefined || isSameWorkout(log, wanted)) &&
         fromBlock(log, block),
     );
   }
@@ -358,10 +363,11 @@ export class TrainingHistory {
   /**
    * The program week a workout is in: the calendar weeks (Monday to Sunday)
    * it was trained before this one, plus this one. Weeks skipped don't count,
-   * so after a break it goes on where it was left. See "Program week" in
-   * CONTEXT.md.
+   * so after a break it goes on where it was left. Given a workout note id,
+   * only the weeks of that note (and of sets of its name without an id). See
+   * "Program week" in CONTEXT.md.
    */
-  programWeek(workout: string, today: Date = new Date()): number {
+  programWeek(workout: string | WorkoutRef, today: Date = new Date()): number {
     const current = weekStart(today);
     const weeks = new Set<string>();
     for (const { day } of this.sessions({ workout })) {
@@ -545,6 +551,51 @@ export function sameWorkout(
 }
 
 /**
+ * A workout as a set or a note names it: its name and, when it has one, its
+ * workout note id. See "Workout note id" in CONTEXT.md.
+ */
+export interface WorkoutRef {
+  workout?: string;
+  workoutId?: string;
+}
+
+/**
+ * Whether two sets (or a set and a note) are the same workout: when both
+ * have a workout note id, the ids are equal; when either has none, the names
+ * are (`sameWorkout`). The only place workout ids are compared.
+ */
+export function isSameWorkout(a: WorkoutRef, b: WorkoutRef): boolean {
+  if (a.workoutId && b.workoutId) return a.workoutId === b.workoutId;
+  return sameWorkout(a.workout, b.workout);
+}
+
+function workoutRef(workout: string | WorkoutRef): WorkoutRef {
+  return typeof workout === "string" ? { workout } : workout;
+}
+
+/**
+ * One day's sets of one workout name as sessions: one per workout note id.
+ * Sets without an id join the only id's session, or form their own when
+ * there are several ids (they could be either note's).
+ */
+function splitByWorkoutId(sets: WorkoutLogData[]): WorkoutLogData[][] {
+  const byId = new Map<string, WorkoutLogData[]>();
+  const legacy: WorkoutLogData[] = [];
+  for (const set of sets) {
+    if (!set.workoutId) {
+      legacy.push(set);
+      continue;
+    }
+    const group = byId.get(set.workoutId);
+    if (group) group.push(set);
+    else byId.set(set.workoutId, [set]);
+  }
+  const groups = Array.from(byId.values());
+  if (groups.length === 1) return [[...legacy, ...groups[0]]];
+  return legacy.length > 0 ? [...groups, legacy] : groups;
+}
+
+/**
  * Whether a set's workout falls under a block's `workout:` filter: its key
  * contains the filter's key ("Push" shows "Push Day A"). An empty filter
  * matches every set; a set without a workout never matches a named filter.
@@ -589,9 +640,11 @@ function toSession(sets: WorkoutLogData[]): Session {
     seconds <= MAX_SESSION_SECONDS;
 
   const named = ordered.find((s) => workoutKey(s.workout) !== "");
+  const identified = ordered.find((s) => s.workoutId);
   return {
     day: trainingDay(ordered[0].date),
     workout: named?.workout,
+    ...(identified ? { workoutId: identified.workoutId } : {}),
     sets: ordered,
     start,
     end,

@@ -1,5 +1,6 @@
 import {
   TrainingHistory,
+  isSameWorkout,
   sameWorkout,
   trainingDay,
   trendOf,
@@ -766,5 +767,116 @@ describe("previousDay", () => {
       sets: [expect.objectContaining({ weight: 90 }), expect.objectContaining({ weight: 95 })],
     });
     expect(history.previousDay("Squat", "2026-10-28")).toBeUndefined();
+  });
+});
+
+describe("same workout by workout note id", () => {
+  // Two notes named "Day 1": the archived one (id old) and the new one (id new)
+  const today = new Date(2026, 11, 9, 18, 0);
+  const oldDay1 = (iso: string, weight = 100) =>
+    set(iso, "Day 1", { workoutId: "old", weight });
+  const newDay1 = (iso: string, weight = 100) =>
+    set(iso, "Day 1", { workoutId: "new", weight });
+  const legacy = (iso: string, weight = 100) => set(iso, "Day 1", { weight });
+
+  it("is the same workout when both sets carry the same id, whatever the name", () => {
+    expect(isSameWorkout({ workout: "Day 1", workoutId: "a" }, { workout: "Renamed", workoutId: "a" })).toBe(true);
+    expect(isSameWorkout({ workout: "Day 1", workoutId: "a" }, { workout: "Day 1", workoutId: "b" })).toBe(false);
+  });
+
+  it("falls back to the name when either has no id", () => {
+    expect(isSameWorkout({ workout: "[[Day 1]]" }, { workout: "day 1", workoutId: "a" })).toBe(true);
+    expect(isSameWorkout({ workout: "Day 1", workoutId: "a" }, { workout: "Day 2" })).toBe(false);
+    expect(isSameWorkout({ workout: "Day 1" }, { workout: "Day 1" })).toBe(true);
+  });
+
+  it("makes two notes with the same name and different ids different sessions", () => {
+    const history = new TrainingHistory([
+      oldDay1("2026-12-07T09:00:00Z", 90),
+      newDay1("2026-12-07T18:00:00Z", 100),
+    ]);
+
+    const sessions = history.sessions();
+    expect(sessions.map((s) => s.sets.map((x) => x.weight))).toEqual([[90], [100]]);
+    expect(sessions.map((s) => s.workoutId)).toEqual(["old", "new"]);
+  });
+
+  it("gives only the note's sessions, plus legacy sets of its name, for its id", () => {
+    const history = new TrainingHistory([
+      legacy("2026-11-30T09:00:00Z", 80),
+      oldDay1("2026-12-01T09:00:00Z", 90),
+      newDay1("2026-12-07T09:00:00Z", 100),
+    ]);
+
+    expect(
+      history.sessions({ workout: { workout: "Day 1", workoutId: "new" } }).map((s) => s.sets[0].weight),
+    ).toEqual([80, 100]);
+  });
+
+  it("puts a legacy set in the session of the only id of its name that day", () => {
+    const history = new TrainingHistory([
+      legacy("2026-12-07T09:00:00Z", 80),
+      newDay1("2026-12-07T09:10:00Z", 100),
+    ]);
+
+    expect(history.sessions().map((s) => s.sets.map((x) => x.weight))).toEqual([[80, 100]]);
+  });
+
+  it("never puts a set with an id in a session of another id", () => {
+    const history = new TrainingHistory([
+      oldDay1("2026-12-07T09:00:00Z", 90),
+      legacy("2026-12-07T09:05:00Z", 80),
+      newDay1("2026-12-07T09:10:00Z", 100),
+    ]);
+
+    const groups = history.sessions().map((s) => s.sets.map((x) => x.weight).sort());
+    expect(groups).toHaveLength(3);
+    expect(groups).toEqual(expect.arrayContaining([[90], [80], [100]]));
+  });
+
+  it("counts the program week of the note's id only, legacy sets of its name included", () => {
+    const history = new TrainingHistory([
+      legacy("2026-11-09T09:00:00Z"),
+      oldDay1("2026-11-16T09:00:00Z"),
+      oldDay1("2026-11-23T09:00:00Z"),
+      newDay1("2026-11-30T09:00:00Z"),
+    ]);
+
+    // The new note: its week of 30 Nov, plus the legacy week, plus this one
+    expect(history.programWeek({ workout: "Day 1", workoutId: "new" }, today)).toBe(3);
+    // A brand-new note with the name of old ones, after the backfill gave the legacy set an id
+    const archived = new TrainingHistory([
+      oldDay1("2026-11-16T09:00:00Z"),
+      oldDay1("2026-11-23T09:00:00Z"),
+    ]);
+    expect(archived.programWeek({ workout: "Day 1", workoutId: "new" }, today)).toBe(1);
+    expect(archived.programWeek({ workout: "Day 1", workoutId: "old" }, today)).toBe(3);
+  });
+
+  it("keeps the name rule for a workout given only by name", () => {
+    const history = new TrainingHistory([
+      oldDay1("2026-11-23T09:00:00Z"),
+      newDay1("2026-11-30T09:00:00Z"),
+    ]);
+
+    expect(history.programWeek("Day 1", today)).toBe(3);
+  });
+
+  it("gives a day's sets of the note's id plus legacy sets of its name", () => {
+    const history = new TrainingHistory([
+      oldDay1("2026-12-07T09:00:00Z", 90),
+      legacy("2026-12-07T09:05:00Z", 80),
+      newDay1("2026-12-07T09:10:00Z", 100),
+    ]);
+
+    expect(
+      history
+        .setsOn("Squat", "2026-12-07", { workout: { workout: "Day 1", workoutId: "new" } })
+        .map((s) => s.weight),
+    ).toEqual([80, 100]);
+    // By name only, as before: every set of the name
+    expect(
+      history.setsOn("Squat", "2026-12-07", { workout: "Day 1" }).map((s) => s.weight),
+    ).toEqual([90, 80, 100]);
   });
 });

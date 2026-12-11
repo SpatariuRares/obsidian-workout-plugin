@@ -33,4 +33,5 @@ strings_found/*
 .shots/
 docs/ui-*
 .atl/.skill-registry.cache.json
-.atl/skill-registry.md
+.atl/*
+.claude/*

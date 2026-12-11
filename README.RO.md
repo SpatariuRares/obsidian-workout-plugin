@@ -454,6 +454,17 @@ Setează folderele pentru CSV și exerciții, unitatea implicită de greutate, p
 
 Schimbarea unității de greutate nu reetichetează seriile vechi: fiecare serie își păstrează unitatea în care a fost înregistrată.
 
+**Începe un nou program** (funcție beta: o poți dezactiva în Setări → Funcții beta) arhivează programul pe care tocmai l-ai terminat și creează notele următorului. În Setări → Programe setezi folderul programului curent (notele din care te antrenezi), dosarul de arhivare și numele arhivei (`{date}` devine data de azi). Comanda este un asistent în patru pași, iar nimic nu se scrie până la ultimul; Anulează în orice pas nu schimbă nimic:
+
+1. **Arhivă**: folderul în care merg notele, fiecare notă de antrenament cu sesiunile și exercițiile ei, și notele care rămân pe loc (notele fără blocuri de antrenament, subfolderele). Poți redenumi folderul de arhivă aici.
+2. **Zile**: denumești zilele noului plan („A superioară”, „Ziua 1”). Un nume gol, care nu poate fi un nume de fișier, folosit de două ori sau numele unei note care rămâne în folder te oprește aici. Fără zile, comanda doar arhivează.
+3. **Blocuri**: umpli fiecare zi cu **+ Exercițiu**, **+ Grafic** și **+ Adaugă temporizator** (formularele comenzilor de inserare), **+ Sesiune** și **+ Durată** (o dată pe zi; o zi nouă începe cu blocul de sesiune, pe care îl poți șterge). Modifici un bloc cu ✎, dublu clic sau Enter, îl ștergi cu ×, și îl muți în cadrul zilei trăgând de mâner sau cu ↑/↓. Un exercițiu fără pagină, un nume revendicat de două pagini și o presetare de cronometru care nu mai există sunt avertismente, nu erori.
+4. **Rezumat**: tot ce se va întâmpla. **Arhivează și începe** mută notele cu managerul de fișiere al Obsidian, ca linkurile către ele să rămână valide, apoi creează câte o notă pentru fiecare zi din folderul programului curent, cu blocurile în ordinea dată (fiecare exercițiu deschide o secțiune proprie) și cu id-uri proprii, așa că fiecare zi nouă începe din Săptămâna 1.
+
+Nicio serie nu se șterge, iar graficele și tabloul de bord păstrează tot istoricul. Seriile vechi ale notelor arhivate, înregistrate înainte ca notele să aibă un id, primesc id-ul notei lor, așa că o notă nouă cu același nume începe din Săptămâna 1; jurnalul se salvează întâi, iar previzualizarea spune câte serii primesc un id.
+
+Ca să ții un index al programelor, setează **Notă curentă** și activează **Creează un index pentru arhivă** (previzualizarea poate să-l activeze sau să-l dezactiveze de fiecare dată). Arhivarea scrie atunci o notă de index în dosarul de arhivare, cu o secțiune pentru fiecare notă arhivată care listează exercițiile la care trimite, și rescrie nota curentă de index, ca să listeze zilele noului plan, fiecare cu exercițiile la care trimite. O notă care există deja în dosarul de arhivare nu este niciodată suprascrisă.
+
 <details>
 <summary>Toate comenzile</summary>
 
@@ -476,6 +487,7 @@ Deschide paleta de comenzi (`Ctrl/Cmd + P`) și scrie numele.
 | Exportă antrenamentul în canvas                                    | Aranjează antrenamentul curent pe un canvas Obsidian                      |
 | Creează fișier de jurnal CSV                                       | Creează un jurnal gol                                                     |
 | Importă din Strong sau Hevy                                        | Adaugă seriile dintr-un export CSV Strong sau Hevy în jurnal              |
+| Începe un nou program                                              | Arhivează programul curent și creează notele pentru zilele noului plan (beta)|
 | Migrează tipurile de exerciții, Adaugă ID-urile lipsă în blocurile de cod | Întreținere după actualizarea din versiuni mai vechi               |
 
 </details>

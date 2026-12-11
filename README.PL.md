@@ -454,6 +454,17 @@ Ustaw foldery CSV i ćwiczeń, domyślną jednostkę wagi, krok wagi przycisków
 
 Zmiana jednostki wagi nie zmienia etykiet starych serii: każda seria zachowuje jednostkę, w której ją zapisano.
 
+**Rozpocznij nowy program** (funkcja beta: możesz ją wyłączyć w Ustawienia → Funkcje beta) archiwizuje program, który właśnie skończyłeś, i tworzy notatki następnego. W Ustawienia → Programy ustaw folder obecnego programu (notatki, z których trenujesz), folder archiwum i nazwę archiwum (`{date}` staje się dzisiejszą datą). Polecenie to kreator z czterema krokami, a nic nie zostaje zapisane przed ostatnim; Anuluj na dowolnym kroku nic nie zmienia:
+
+1. **Archiwizuj**: folder, do którego trafiają notatki, każda notatka treningowa z jej sesjami i ćwiczeniami oraz notatki, które zostają na miejscu (notatki bez bloków treningowych, podfoldery). Nazwę folderu archiwum możesz zmienić właśnie tutaj.
+2. **Dni**: nazwij dni nowego planu („Górny A”, „Dzień 1”). Nazwa pusta, niemożliwa do użycia jako nazwa pliku, użyta dwa razy albo taka sama jak nazwa notatki, która zostaje w folderze, zatrzymuje cię na tym kroku. Bez dni polecenie tylko archiwizuje.
+3. **Bloki**: wypełnij każdy dzień przyciskami **+ Ćwiczenie**, **+ Wykres**, **+ Timer** (formularze poleceń wstawiania), **+ Sesja** i **+ Czas trwania** (raz na dzień; nowy dzień zaczyna się od bloku sesji, który możesz usunąć). Blok edytujesz przyciskiem ✎, podwójnym kliknięciem lub Enter, usuwasz przyciskiem ×, a przesuwasz w obrębie dnia, przeciągając jego uchwyt albo strzałkami ↑/↓. Ćwiczenie bez strony, nazwa, którą zgłaszają dwie strony, i timer z ustawieniem, którego już nie ma, są ostrzeżeniami, a nie błędami.
+4. **Podsumowanie**: wszystko, co się wydarzy. **Zarchiwizuj i rozpocznij** przenosi notatki menedżerem plików Obsidiana, dzięki czemu linki do nich nadal działają, a potem tworzy po jednej notatce na dzień w folderze obecnego programu, z blokami w kolejności, którą podałeś (każde ćwiczenie otwiera osobną sekcję), i z własnymi identyfikatorami, więc każdy nowy dzień zaczyna się od Tygodnia 1.
+
+Nic nie zostaje usunięte, a wykresy i panel kontrolny zachowują całą historię. Starsze serie zarchiwizowanych notatek, zapisane zanim notatki miały identyfikator, dostają identyfikator swojej notatki, więc nowa notatka o tej samej nazwie zaczyna od Tygodnia 1; dziennik jest najpierw kopiowany w zapasie, a podgląd mówi, ile serii dostanie identyfikator.
+
+Aby prowadzić indeks programów, ustaw **Obecna notatka w indeksie** i włącz **Zapisz indeks w archiwum** (podgląd pozwala włączyć lub wyłączyć to za każdym razem). Archiwizacja zapisuje wtedy notatkę indeksową w folderze archiwum, z sekcją dla każdej zarchiwizowanej notatki, wypisującą ćwiczenia, do których prowadzi, i przepisuje obecną notatkę indeksową, wymieniając dni nowego planu, każdy z ćwiczeniami, do których prowadzi. Notatka już istniejąca w folderze archiwum nigdy nie zostaje nadpisana.
+
 <details>
 <summary>Wszystkie polecenia</summary>
 
@@ -476,6 +487,7 @@ Otwórz paletę poleceń (`Ctrl/Cmd + P`) i wpisz nazwę.
 | Eksportuj trening do canvasu                                                                       | Ułóż bieżący trening na canvasie Obsidiana                         |
 | Utwórz plik dziennika w formacie CSV                                                               | Utwórz pusty dziennik                                              |
 | Importuj z Strong lub Hevy                                                                         | Dodaj serie z eksportu CSV ze Strong lub Hevy do dziennika         |
+| Rozpocznij nowy program                                                                            | Zarchiwizuj obecny program i utwórz notatki nowego planu (beta)    |
 | Migruj typy ćwiczeń, Dodaj brakujące identyfikatory do bloków kodu                                 | Konserwacja po aktualizacji ze starszych wersji                    |
 
 </details>

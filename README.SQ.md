@@ -454,6 +454,17 @@ Vendos dosjet e CSV dhe të ushtrimeve, njësinë e parazgjedhur të peshës, ha
 
 Ndryshimi i njësisë së peshës nuk ri-etikedon serinë e vjetër: çdo seri mban njësinë me të cilën u regjistrua.
 
+**Filloni një program të ri** (një funksion beta: mund ta fikni te Cilësimet → Funksionet beta) arkivon programin që sapo përfundove dhe krijon shënimet e programit të ardhshëm. Te Cilësimet → Programat, vendos dosjen e programit aktual (shënimet nga të cilat stërvitesh), dosjen e arkivit dhe emrin e arkivit (`{date}` bëhet data e sotme). Komanda është një magjistar me katër hapa, dhe asgjë nuk shkruhet para hapit të fundit; Anulo në çdo hap nuk ndryshon asgjë:
+
+1. **Arkivim**: dosja ku shkojnë shënimet, çdo shënim stërvitjeje me seancat dhe ushtrimet e tij, dhe shënimet që lihen në vend (shënime pa blloqe stërvitjeje, nënfolderë). Dosjen e arkivit mund ta riemërosh këtu.
+2. **Ditët**: emëro ditët e planit të ri ("Upper A", "Dita 1"). Një emër që është bosh, nuk mund të përdoret si emër skedari, përdoret dy herë ose është emri i një shënimi që mbetet në dosje, të ndalon këtu. Pa ditë, komanda vetëm arkivon.
+3. **Blloqet**: plotëso çdo ditë me **+ Ushtrim**, **+ Diagram**, **+ Timer** (formularët e shtimit të komandave), **+ Seancë** dhe **+ Kohëzgjatja** (një herë për ditë; një ditë e re fillon me blokun e seancës, që mund ta heqësh). Redakto një bllok me ✎, klikim të dyfishtë ose Enter, hiqe me ×, dhe zhvendose brenda ditës së tij duke e tërhequr nga doreza ose me ↑/↓. Një ushtrim pa faqe, një emër që dy faqe e pretendojnë dhe një paracaktim timeri që nuk ekziston më janë paralajmërime, jo gabime.
+4. **Rezumat**: gjithçka që do të ndodhë. **Arkivo dhe fillo** zhvendos shënimet me menaxherin e skedarëve të Obsidian, kështu që lidhjet me to vazhdojnë të funksionojnë, pastaj krijon një shënim për çdo ditë në dosjen e programit aktual, me blloqet e saj në renditjen që ke dhënë (çdo ushtrim hap një seksion të vetin) dhe me ID-të e veta, kështu që çdo ditë e re fillon nga Java 1.
+
+Asnjë seri nuk fshihet, dhe grafikët dhe paneli e mbajnë gjithë historikun tënd. Seritë e vjetra të shënimeve të arkivuara, të regjistruara para se shënimet të kishin ID, marrin ID-në e notës së tyre, kështu që një shënim i ri me të njëjtin emër fillon nga Java 1; regjistri ruhet më parë si kopje rezervë, dhe pamja paraprake tregon sa seri marrin një.
+
+Për të mbajtur një indeks të programeve të tua, vendos **Shënimi i indeksit aktual** dhe aktivizo **Krijo indeks në arkivin** (pamja paraprake mund ta ndryshojë këtë çdo herë). Arkivimi shkruan atëherë një shënim indeksi në dosjen e arkivit, me një seksion për çdo shënim të arkivuar që liston ushtrimet e lidhura, dhe e rishkruan shënimin e indeksit aktual për të listuar ditët e planit të ri, secila me ushtrimet e lidhura. Një shënim që ekziston tashmë në dosjen e arkivit nuk mbishkruhet kurrë.
+
 <details>
 <summary>Të gjitha komandat</summary>
 
@@ -476,6 +487,7 @@ Hap paletën e komandave (`Ctrl/Cmd + P`) dhe shkruaj emrin.
 | Eksporto stërvitjen në canvas | Vendos stërvitjen aktuale në një canvas të Obsidian |
 | Krijo skedarin e regjistrit CSV | Krijo një regjistër bosh |
 | Importo nga Strong ose Hevy | Shto serinë e një eksporti CSV nga Strong ose Hevy te regjistri |
+| Filloni një program të ri | Arkivo programin aktual dhe krijo shënimet e ditëve të planit të ri (beta) |
 | Migro llojet e ushtrimeve, Shto ID-të që mungojnë në blloqet e kodit | Mirëmbajtje pas përditësimit nga versionet e vjetra |
 
 </details>

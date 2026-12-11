@@ -454,6 +454,17 @@ Nastavte složky CSV a cvičení, výchozí jednotku váhy, krok váhy tlačíte
 
 Změna jednotky váhy nepřepíše popisky starých sérií: každá série si zachová jednotku, ve které byla zapsána.
 
+**Spustit nový program** (funkce v beta verzi: můžete ji vypnout v Nastavení → Funkce pro testování (beta)) archivuje program, který jste právě dokončili, a vytvoří poznámky dalšího. V Nastavení → Programy nastavte složku aktuálního programu (poznámky, ze kterých trénujete), archivní složku a název archivu (`{date}` se změní na dnešní datum). Příkaz je průvodce o čtyřech krocích a zapíše se až poslední z nich; Zrušit v kterémkoli kroku nezmění nic:
+
+1. **Archiv**: složka, do které poznámky půjdou, každá poznámka tréninku s jejími relacemi a cviky a poznámky, které zůstanou na místě (poznámky bez bloků tréninku, podsložky). Název archivní složky tu můžete změnit.
+2. **Dny**: pojmenujte dny nového plánu („Horní A“, „Den 1“). Prázdný název, název, který nejde použít pro soubor, název použitý dvakrát nebo název poznámky, která zůstává ve složce, vás zde zastaví. Bez dnů příkaz pouze archivuje.
+3. **Bloky**: naplňte každý den tlačítky **+ Přidat cvičení**, **+ Vytvořit graf** a **+ Nastavit časovač** (formuláře příkazů pro vložení), **+ Nová relace** a **+ Doba trvání** (jednou za den; nový den začíná blokem relace, který můžete odstranit). Blok upravíte pomocí ✎, dvojklikem nebo Enterem, odstraníte ho pomocí ×, a přesunete ho v rámci dne tažením za úchyt nebo pomocí ↑/↓. Cvik bez stránky, název, o který si dvě stránky dělají nárok, a předvolba časovače, která už neexistuje, jsou varování, ne chyby.
+4. **Souhrn**: vše, co se stane. **Uložit a spustit** přesune poznámky pomocí správce souborů Obsidianu, takže odkazy na ně dál fungují, a pak vytvoří jednu poznámku pro každý den v současné složce programu, s jejími bloky v pořadí, v jakém jste je zadali (každé cvičení otevře vlastní sekci), a s vlastním id, takže každý nový den začíná Týdnem 1.
+
+Nic se nesmaže a grafy a přehled zachovají celou vaši historii. Starší série archivovaných poznámek, zapsané dřív, než poznámky dostaly id, dostanou id své poznámky, takže nová poznámka se stejným názvem začíná Týdnem 1; záznam se nejprve zálohuje a náhled ukáže, kolik sérií id dostane.
+
+Pro přehled o svých programech nastavte **Současná poznámka v indexu** a zapněte **Vytvořit index v archivu** (náhled to může pokaždé zapnout nebo vypnout). Archivace pak zapíše poznámku indexu do archivní složky, se sekcí pro každou archivovanou poznámku, která vypisuje cviky, na něž odkazuje, a přepíše současnou poznámku indexu tak, aby vypisovala dny nového plánu, každý s cviky, na něž odkazuje. Poznámka, která je už v archivní složce, se nikdy nepřepíše.
+
 <details>
 <summary>Všechny příkazy</summary>
 
@@ -476,6 +487,7 @@ Otevřete paletu příkazů (`Ctrl/Cmd + P`) a napište název.
 | Exportovat trénink na plátno                                                                                   | Rozvrhnout aktuální trénink na plátno Obsidianu                              |
 | Vytvořit soubor záznamů CSV                                                                                    | Vytvořit prázdný záznam                                                      |
 | Import z Strong nebo Hevy                                                                                      | Přidat série z exportu CSV aplikace Strong nebo Hevy do záznamu              |
+| Spustit nový program                                                                                           | Archivovat aktuální program a vytvořit poznámky dnů nového plánu (beta)      |
 | Migrovat typy cvičení, Přidat chybějící ID do bloků kódu                                                       | Údržba po aktualizaci ze starších verzí                                      |
 
 </details>

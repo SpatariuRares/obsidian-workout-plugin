@@ -454,6 +454,17 @@ Configura las carpetas del CSV y de ejercicios, la unidad de peso predeterminada
 
 Cambiar la unidad de peso no cambia la etiqueta de las series antiguas: cada serie conserva la unidad con la que se registró.
 
+**Iniciar nuevo programa** (una función de prueba: puedes desactivarla en Configuración → Funciones de prueba) archiva el programa que acabas de terminar y crea las notas del siguiente. En Configuración → Programas, indica la carpeta del programa actual (las notas con las que entrenas), la carpeta de archivos y el nombre del archivo (`{date}` se convierte en la fecha de hoy). El comando es un asistente de cuatro pasos, y no se escribe nada hasta el último; Cancelar en cualquier paso no cambia nada:
+
+1. **Archivar**: la carpeta a la que van las notas, cada nota de entrenamiento con sus sesiones y ejercicios, y las notas que se quedan en su sitio (notas sin bloques de entrenamiento, subcarpetas). Aquí puedes renombrar la carpeta de archivos.
+2. **Días**: nombra los días del nuevo plan («Tren superior A», «Día 1»). Un nombre vacío, uno que no puede ser nombre de archivo, uno que se usa dos veces o uno que es el nombre de una nota que se queda en la carpeta te detiene aquí. Sin días, el comando solo archiva.
+3. **Bloques**: rellena cada día con **+ Ejercicio**, **+ Gráfico** y **+ Temporizador** (los formularios de los comandos de inserción), y **+ Sesión** y **+ Duración** (una vez por día; un día nuevo empieza con el bloque de sesión, que puedes quitar). Edita un bloque con ✎, con doble clic o con Intro, quítalo con ×, y muévelo dentro de su día arrastrando su asa o con ↑/↓. Un ejercicio sin página, un nombre que reclaman dos páginas y un preajuste de temporizador que ya no existe son avisos, no errores.
+4. **Resumen**: todo lo que va a pasar. **Guardar y comenzar** mueve las notas con el gestor de archivos de Obsidian, así que los enlaces a ellas siguen funcionando, y luego crea una nota por cada día en la carpeta del programa actual, con sus bloques en el orden que les diste (cada ejercicio abre su propia sección) y con ids propios, así que cada día nuevo empieza en la Semana 1.
+
+No se borra ninguna serie, y los gráficos y el panel conservan todo tu historial. Las series antiguas de las notas archivadas, registradas antes de que las notas tuvieran id, reciben el id de su nota, así que una nota nueva con el mismo nombre empieza en la Semana 1; antes se guarda una copia de seguridad del registro, y la vista previa indica cuántas series reciben un id.
+
+Para llevar un índice de tus programas, indica la **Nota actual del índice** y activa **Crear índice en archivo** (la vista previa puede activarlo o desactivarlo cada vez). Al archivar se escribe una nota de índice en la carpeta de archivos, con una sección por cada nota archivada que enumera los ejercicios que enlaza, y se reescribe la nota de índice actual para listar los días del nuevo plan, cada uno con los ejercicios que enlaza. Nunca se sobrescribe una nota que ya esté en la carpeta de archivos.
+
 <details>
 <summary>Todos los comandos</summary>
 
@@ -476,6 +487,7 @@ Abre la paleta de comandos (`Ctrl/Cmd + P`) y escribe el nombre.
 | Exportar entrenamiento al lienzo | Disponer el entrenamiento actual en un lienzo de Obsidian |
 | Crear archivo de registro CSV | Crear un registro vacío |
 | Importar desde Strong o Hevy | Añadir las series de una exportación CSV de Strong o Hevy al registro |
+| Iniciar nuevo programa | Archivar el programa actual y crear las notas de los días del nuevo plan (beta) |
 | Migrar tipos de ejercicio, Añadir los IDs faltantes a los bloques de código | Mantenimiento tras actualizar desde versiones anteriores |
 
 </details>

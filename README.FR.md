@@ -454,6 +454,17 @@ Définissez les dossiers du CSV et des exercices, l'unité de poids par défaut,
 
 Changer l'unité de poids ne modifie pas les anciennes séries : chacune conserve l'unité dans laquelle elle a été enregistrée.
 
+**Démarrer un nouveau programme** (une fonctionnalité bêta : vous pouvez la désactiver dans Paramètres → Fonctionnalités bêta) archive le programme que vous venez de terminer et crée les notes du suivant. Dans Paramètres → Programmes, réglez le dossier du programme actuel (les notes dont vous vous entraînez), le dossier d'archives et le nom de l'archive (`{date}` devient la date du jour). La commande est un assistant en quatre étapes, et rien n'est écrit avant la dernière ; Annuler à n'importe quelle étape ne change rien :
+
+1. **Archiver** : le dossier où vont les notes, chaque note d'entraînement avec ses séances et ses exercices, et les notes qu'elle laisse en place (notes sans blocs d'entraînement, sous-dossiers). Vous pouvez renommer le dossier d'archives à cette étape.
+2. **Jours** : nommez les jours du nouveau plan (« Haut A », « Jour 1 »). Un nom vide, un nom qui ne peut pas servir de nom de fichier, un nom utilisé deux fois ou celui d'une note qui reste dans le dossier vous arrête à cette étape. Sans jours, la commande se contente d'archiver.
+3. **Blocs** : remplissez chaque jour avec **+ Exercice**, **+ Ajouter un graphique** et **+ Définir un minuteur** (les formulaires des commandes d'insertion), puis **+ Session** et **+ Durée** (une fois par jour ; un nouveau jour commence avec le bloc de session, que vous pouvez retirer). Modifiez un bloc avec ✎, un double-clic ou Entrée, retirez-le avec ×, et déplacez-le dans son jour en faisant glisser sa poignée ou avec ↑/↓. Un exercice sans page, un nom que deux pages revendiquent et un préréglage de minuteur qui n'existe plus sont des avertissements, pas des erreurs.
+4. **Résumé** : tout ce qui va se passer. **Archiver et démarrer** déplace les notes avec le gestionnaire de fichiers d'Obsidian, si bien que les liens vers elles continuent de fonctionner, puis crée une note par jour dans le dossier du programme actuel, avec ses blocs dans l'ordre que vous leur avez donné (chaque exercice ouvre sa propre section) et ses propres identifiants, si bien que chaque nouveau jour commence à la Semaine 1.
+
+Aucune série n'est supprimée, et les graphiques et le tableau de bord gardent tout votre historique. Les anciennes séries des notes archivées, enregistrées avant que les notes aient un identifiant, reçoivent celui de leur note, si bien qu'une nouvelle note portant le même nom commence à la Semaine 1 ; le journal est sauvegardé en premier, et l'aperçu indique combien de séries en reçoivent un.
+
+Pour garder un index de vos programmes, réglez **Note actuelle** et activez **Créer un index sur l'archive** (l'aperçu peut l'activer ou le désactiver à chaque fois). L'archivage écrit alors une note d'index dans le dossier d'archives, avec une section par note archivée listant les exercices qu'elle relie, et réécrit la note d'index actuelle pour lister les jours du nouveau plan, chacun avec les exercices qu'il relie. Une note déjà présente dans le dossier d'archives n'est jamais écrasée.
+
 <details>
 <summary>Toutes les commandes</summary>
 
@@ -476,6 +487,7 @@ Ouvrez la palette de commandes (`Ctrl/Cmd + P`) et tapez le nom.
 | Exporter l'entraînement vers un canvas                                                                       | Disposer l'entraînement actuel sur un canvas Obsidian                                    |
 | Créer un fichier de journal CSV                                                                              | Créer un journal vide                                                                    |
 | Importer depuis Strong ou Hevy                                                                               | Ajouter les séries d'un export CSV de Strong ou Hevy au journal                          |
+| Démarrer un nouveau programme                                                                                | Archiver le programme actuel et créer les notes des jours du nouveau plan (bêta)         |
 | Migrer les types d'exercices, Ajouter les ID manquants aux blocs de code                                     | Maintenance après une mise à jour depuis d'anciennes versions                            |
 
 </details>

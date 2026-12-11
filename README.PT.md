@@ -454,6 +454,17 @@ Defina as pastas do CSV e dos exercícios, a unidade de peso predefinida, o pass
 
 Alterar a unidade de peso não muda o nome das séries antigas: cada série mantém a unidade em que foi registada.
 
+**Iniciar novo programa** (uma funcionalidade beta: pode desativá-la em Definições → Funcionalidades beta) arquiva o programa que acabou de terminar e cria as notas do seguinte. Em **Definições → Programas**, defina a pasta do programa atual (as notas com que treina), a pasta de arquivo e o nome do arquivo (`{date}` passa a ser a data de hoje). O comando é um assistente de quatro passos, e nada é escrito antes do último; Cancelar em qualquer passo não altera nada:
+
+1. **Arquivar**: a pasta para onde vão as notas, cada nota de treino com as suas sessões e exercícios, e as notas que ficam no lugar (notas sem blocos de treino, subpastas). Pode renomear a pasta de arquivo neste passo.
+2. **Dias**: dê nome aos dias do novo plano («Superior A», «Dia 1»). Um nome vazio, que não pode ser um nome de ficheiro, repetido ou igual ao de uma nota que fica na pasta impede-o de avançar. Sem dias, o comando apenas arquiva.
+3. **Blocos**: preencha cada dia com **+ Exercício**, **+ Gráfico** e **+ Temporizador** (os formulários dos comandos de inserção), **+ Sessão** e **+ Duração** (uma vez por dia; um dia novo começa com o bloco de sessão, que pode remover). Edite um bloco com ✎, duplo clique ou Enter, remova-o com × e mova-o dentro do seu dia arrastando a pega ou com ↑/↓. Um exercício sem página, um nome que duas páginas reclamam e uma predefinição de temporizador que já não existe são avisos, não erros.
+4. **Resumo**: tudo o que vai acontecer. **Arquivar e iniciar** move as notas com o gestor de ficheiros do Obsidian, para que as ligações para elas continuem a funcionar, e depois cria uma nota por dia na pasta do programa atual, com os seus blocos pela ordem indicada (cada exercício abre uma secção própria) e com identificadores próprios, para que cada novo dia comece na Semana 1.
+
+Nenhuma série é eliminada, e os gráficos e o painel mantêm todo o seu histórico. As séries mais antigas das notas arquivadas, registadas antes de as notas terem um id, recebem o id da sua nota, para que uma nota nova com o mesmo nome comece na Semana 1; o registo é antes guardado numa cópia de segurança, e a pré-visualização indica quantas séries recebem um id.
+
+Para manter um índice dos seus programas, defina a **Nota atual do índice** e ative **Criar índice no arquivo** (a pré-visualização pode ativá-lo ou desativá-lo de cada vez). Arquivar escreve então uma nota de índice na pasta de arquivo, com uma secção por nota arquivada que lista os exercícios que ela liga, e reescreve a nota atual do índice para listar os dias do novo plano, cada um com os exercícios que liga. Uma nota que já esteja na pasta de arquivo nunca é substituída.
+
 <details>
 <summary>Todos os comandos</summary>
 
@@ -476,6 +487,7 @@ Abra o painel de comandos (`Ctrl/Cmd + P`) e escreva o nome.
 | Exportar treino para o canvas                                          | Dispor o treino atual num canvas do Obsidian                                                  |
 | Criar ficheiro de registo CSV                                          | Criar um registo vazio                                                                        |
 | Importar de Strong ou Hevy                                             | Adicionar as séries de uma exportação CSV do Strong ou do Hevy ao registo                     |
+| Iniciar novo programa                                                  | Arquivar o programa atual e criar as notas dos dias do novo plano (beta)                      |
 | Migrar tipos de exercício, Adicionar IDs em falta aos blocos de código | Manutenção após a atualização a partir de versões anteriores                                  |
 
 </details>

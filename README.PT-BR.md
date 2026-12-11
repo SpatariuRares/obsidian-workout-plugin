@@ -454,6 +454,17 @@ Defina as pastas do CSV e dos exercícios, a unidade de peso padrão, o incremen
 
 Mudar a unidade de peso não altera o rótulo das séries antigas: cada série mantém a unidade em que foi registrada.
 
+**Iniciar novo programa** (um recurso beta: você pode desativá-lo em Configurações → Recursos beta) arquiva o programa que você acabou de concluir e cria as anotações do próximo. Em Configurações → Programas, defina a pasta do programa atual (as anotações pelas quais você treina), a pasta de arquivos e o nome do arquivo (`{date}` vira a data de hoje). O comando é um assistente de quatro etapas, e nada é gravado antes da última; Cancelar em qualquer etapa não altera nada:
+
+1. **Arquivar**: a pasta para onde vão as anotações, cada anotação de treino com suas sessões e exercícios, e as anotações que permanecem no lugar (notas sem blocos de treino, subpastas). Você pode renomear a pasta de arquivo aqui.
+2. **Dias**: dê nome aos dias do novo plano ("Upper A", "Dia 1"). Um nome vazio, que não pode ser nome de arquivo, usado duas vezes ou igual ao nome de uma anotação que permanece na pasta impede de avançar nesta etapa. Sem dias, o comando apenas arquiva.
+3. **Blocos**: preencha cada dia com **+ Exercício**, **+ Gráfico** e **+ Temporizador** (os formulários dos comandos de inserção), **+ Sessão** e **+ Duração** (uma vez por dia; um novo dia começa com o bloco de sessão, que você pode remover). Edite um bloco com ✎, clique duplo ou Enter, remova-o com × e mova-o dentro do seu dia arrastando a alça ou com ↑/↓. Um exercício sem página, um nome que duas páginas reivindicam e uma predefinição de temporizador que não existe mais são avisos, não erros.
+4. **Resumo**: tudo o que vai acontecer. **Arquivar e iniciar** move as anotações com o gerenciador de arquivos do Obsidian, para que os links para elas continuem funcionando, e depois cria uma anotação por dia na pasta do programa atual, com os blocos na ordem que você definiu (cada exercício abre uma seção própria) e ids próprios, para que cada novo dia comece na Semana 1.
+
+Nenhuma série é apagada, e os gráficos e o painel mantêm todo o seu histórico. As séries antigas das anotações arquivadas, registradas antes de as anotações terem um id, recebem o id da sua anotação, para que uma nova anotação com o mesmo nome comece na Semana 1; o registro é salvo em backup antes, e a prévia informa quantas séries recebem um id.
+
+Para manter um índice dos seus programas, defina a **Nota atual do índice** e ative **Criar índice no arquivo** (a prévia pode ativá-lo ou desativá-lo a cada vez). Arquivar então cria uma anotação de índice na pasta de arquivos, com uma seção por anotação arquivada listando os exercícios que ela referencia, e reescreve a nota atual do índice para listar os dias do novo plano, cada um com os exercícios que referencia. Uma anotação que já está na pasta de arquivos nunca é sobrescrita.
+
 <details>
 <summary>Todos os comandos</summary>
 
@@ -476,6 +487,7 @@ Abra a paleta de comandos (`Ctrl/Cmd + P`) e digite o nome.
 | Exportar treino para o canvas                                                                                                   | Organizar o treino atual em um canvas do Obsidian                                       |
 | Criar arquivo CSV de registro                                                                                                   | Criar um registro vazio                                                                 |
 | Importar de Strong ou Hevy                                                                                                      | Adicionar as séries de uma exportação CSV do Strong ou do Hevy ao registro              |
+| Iniciar novo programa                                                                                                           | Arquivar o programa atual e criar as anotações dos dias do novo plano (beta)            |
 | Migrar tipos de exercício, Adicionar IDs ausentes aos blocos de código                                                          | Manutenção após atualizar de versões antigas                                            |
 
 </details>

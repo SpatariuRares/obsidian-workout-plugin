@@ -454,6 +454,17 @@ Imposta le cartelle di CSV ed esercizi, l'unità di peso predefinita, il passo d
 
 Cambiare l'unità di peso non rietichetta le serie vecchie: ogni serie conserva l'unità in cui è stata registrata.
 
+**Avvia nuovo programma** (una funzionalità beta: puoi disattivarla in Impostazioni → Funzionalità beta) archivia il programma appena concluso e crea le note del successivo. In Impostazioni → Programmi imposta la cartella del programma corrente (le note da cui ti alleni), la cartella di archiviazione e il nome dell'archivio (`{date}` diventa la data di oggi). Il comando è una procedura guidata in quattro passaggi, e non scrive nulla prima dell'ultimo; Annulla in qualsiasi passaggio non cambia nulla:
+
+1. **Archivia**: la cartella in cui vanno le note, ogni nota di allenamento con le sue sessioni e i suoi esercizi, e le note che restano al loro posto (note senza blocchi di allenamento, sottocartelle). Qui puoi rinominare la cartella di archiviazione.
+2. **Giorni**: assegna un nome ai giorni del nuovo piano ("Upper A", "Giorno 1"). Un nome vuoto, che non può essere un nome di file, usato due volte o uguale al nome di una nota che resta nella cartella ti ferma qui. Senza giorni, il comando si limita ad archiviare.
+3. **Blocchi**: riempi ogni giorno con **+ Esercizio**, **+ Crea grafico** e **+ Imposta timer** (i moduli dei comandi di inserimento), **+ Avvia sessione** e **+ Durata** (una volta per giorno; un nuovo giorno inizia con il blocco sessione, che puoi rimuovere). Modifica un blocco con ✎, doppio clic o Invio, rimuovilo con ×, e spostalo all'interno del suo giorno trascinando la sua maniglia o con ↑/↓. Un esercizio senza pagina, un nome che due pagine rivendicano e una configurazione di timer che non esiste più sono avvisi, non errori.
+4. **Riepilogo**: tutto ciò che accadrà. **Archivia e avvia** sposta le note con il file manager di Obsidian, così i link verso di esse continuano a funzionare, poi crea una nota per ogni giorno nella cartella del programma corrente, con i suoi blocchi nell'ordine che hai dato (ogni esercizio apre una sezione a sé) e con id propri, così ogni nuovo giorno parte dalla Settimana 1.
+
+Nessuna serie viene cancellata, e grafici e dashboard conservano tutta la tua storia. Le serie più vecchie delle note archiviate, registrate prima che le note avessero un id, ricevono l'id della loro nota, così una nuova nota con lo stesso nome parte dalla Settimana 1; il registro viene prima copiato in un backup, e l'anteprima dice quante serie ne ricevono uno.
+
+Per tenere un indice dei tuoi programmi, imposta **Nota corrente** e attiva **Scrivi indice sull'archivio** (l'anteprima può attivarlo o disattivarlo ogni volta). Archiviando viene scritta una nota di indice nella cartella di archiviazione, con una sezione per ogni nota archiviata che elenca gli esercizi collegati, e viene riscritta la nota di indice corrente, che elenca i giorni del nuovo piano, ciascuno con gli esercizi collegati. Una nota già presente nella cartella di archiviazione non viene mai sovrascritta.
+
 <details>
 <summary>Tutti i comandi</summary>
 
@@ -476,6 +487,7 @@ Apri la palette dei comandi (`Ctrl/Cmd + P`) e digita il nome.
 | Esporta allenamento su canvas                                                                                                               | Disponi l'allenamento corrente su un canvas di Obsidian                                              |
 | Crea file CSV del registro                                                                                                                  | Crea un registro vuoto                                                                               |
 | Importa da Strong o Hevy                                                                                                                    | Aggiungi le serie di un export CSV di Strong o Hevy al registro                                      |
+| Avvia nuovo programma                                                                                                                       | Archivia il programma corrente e crea le note dei giorni del nuovo piano (beta)                      |
 | Migra tipi di esercizio, Aggiungi gli ID mancanti ai blocchi di codice                                                                      | Manutenzione dopo l'aggiornamento da versioni precedenti                                             |
 
 </details>

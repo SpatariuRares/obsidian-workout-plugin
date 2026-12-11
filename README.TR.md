@@ -454,6 +454,17 @@ CSV ve egzersiz klasörlerini, varsayılan ağırlık birimini, **+/−** düğm
 
 Ağırlık birimini değiştirmek eski setlerin etiketini değiştirmez: her set kaydedildiği birimi korur.
 
+**Yeni programı başlatın** (beta bir özellik: Ayarlar → Beta özellikleri bölümünden kapatabilirsiniz), az önce bitirdiğiniz programı arşivler ve yeni programın notlarını oluşturur. Ayarlar → Programlar altında mevcut program klasörünü (antrenman yaptığınız notlar), arşiv klasörünü ve arşiv adını (`{date}` bugünün tarihi olur) ayarlayın. Komut dört adımlık bir sihirbazdır ve son adımdan önce hiçbir şey yazılmaz; her adımda **İptal et** hiçbir şeyi değiştirmez:
+
+1. **Arşivle**: notların gideceği klasör, her antrenman notu ve oturumları ile egzersizleri ve bıraktığı notlar (antrenman bloğu olmayan notlar, alt klasörler). Arşiv klasörünün adını bu adımda değiştirebilirsiniz.
+2. **Gün**: yeni planın günlerini adlandırın ("Üst A", "1. Gün"). Boş olan, bir dosya adı olamayan, iki kez kullanılan ya da klasörde kalan bir notun adıyla aynı olan bir ad sizi bu adımda durdurur. Hiç gün yoksa komut yalnızca arşivler.
+3. **Bloklar**: her günü **+ Egzersiz**, **+ Grafik**, **+ Zamanlayıcı** (ekleme komutlarının formları), **+ Oturum** ve **+ Süre** ile doldurun (süre bloğu her gün için bir kez; yeni bir gün oturum bloğuyla başlar, onu kaldırabilirsiniz). Bir bloğu ✎, çift tıklama ya da Enter ile düzenleyin, × ile kaldırın, tutma çubuğundan sürükleyerek ya da ↑/↓ ile gün içinde taşıyın. Sayfası olmayan bir egzersiz, iki sayfanın sahiplendiği bir ad ve artık var olmayan bir zamanlayıcı ön ayarı hata değil, uyarıdır.
+4. **Özet**: olacak her şey. **Kaydet ve başlat** notları Obsidian'ın dosya yöneticisiyle taşır, böylece onlara giden bağlantılar çalışmaya devam eder; sonra mevcut program klasöründe her gün için bir not oluşturur. Bloklar verdiğiniz sırayla yazılır (her egzersiz kendi bölümünü açar) ve her günün kendi kimliği olur; böylece her yeni gün Hafta 1'de başlar.
+
+Hiçbir set silinmez; grafikler ve gösterge paneli tüm geçmişinizi korur. Kimliği olmayan notlarla önce kaydedilmiş, arşivlenen notların eski setleri notlarının kimliğini alır; böylece aynı adla yeni bir not Hafta 1'den başlar. Kayıt önce yedeklenir ve önizleme kaç setin kimlik alacağını söyler.
+
+Programlarınızın bir dizinini tutmak için **Mevcut indeks notu** ayarlayın ve **Arşivdeki indeksi oluştur** seçeneğini açın (önizleme bunu her seferinde açıp kapatabilir). Arşivleme, arşiv klasörüne bir indeks notu yazar: her arşivlenmiş not için, bağlantı verdiği egzersizleri listeleyen bir bölümle. Mevcut indeks notunu ise yeni planın günlerini, her birinin bağlantı verdiği egzersizlerle birlikte listeleyecek şekilde yeniden yazar. Arşiv klasöründe zaten bulunan bir not hiçbir zaman üzerine yazılmaz.
+
 <details>
 <summary>Tüm komutlar</summary>
 
@@ -476,6 +487,7 @@ Komut paletini açın (`Ctrl/Cmd + P`) ve adını yazın.
 | Antrenmanı tuvale aktar                                     | Geçerli antrenmanı bir Obsidian tuvalinde düzenle                   |
 | CSV kayıt dosyası oluştur                                   | Boş bir kayıt oluştur                                               |
 | Strong veya Hevy'den içe aktar                              | Strong ya da Hevy CSV dışa aktarımındaki setleri kayda ekle         |
+| Yeni program başlat | Mevcut programı arşivle ve yeni planın gün notlarını oluştur (beta) |
 | Egzersiz türlerini taşı, Kod bloklarına eksik ID'leri ekle  | Eski sürümlerden yükseltmeden sonra bakım                           |
 
 </details>

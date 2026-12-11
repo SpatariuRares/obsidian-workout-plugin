@@ -454,6 +454,17 @@ Stel de CSV- en oefenmappen in, de standaard gewichtseenheid, de gewichtsstap va
 
 Het wijzigen van de gewichtseenheid verandert oude series niet: elke serie behoudt de eenheid waarin hij is gelogd.
 
+**Nieuw programma starten** (een bètafunctie: je kunt die uitzetten via Instellingen → Bètafuncties) archiveert het programma dat je net hebt afgerond en maakt de notities van het volgende. Stel onder Instellingen → Programma's de huidige programma-map in (de notities waarmee je traint), de archiefmap en de archiefnaam (`{date}` wordt de datum van vandaag). Het commando is een wizard van vier stappen; er wordt niets geschreven vóór de laatste stap, en Annuleren in een stap verandert niets:
+
+1. **Archiveren**: de map waarheen de notities gaan, elke trainingsnotitie met zijn sessies en oefeningen, en de notities die op hun plek blijven (notities zonder trainingsblokken, submappen). Je kunt hier de archiefmap hernoemen.
+2. **Dagen**: geef de dagen van het nieuwe plan een naam ("Upper A", "Dag 1"). Een lege naam, een naam die geen bestandsnaam kan zijn, een naam die dubbel voorkomt of de naam van een notitie die in de map blijft, houdt je hier tegen. Zonder dagen archiveert het commando alleen.
+3. **Blokken**: vul elke dag met **+ Oefening**, **+ Grafiek** en **+ Timer** (de formulieren van de invoegcommando's), **+ Sessie** en **+ Duur** (één keer per dag; een nieuwe dag begint met het sessieblok, dat je kunt verwijderen). Bewerk een blok met ✎, een dubbelklik of Enter, verwijder het met ×, en verplaats het binnen zijn dag door de handgreep te slepen of met ↑ en ↓. Een oefening zonder pagina, een naam die twee pagina's claimen en een timervoorinstelling die niet meer bestaat zijn waarschuwingen, geen fouten.
+4. **Samenvatting**: alles wat er gaat gebeuren. **Opslaan en starten** verplaatst de notities met het bestandsbeheer van Obsidian, zodat links ernaar blijven werken, en maakt daarna één notitie per dag in de huidige programma-map, met zijn blokken in de volgorde die je hebt gegeven (elke oefening opent een eigen sectie) en eigen id's, zodat elke nieuwe dag op Week 1 begint.
+
+Er wordt geen set verwijderd, en grafieken en het dashboard houden je hele geschiedenis. Oudere sets van de gearchiveerde notities, die zijn vastgelegd voordat notities een id hadden, krijgen het id van hun notitie, zodat een nieuwe notitie met dezelfde naam op Week 1 begint; het log wordt eerst geback-upt, en het overzicht laat zien hoeveel sets een id krijgen.
+
+Om een index van je programma's bij te houden, stel je **Huidige notitie** in en zet je **Index opslaan op archief** aan (het overzicht kan dat telkens aan- of uitzetten). Archiveren schrijft dan een indexnotitie in de archiefmap, met per gearchiveerde notitie een sectie met de oefeningen die ze linkt, en herschrijft de huidige indexnotitie zodat die de dagen van het nieuwe plan toont, elk met de oefeningen die het linkt. Een notitie die al in de archiefmap staat, wordt nooit overschreven.
+
 <details>
 <summary>Alle opdrachten</summary>
 
@@ -476,6 +487,7 @@ Open het opdrachtenpalet (`Ctrl/Cmd + P`) en typ de naam.
 | Training exporteren naar canvas                                       | De huidige training op een Obsidian-canvas uitlijnen                                         |
 | CSV-logbestand maken                                                  | Een leeg log maken                                                                           |
 | Importeren vanuit Strong of Hevy                                      | De series van een Strong- of Hevy-CSV-export aan het log toevoegen                           |
+| Nieuw programma starten                                               | Het huidige programma archiveren en de notities van het nieuwe plan maken (bèta)             |
 | Oefeningstypen migreren, Ontbrekende ID's aan codeblokken toevoegen   | Onderhoud na een upgrade vanaf oudere versies                                                |
 
 </details>

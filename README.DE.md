@@ -454,6 +454,17 @@ Lege die CSV- und Übungsordner fest, die Standard-Gewichtseinheit, die Gewichts
 
 Eine Änderung der Gewichtseinheit beschriftet alte Sätze nicht um: Jeder Satz behält die Einheit, in der er protokolliert wurde.
 
+**Neues Programm starten** (eine Beta-Funktion: Du kannst sie unter Einstellungen → Funktionen für die Beta-Version ausschalten) archiviert das Programm, das du gerade beendet hast, und erstellt die Notizen des nächsten. Lege unter Einstellungen → Programme den aktuellen Programmordner (die Notizen, mit denen du trainierst), den Ordner für archivierte Dateien und den Namen des Archivs fest (`{date}` wird zum heutigen Datum). Der Befehl ist ein Assistent mit vier Schritten, und vor dem letzten wird nichts geschrieben; Abbrechen in jedem Schritt ändert nichts:
+
+1. **Archiv**: der Ordner, in den die Notizen kommen, jede Trainingsnotiz mit ihren Einheiten und Übungen und die Notizen, die an ihrem Platz bleiben (Notizen ohne Trainingsblöcke, Unterordner). Den Namen des Archivordners kannst du hier ändern.
+2. **Tage**: benenne die Tage des neuen Plans („Oberer A“, „Tag 1“). Ein Name, der leer ist, kein gültiger Notizname ist, doppelt vorkommt oder der Name einer Notiz ist, die im Ordner bleibt, hält dich bei diesem Schritt auf. Ohne Tage archiviert der Befehl nur.
+3. **Blöcke**: fülle jeden Tag mit **+ Übung**, **+ Diagramm** und **+ Timer** (die Formulare der Einfüge-Befehle), **+ Sitzung** und **+ Dauer** (einmal pro Tag; ein neuer Tag beginnt mit dem Sitzungsblock, den du entfernen kannst). Bearbeite einen Block mit ✎, Doppelklick oder Enter, entferne ihn mit × und verschiebe ihn innerhalb seines Tages, indem du ihn am Griff ziehst oder mit ↑/↓. Eine Übung ohne Übungsseite, ein Name, den zwei Seiten beanspruchen, und eine Timer-Voreinstellung, die es nicht mehr gibt, sind Warnungen, keine Fehler.
+4. **Zusammenfassung**: alles, was passieren wird. **Archivieren und starten** verschiebt die Notizen mit dem Dateimanager von Obsidian, damit Links zu ihnen weiter funktionieren, und erstellt dann eine Notiz pro Tag im aktuellen Programmordner, mit ihren Blöcken in der von dir gewählten Reihenfolge (jede Übung beginnt einen eigenen Abschnitt) und mit eigenen IDs, sodass jeder neue Tag bei Woche 1 beginnt.
+
+Kein Satz wird gelöscht, und Diagramme sowie das Dashboard behalten deine ganze Historie. Ältere Sätze der archivierten Notizen, die vor der Vergabe von IDs protokolliert wurden, bekommen die ID ihrer Notiz, sodass eine neue Notiz mit demselben Namen bei Woche 1 beginnt; das Protokoll wird vorher gesichert, und die Vorschau zeigt, wie viele Sätze eine ID erhalten.
+
+Um einen Index deiner Programme zu führen, setze **Aktuelle Notiz** und aktiviere **Index erstellen für Archiv** (die Vorschau kann das bei jedem Mal ein- oder ausschalten). Archivieren schreibt dann eine Indexnotiz in den Archivordner, mit einem Abschnitt pro archivierter Notiz, der die Übungen auflistet, auf die sie verlinkt. Außerdem wird die aktuelle Indexnotiz neu geschrieben, sodass sie die Tage des neuen Plans auflistet, jeweils mit den Übungen, auf die sie verlinkt. Eine Notiz, die bereits im Archivordner liegt, wird nie überschrieben.
+
 <details>
 <summary>Alle Befehle</summary>
 
@@ -476,6 +487,7 @@ Eine Änderung der Gewichtseinheit beschriftet alte Sätze nicht um: Jeder Satz 
 | Training als Canvas exportieren                                                                                         | Das aktuelle Training auf einer Obsidian-Canvas anordnen                             |
 | CSV-Protokolldatei erstellen                                                                                            | Ein leeres Protokoll erstellen                                                       |
 | Import von Strong oder Hevy                                                                                             | Die Sätze einer Strong- oder Hevy-CSV-Datei zum Protokoll hinzufügen                 |
+| Neues Programm starten                                                                                                  | Aktuelles Programm archivieren und Tagesnotizen des neuen Plans erstellen (Beta)     |
 | Übungstypen migrieren, Fehlende IDs zu Codeblöcken hinzufügen                                                           | Wartung nach dem Update von älteren Versionen                                        |
 
 </details>

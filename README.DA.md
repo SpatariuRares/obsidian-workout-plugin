@@ -454,6 +454,17 @@ Angiv CSV- og øvelsesmapperne, standardenheden for vægt, vægttrinnet for **+/
 
 Ændring af vægtenheden omdøber ikke gamle sæt: hvert sæt beholder den enhed, det blev registreret i.
 
+**Start nyt program** (en betafunktion: du kan slå den fra under Indstillinger → Funktioner i beta) arkiverer det program, du lige har afsluttet, og opretter noterne til det næste. Under Indstillinger → Programmer angiver du mappen for det aktuelle program (noterne, du træner fra), arkivmappen og arkivets navn (`{date}` bliver dagens dato). Kommandoen er en guide med fire trin, og intet skrives, før du er nået til det sidste; **Annuller** på et hvilket som helst trin ændrer ingenting:
+
+1. **Arkiver**: mappen, noterne går til, hver træningsnote med dens sessioner og øvelser, og de noter, der bliver på deres plads (noter uden træningsblokke, undermapper). Du kan omdøbe arkivmappen her.
+2. **Dage**: navngiv dagene i den nye plan ("Øvre A", "Dag 1"). Et navn, der er tomt, ikke kan bruges som filnavn, bruges to gange eller er navnet på en note, der bliver i mappen, stopper dig her. Uden dage arkiverer kommandoen kun.
+3. **Blokke**: udfyld hver dag med **+ Øvelse**, **+ Diagram** og **+ Timer** (formularerne fra indsæt-kommandoerne), **+ Session** og **+ Varighed** (én gang pr. dag; en ny dag starter med sessionblokken, som du kan fjerne). Rediger en blok med ✎, et dobbeltklik eller Enter, fjern den med ×, og flyt den inden for sin dag ved at trække dens håndtag eller med ↑/↓. En øvelse uden side, et navn, som to sider gør krav på, og en timer-forudindstilling, der ikke længere findes, er advarsler, ikke fejl.
+4. **Opsummering**: alt, der vil ske. **Arkiver og start** flytter noterne med Obsidians filhåndtering, så links til dem stadig virker, og opretter derefter én note pr. dag i mappen for det aktuelle program, med sine blokke i den rækkefølge, du angav (hver øvelse åbner et afsnit for sig selv), og med egne id'er, så hver ny dag starter i uge 1.
+
+Intet sæt slettes, og diagrammer og dashboardet beholder hele din historik. Ældre sæt i de arkiverede noter, logget før noterne havde et id, får notens id, så en ny note med samme navn starter i uge 1; loggen sikkerhedskopieres først, og forhåndsvisningen viser, hvor mange sæt der får et id.
+
+For at beholde et indeks over dine programmer skal du angive **Nuværende note** og slå **Opret indeks på arkiv** til (forhåndsvisningen kan slå det til eller fra hver gang). Arkivering skriver så en indeksnote i arkivmappen med et afsnit pr. arkiveret note, der lister de øvelser, den linker til, og omskriver den nuværende indeksnote, så den lister dagene i den nye plan, hver med de øvelser, den linker til. En note, der allerede findes i arkivmappen, overskrives aldrig.
+
 <details>
 <summary>Alle kommandoer</summary>
 
@@ -476,6 +487,7 @@ Angiv CSV- og øvelsesmapperne, standardenheden for vægt, vægttrinnet for **+/
 | Eksportér træning til canvas                                                                                | Læg den aktuelle træning ud på et Obsidian-canvas                              |
 | Opret CSV-logfil                                                                                            | Opret en tom log                                                               |
 | Importer fra Strong eller Hevy                                                                              | Tilføj sættene fra en Strong- eller Hevy-CSV-eksport til loggen                |
+| Start nyt program                                                                                           | Arkiver det aktuelle program og opret dagsnoterne til den nye plan (beta)      |
 | Migrér øvelsestyper, Tilføj manglende ID'er til kodeblokke                                                  | Vedligehold efter opgradering fra ældre versioner                              |
 
 </details>

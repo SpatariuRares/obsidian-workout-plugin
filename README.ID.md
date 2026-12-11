@@ -454,6 +454,17 @@ Atur folder CSV dan latihan, satuan berat default, langkah berat tombol **+/−*
 
 Mengubah satuan berat tidak mengganti label set lama: setiap set tetap menyimpan satuan saat dicatat.
 
+**Mulai program baru** (fitur beta: Anda bisa mematikannya di Pengaturan → Fitur Beta) mengarsipkan program yang baru selesai dan membuat catatan untuk program berikutnya. Di Pengaturan → Program, atur folder program saat ini (catatan yang Anda latih), folder arsip, dan nama arsip (`{date}` menjadi tanggal hari ini). Perintah ini berupa wizard empat langkah, dan tidak ada yang ditulis sebelum langkah terakhir; Batalkan di langkah mana pun tidak mengubah apa pun:
+
+1. **Arsipkan**: folder tempat catatan dipindahkan, setiap catatan latihan dengan sesi dan latihannya, serta catatan yang tetap berada di tempatnya (catatan tanpa blok latihan, subfolder). Anda bisa mengganti nama folder arsip di sini.
+2. **Hari**: beri nama hari-hari rencana baru ("Upper A", "Hari 1"). Nama yang kosong, tidak bisa menjadi nama file, dipakai dua kali, atau sama dengan nama catatan yang tetap berada di folder akan menghentikan Anda di sini. Tanpa hari, perintah ini hanya mengarsipkan.
+3. **Blok**: isi setiap hari dengan **+ Latihan**, **+ Grafik**, dan **+ Timer** (formulir dari perintah sisip), **+ Sesi** dan **+ Durasi** (sekali per hari; hari baru dimulai dengan blok sesi, yang bisa Anda hapus). Sunting blok dengan ✎, klik dua kali, atau Enter, hapus dengan ×, dan pindahkan dalam harinya dengan menyeret pegangannya atau dengan ↑/↓. Latihan tanpa halaman, nama yang diklaim dua halaman, dan preset timer yang sudah tidak ada adalah peringatan, bukan kesalahan.
+4. **Ringkasan**: semua yang akan terjadi. **Simpan dan mulai** memindahkan catatan dengan pengelola file Obsidian, sehingga tautan ke catatan tetap berfungsi, lalu membuat satu catatan per hari di folder program saat ini, dengan blok-bloknya dalam urutan yang Anda berikan (setiap latihan membuka bagian tersendiri) dan id-nya sendiri, sehingga setiap hari baru dimulai di Minggu 1.
+
+Tidak ada set yang dihapus, dan grafik serta dasbor tetap menyimpan seluruh riwayat Anda. Set lama dari catatan yang diarsipkan, yang dicatat sebelum catatan memiliki id, diberi id catatannya, sehingga catatan baru dengan nama yang sama dimulai di Minggu 1; log dicadangkan terlebih dahulu, dan pratinjau menyebutkan berapa set yang mendapat id.
+
+Untuk menyimpan indeks program Anda, atur **Catatan indeks saat ini** dan nyalakan **Buat indeks arsip** (pratinjau dapat menyalakan atau mematikannya setiap kali). Pengarsipan lalu menulis catatan indeks di folder arsip, dengan satu bagian per catatan yang diarsipkan yang mencantumkan latihan yang ditautkannya, dan menulis ulang catatan indeks saat ini agar mencantumkan hari-hari rencana baru, masing-masing dengan latihan yang ditautkannya. Catatan yang sudah ada di folder arsip tidak pernah ditimpa.
+
 <details>
 <summary>Semua perintah</summary>
 
@@ -476,6 +487,7 @@ Buka palet perintah (`Ctrl/Cmd + P`) dan ketik namanya.
 | Ekspor latihan ke kanvas                                                                                | Susun latihan saat ini di kanvas Obsidian                                   |
 | Buat file log CSV                                                                                       | Buat log kosong                                                             |
 | Impor dari Strong atau Hevy                                                                             | Tambahkan set dari ekspor CSV Strong atau Hevy ke log                       |
+| Mulai program baru                                                                                      | Arsipkan program saat ini dan buat catatan hari rencana baru (beta)         |
 | Migrasikan jenis latihan, Tambahkan ID yang hilang ke blok kode                                         | Pemeliharaan setelah memperbarui dari versi lama                            |
 
 </details>

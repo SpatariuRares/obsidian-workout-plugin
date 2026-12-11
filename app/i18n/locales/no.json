@@ -664,7 +664,8 @@
       "deleteSet": "Slett sett",
       "updateDashboard": "Oppdater dashbord",
       "updateChart": "Oppdater diagram",
-      "insertSets": "Legg til sett"
+      "insertSets": "Legg til sett",
+      "addToDay": "Legg til i dag"
     },
     "canvasLayout": "Oppsett",
     "canvasOptions": "Alternativer",
@@ -1305,7 +1306,8 @@
       "review": "Gjennomgå",
       "restSectionTimer": "Tidsbruken for denne seksjonen",
       "restValue": "{seconds} etter hver runde",
-      "workoutDefault": "{note} (dette notatet)"
+      "workoutDefault": "{note} (dette notatet)",
+      "workoutDefaultPick": "Notatet for dagen"
     },
     "supersetProgress": "{done}/{rounds} runder",
     "round": "Runde {round}",
@@ -1314,7 +1316,8 @@
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
     "addRound": "Legg til runde",
-    "removeRound": "Fjern runde"
+    "removeRound": "Fjern runde",
+    "workoutPlaceholderPick": "Tomt: dagens notat"
   },
   "whatsNew": {
     "title": "Hva er nytt",
@@ -1329,7 +1332,8 @@
       "v3_4_0": "**Samme øvelse to ganger i én økt.** Når et treningsnotat har to `workout-sets`-blokker for samme øvelse (for eksempel kneekstensjoner i et supersett, og så igjen som dropsett), beholder hver blokk sine egne sett: settene du krysser av i den ene dukker ikke lenger opp i den andre, forrige gangs hint kommer fra den blokken, og den veiledede økten teller hvert sett på riktig øvelse. Loggen får en ny kolonne, `blockId`, for dette; sett som er logget før oppdateringen, eller fra loggskjemaet, vises fortsatt i alle blokker for øvelsen.",
       "v3_3_2": "**Den veiledede turen er erstattet av veiledningen for å komme i gang.** Kommandoen for å starte turen, og eventuelle hurtigtaster du har satt på den, åpner nå veiledningen for å komme i gang. Veiledningens overlegg og det genererte notatet er borte; eksempelnotatene og veiledningen dekker det samme.",
       "v3_3_0": "**Dine egne øvelsestyper.** Innstillinger → Øvelsestyper lar deg lage en type med feltene du vil logge: innebygde som repetisjoner og vekt, eller nye (tall, tekst eller ja/nei), f.eks. Klatring med grad, forsøk og fullført. Velg den når du oppretter en øvelse, eller lag en der og da med «Ny øvelsestype…». De innebygde typene kan ikke endres, men Dupliser starter en type fra en av dem. Å slette en type stopper bare at den tilbys: øvelser som bruker den beholder feltene og de loggførte settene.\n\n**Settrader på telefonen.** Øvelser med mer enn to felt viser nå to per linje, hver med navnet sitt, i stedet for å klemme alle feltene inn i en smal kolonne. Tekstfelt åpner det vanlige tastaturet.",
-      "v3_2_1": "**Legg til øvelsesblokk** legger nå til øvelsen som en egen seksjon med en settblokk (planlagte sett og 90 s hvile), oppsettet i eksempelnotatene. Innstillingen for mal til øvelsesblokk er borte, og det samme gjelder kommandoen Opprett øvelsesseksjon, som gjorde det samme med det gamle oppsettet: hadde du en hurtigtast på den, sett den på Legg til øvelsesblokk.\n\nNår du redigerer et sett, eller starter fra forrige, fylles nå felt inn der kolonnen er skrevet på en annen måte i loggen (for eksempel `HR` eller `Duration (s)`).\n\nMer av plugin-en er på norsk: meldinger om muskeltagger, feiltitler, varmekartets treningsanalyse og vinduet for øvelseskonvertering. Oversikten over muskeltagger er også skrevet på norsk.\n\nGenerer standardmaler sier nå fra når det mislykkes.\n\nNylige øvelser viser ikke lenger samme øvelse to ganger når den er skrevet med ulik mellomrom eller store og små bokstaver."
+      "v3_2_1": "**Legg til øvelsesblokk** legger nå til øvelsen som en egen seksjon med en settblokk (planlagte sett og 90 s hvile), oppsettet i eksempelnotatene. Innstillingen for mal til øvelsesblokk er borte, og det samme gjelder kommandoen Opprett øvelsesseksjon, som gjorde det samme med det gamle oppsettet: hadde du en hurtigtast på den, sett den på Legg til øvelsesblokk.\n\nNår du redigerer et sett, eller starter fra forrige, fylles nå felt inn der kolonnen er skrevet på en annen måte i loggen (for eksempel `HR` eller `Duration (s)`).\n\nMer av plugin-en er på norsk: meldinger om muskeltagger, feiltitler, varmekartets treningsanalyse og vinduet for øvelseskonvertering. Oversikten over muskeltagger er også skrevet på norsk.\n\nGenerer standardmaler sier nå fra når det mislykkes.\n\nNylige øvelser viser ikke lenger samme øvelse to ganger når den er skrevet med ulik mellomrom eller store og små bokstaver.",
+      "v3_8_0": "**Start et nytt program på en gang.** Kommandoen \"Start et nytt program\" (aktiver den i Innstillinger → Beta-funksjoner) er nå en mal: sjekk hva som skal arkiveres, gi dagene i ditt nye program navn, fyll hver dag med øvelser, diagrammer, timer, økten og tidsblokkene, og bekreft én gang. Dra en blokk ved å bruke håndtaket (eller velg den og trykk på ↑ eller ↓) for å plassere den der du trener, innenfor sin dag. De gamle notatene flyttes til arkivet, og hver ny dag får en egen notat som starter i uke 1. Ingenting skrives før du bekrefter."
     }
   },
   "wizard": {
@@ -1395,7 +1399,10 @@
       "nothing": "Det er ingenting å arkivere.",
       "failed": "Arkivering stoppet ved {note}: {error}",
       "noteMissing": "Noten {path} finnes ikke lenger.",
-      "error": "Kunne ikke lese mappen for den gjeldende programmet: {error}"
+      "error": "Kunne ikke lese mappen for den gjeldende programmet: {error}",
+      "created": "Opprettet {count} notater i {folder}.",
+      "createdOne": "Opprettet 1 notat i {folder}.",
+      "invalid": "Noen dager kan ikke opprettes med deres navn. Gå tilbake til \"Dager\" og rett dem."
     },
     "settings": {
       "currentFolder": {
@@ -1455,6 +1462,68 @@
       "indexRewrite": "Omskriv",
       "confirm": "Arkiver og start",
       "moved": "Reddet: {notes}"
+    },
+    "blocks": {
+      "errors": {
+        "secondSession": "En dag kan kun ha én sesjonsblokk.",
+        "secondDuration": "En dag kan kun ha ett tidsintervall."
+      },
+      "warnings": {
+        "noPage": "{exercise} har ingen treningsside.",
+        "nameConflict": "Det finnes mer enn én svar side for {exercise}.",
+        "missingPreset": "Tidsinnstillingen {preset} finnes ikke lenger: timeren kjører med standardinnstillingene."
+      },
+      "intro": "Fyll hver dag med øvelser. De er skrevet i denne rekkefølgen; hver øvelse starter en egen seksjon.",
+      "noDays": "Ingen dager igjen: legg til dager i forrige trinn, eller gå videre til kun arkivering.",
+      "unnamed": "Unavnet dag",
+      "empty": "Ingen blokker ennå.",
+      "addExercise": "+ Øvelse",
+      "addChart": "+ Diagram",
+      "addTimer": "+ Timer",
+      "addSession": "+ Opprett sesjon",
+      "addDuration": "+ Varighet",
+      "edit": "Rediger blokk",
+      "remove": "Fjern blokk",
+      "move": "Flytt blokk",
+      "moveHint": "Dra et blokk ved å bruke håndtaket, eller velg det og trykk på ▲ eller ▼, for å flytte det innenfor sin dag.",
+      "superset": "Superset",
+      "sets": "{count} definerer blokker",
+      "times": "{count} × {value}",
+      "lastDays": "De siste {count} dagene",
+      "kinds": {
+        "workout-sets": "Trening",
+        "workout-chart": "Diagram",
+        "workout-timer": "Timer",
+        "workout-session": "Øvelse",
+        "workout-duration": "Varighet"
+      }
+    },
+    "summary": {
+      "create": "Merknader for å opprette ({count})",
+      "createTag": "Opprett",
+      "noDays": "Ingen nye notater: kun de gjeldende notatene arkiveres.",
+      "alreadyCreated": "Redden opprettet: {notes}",
+      "loading": "Leser planen…"
+    },
+    "wizard": {
+      "archive": "Arkiver",
+      "days": "Dager",
+      "blocks": "Blokker",
+      "summary": "Oppsummering"
+    },
+    "days": {
+      "intro": "Gi navn til dagene i den nye planen. Hver dag blir en notat i {folder} med en tidsblokk.",
+      "none": "Ingen dager registrert: kun gjeldende notater er arkivert.",
+      "add": "Legg til dag",
+      "name": "Dagsnavn",
+      "placeholder": "f.eks. Øvre A",
+      "remove": "Fjern dag",
+      "errors": {
+        "emptyName": "Gi dagen et navn.",
+        "invalidName": "Et notenavn kan ikke inneholde: \\ / : * ? \" < > | # ^ [ ] eller begynne eller slutte med et punktum.",
+        "duplicateName": "En annen dag har allerede dette navnet.",
+        "nameTaken": "En not med dette navnet lagres i {folder}."
+      }
     }
   }
 }

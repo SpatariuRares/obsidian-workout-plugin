@@ -664,7 +664,8 @@
       "deleteSet": "Excluir série",
       "updateDashboard": "Atualizar painel",
       "updateChart": "Atualizar gráfico",
-      "insertSets": "Inserir séries"
+      "insertSets": "Inserir séries",
+      "addToDay": "Adicionar ao dia"
     },
     "canvasLayout": "Layout",
     "canvasOptions": "Opções",
@@ -1305,7 +1306,8 @@
       "review": "Revisar",
       "restSectionTimer": "Temporizador da seção",
       "restValue": "{seconds} após cada conjunto",
-      "workoutDefault": "{note} (esta nota)"
+      "workoutDefault": "{note} (esta nota)",
+      "workoutDefaultPick": "Anotação do dia"
     },
     "supersetProgress": "{done}/{rounds} rodadas",
     "round": "Rodada {round}",
@@ -1314,7 +1316,8 @@
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
     "addRound": "Adicionar rodada",
-    "removeRound": "Remover rodada"
+    "removeRound": "Remover rodada",
+    "workoutPlaceholderPick": "Vazio: a anotação do dia"
   },
   "whatsNew": {
     "title": "Novidades",
@@ -1329,7 +1332,8 @@
       "v3_4_0": "**O mesmo exercício duas vezes em um treino.** Quando uma nota de treino tem dois blocos `workout-sets` do mesmo exercício (por exemplo, extensão de pernas em um superset e depois de novo como drop sets), cada bloco agora mantém as suas próprias séries: as séries que você marca em um não aparecem mais no outro, as dicas da última vez vêm desse bloco, e a sessão guiada conta cada série para o exercício certo. O registro ganha uma nova coluna `blockId` para isso; séries registradas antes da atualização, ou pelo formulário de registro, continuam aparecendo em todos os blocos do exercício.",
       "v3_3_2": "**O tour guiado foi substituído pelo guia de início rápido.** O comando de iniciar o tour, e qualquer atalho que você tenha definido para ele, agora abre o guia de início rápido. A sobreposição do tour e a nota que ele gerava foram removidas; as notas de exemplo e o guia cobrem o mesmo conteúdo.",
       "v3_3_0": "**Seus próprios tipos de exercício.** Configurações → Tipos de exercício permite criar um tipo com os campos que você quer registrar: os embutidos, como repetições e peso, ou novos (número, texto ou sim/não), por exemplo Escalada com grau, tentativas e enviada. Escolha-o ao criar um exercício, ou crie um na hora com \"Novo tipo de exercício…\". Os tipos embutidos não podem ser alterados, mas Duplicar cria um tipo a partir de um deles. Excluir um tipo apenas deixa de oferecê-lo: os exercícios que o usam mantêm seus campos e as séries registradas.\n\n**Linhas de séries no celular.** Exercícios com mais de dois campos agora mostram dois por linha, cada um com o seu rótulo, em vez de espremer todos os campos em uma coluna estreita. Campos de texto abrem o teclado normal.",
-      "v3_2_1": "**Adicionar bloco de exercício** agora adiciona o exercício como uma seção própria, com um bloco de séries (séries planejadas e descanso de 90 s), o mesmo layout das notas de exemplo. A configuração de modelo do bloco de exercício foi removida, e também o comando Criar seção de exercício, que fazia o mesmo com o layout antigo: se você tinha um atalho para ele, configure-o em Adicionar bloco de exercício.\n\nEditar uma série, ou começar a partir da última, agora preenche os campos cuja coluna está escrita de outro jeito no registro (por exemplo `HR` ou `Duration (s)`).\n\nMais do plugin está no seu idioma: mensagens sobre tags musculares, títulos de erro, a análise de treino do mapa de calor muscular e a janela de conversão de exercícios. A referência de tags musculares também está escrita no seu idioma.\n\nGerar modelos padrão agora avisa quando falha.\n\nExercícios recentes não mostram mais o mesmo exercício duas vezes quando ele foi digitado com espaços ou maiúsculas diferentes."
+      "v3_2_1": "**Adicionar bloco de exercício** agora adiciona o exercício como uma seção própria, com um bloco de séries (séries planejadas e descanso de 90 s), o mesmo layout das notas de exemplo. A configuração de modelo do bloco de exercício foi removida, e também o comando Criar seção de exercício, que fazia o mesmo com o layout antigo: se você tinha um atalho para ele, configure-o em Adicionar bloco de exercício.\n\nEditar uma série, ou começar a partir da última, agora preenche os campos cuja coluna está escrita de outro jeito no registro (por exemplo `HR` ou `Duration (s)`).\n\nMais do plugin está no seu idioma: mensagens sobre tags musculares, títulos de erro, a análise de treino do mapa de calor muscular e a janela de conversão de exercícios. A referência de tags musculares também está escrita no seu idioma.\n\nGerar modelos padrão agora avisa quando falha.\n\nExercícios recentes não mostram mais o mesmo exercício duas vezes quando ele foi digitado com espaços ou maiúsculas diferentes.",
+      "v3_8_0": "**Inicie um novo programa de uma só vez.** O comando \"Iniciar novo programa\" (ative nas configurações → Recursos beta) agora é um assistente: verifique o que será arquivado, defina os dias do seu novo plano, preencha cada dia com exercícios, gráficos, cronômetros, a sessão e os blocos de duração, e confirme uma vez. Arraste um bloco pelo seu \"grip\" (ou selecione-o e pressione ↑ ou ↓) para colocá-lo onde você treina, dentro do seu dia. As notas antigas são movidas para o arquivo, e cada novo dia recebe uma nota própria que começa na Semana 1. Nada é escrito antes de você confirmar."
     }
   },
   "unmatchedExercise": {
@@ -1395,7 +1399,10 @@
       "nothing": "Não há nada para arquivar.",
       "failed": "O processo de arquivamento foi interrompido em {note}: {error}",
       "noteMissing": "A anotação {path} não está mais presente.",
-      "error": "Não foi possível ler a pasta do programa atual: {error}"
+      "error": "Não foi possível ler a pasta do programa atual: {error}",
+      "created": "Criadas {count} notas em {folder}.",
+      "createdOne": "Criado 1 anotação em {folder}.",
+      "invalid": "Alguns dias não podem ser criados com seus nomes. Volte para a lista de dias e corrija-os."
     },
     "settings": {
       "currentFolder": {
@@ -1455,6 +1462,68 @@
       "indexRewrite": "Reescrever",
       "confirm": "Arquivar e iniciar",
       "moved": "Já movido: {notes}"
+    },
+    "blocks": {
+      "errors": {
+        "secondSession": "Um dia pode ter apenas um bloco de sessão.",
+        "secondDuration": "Um dia pode ter apenas um bloco de duração."
+      },
+      "warnings": {
+        "noPage": "{exercise} não possui uma página de exercícios.",
+        "nameConflict": "Existem mais de uma páginas de exercícios com respostas para {exercise}.",
+        "missingPreset": "A configuração do temporizador {preset} não existe mais: o temporizador funciona com os valores padrão."
+      },
+      "intro": "Preencha cada dia com blocos. Eles estão organizados nesta ordem; cada exercício inicia uma seção própria.",
+      "noDays": "Sem dias disponíveis: adicione dias no passo anterior, ou avance diretamente para a etapa de arquivamento.",
+      "unnamed": "Dia sem nome",
+      "empty": "Ainda não existem blocos.",
+      "addExercise": "+ Exercício",
+      "addChart": "+ Gráfico",
+      "addTimer": "+ Temporizador",
+      "addSession": "+ Sessão",
+      "addDuration": "+ Duração",
+      "edit": "Editar bloco",
+      "remove": "Remover bloco",
+      "move": "Bloco de movimentação",
+      "moveHint": "Arraste um bloco usando sua alça, ou selecione-o e pressione as teclas ↑ ou ↓, para movê-lo dentro do seu dia.",
+      "superset": "Superset",
+      "sets": "{count} conjuntos",
+      "times": "{count} × {value}",
+      "lastDays": "últimos {count} dias",
+      "kinds": {
+        "workout-sets": "Exercício",
+        "workout-chart": "Gráfico",
+        "workout-timer": "Cronômetro",
+        "workout-session": "Sessão",
+        "workout-duration": "Duração"
+      }
+    },
+    "summary": {
+      "create": "Observações para criar ({count})",
+      "createTag": "Criar",
+      "noDays": "Sem anotações novas: apenas as anotações existentes são arquivadas.",
+      "alreadyCreated": "Já criado: {notes}",
+      "loading": "Lendo o plano…"
+    },
+    "wizard": {
+      "archive": "Arquivar",
+      "days": "Dias",
+      "blocks": "Blocos",
+      "summary": "Resumo"
+    },
+    "days": {
+      "intro": "Nomeie os dias do novo plano. Cada dia se torna uma anotação em {folder} com um bloco de sessão.",
+      "none": "Ainda não há dias: apenas as notas atuais estão arquivadas.",
+      "add": "Adicionar dia",
+      "name": "Nome do dia",
+      "placeholder": "ex: Superior A",
+      "remove": "Remover dia",
+      "errors": {
+        "emptyName": "Atribua um nome ao dia.",
+        "invalidName": "Um nome de anotação não pode conter \\ / : * ? \" < > | # ^ [ ] ou começar ou terminar com um ponto.",
+        "duplicateName": "Já existe um programa com este nome.",
+        "nameTaken": "Uma anotação com este nome permanece em {folder}."
+      }
     }
   }
 }

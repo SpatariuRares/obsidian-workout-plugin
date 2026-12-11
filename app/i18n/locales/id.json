@@ -664,7 +664,8 @@
       "deleteSet": "Hapus set",
       "updateDashboard": "Perbarui dasbor",
       "updateChart": "Perbarui grafik",
-      "insertSets": "Sisipkan set"
+      "insertSets": "Sisipkan set",
+      "addToDay": "Tambahkan ke hari ini"
     },
     "canvasLayout": "Tata letak",
     "canvasOptions": "Pilihan",
@@ -1305,7 +1306,8 @@
       "review": "Tinjau",
       "restSectionTimer": "Timer untuk bagian ini",
       "restValue": "{seconds} setelah setiap set",
-      "workoutDefault": "{note} (catatan ini)"
+      "workoutDefault": "{note} (catatan ini)",
+      "workoutDefaultPick": "Catatan hari ini"
     },
     "supersetProgress": "{done}/{rounds} putaran",
     "round": "Putaran {round}",
@@ -1314,7 +1316,8 @@
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
     "addRound": "Tambahkan ronde",
-    "removeRound": "Hapus putaran"
+    "removeRound": "Hapus putaran",
+    "workoutPlaceholderPick": "Kosong: catatan hari ini"
   },
   "whatsNew": {
     "title": "Yang baru",
@@ -1329,7 +1332,8 @@
       "v3_4_0": "**Latihan yang sama dua kali dalam satu workout.** Jika catatan latihan memiliki dua blok `workout-sets` untuk latihan yang sama (misalnya leg extension dalam superset, lalu lagi sebagai drop set), setiap blok kini menyimpan set-nya sendiri: set yang Anda centang di satu blok tidak lagi muncul di blok lain, petunjuk terakhir kali berasal dari blok itu, dan sesi terpandu menghitung setiap set untuk latihan yang benar. Log mendapat kolom baru `blockId` untuk ini; set yang dicatat sebelum pembaruan, atau dari formulir log, tetap muncul di setiap blok latihan tersebut.",
       "v3_3_2": "**Tur terpandu diganti dengan panduan memulai.** Perintah mulai tur, dan hotkey yang Anda pasang untuknya, kini membuka panduan memulai. Lapisan tur dan catatan yang dibuatnya sudah dihapus; catatan contoh dan panduan mencakup hal yang sama.",
       "v3_3_0": "**Jenis latihan sendiri.** Pengaturan → Jenis latihan memungkinkan Anda membuat jenis dengan bidang yang ingin dicatat: bidang bawaan seperti repetisi dan berat, atau bidang baru (angka, teks, atau ya/tidak), misalnya Panjat tebing dengan grade, percobaan, dan berhasil. Pilih jenis itu saat membuat latihan, atau buat langsung di sana dengan \"Jenis latihan baru…\". Jenis bawaan tidak dapat diubah, tetapi Duplikat memulai jenis dari salah satunya. Menghapus jenis hanya berhenti menawarkannya: latihan yang memakainya tetap menyimpan bidang dan set yang sudah dicatat.\n\n**Baris set di ponsel.** Latihan dengan lebih dari dua bidang kini menampilkan dua per baris, masing-masing dengan labelnya, alih-alih memadatkan semua bidang di kolom sempit. Bidang teks membuka keyboard biasa.",
-      "v3_2_1": "**Tambah blok latihan** kini menambahkan latihan sebagai bagiannya sendiri dengan blok set (set yang direncanakan dan istirahat 90 dtk), sesuai tata letak catatan contoh. Pengaturan templat blok latihan sudah dihapus, begitu pula perintah Buat bagian latihan, yang melakukan hal yang sama dengan tata letak lama: jika Anda punya hotkey untuknya, pasang hotkey itu pada Tambah blok latihan.\n\nMengedit set, atau memulai dari set terakhir Anda, kini mengisi kolom yang ditulis berbeda di log (misalnya `HR` atau `Duration (s)`).\n\nLebih banyak bagian plugin kini tersedia dalam bahasa Anda: pesan tag otot, judul galat, analisis latihan di peta panas, dan jendela konversi latihan. Referensi tag otot juga ditulis dalam bahasa Anda.\n\nBuat templat standar kini memberi tahu saat gagal.\n\nLatihan terbaru tidak lagi menampilkan latihan yang sama dua kali jika ditulis dengan spasi atau huruf besar-kecil yang berbeda."
+      "v3_2_1": "**Tambah blok latihan** kini menambahkan latihan sebagai bagiannya sendiri dengan blok set (set yang direncanakan dan istirahat 90 dtk), sesuai tata letak catatan contoh. Pengaturan templat blok latihan sudah dihapus, begitu pula perintah Buat bagian latihan, yang melakukan hal yang sama dengan tata letak lama: jika Anda punya hotkey untuknya, pasang hotkey itu pada Tambah blok latihan.\n\nMengedit set, atau memulai dari set terakhir Anda, kini mengisi kolom yang ditulis berbeda di log (misalnya `HR` atau `Duration (s)`).\n\nLebih banyak bagian plugin kini tersedia dalam bahasa Anda: pesan tag otot, judul galat, analisis latihan di peta panas, dan jendela konversi latihan. Referensi tag otot juga ditulis dalam bahasa Anda.\n\nBuat templat standar kini memberi tahu saat gagal.\n\nLatihan terbaru tidak lagi menampilkan latihan yang sama dua kali jika ditulis dengan spasi atau huruf besar-kecil yang berbeda.",
+      "v3_8_0": "**Mulai program baru sekaligus.** Perintah \"Mulai program baru\" (aktifkan di Pengaturan → Fitur Beta) sekarang menjadi asisten: periksa apa yang akan disimpan, beri nama untuk hari-hari program baru Anda, isi setiap hari dengan latihan, grafik, timer, sesi, dan blok durasi, lalu konfirmasi sekali. Seret blok dengan pegangan (atau pilih dan tekan ↑ atau ↓) untuk menempatkannya di tempat Anda melatihnya, dalam hari yang sesuai. Catatan lama akan dipindahkan ke arsip, dan setiap hari baru akan memiliki catatan sendiri yang dimulai dari Minggu 1. Tidak ada yang ditulis sebelum Anda mengonfirmasi."
     }
   },
   "unmatchedExercise": {
@@ -1395,7 +1399,10 @@
       "nothing": "Tidak ada yang perlu diarsipkan.",
       "failed": "Penyimpanan dihentikan pada {note}: {error}",
       "noteMissing": "Catatan {path} tidak lagi tersedia.",
-      "error": "Tidak dapat membaca folder program saat ini: {error}"
+      "error": "Tidak dapat membaca folder program saat ini: {error}",
+      "created": "Dibuat {count} catatan di {folder}.",
+      "createdOne": "Dibuat 1 catatan di {folder}.",
+      "invalid": "Beberapa hari tidak dapat dibuat dengan nama-nama tersebut. Kembali ke bagian \"Hari\" dan perbaiki."
     },
     "settings": {
       "currentFolder": {
@@ -1455,6 +1462,68 @@
       "indexRewrite": "Perbarui",
       "confirm": "Simpan dan mulai",
       "moved": "Sudah dipindahkan: {notes}"
+    },
+    "blocks": {
+      "errors": {
+        "secondSession": "Sebuah hari hanya dapat memiliki satu blok sesi.",
+        "secondDuration": "Satu hari hanya dapat memiliki satu blok durasi."
+      },
+      "warnings": {
+        "noPage": "{exercise} tidak memiliki halaman latihan.",
+        "nameConflict": "Lebih dari satu halaman jawaban latihan untuk {exercise}.",
+        "missingPreset": "Pengaturan timer {preset} tidak lagi tersedia: timer berjalan dengan nilai default."
+      },
+      "intro": "Isi setiap hari dengan blok-blok latihan. Blok-blok ini disusun dalam urutan berikut; setiap latihan memulai bagian yang berbeda.",
+      "noDays": "Tidak ada hari yang tersisa: tambahkan hari pada langkah sebelumnya, atau langsung arsipkan saja.",
+      "unnamed": "Hari tanpa nama",
+      "empty": "Belum ada blok yang tersedia.",
+      "addExercise": "+ Latihan",
+      "addChart": "+ Grafik",
+      "addTimer": "+ Timer",
+      "addSession": "+ Sesi",
+      "addDuration": "+ Durasi",
+      "edit": "Edit blok",
+      "remove": "Hapus blok",
+      "move": "Pindahkan blok",
+      "moveHint": "Seret blok dengan menggunakan pegangan, atau pilih blok tersebut dan tekan tombol ↑ atau ↓, untuk memindahkannya dalam hari yang sesuai.",
+      "superset": "superset",
+      "sets": "{count} kumpulan",
+      "times": "{count} × {value}",
+      "lastDays": "{count} hari terakhir",
+      "kinds": {
+        "workout-sets": "Latihan",
+        "workout-chart": "Grafik",
+        "workout-timer": "Timer",
+        "workout-session": "Sesi",
+        "workout-duration": "Durasi"
+      }
+    },
+    "summary": {
+      "create": "Catatan untuk membuat ({count})",
+      "createTag": "Buat",
+      "noDays": "Tidak ada catatan baru: hanya catatan yang ada saat ini yang disimpan.",
+      "alreadyCreated": "Sudah dibuat: {notes}",
+      "loading": "Sedang membaca rencana…"
+    },
+    "wizard": {
+      "archive": "Arsipkan",
+      "days": "Hari",
+      "blocks": "Blok",
+      "summary": "Ringkasan"
+    },
+    "days": {
+      "intro": "Beri nama untuk setiap hari dalam rencana baru. Setiap hari menjadi catatan dalam {folder} dengan blok sesi.",
+      "none": "Belum ada hari yang tercatat: hanya catatan saat ini yang disimpan.",
+      "add": "Tambahkan hari",
+      "name": "Nama hari",
+      "placeholder": "misalnya, Upper A",
+      "remove": "Hapus hari",
+      "errors": {
+        "emptyName": "Beri nama pada hari tersebut.",
+        "invalidName": "Nama catatan tidak dapat berisi karakter berikut: \\ / : * ? \" < > | # ^ [ ] atau dimulai atau diakhiri dengan titik.",
+        "duplicateName": "Hari ini sudah memiliki nama ini.",
+        "nameTaken": "Catatan dengan nama ini akan disimpan di {folder}."
+      }
     }
   }
 }

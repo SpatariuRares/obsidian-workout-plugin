@@ -664,7 +664,8 @@
       "deleteSet": "Fshi serinë",
       "updateDashboard": "Përditëso panelin",
       "updateChart": "Përditëso grafikun",
-      "insertSets": "Shto seritë"
+      "insertSets": "Shto seritë",
+      "addToDay": "Shto në ditë"
     },
     "canvasLayout": "Paraqitja",
     "canvasOptions": "Opsione",
@@ -1305,7 +1306,8 @@
       "review": "Përshkak",
       "restSectionTimer": "Timeri i seksionit",
       "restValue": "{seconds} pas secilës serise",
-      "workoutDefault": "{note} (kjo notë)"
+      "workoutDefault": "{note} (kjo notë)",
+      "workoutDefaultPick": "Notat e ditës"
     },
     "supersetProgress": "{done}/{rounds} raunde",
     "round": "Rondë {round}",
@@ -1314,7 +1316,8 @@
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
     "addRound": "Shto runden",
-    "removeRound": "Fshrimi"
+    "removeRound": "Fshrimi",
+    "workoutPlaceholderPick": "Vacant: nota e ditës"
   },
   "whatsNew": {
     "title": "Çfarë është e re",
@@ -1329,7 +1332,8 @@
       "v3_4_0": "**I njëjti ushtrim dy herë në një stërvitje.** Kur një shënim stërvitjeje ka dy blloqe `workout-sets` të të njëjtit ushtrim (p.sh. zgjatjet e këmbëve në një superset, pastaj përsëri si drop set), secili bllok mban tani seritë e veta: seritë që shënon në njërin nuk shfaqen më në tjetrin, sugjerimet \"Herë e fundit\" vijnë nga ai bllok, dhe seanca e udhëzuar i numëron çdo set te ushtrimi i duhur. Regjistri merr një kolonë të re `blockId` për këtë; seritë e regjistruara para përditësimit, ose nga formulari i regjistrimit, shfaqen akoma në çdo bllok të ushtrimit.",
       "v3_3_2": "**Turi udhëzues zëvendësohet nga udhëzuesi i fillimit.** Komanda Fillo turin, si dhe çdo shkurtore që ke vendosur për të, tani hap udhëzuesin e fillimit. Mbivendosja e turit dhe shënimi i krijuar prej tij janë hequr; shënimet shembull dhe udhëzuesi mbulojnë të njëjtën gjë.",
       "v3_3_0": "**Llojet tuaja të ushtrimeve.** Cilësimet → Llojet e ushtrimeve të lejon të bësh një lloj me fushat që dëshiron të regjistrosh: ato të integruara si përsëritjet dhe pesha, ose të reja (numër, tekst ose po/jo), p.sh. Alpinizëm me notë, numrin e përpjekjeve dhe nëse i ke arritur. Zgjidhe kur krijon një ushtrim, ose krijoje menjëherë me \"Lloj i ri ushtrimi…\". Llojet e integruara nuk mund të ndryshohen, por Kopjo nis një lloj nga një i tillë. Fshirja e një lloj vetëm ndalon ofrimin e tij: ushtrimet që e përdorin mbajnë fushat dhe seritë e tyre të regjistruara.\n\n**Rreshtat e serive në telefon.** Ushtrimet me më shumë se dy fusha tani shfaqin dy për rresht, secila me etiketën e vet, në vend që të ngjeshen të gjitha në një kolonë të ngushtë. Fushat me tekst hapin tastierën e zakonshme.",
-      "v3_2_1": "**Shto bllok ushtrimi** tani e shton ushtrimin si seksion të veçantë me një bllok serish (seritë e planifikuara dhe pushim 90 s), me strukturën e shënimeve shembull. Cilësimi i shabllonit për bllokun e ushtrimit është hequr, po ashtu edhe komanda Krijo seksion ushtrimi, e cila bënte të njëjtën gjë me strukturën e vjetër: nëse keni pasur një shkurtore për të, vendoseni te Shto bllok ushtrimi.\n\nRedaktimi i një serie, ose nisja nga e fundit, tani plotëson fushat me kolona të shkruara ndryshe në regjistër (për shembull `HR` ose `Duration (s)`).\n\nMë shumë nga plugin-i është në gjuhën tuaj: mesazhet e etiketave të muskujve, titujt e gabimeve, analiza e stërvitjes te harta termike e muskujve dhe dritarja e konvertimit të ushtrimeve. Referenca e etiketave të muskujve është shkruar edhe ajo në gjuhën tuaj.\n\nGjenero shabllonet e parazgjedhura njofton tani kur dështon.\n\nUshtrimet e fundit nuk shfaqen më dy herë kur i njëjti ushtrim është shkruar me hapësira ose shkronja të ndryshme."
+      "v3_2_1": "**Shto bllok ushtrimi** tani e shton ushtrimin si seksion të veçantë me një bllok serish (seritë e planifikuara dhe pushim 90 s), me strukturën e shënimeve shembull. Cilësimi i shabllonit për bllokun e ushtrimit është hequr, po ashtu edhe komanda Krijo seksion ushtrimi, e cila bënte të njëjtën gjë me strukturën e vjetër: nëse keni pasur një shkurtore për të, vendoseni te Shto bllok ushtrimi.\n\nRedaktimi i një serie, ose nisja nga e fundit, tani plotëson fushat me kolona të shkruara ndryshe në regjistër (për shembull `HR` ose `Duration (s)`).\n\nMë shumë nga plugin-i është në gjuhën tuaj: mesazhet e etiketave të muskujve, titujt e gabimeve, analiza e stërvitjes te harta termike e muskujve dhe dritarja e konvertimit të ushtrimeve. Referenca e etiketave të muskujve është shkruar edhe ajo në gjuhën tuaj.\n\nGjenero shabllonet e parazgjedhura njofton tani kur dështon.\n\nUshtrimet e fundit nuk shfaqen më dy herë kur i njëjti ushtrim është shkruar me hapësira ose shkronja të ndryshme.",
+      "v3_8_0": "**Filloni një program të ri në një hap.** Komanda \"Filloni program të ri\" (aktivizojeni në Settings → Features Beta) tashmë është një asistent: kontrolloni se çfarë do të arkivohet, emërojeni ditët e planit të ri, mbushini çdo ditë me ushtrime, grafikë, orë, sesionin dhe blloqet kohore, dhe konfirmoni një herë. Trgovini një blloq me anë të grripit (ose zgjedhini dhe shtypni ↑ ose ↓) për të vendosur atë në vendin ku ushtron, brezi në ditën e tij. Notat e vjetra kalojnë në arkivin, dhe çdo ditë e re merr një not të vetme që fillon nga Javu 1. Nuk shkruhet asgjë derë që të konfirmoni."
     }
   },
   "unmatchedExercise": {
@@ -1395,7 +1399,10 @@
       "nothing": "S'ka asgjë për të arkivuar.",
       "failed": "Arkivimi u ndërpre në {note}: {error}",
       "noteMissing": "Noti {path} nuk është më prezent.",
-      "error": "Nuk ishte e mundur të lexohej dosja e programit aktual: {error}"
+      "error": "Nuk ishte e mundur të lexohej dosja e programit aktual: {error}",
+      "created": "Krijuar {count} notat në {folder}.",
+      "createdOne": "Kriju 1 notë në {folder}.",
+      "invalid": "Disa ditë nuk mund të krihen vetëm me emrat e tyre. Kthejuni në seksionin \"Ditë\" dhe korrigjojini."
     },
     "settings": {
       "currentFolder": {
@@ -1455,6 +1462,68 @@
       "indexRewrite": "Ridisen",
       "confirm": "Arkiv dhe fillo",
       "moved": "Më veten: {notes}"
+    },
+    "blocks": {
+      "errors": {
+        "secondSession": "Një ditë mund të ketë vetëm një blok sesion.",
+        "secondDuration": "Një ditë mund të ketë vetëm një blok kohor."
+      },
+      "warnings": {
+        "noPage": "{exercise} nuk ka faqe me veprime.",
+        "nameConflict": "Më se një faqe me përgjigje për një veprime, për {exercise}.",
+        "missingPreset": "Prankimi i timerit {preset} nuk ekziston më: timeri funksionon me vlerat e standardit."
+      },
+      "intro": "Fillojeni çdo ditë me blloqe. Ato janë shkruar në këtë rend; çdo veprim fillon një seksion të vetëm.",
+      "noDays": "Nuk ka ditë të kompletohen: shtrydh ditët në hapin e parë, ose vazhdo me arkivin vetëm.",
+      "unnamed": "Dita pa emër",
+      "empty": "Endajas nuk ka.",
+      "addExercise": "+ Stëmbë",
+      "addChart": "+ Diagram",
+      "addTimer": "+ Timer",
+      "addSession": "+ Sesi",
+      "addDuration": "+ Koha",
+      "edit": "Redakto bloku",
+      "remove": "Fshrimi",
+      "move": "Bloku për hapje",
+      "moveHint": "Trgovi një blok me intermedi, ose zgjidhni atë dhe shtypni ▲ ose ▼, për të lëvizur atë brenda ditës së saj.",
+      "superset": "Superset",
+      "sets": "{count} grupmasa",
+      "times": "{count} × {value}",
+      "lastDays": "dita e fundit {count}",
+      "kinds": {
+        "workout-sets": "Tregime",
+        "workout-chart": "Diagram",
+        "workout-timer": "Trajtim",
+        "workout-session": "Sesion",
+        "workout-duration": "Trajtës"
+      }
+    },
+    "summary": {
+      "create": "Sider për krijimin ({count})",
+      "createTag": "Krijo",
+      "noDays": "Nuk ka notat të reja: vetëm notat ekzistuese ruhen.",
+      "alreadyCreated": "Më vjen: {notes}",
+      "loading": "Lexo planin…"
+    },
+    "wizard": {
+      "archive": "Arkivim",
+      "days": "Ditëve",
+      "blocks": "Blloqe",
+      "summary": "Rezumat"
+    },
+    "days": {
+      "intro": "Emëro ditët e planit të ri. Secili ditë bëhet një notë në {folder} me një seksion.",
+      "none": "Endaj nuk ka ditë: vetëm notat ekzistuese janë arkivuar.",
+      "add": "Shto ditë",
+      "name": "Emri i ditës",
+      "placeholder": "p.sh. E si",
+      "remove": "Fshij ditën",
+      "errors": {
+        "emptyName": "Dhuro ditës një emër.",
+        "invalidName": "Emri i notës nuk mund të përmbushë karakteret: \\ / : * ? \" < > | # ^ [ ] ose të fillojë ose të përfundojë me një pikë.",
+        "duplicateName": "Një ditë tjetër tashmë ka këtë emër.",
+        "nameTaken": "Një notë me këtë emër qëndron në {folder}."
+      }
     }
   }
 }

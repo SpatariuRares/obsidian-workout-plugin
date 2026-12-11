@@ -664,7 +664,8 @@
       "deleteSet": "Serie verwijderen",
       "updateDashboard": "Dashboard bijwerken",
       "updateChart": "Grafiek bijwerken",
-      "insertSets": "Series invoegen"
+      "insertSets": "Series invoegen",
+      "addToDay": "Toevoegen aan de dag"
     },
     "canvasLayout": "Indeling",
     "canvasOptions": "Opties",
@@ -1305,7 +1306,8 @@
       "review": "Bekijk",
       "restSectionTimer": "Timer van deze sectie",
       "restValue": "{seconds} na elke set",
-      "workoutDefault": "{note} (dit bericht)"
+      "workoutDefault": "{note} (dit bericht)",
+      "workoutDefaultPick": "Notitie voor de dag"
     },
     "supersetProgress": "{done}/{rounds} ronden",
     "round": "Ronde {round}",
@@ -1314,7 +1316,8 @@
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
     "addRound": "Voeg ronde toe",
-    "removeRound": "Verwijder ronde"
+    "removeRound": "Verwijder ronde",
+    "workoutPlaceholderPick": "Leeg: de notitie van de dag"
   },
   "whatsNew": {
     "title": "Wat is er nieuw",
@@ -1329,7 +1332,8 @@
       "v3_4_0": "**Dezelfde oefening twee keer in één training.** Heeft een trainingsnotitie twee `workout-sets`-blokken van dezelfde oefening (bijvoorbeeld leg extensions in een superset en daarna nog eens als drop sets), dan houdt elk blok zijn eigen series bij: de series die je in het ene aanvinkt verschijnen niet meer in het andere, de Laatste keer-hints komen uit dat blok, en de begeleide sessie telt elke serie bij de juiste oefening. Het log krijgt daarvoor een nieuwe kolom `blockId`; series die vóór de update of via het logformulier zijn gelogd, blijven in elk blok van de oefening zichtbaar.",
       "v3_3_2": "**De rondleiding is vervangen door de handleiding voor het opstarten.** Het commando om de rondleiding te starten, en elke sneltoets die je erop hebt ingesteld, opent nu de handleiding. De overlay van de rondleiding en de notitie die die maakte zijn verdwenen; de voorbeeldnotities en de handleiding behandelen hetzelfde.",
       "v3_3_0": "**Je eigen oefeningstypen.** Instellingen → Oefeningstypen laat je een type maken met de velden die je wilt loggen: ingebouwde zoals reps en gewicht, of nieuwe (getal, tekst of ja/nee), bijvoorbeeld Klimmen met graad, pogingen en gehaald. Kies het wanneer je een oefening maakt, of maak er meteen een via \"Nieuw oefeningstype…\". De ingebouwde typen kun je niet wijzigen, maar Dupliceren start een type vanaf een ingebouwd type. Een type verwijderen stopt alleen het aanbieden ervan: oefeningen die het gebruiken behouden hun velden en gelogde series.\n\n**Serierijen op je telefoon.** Oefeningen met meer dan twee velden tonen nu twee per regel, elk met zijn label, in plaats van alle velden in een smalle kolom te persen. Tekstvelden openen het gewone toetsenbord.",
-      "v3_2_1": "**Oefeningsblok toevoegen** voegt de oefening nu toe als eigen sectie met een seriesblok (geplande series en 90 s rust), de indeling van de voorbeeldnotities. De instelling voor het sjabloon van het oefeningsblok is verdwenen, en ook het commando Oefeningssectie maken, dat hetzelfde deed met de oude indeling: had je een sneltoets daarop, stel die dan in op Oefeningsblok toevoegen.\n\nEen serie bewerken, of beginnen vanaf je vorige, vult nu velden in waarvan de kolom in het log anders is geschreven (bijvoorbeeld `HR` of `Duration (s)`).\n\nMeer van de plugin is in jouw taal: berichten over spierlabels, fouttitels, de trainingsanalyse van de spierheatmap en het venster voor het omzetten van oefeningen. De referentie voor spierlabels is ook in jouw taal.\n\nStandaard sjablonen genereren meldt nu wanneer het mislukt.\n\nRecente oefeningen tonen dezelfde oefening niet langer twee keer als die met andere spaties of hoofdletters is ingevoerd."
+      "v3_2_1": "**Oefeningsblok toevoegen** voegt de oefening nu toe als eigen sectie met een seriesblok (geplande series en 90 s rust), de indeling van de voorbeeldnotities. De instelling voor het sjabloon van het oefeningsblok is verdwenen, en ook het commando Oefeningssectie maken, dat hetzelfde deed met de oude indeling: had je een sneltoets daarop, stel die dan in op Oefeningsblok toevoegen.\n\nEen serie bewerken, of beginnen vanaf je vorige, vult nu velden in waarvan de kolom in het log anders is geschreven (bijvoorbeeld `HR` of `Duration (s)`).\n\nMeer van de plugin is in jouw taal: berichten over spierlabels, fouttitels, de trainingsanalyse van de spierheatmap en het venster voor het omzetten van oefeningen. De referentie voor spierlabels is ook in jouw taal.\n\nStandaard sjablonen genereren meldt nu wanneer het mislukt.\n\nRecente oefeningen tonen dezelfde oefening niet langer twee keer als die met andere spaties of hoofdletters is ingevoerd.",
+      "v3_8_0": "**Start een nieuw programma in één keer.** Het commando \"Nieuw programma starten\" (aan te zetten in Instellingen → Beta-functies) is nu een assistent: controleer welke gegevens worden opgeslagen, geef je nieuwe schema de dagen, vul elke dag met oefeningen, grafieken, timers, de sessie en de tijdsblokken, en bevestig dit. Sleep een blok naar de gewenste positie (of selecteer het en druk op ↑ of ↓) om het te plaatsen waar je het wilt uitvoeren, binnen zijn dag. De oude notities worden opgeslagen, en elke nieuwe dag krijgt een eigen notitie die begint bij Week 1. Er wordt niets geschreven voordat je bevestigt."
     }
   },
   "unmatchedExercise": {
@@ -1395,7 +1399,10 @@
       "nothing": "Er is niets om te archiveren.",
       "failed": "Het archiveren is gestopt op {note}: {error}",
       "noteMissing": "De notatie {path} is niet meer aanwezig.",
-      "error": "Kon de huidige programma-map niet openen: {error}"
+      "error": "Kon de huidige programma-map niet openen: {error}",
+      "created": "Aangemaakt {count} notities in {folder}.",
+      "createdOne": "1 notatie gemaakt in {folder}.",
+      "invalid": "Sommige dagen kunnen niet worden aangemaakt met hun naam. Ga terug naar de dagen en corrigeer ze."
     },
     "settings": {
       "currentFolder": {
@@ -1455,6 +1462,68 @@
       "indexRewrite": "Herzien",
       "confirm": "Opslaan en starten",
       "moved": "Al verplaatst: {notes}"
+    },
+    "blocks": {
+      "errors": {
+        "secondSession": "Een dag kan slechts één sessie bevatten.",
+        "secondDuration": "Een dag kan slechts één tijdsblok hebben."
+      },
+      "warnings": {
+        "noPage": "{exercise} heeft geen oefenpagina.",
+        "nameConflict": "Er zijn meer dan één antwoorden op de oefenpagina's voor {exercise}.",
+        "missingPreset": "De timer-instelling {preset} bestaat niet meer: de timer werkt met de standaardwaarden."
+      },
+      "intro": "Vul elke dag met blokken. Ze zijn in deze volgorde geschreven; elke oefening begint met een eigen sectie.",
+      "noDays": "Geen dagen meer te vullen: voeg dagen toe in de vorige stap, of ga verder met alleen archiveren.",
+      "unnamed": "Dag zonder naam",
+      "empty": "Nog geen blokken.",
+      "addExercise": "+ Oefening",
+      "addChart": "+ Grafiek",
+      "addTimer": "+ Timer",
+      "addSession": "+ Sessie",
+      "addDuration": "+ Duur",
+      "edit": "Bewerk blok",
+      "remove": "Verwijder blok",
+      "move": "Blok verplaatsen",
+      "moveHint": "Sleep een blok naar de gewenste positie door er op de handgreep te klikken, of selecteer het blok en druk op de pijltjestoetsen ↑ of ↓ om het binnen zijn dag te verplaatsen.",
+      "superset": "superset",
+      "sets": "{count} sets",
+      "times": "{count} × {value}",
+      "lastDays": "de laatste {count} dagen",
+      "kinds": {
+        "workout-sets": "Oefening",
+        "workout-chart": "Grafiek",
+        "workout-timer": "Timer",
+        "workout-session": "Training",
+        "workout-duration": "Duur"
+      }
+    },
+    "summary": {
+      "create": "Aanwijzingen voor het aanmaken ({count})",
+      "createTag": "Maak",
+      "noDays": "Geen nieuwe notities: alleen de huidige notities worden bewaard.",
+      "alreadyCreated": "Al aangemaakt: {notes}",
+      "loading": "Het plan wordt gelezen…"
+    },
+    "wizard": {
+      "archive": "Archiveren",
+      "days": "Dagen",
+      "blocks": "Blokken",
+      "summary": "Samenvatting"
+    },
+    "days": {
+      "intro": "Geef de dagen van het nieuwe plan een naam. Elke dag wordt een notatie in {folder} met een sessieblok.",
+      "none": "Nog geen dagen: alleen de huidige notities zijn bewaard.",
+      "add": "Dag toevoegen",
+      "name": "Naam van de dag",
+      "placeholder": "bijvoorbeeld: Bovenste A",
+      "remove": "Verwijder dag",
+      "errors": {
+        "emptyName": "Geef de dag een naam.",
+        "invalidName": "De naam van een notatie mag geen volgende tekens bevatten: \\ / : * ? \" < > | # ^ [ ] of beginnen of eindigen met een punt.",
+        "duplicateName": "Deze naam wordt al voor een andere dag gebruikt.",
+        "nameTaken": "Een notitie met deze naam blijft in {folder}."
+      }
     }
   }
 }

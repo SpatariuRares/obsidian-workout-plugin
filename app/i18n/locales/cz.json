@@ -664,7 +664,8 @@
       "deleteSet": "Smazat sérii",
       "updateDashboard": "Aktualizovat dashboard",
       "updateChart": "Aktualizovat graf",
-      "insertSets": "Vložit série"
+      "insertSets": "Vložit série",
+      "addToDay": "Přidat do dne"
     },
     "canvasLayout": "Rozvržení",
     "canvasOptions": "Možnosti",
@@ -1305,7 +1306,8 @@
       "review": "Zkontrolujte",
       "restSectionTimer": "Časovač pro tuto sekci",
       "restValue": "{seconds} po každém setu",
-      "workoutDefault": "{note} (tato poznámka)"
+      "workoutDefault": "{note} (tato poznámka)",
+      "workoutDefaultPick": "Poznámka za daný den"
     },
     "supersetProgress": "{done}/{rounds} kol",
     "round": "Kruh {round}",
@@ -1314,7 +1316,8 @@
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
     "addRound": "Přidat kolo",
-    "removeRound": "Odstranit kolo"
+    "removeRound": "Odstranit kolo",
+    "workoutPlaceholderPick": "Prázdné: poznámka za daný den"
   },
   "whatsNew": {
     "title": "Co je nového",
@@ -1329,7 +1332,8 @@
       "v3_4_0": "**Stejné cvičení dvakrát v jednom tréninku.** Když poznámka tréninku obsahuje dva bloky `workout-sets` stejného cviku (například leg extensions v supersetu a potom znovu jako drop sety), každý blok si nyní drží vlastní série: série odškrtnuté v jednom se už v druhém neobjeví, nápovědy z minulého tréninku pocházejí z tohoto bloku a vedená relace počítá každou sérii u správného cviku. Záznam dostal nový sloupec `blockId`; série zapsané před aktualizací nebo z formuláře záznamu se dál zobrazují ve všech blocích cviku.",
       "v3_3_2": "**Prohlídka je nahrazena návodem pro začátek.** Příkaz Spustit prohlídku a jakákoli klávesová zkratka, kterou jste mu nastavili, nyní otevřou návod pro začátek. Překryvná vrstva prohlídky a její vygenerovaná poznámka zmizely; ukázkové poznámky a návod pokrývají stejné téma.",
       "v3_3_0": "**Vlastní typy cvičení.** Nastavení → Typy cvičení vám umožní vytvořit typ s poli, která chcete zaznamenávat: vestavěnými, jako jsou opakování a hmotnost, nebo novými (číslo, text nebo ano/ne), např. lezení s obtížností, pokusy a výstupem. Vyberete ho při vytváření cvičení, nebo ho vytvoříte přímo tam přes „Nový typ cvičení…“. Vestavěné typy nelze změnit, ale Duplikovat vytvoří nový typ jako kopii některého z nich. Smazání typu ho jen přestane nabízet: cvičení, která ho používají, si ponechají svá pole i zaznamenané série.\n\n**Řádky sérií v telefonu.** Cvičení s více než dvěma poli nyní ukazují na řádku dvě pole, každé s popiskem, místo aby se všechna tlačila do úzkého sloupce. Textová pole otevřou běžnou klávesnici.",
-      "v3_2_1": "**Přidat blok cvičení** teď přidá cvik jako vlastní sekci s blokem sérií (plánované série a 90s odpočinek), tedy s rozvržením ukázkových poznámek. Nastavení šablony bloku cvičení zmizelo a spolu s ním i příkaz „Vytvořit sekci cvičení“, který dělal totéž se starým rozvržením: pokud jste měli na něj klávesovou zkratku, nastavte ji na „Přidat blok cvičení“.\n\nPři úpravě série nebo při začátku od poslední série se nyní doplňují pole, jejichž sloupec je v záznamu zapsán jinak (například `HR` nebo `Duration (s)`).\n\nVíce pluginu je ve vašem jazyce: zprávy o štítcích svalů, nadpisy chyb, analýza tréninku v tepelné mapě svalů a okno převodu cvičení. Referenční přehled štítků svalů je také napsán ve vašem jazyce.\n\n„Generovat výchozí šablony“ nyní oznámí, když selže.\n\nNedávná cvičení už neukazují stejné cvičení dvakrát, když bylo zadáno s jinými mezerami nebo velikostí písmen."
+      "v3_2_1": "**Přidat blok cvičení** teď přidá cvik jako vlastní sekci s blokem sérií (plánované série a 90s odpočinek), tedy s rozvržením ukázkových poznámek. Nastavení šablony bloku cvičení zmizelo a spolu s ním i příkaz „Vytvořit sekci cvičení“, který dělal totéž se starým rozvržením: pokud jste měli na něj klávesovou zkratku, nastavte ji na „Přidat blok cvičení“.\n\nPři úpravě série nebo při začátku od poslední série se nyní doplňují pole, jejichž sloupec je v záznamu zapsán jinak (například `HR` nebo `Duration (s)`).\n\nVíce pluginu je ve vašem jazyce: zprávy o štítcích svalů, nadpisy chyb, analýza tréninku v tepelné mapě svalů a okno převodu cvičení. Referenční přehled štítků svalů je také napsán ve vašem jazyce.\n\n„Generovat výchozí šablony“ nyní oznámí, když selže.\n\nNedávná cvičení už neukazují stejné cvičení dvakrát, když bylo zadáno s jinými mezerami nebo velikostí písmen.",
+      "v3_8_0": "**Začněte s novým programem najednou.** Příkaz \"Spustit nový program\" (aktivujte v Nastavení → Beta funkce) je nyní asistent: zkontrolujte, co bude archivováno, pojmenujte dny vašeho nového plánu, vyplňte každý den cvičeními, grafy, časovači, sezení a časové bloky a potvrďte to jednou. Přetáhněte blok pomocí jeho držáku (nebo jej vyberte a stiskněte ↑ nebo ↓), abyste jej umístili tam, kde cvičíte, do jeho dne. Staré poznámky se přesunou do archivu a každý nový den získá vlastní poznámku, která začíná od Týdne 1. Nic se nezapisuje, dokud to nepotvrdíte."
     }
   },
   "unmatchedExercise": {
@@ -1395,7 +1399,10 @@
       "nothing": "Neexistuje nic, co by bylo třeba archivovat.",
       "failed": "Archivace zastavena na {note}: {error}",
       "noteMissing": "Poznámka {path} již není k dispozici.",
-      "error": "Nemožno číst složku aktuálního programu: {error}"
+      "error": "Nemožno číst složku aktuálního programu: {error}",
+      "created": "Vytvořeno {count} poznámek v {folder}.",
+      "createdOne": "Vytvořeno 1 poznámka v {folder}.",
+      "invalid": "Některé dny nelze vytvořit s jejich názvy. Vraťte se do seznamu dn a opravte je."
     },
     "settings": {
       "currentFolder": {
@@ -1455,6 +1462,68 @@
       "indexRewrite": "Znovu napsat",
       "confirm": "Uložit a spustit",
       "moved": "Už přesunuto: {notes}"
+    },
+    "blocks": {
+      "errors": {
+        "secondSession": "Jediný blok sezení může trvat jeden den.",
+        "secondDuration": "Jediný blok trvání může mít jeden den."
+      },
+      "warnings": {
+        "noPage": "{exercise} nemá stránku s cvičeními.",
+        "nameConflict": "Více než jedna odpověď na stránce s cvičením pro {exercise}.",
+        "missingPreset": "Přednastavený časovač {preset} již neexistuje: časovač běží se standardními hodnotami."
+      },
+      "intro": "Vyplňte každý den sadou úkolů. Jsou uspořádány v tomto pořadí; každý cvičení začíná novou sekcí.",
+      "noDays": "Pokud není vyčerpán počet dní: přidejte dny v předchoćem kroku, nebo přejděte pouze k archivaci.",
+      "unnamed": "Den bez názvu",
+      "empty": "Zatím nejsou žádné bloky.",
+      "addExercise": "+ Přidat cvičení",
+      "addChart": "+ Vytvořit graf",
+      "addTimer": "+ Nastavit časovač",
+      "addSession": "+ Nová relace",
+      "addDuration": "+ Doba trvání",
+      "edit": "Upravit blok",
+      "remove": "Odstranit blok",
+      "move": "Přesun bloků",
+      "moveHint": "Přetáhněte blok pomocí jeho držáku, nebo jej vyberte a stiskněte šipky nahoru nebo dolů, abyste jej přesunuli v rámci jeho dne.",
+      "superset": "Superset",
+      "sets": "{count} sady",
+      "times": "{count} × {value}",
+      "lastDays": "posledních {count} dní",
+      "kinds": {
+        "workout-sets": "Cvičení",
+        "workout-chart": "Graf",
+        "workout-timer": "Časovač",
+        "workout-session": "Tréninková jednotka",
+        "workout-duration": "Délka"
+      }
+    },
+    "summary": {
+      "create": "Poznámky pro vytvoření ({count})",
+      "createTag": "Vytvoř",
+      "noDays": "Nejsou uloženy žádné nové poznámky: pouze aktuální poznámky jsou uloženy.",
+      "alreadyCreated": "Už vytvořeno: {notes}",
+      "loading": "Načítám plán…"
+    },
+    "wizard": {
+      "archive": "Archiv",
+      "days": "Dny",
+      "blocks": "Bloky",
+      "summary": "Souhrn"
+    },
+    "days": {
+      "intro": "Označte dny nového plánu. Každý den se stane poznámkou v {folder} s blokem sezení.",
+      "none": "Dosud nebyly přidány žádné dny: pouze aktuální poznámky jsou uloženy.",
+      "add": "Přidat den",
+      "name": "Název dne",
+      "placeholder": "např. Horní A",
+      "remove": "Odstranit den",
+      "errors": {
+        "emptyName": "Přiřaďte dni jméno.",
+        "invalidName": "Název poznámky nesmí obsahovat znaky: \\ / : * ? \" < > | # ^ [ ] nebo začínat nebo končit tečkou.",
+        "duplicateName": "Tento název již používá i jiný den.",
+        "nameTaken": "Poznámka s tímto názvem zůstává v {folder}."
+      }
     }
   }
 }

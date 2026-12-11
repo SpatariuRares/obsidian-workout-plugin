@@ -664,7 +664,8 @@
       "deleteSet": "Usuń serię",
       "updateDashboard": "Zaktualizuj panel kontrolny",
       "updateChart": "Zaktualizuj wykres",
-      "insertSets": "Dodaj serie"
+      "insertSets": "Dodaj serie",
+      "addToDay": "Dodaj do dnia"
     },
     "canvasLayout": "Układ",
     "canvasOptions": "Opcje",
@@ -1305,7 +1306,8 @@
       "review": "Przegląd",
       "restSectionTimer": "Timer dla tej sekcji",
       "restValue": "{seconds} po każdym zestawie",
-      "workoutDefault": "{note} (ta notatka)"
+      "workoutDefault": "{note} (ta notatka)",
+      "workoutDefaultPick": "Notatka z dnia"
     },
     "supersetProgress": "{done}/{rounds} rund",
     "round": "Runda {round}",
@@ -1314,7 +1316,8 @@
     "warmupSlot": "W {round}.{slot}",
     "workingSlot": "{round}.{slot}",
     "addRound": "Dodaj rundę",
-    "removeRound": "Usuń rundę"
+    "removeRound": "Usuń rundę",
+    "workoutPlaceholderPick": "Puste: notatka na dany dzień"
   },
   "whatsNew": {
     "title": "Co nowego",
@@ -1329,7 +1332,8 @@
       "v3_4_0": "**To samo ćwiczenie dwa razy w jednym treningu.** Gdy notatka treningu ma dwa bloki `workout-sets` tego samego ćwiczenia (na przykład wyprost nóg w superserii, a potem znowu jako drop sety), każdy blok zachowuje teraz własne serie: zaznaczone serie w jednym nie pojawiają się już w drugim, podpowiedzi z ostatniego razu pochodzą z tego bloku, a sesja z przewodnikiem liczy każdą serię przy właściwym ćwiczeniu. Dziennik dostaje w tym celu nową kolumnę `blockId`; serie zapisane przed aktualizacją lub z formularza dziennika nadal pojawiają się we wszystkich blokach ćwiczenia.",
       "v3_3_2": "**Wycieczka z przewodnikiem została zastąpiona przewodnikiem „Jak zacząć”.** Polecenie Rozpocznij wycieczkę, podobnie jak skrót klawiszowy, który do niego przypisałeś, teraz otwiera przewodnik „Jak zacząć”. Nakładka wycieczki i wygenerowana dla niej notatka zniknęły; przykładowe notatki i przewodnik obejmują to samo.",
       "v3_3_0": "**Własne typy ćwiczeń.** Ustawienia → Typy ćwiczeń pozwalają stworzyć typ z polami, które chcesz zapisywać: wbudowanymi, jak powtórzenia i ciężar, albo nowymi (liczba, tekst lub tak/nie), np. Wspinaczka ze stopniem, próbami i przejściem. Wybierz go, gdy tworzysz ćwiczenie, albo utwórz go od razu przyciskiem „Nowy typ ćwiczenia…”. Wbudowanych typów nie da się zmienić, ale Duplikuj zaczyna nowy typ od istniejącego. Usunięcie typu tylko przestaje go proponować: ćwiczenia, które go używają, zachowują swoje pola i zapisane serie.\n\n**Wiersze serii na telefonie.** Ćwiczenia z więcej niż dwoma polami pokazują teraz po dwa w wierszu, każde z etykietą, zamiast ściskać wszystkie w wąskiej kolumnie. Pola tekstowe otwierają zwykłą klawiaturę.",
-      "v3_2_1": "**Dodaj blok ćwiczeń** dodaje teraz ćwiczenie jako osobną sekcję z blokiem serii (zaplanowane serie i odpoczynek 90 s), w układzie przykładowych notatek. Ustawienie szablonu bloku ćwiczeń zniknęło, podobnie jak polecenie Utwórz sekcję ćwiczenia, które robiło to samo w starym układzie: jeśli miałeś do niego skrót klawiszowy, przypisz go do polecenia Dodaj blok ćwiczeń.\n\nEdycja serii oraz start od ostatniej serii teraz uzupełniają pola, których kolumna w dzienniku jest zapisana inaczej (na przykład `HR` lub `Duration (s)`).\n\nWięcej wtyczki jest po polsku: komunikaty o tagach mięśni, tytuły błędów, analiza treningu na mapie cieplnej mięśni i okno konwersji ćwiczeń. Spis tagów mięśni też jest po polsku.\n\nGeneruj szablony teraz informuje, gdy się nie uda.\n\nOstatnie ćwiczenia nie pokazują już tego samego ćwiczenia dwa razy, gdy zostało wpisane z inną spacją lub wielkością liter."
+      "v3_2_1": "**Dodaj blok ćwiczeń** dodaje teraz ćwiczenie jako osobną sekcję z blokiem serii (zaplanowane serie i odpoczynek 90 s), w układzie przykładowych notatek. Ustawienie szablonu bloku ćwiczeń zniknęło, podobnie jak polecenie Utwórz sekcję ćwiczenia, które robiło to samo w starym układzie: jeśli miałeś do niego skrót klawiszowy, przypisz go do polecenia Dodaj blok ćwiczeń.\n\nEdycja serii oraz start od ostatniej serii teraz uzupełniają pola, których kolumna w dzienniku jest zapisana inaczej (na przykład `HR` lub `Duration (s)`).\n\nWięcej wtyczki jest po polsku: komunikaty o tagach mięśni, tytuły błędów, analiza treningu na mapie cieplnej mięśni i okno konwersji ćwiczeń. Spis tagów mięśni też jest po polsku.\n\nGeneruj szablony teraz informuje, gdy się nie uda.\n\nOstatnie ćwiczenia nie pokazują już tego samego ćwiczenia dwa razy, gdy zostało wpisane z inną spacją lub wielkością liter.",
+      "v3_8_0": "**Rozpocznij nowy program od razu.** Polecenie \"Rozpocznij nowy program\" (włącz je w ustawieniach → Funkcje beta) teraz działa jako asystent: sprawdź, co zostanie zapisane, nadaj nazwy swoim dniom, wypełnij każdy dzień ćwiczeniami, wykresami, timerami, sesją i blokami czasu, a następnie potwierdź. Przeciągnij blok za pomocą uchwytu (lub wybierz go i naciśnij ↑ lub ↓), aby umieścić go w miejscu, w którym trenujesz, w ramach swojego dnia. Stare notatki zostaną przeniesione do archiwum, a każdy nowy dzień otrzyma własną notatkę, która rozpoczyna się od tygodnia 1. Nic nie zostanie zapisane, dopóki nie potwierdzisz."
     }
   },
   "unmatchedExercise": {
@@ -1395,7 +1399,10 @@
       "nothing": "Nie ma niczego do archiwizacji.",
       "failed": "Archiwizacja zatrzymana w {note}: {error}",
       "noteMissing": "Notatka {path} nie istnieje już.",
-      "error": "Nie udało się odczytać folderu bieżącego programu: {error}"
+      "error": "Nie udało się odczytać folderu bieżącego programu: {error}",
+      "created": "Utworzono {count} notatek w {folder}.",
+      "createdOne": "Utworzono 1 notatkę w {folder}.",
+      "invalid": "Niektóre dni nie można utworzyć, używając ich nazw. Wróć do sekcji \"Dni\" i popraw je."
     },
     "settings": {
       "currentFolder": {
@@ -1455,6 +1462,68 @@
       "indexRewrite": "Zaktualizuj",
       "confirm": "Zarchiwizuj i rozpocznij",
       "moved": "Już przeniesione: {notes}"
+    },
+    "blocks": {
+      "errors": {
+        "secondSession": "Dzień może mieć tylko jeden blok sesji.",
+        "secondDuration": "Dzień może mieć tylko jeden blok określający czas trwania."
+      },
+      "warnings": {
+        "noPage": "{exercise} nie posiada strony z ćwiczeniami.",
+        "nameConflict": "Więcej niż jedna odpowiedź na stronę ćwiczeń dla {exercise}.",
+        "missingPreset": "Ustawienie timera {preset} już nie istnieje: timer działa z domyślnymi wartościami."
+      },
+      "intro": "Wypełnij każdy dzień zestawami ćwiczeń. Są one ułożone w następującej kolejności; każde ćwiczenie rozpoczyna własny rozdział.",
+      "noDays": "Brak dni do wypełnienia: dodaj dni w poprzednim kroku, lub przejdź tylko do archiwizacji.",
+      "unnamed": "Nieoznaczony dzień",
+      "empty": "Brak jeszcze bloków.",
+      "addExercise": "+ Ćwiczenie",
+      "addChart": "+ Wykres",
+      "addTimer": "+ Timer",
+      "addSession": "+ Sesja",
+      "addDuration": "+ Czas trwania",
+      "edit": "Edytuj blok",
+      "remove": "Usuń blok",
+      "move": "Przenieś blok",
+      "moveHint": "Przeciągnij blok, trzymając się jego uchwytu, lub wybierz go i naciśnij przyciski ↑ lub ↓, aby przesunąć go w obrębie jego dnia.",
+      "superset": "Superset",
+      "sets": "{count} zestawy",
+      "times": "{count} × {value}",
+      "lastDays": "ostatnie {count} dni",
+      "kinds": {
+        "workout-sets": "Ćwiczenia",
+        "workout-chart": "Wykres",
+        "workout-timer": "Timer",
+        "workout-session": "Sesja",
+        "workout-duration": "Czas trwania"
+      }
+    },
+    "summary": {
+      "create": "Uwagi dotyczące tworzenia ({count})",
+      "createTag": "Utwórz",
+      "noDays": "Brak nowych not: tylko obecne noty są archiwizowane.",
+      "alreadyCreated": "Już utworzone: {notes}",
+      "loading": "Wczytywanie planu…"
+    },
+    "wizard": {
+      "archive": "Archiwizuj",
+      "days": "Dni",
+      "blocks": "Bloki",
+      "summary": "Podsumowanie"
+    },
+    "days": {
+      "intro": "Nadaj nazwy dniom nowego planu. Każdy dzień staje się notatką w {folder} z blokiem sesji.",
+      "none": "Brak wybranych dni: tylko obecne notatki są archiwizowane.",
+      "add": "Dodaj dzień",
+      "name": "Nazwa dnia",
+      "placeholder": "np. Górny A",
+      "remove": "Usuń dzień",
+      "errors": {
+        "emptyName": "Nadaj dniu nazwę.",
+        "invalidName": "Nazwa notatki nie może zawierać znaków: \\ / : * ? \" < > | # ^ [ ] ani nie może zaczynać się ani kończyć kropką.",
+        "duplicateName": "Kolejny dzień już ma to nazewisko.",
+        "nameTaken": "Notatka z tym nazewaniem pozostaje w {folder}."
+      }
     }
   }
 }

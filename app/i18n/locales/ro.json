@@ -664,7 +664,8 @@
       "deleteSet": "Șterge seria",
       "updateDashboard": "Actualizează tabloul de bord",
       "updateChart": "Actualizează graficul",
-      "insertSets": "Adaugă serii"
+      "insertSets": "Adaugă serii",
+      "addToDay": "Adaugă în ziua de azi"
     },
     "canvasLayout": "Aranjament",
     "canvasOptions": "Opțiuni",
@@ -1305,7 +1306,8 @@
       "review": "Revizuiește",
       "restSectionTimer": "Cronometrul secțiunii",
       "restValue": "{seconds} după fiecare set",
-      "workoutDefault": "{note} (această notă)"
+      "workoutDefault": "{note} (această notă)",
+      "workoutDefaultPick": "Notița zilei"
     },
     "supersetProgress": "{done}/{rounds} runde",
     "round": "Runda {round}",
@@ -1314,7 +1316,8 @@
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
     "addRound": "Adaugă rundă",
-    "removeRound": "Elimină rundă"
+    "removeRound": "Elimină rundă",
+    "workoutPlaceholderPick": "Gol: nota zilei"
   },
   "whatsNew": {
     "title": "Ce e nou",
@@ -1329,7 +1332,8 @@
       "v3_4_0": "**Același exercițiu de două ori într-un antrenament.** Când o notă de antrenament are două blocuri `workout-sets` cu același exercițiu (de exemplu extensia pentru picioare într-o superserie, apoi din nou ca serii de scădere), fiecare bloc își păstrează acum propriile serii: seriile bifate într-unul nu mai apar în celălalt, sugestiile din „Ultima dată” vin din blocul respectiv, iar sesiunea ghidată numără fiecare serie pentru exercițiul corect. Jurnalul primește o coloană nouă, `blockId`, pentru asta; seriile înregistrate înainte de actualizare sau din formularul jurnalului apar în toate blocurile exercițiului.",
       "v3_3_2": "**Turul ghidat este înlocuit de ghidul de pornire.** Comanda de pornire a turului, și orice tastă rapidă ai pus pe ea, deschide acum ghidul de pornire. Suprapunerea turului și notița generată de el au dispărut; notele de exemplu și ghidul acoperă același lucru.",
       "v3_3_0": "**Propriile tale tipuri de exerciții.** Setări → Tipuri de exerciții îți permite să creezi un tip cu câmpurile pe care vrei să le înregistrezi: cele integrate, precum repetările și greutatea, sau altele noi (număr, text sau da/nu), de exemplu Alpinism cu grad, încercări și reușite. Îl alegi când creezi un exercițiu sau creezi unul chiar acolo, cu „Tip de exercițiu nou…”. Tipurile integrate nu pot fi modificate, dar Duplică pornește un tip nou de la unul dintre ele. Ștergerea unui tip doar oprește oferirea lui: exercițiile care îl folosesc își păstrează câmpurile și seriile înregistrate.\n\n**Rânduri de serii pe telefon.** Exercițiile cu mai mult de două câmpuri arată acum două pe rând, fiecare cu eticheta lui, în loc să înghesuie toate câmpurile într-o coloană îngustă. Câmpurile de text deschid tastatura obișnuită.",
-      "v3_2_1": "**Adaugă bloc de exercițiu** adaugă acum exercițiul ca secțiune proprie, cu un bloc de serii (serii planificate și pauză de 90 s), aceeași structură ca în notițele de exemplu. Setarea șablonului de bloc de exercițiu a dispărut, la fel și comanda Creează secțiune de exercițiu, care făcea același lucru cu vechea structură: dacă ai pus o tastă rapidă pe ea, pune-o pe Adaugă bloc de exercițiu.\n\nEditând o serie, sau pornind de la ultima, acum se completează și câmpurile a căror coloană este scrisă altfel în jurnal (de exemplu `HR` sau `Duration (s)`).\n\nMai mult din plugin este în limba ta: mesajele pentru etichetele de mușchi, titlurile erorilor, analiza antrenamentului din harta termică a mușchilor și fereastra de conversie a exercițiilor. Referința etichetelor pentru mușchi este scrisă și ea în limba ta.\n\nGenerarea șabloanelor implicite acum spune când eșuează.\n\nExercițiile recente nu mai apar de două ori atunci când au fost scrise cu alt spațiu sau altă majusculă."
+      "v3_2_1": "**Adaugă bloc de exercițiu** adaugă acum exercițiul ca secțiune proprie, cu un bloc de serii (serii planificate și pauză de 90 s), aceeași structură ca în notițele de exemplu. Setarea șablonului de bloc de exercițiu a dispărut, la fel și comanda Creează secțiune de exercițiu, care făcea același lucru cu vechea structură: dacă ai pus o tastă rapidă pe ea, pune-o pe Adaugă bloc de exercițiu.\n\nEditând o serie, sau pornind de la ultima, acum se completează și câmpurile a căror coloană este scrisă altfel în jurnal (de exemplu `HR` sau `Duration (s)`).\n\nMai mult din plugin este în limba ta: mesajele pentru etichetele de mușchi, titlurile erorilor, analiza antrenamentului din harta termică a mușchilor și fereastra de conversie a exercițiilor. Referința etichetelor pentru mușchi este scrisă și ea în limba ta.\n\nGenerarea șabloanelor implicite acum spune când eșuează.\n\nExercițiile recente nu mai apar de două ori atunci când au fost scrise cu alt spațiu sau altă majusculă.",
+      "v3_8_0": "**Începeți un nou program dintr-o singură acțiune.** Comanda \"Începe un nou program\" (activată în Setări → Funcții Beta) este acum un asistent: verificați ce va fi arhivat, dați un nume zilelor pentru noul dumneavoastră plan, completați fiecare zi cu exerciții, grafice, cronometre, sesiunea și intervalele de timp, și confirmați o singură dată. Trageți un bloc folosind mânerele (sau selectați-l și apăsați săgeata în sus sau în jos) pentru a-l muta în ziua în care doriți să faceți exercițiile, în cadrul acelei zile. Notele vechi sunt arhivate, iar fiecare nouă zi primește o notă proprie, începând cu săptămâna 1. Nimic nu este scris înainte de confirmare."
     }
   },
   "unmatchedExercise": {
@@ -1395,7 +1399,10 @@
       "nothing": "Nu există nimic de arhivat.",
       "failed": "Arhivarea a fost întreruptă la {note}: {error}",
       "noteMissing": "Notăa {path} nu mai este prezentă.",
-      "error": "Nu a putut citi folderul curent al programului: {error}"
+      "error": "Nu a putut citi folderul curent al programului: {error}",
+      "created": "Creat {count} note(uri) în {folder}.",
+      "createdOne": "Creat 1 notă în {folder}.",
+      "invalid": "Unele zile nu pot fi create folosind numele lor. Reveniți la secțiunea \"Zile\" și corectați-le."
     },
     "settings": {
       "currentFolder": {
@@ -1455,6 +1462,68 @@
       "indexRewrite": "Re-scriere",
       "confirm": "Arhivează și începe",
       "moved": "Deja mutat: {notes}"
+    },
+    "blocks": {
+      "errors": {
+        "secondSession": "O sesiune poate avea doar un bloc.",
+        "secondDuration": "O zi poate avea doar un singur bloc de durată."
+      },
+      "warnings": {
+        "noPage": "{exercise} nu are o pagină cu exerciții.",
+        "nameConflict": "Mai multe pagini cu exerciții pot avea răspunsuri pentru {exercise}.",
+        "missingPreset": "Prezenta setare pentru temporizator [{preset}] nu mai este activă: temporizatorul rulează cu valorile implicite."
+      },
+      "intro": "Umple fiecare zi cu blocuri. Sunt scrise în această ordine; fiecare exercițiu începe o secțiune proprie.",
+      "noDays": "Nu există zile disponibile: adăugați zile în pasul anterior, sau treceți direct la arhivare.",
+      "unnamed": "Zi fără nume",
+      "empty": "Nu există blocuri încă.",
+      "addExercise": "+ Exercițiu",
+      "addChart": "+ Grafic",
+      "addTimer": "+ Adaugă temporizator",
+      "addSession": "+ Sesiune",
+      "addDuration": "+ Durată",
+      "edit": "Modifică blocul",
+      "remove": "Șterge blocul",
+      "move": "Bloc de mutare",
+      "moveHint": "Trageți blocul folosind maneta, sau selectați-l și apăsați tastele ▲ sau ▼ pentru a-l muta în cadrul zilei.",
+      "superset": "superset",
+      "sets": "{count} grupuri",
+      "times": "{count} × {value}",
+      "lastDays": "ultimele {count} zile",
+      "kinds": {
+        "workout-sets": "Exerciții",
+        "workout-chart": "Grafic",
+        "workout-timer": "Cronometru",
+        "workout-session": "Sesiune",
+        "workout-duration": "Durată"
+      }
+    },
+    "summary": {
+      "create": "Instrucțiuni pentru crearea ({count})",
+      "createTag": "Creează",
+      "noDays": "Nu există note noi: doar notele existente sunt arhivate.",
+      "alreadyCreated": "Deja creat: {notes}",
+      "loading": "Citirea planului…"
+    },
+    "wizard": {
+      "archive": "Arhivă",
+      "days": "Zile",
+      "blocks": "Blocuri",
+      "summary": "Rezumat"
+    },
+    "days": {
+      "intro": "Denumiți zilele noului plan. Fiecare zi devine o înregistrare în {folder}, cu o blocă de sesiune.",
+      "none": "Nu există zile programate: doar notele existente sunt arhivate.",
+      "add": "Adaugă zi",
+      "name": "Numele zilei",
+      "placeholder": "de exemplu, A superioară",
+      "remove": "Șterge ziua",
+      "errors": {
+        "emptyName": "Atribuiți ziua un nume.",
+        "invalidName": "Un nume de notă nu poate conține caractere precum \\ / : * ? \" < > | # ^ [ ] sau poate începe sau termina cu un punct.",
+        "duplicateName": "Deja, această dată are deja acest nume.",
+        "nameTaken": "O notă cu acest nume va rămâne în {folder}."
+      }
     }
   }
 }

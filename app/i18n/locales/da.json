@@ -664,7 +664,8 @@
       "deleteSet": "Slet sæt",
       "updateDashboard": "Opdater dashboard",
       "updateChart": "Opdater diagram",
-      "insertSets": "Indsæt sæt"
+      "insertSets": "Indsæt sæt",
+      "addToDay": "Tilføj til dag"
     },
     "canvasLayout": "Layout",
     "canvasOptions": "Valgmuligheder",
@@ -1305,7 +1306,8 @@
       "review": "Gennemgå",
       "restSectionTimer": "Timeren for denne sektion",
       "restValue": "{seconds} efter hver tur",
-      "workoutDefault": "{note} (denne note)"
+      "workoutDefault": "{note} (denne note)",
+      "workoutDefaultPick": "Noten for dagen"
     },
     "supersetProgress": "{done}/{rounds} runder",
     "round": "Runde {round}",
@@ -1314,7 +1316,8 @@
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
     "addRound": "Tilføj runde",
-    "removeRound": "Fjern runde"
+    "removeRound": "Fjern runde",
+    "workoutPlaceholderPick": "Tomt: dagens notat"
   },
   "whatsNew": {
     "title": "Hvad er nyt",
@@ -1329,7 +1332,8 @@
       "v3_4_0": "**Samme øvelse to gange i én træning.** Når en træningsnote har to `workout-sets`-blokke med samme øvelse (f.eks. benstræk i et superset og så igen som dropsæt), beholder hver blok nu sine egne sæt: de sæt du afkrydser i den ene, vises ikke længere i den anden, sidste gangs hints kommer fra den blok, og den guidede session tæller hvert sæt på den rigtige øvelse. Loggen får en ny kolonne `blockId` til dette; sæt, der blev logget før opdateringen, eller fra logformularen, vises stadig i alle blokke for øvelsen.",
       "v3_3_2": "**Den guidede tur erstattes af vejledningen.** Kommandoen Start turen, og den genvej du har sat på den, åbner nu vejledningen. Turens overlay og noten, den lavede, er væk; eksempelnoterne og vejledningen dækker det samme.",
       "v3_3_0": "**Egne øvelsestyper.** Indstillinger → Øvelsestyper lader dig lave en type med de felter, du vil logge: indbyggede, som gentagelser og vægt, eller nye (tal, tekst eller ja/nej), f.eks. Klatring med grad, forsøg og gennemført. Vælg den, når du opretter en øvelse, eller lav en med det samme under „Ny øvelsestype…“. De indbyggede typer kan ikke ændres, men Duplikér starter en type ud fra en af dem. Sletning af en type stopper kun med at tilbyde den: øvelser, der bruger den, beholder deres felter og loggede sæt.\n\n**Sætrækker på telefonen.** Øvelser med mere end to felter viser nu to pr. linje, hver med sin label, i stedet for at presse alle felter ind i en smal kolonne. Tekstfelter åbner det normale tastatur.",
-      "v3_2_1": "**Tilføj øvelsesblok** tilføjer nu øvelsen som sin egen sektion med en sætblok (planlagte sæt og 90 sek. hvile), i layoutet fra eksempelnoterne. Indstillingen for skabelon til øvelsesblokke er væk, og det samme gælder kommandoen Opret øvelsessektion, som gjorde det samme med det gamle layout: hvis du havde en genvej til den, så sæt den på Tilføj øvelsesblok i stedet.\n\nRedigering af et sæt, eller at starte fra dit sidste, udfylder nu felter, hvis kolonne er skrevet på en anden måde i loggen (for eksempel `HR` eller `Duration (s)`).\n\nMere af pluginet er på dansk: meddelelser om muskeltags, fejltitler, varmekortets træningsanalyse og vinduet til konvertering af øvelser. Referencen for muskeltags er også skrevet på dansk.\n\nGenerér standardskabeloner melder nu, når det fejler.\n\nSenest brugte øvelser viser ikke længere den samme øvelse to gange, når den er skrevet med forskelligt mellemrum eller store og små bogstaver."
+      "v3_2_1": "**Tilføj øvelsesblok** tilføjer nu øvelsen som sin egen sektion med en sætblok (planlagte sæt og 90 sek. hvile), i layoutet fra eksempelnoterne. Indstillingen for skabelon til øvelsesblokke er væk, og det samme gælder kommandoen Opret øvelsessektion, som gjorde det samme med det gamle layout: hvis du havde en genvej til den, så sæt den på Tilføj øvelsesblok i stedet.\n\nRedigering af et sæt, eller at starte fra dit sidste, udfylder nu felter, hvis kolonne er skrevet på en anden måde i loggen (for eksempel `HR` eller `Duration (s)`).\n\nMere af pluginet er på dansk: meddelelser om muskeltags, fejltitler, varmekortets træningsanalyse og vinduet til konvertering af øvelser. Referencen for muskeltags er også skrevet på dansk.\n\nGenerér standardskabeloner melder nu, når det fejler.\n\nSenest brugte øvelser viser ikke længere den samme øvelse to gange, når den er skrevet med forskelligt mellemrum eller store og små bogstaver.",
+      "v3_8_0": "**Start et nyt program på én gang.** Kommandoen \"Start nyt program\" (aktiver den i Indstillinger → Beta-funktioner) er nu en guide: se, hvad der vil blive gemt, giv din nye plan navne, udfyld hver dag med øvelser, grafer, tidsindstillinger, sessionen og tidsblokkene, og bekræft én gang. Træk en blok ved dens håndtag (eller vælg den og tryk på ↑ eller ↓) for at placere den, hvor du træner, inden for dens dag. De gamle noter flyttes til arkivet, og hver ny dag får sin egen note, der starter fra Uge 1. Intet skrives, før du bekræfter."
     }
   },
   "unmatchedExercise": {
@@ -1395,7 +1399,10 @@
       "nothing": "Der er intet, der skal arkiveres.",
       "failed": "Arkivering stoppet ved {note}: {error}",
       "noteMissing": "Noten {path} findes ikke længere.",
-      "error": "Kunne ikke læse den aktuelle programmappe: {error}"
+      "error": "Kunne ikke læse den aktuelle programmappe: {error}",
+      "created": "Opret {count} noter i {folder}.",
+      "createdOne": "Opret 1 notat i {folder}.",
+      "invalid": "Nogle dage kan ikke oprettes med deres navne. Gå tilbage til \"Dage\" og ret dem."
     },
     "settings": {
       "currentFolder": {
@@ -1455,6 +1462,68 @@
       "indexRewrite": "Omskriv",
       "confirm": "Arkiver og start",
       "moved": "Reddet: {notes}"
+    },
+    "blocks": {
+      "errors": {
+        "secondSession": "En dag kan kun have ét session-blok.",
+        "secondDuration": "En dag kan kun have ét tidsblok."
+      },
+      "warnings": {
+        "noPage": "{exercise} har ingen øvelsesside.",
+        "nameConflict": "Mere end én side med svar til {exercise}.",
+        "missingPreset": "Tidsindstillingen {preset} findes ikke længere: tidsindstillingen kører med standardværdierne."
+      },
+      "intro": "Udfyld hver dag med blokke. De er skrevet i denne rækkefølge; hver øvelse starter en afsnit for sig.",
+      "noDays": "Ingen dage tilbage: tilføj dage i det forrige trin, eller gå videre til kun at arkivere.",
+      "unnamed": "Ubenavnt dag",
+      "empty": "Ingen blokke endnu.",
+      "addExercise": "+ Øvelse",
+      "addChart": "+ Diagram",
+      "addTimer": "+ Timer",
+      "addSession": "+ Session",
+      "addDuration": "+ Varighed",
+      "edit": "Rediger blok",
+      "remove": "Fjern blok",
+      "move": "Flyt blok",
+      "moveHint": "Træk et blok ved dets håndtag, eller vælg det og tryk på ↑ eller ↓, for at flytte det inden for sin dag.",
+      "superset": "Superset",
+      "sets": "{count} sæt",
+      "times": "{count} × {value}",
+      "lastDays": "sidste {count} dage",
+      "kinds": {
+        "workout-sets": "Træning",
+        "workout-chart": "Diagram",
+        "workout-timer": "Timer",
+        "workout-session": "Træningssession",
+        "workout-duration": "Varighed"
+      }
+    },
+    "summary": {
+      "create": "Bemærkninger til oprettelse ({count})",
+      "createTag": "Opret",
+      "noDays": "Ingen nye noter: kun de aktuelle noter gemmes.",
+      "alreadyCreated": "Reddet: {notes}",
+      "loading": "Læser planen…"
+    },
+    "wizard": {
+      "archive": "Arkiver",
+      "days": "Dage",
+      "blocks": "Blokke",
+      "summary": "Opsummering"
+    },
+    "days": {
+      "intro": "Navngiv dagene i det nye program. Hver dag bliver en note i {folder} med en session.",
+      "none": "Ingen dage endnu: kun de nuværende noter er gemt.",
+      "add": "Tilføj dag",
+      "name": "Dato",
+      "placeholder": "f.eks. Øvre A",
+      "remove": "Fjern dag",
+      "errors": {
+        "emptyName": "Giv dagen et navn.",
+        "invalidName": "Et notnavn må ikke indeholde: \\ / : * ? \" < > | # ^ [ ] eller starte eller slutte med et punktum.",
+        "duplicateName": "En anden dag har allerede dette navn.",
+        "nameTaken": "En note med dette navn forbliver i {folder}."
+      }
     }
   }
 }

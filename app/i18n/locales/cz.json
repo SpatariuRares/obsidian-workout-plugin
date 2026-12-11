@@ -23,7 +23,7 @@
     },
     "defaultTitle": "Trend {type}",
     "noTypesAvailable": "není dostupných žádných typů grafů",
-    "noEligibleE1rm": "Žádné vhodné série pro odhad 1RM. Zaznamenejte kladnou váhu s 1–12 opakováními. Rozcvičkové série a série s poklesem váhy se nepočítají.",
+    "noEligibleE1rm": "Žádné vhodné série pro odhad 1RM. Zaznamenejte kladnou váhu s 1–12 opakováními. Zahřívací série a drop sety se nepočítají.",
     "editChart": "Upravit graf",
     "stats": {
       "average": "Průměr",
@@ -290,7 +290,7 @@
     },
     "wizard": {
       "stepGeneral": "Obecné",
-      "stepWidgets": "Prvek",
+      "stepWidgets": "Widgety",
       "dateRangeInvalid": "Zadejte celé číslo dní, 0 nebo více"
     }
   },
@@ -418,7 +418,7 @@
       "setsTitle": "Záznamy aktivit na vašem telefonu",
       "setsIntro": "Blok `workout-sets` zobrazuje dnešní série jako řádky. Šedá čísla představují stejnou sérii z předchozího dne: zaškrtněte řádek, abyste ji zapsali tak, jak je, nebo zadejte, co jste skutečně udělali. Klepnutím na šipku otevřete protokol a poznámky dané série; zapsanou sérii lze upravit.",
       "codeBlockWorkoutSets": "Zaznamenejte si dnešní série postupně, řádek po řádku",
-      "thisWorkoutTitle": "Pouze sady, které jsou v tomto poznámce.",
+      "thisWorkoutTitle": "Pouze série této poznámky",
       "thisWorkoutIntro": "S `thisWorkout: true` zobrazí tabulka nebo graf pouze série zaznamenané v dané poznámce, a to i v případě, že má jiná poznámka stejný název (například \"Den 1\" archivovaného programu). Bez této možnosti zobrazí všechny série pro daný cvik z každého tréninku."
     },
     "fileNames": {
@@ -682,7 +682,7 @@
       "sound": "Zvuk",
       "useCurrentWorkout": "Použít aktuální trénink",
       "useCurrentWorkoutFile": "Použít soubor aktuálního tréninku",
-      "thisWorkout": "Pouze sady, které jsou definovány v této poznámce."
+      "thisWorkout": "Pouze série této poznámky"
     },
     "confirmAction": "Potvrdit akci",
     "csvExercise": "CSV cvičení",
@@ -704,7 +704,7 @@
       "currentFileInfo": "Aktuální soubor: {fileName}",
       "exercise": "Cvičení",
       "reps": "Opakování",
-      "targetReps": "Cílová opakování",
+      "targetReps": "Cílový počet opakování",
       "plannedSets": "Plánované série",
       "targetWeight": "Cílová hmotnost ({unit})",
       "volume": "Objem ({unit})",
@@ -893,7 +893,7 @@
     "rest": "Odpočinek",
     "rounds": "Kola",
     "wizard": {
-      "exercises": "Úlohy",
+      "exercises": "Cvičení",
       "exerciseSlot": "Cvičení {letter}",
       "chooseExerciseSlot": "Vyberte cvičení {letter}",
       "moveExerciseUp": "Přesun cvičení {letter} nahoru",
@@ -903,16 +903,16 @@
       "groupLabel": {
         "superset": "Superset · {count}",
         "triset": "Triset · {count}",
-        "giantSet": "Velký set · {count}"
+        "giantSet": "Obří série · {count}"
       },
-      "warmupSets": "Sady pro zahřátí",
+      "warmupSets": "Zahřívací série",
       "warmupRounds": "Kola na zahřátí",
-      "warmupHelper": "Vyloučeno z pracovních sad a časovače pro odpočinek.",
-      "supersetTargetsNote": "Předchozí hodnoty pro každý cvičení poskytují vodítka v rámci supersetu.",
+      "warmupHelper": "Nepočítá se do pracovních sérií ani do odpočinkového časovače.",
+      "supersetTargetsNote": "U každého cvičení v supersetu slouží hodnoty z minulého tréninku jako nápověda.",
       "restBetweenLabel": "Odpočinek mezi cviky",
       "restRoundLabel": "Odpočinek po kole",
-      "restRoundFallbackHelper": "Neznastavení: používá {duration} z mezi cvičeními",
-      "rhythmLabel": "Rytmus běhu",
+      "restRoundFallbackHelper": "Nenastaveno: použije se {duration} z odpočinku mezi cviky",
+      "rhythmLabel": "Rytmus kol",
       "rhythmNextRound": "další kolo",
       "rhythmNextRoundNoTimer": "další kolo (bez časovače)"
     }
@@ -964,9 +964,9 @@
       "presetRestDesc": "Sekundy odpočinku po každém kole (0 znamená žádný odpočinek).",
       "noCustomProtocols": "Zatím nejsou žádné protokoly. Klikněte na „Přidat protokol“ a vytvořte první.",
       "showWhatsNew": "Podívejte se, co se změnilo v jednotlivých verzích pluginu.",
-      "templateFolder": "Cesta k složce obsahující soubory šablon (např. exercise-page.md). Ve výchozím stavu se nastaví na 'Šablony cvičení', pokud je ponecháno prázdné.",
+      "templateFolder": "Cesta k složce obsahující soubory šablon (např. exercise-page.md). Ve výchozím stavu se nastaví na 'Workout Templates', pokud je ponecháno prázdné.",
       "generateDefaultTemplates": "Vytvořte šablonu stránky pro cvičení a odkaz na referenční tag v adresáři konfigurovaných šablon. Tyto soubory můžete upravit, abyste změnili jazyk a strukturu.",
-      "showProgramWeek": "Zobrazte \"Týden N\" na kartách tréninku a na kartách jednotlivých tréninků: zobrazte, kolik týdnů (od pondělí do neděle) jste tento trénink absolvovali, včetně tohoto. Týdny, které jste vynechali, se nepočítají."
+      "showProgramWeek": "Zobrazí „Týden N“ na kartách sérií a relací daného tréninku: kolik týdnů (od pondělí do neděle) jste ho absolvovali, včetně tohoto. Vynechané týdny se nepočítají."
     },
     "mcpServer": {
       "name": "MCP server pro AI agenty",
@@ -1263,7 +1263,7 @@
     "intro": "Vyberte soubor CSV z exportu dat tréninků v aplikaci. Žádná data se nezapisují, dokud to nepotvrdíte."
   },
   "session": {
-    "exerciseOf": "Cvik {current} z {total}",
+    "exerciseOf": "Cvičení {current} z {total}",
     "setOf": "Série {set} z {sets}",
     "setNumber": "Série {set}",
     "target": "Cíl: {target}",
@@ -1303,14 +1303,14 @@
     "valueOfSet": "{field}, série {set}: {value}",
     "wizard": {
       "planningFor": "Plánování {exercise}",
-      "review": "Zkontrolujte",
+      "review": "Kontrola",
       "restSectionTimer": "Časovač pro tuto sekci",
-      "restValue": "{seconds} po každém setu",
+      "restValue": "{seconds} s po každé sérii",
       "workoutDefault": "{note} (tato poznámka)",
       "workoutDefaultPick": "Poznámka za daný den"
     },
     "supersetProgress": "{done}/{rounds} kol",
-    "round": "Kruh {round}",
+    "round": "Kolo {round}",
     "warmupRound": "Rozcvička {round}",
     "warmupNumber": "W{set}",
     "warmupSlot": "W{round}.{slot}",
@@ -1326,8 +1326,8 @@
     "buyMeACoffee": "Kup mi kávu",
     "olderReleases": "Starší verze na GitHubu",
     "releases": {
-      "v3_8_0": "**Nový program jedním krokem.** Příkaz „Spustit nový program“ je nyní průvodce: zkontrolujte, co se archivuje, pojmenujte dny nového plánu, naplňte každý den cvičeními, grafy, časovači, relací a bloky odhadu délky tréninku a potvrďte jedním krokem. Blok přetáhněte za úchyt (nebo ho vyberte a stiskněte ↑ nebo ↓) a umístěte ho tam, kde cvičíte, v rámci jeho dne. Staré poznámky se přesunou do archivu a každý nový den dostane vlastní poznámku, která začíná Týdnem 1. Před potvrzením se nic nezapisuje.\n\n**Série vědí, ke které poznámce tréninku patří.** Série zapsaná z poznámky tréninku si uloží id této poznámky (poznámka dostane `id` ve frontmatteru a záznam sloupec `workoutId`), takže dva tréninky se stejným názvem, například „Den 1“ starého a nového programu, si ponechají své série, „Minule“ a týden. Série zapsané dříve fungují jako dosud a id své poznámky dostanou, až archivujete tuto poznámku.\n\n**Jen sady této poznámky.** `workout-log` a `workout-chart` mají novou volbu „Pouze sady této poznámky“ (`thisWorkout: true`), která zobrazí jen série zapsané z poznámky, v níž je blok napsán.\n\n**Funkce v beta verzi jsou zapnuté.** Funkce v beta verzi jsou nyní zapnuté i po aktualizaci, ne jen u nové instalace. Vypněte ty, které nechcete, v Nastavení → Funkce pro testování (beta).",
-      "v3_7_0": "**Týden programu na kartách tréninku.** Karty `workout-sets` a `workout-session` zobrazují „Týden N“: kolik týdnů (od pondělí do neděle) jste daný trénink absolvovali, včetně tohoto, podle vašeho záznamu. Vynechané týdny se nepočítají, takže po přestávce pokračujete tam, kde jste skončili. Vypnete to v Nastavení → Týden na kartách tréninku.\n\n**Alternativní názvy cvičení.** Stránce cvičení můžete v jejím poli `aliases` dát další názvy (například „BP“ nebo „Panca piana“ pro Bench Press). Když napíšete alternativní název, stránka se najde, série se zapisují pod názvem stránky a bloky `workout-log` a `workout-chart` s alternativním názvem zobrazují série dané stránky. Název, na který si dvě stránky dělají nárok, se ohlásí místo toho, aby byl náhodně vybrán jeden z nich.\n\n**Názvy bez stránky.** Kontrola názvů cvičení nyní také vypisuje názvy v záznamu, které nenajde žádná stránka ani alternativní název, s počtem sérií u každého, a umožňuje přidat některý z nich jako alternativní název. V Nastavení → Funkce pro testování (beta) zapněte „Ptát se na neznámé názvy cvičení“: když zapíšete název, který nenajde žádnou stránku, aplikace se zeptá, zda ho přidat jako alternativní název, vytvořit novou stránku, nebo ponechat tak, jak je zadán.\n\n**MCP server pro AI agenty.** AI agenti, například Claude Code, mohou přes volitelný MCP server Workout Planner číst váš záznam podle pravidel pluginu. Jde o samostatné stažení jen pro počítače. V Nastavení → Začít je odkaz na něj.",
+      "v3_8_0": "**Nový program jedním krokem.** Příkaz „Spustit nový program“ je nyní průvodce: zkontrolujte, co se archivuje, pojmenujte dny nového plánu, naplňte každý den cvičeními, grafy, časovači, relací a bloky odhadu délky tréninku a potvrďte jedním krokem. Blok přetáhněte za úchyt (nebo ho vyberte a stiskněte ↑ nebo ↓) a umístěte ho tam, kde cvičíte, v rámci jeho dne. Staré poznámky se přesunou do archivu a každý nový den dostane vlastní poznámku, která začíná Týdnem 1. Před potvrzením se nic nezapisuje.\n\n**Série vědí, ke které poznámce tréninku patří.** Série zapsaná z poznámky tréninku si uloží id této poznámky (poznámka dostane `id` ve frontmatteru a záznam sloupec `workoutId`), takže dva tréninky se stejným názvem, například „Den 1“ starého a nového programu, si ponechají své série, „Minule“ a týden. Série zapsané dříve fungují jako dosud a id své poznámky dostanou, až archivujete tuto poznámku.\n\n**Jen série této poznámky.** `workout-log` a `workout-chart` mají novou volbu „Pouze série této poznámky“ (`thisWorkout: true`), která zobrazí jen série zapsané z poznámky, v níž je blok napsán.\n\n**Funkce v beta verzi jsou zapnuté.** Funkce v beta verzi jsou nyní zapnuté i po aktualizaci, ne jen u nové instalace. Vypněte ty, které nechcete, v Nastavení → Funkce pro testování (beta).",
+      "v3_7_0": "**Týden programu na kartách tréninku.** Karty `workout-sets` a `workout-session` zobrazují „Týden N“: kolik týdnů (od pondělí do neděle) jste daný trénink absolvovali, včetně tohoto, podle vašeho záznamu. Vynechané týdny se nepočítají, takže po přestávce pokračujete tam, kde jste skončili. Vypněte to v Nastavení → Týden na kartách tréninku.\n\n**Alternativní názvy cvičení.** Stránce cvičení můžete v jejím poli `aliases` dát další názvy (například „BP“ nebo „Panca piana“ pro Bench Press). Když napíšete alternativní název, stránka se najde, série se zapisují pod názvem stránky a bloky `workout-log` a `workout-chart` s alternativním názvem zobrazují série dané stránky. Název, na který si dvě stránky dělají nárok, se ohlásí místo toho, aby byl náhodně vybrán jeden z nich.\n\n**Názvy bez stránky.** Kontrola názvů cvičení nyní také vypisuje názvy v záznamu, které nenajde žádná stránka ani alternativní název, s počtem sérií u každého, a umožňuje přidat některý z nich jako alternativní název. V Nastavení → Funkce pro testování (beta) zapněte „Ptát se na neznámé názvy cvičení“: když zapíšete název, který nenajde žádnou stránku, aplikace se zeptá, zda ho přidat jako alternativní název, vytvořit novou stránku, nebo ponechat tak, jak je zadán.\n\n**MCP server pro AI agenty.** AI agenti, například Claude Code, mohou přes volitelný MCP server Workout Planner číst váš záznam podle pravidel pluginu. Jde o samostatné stažení jen pro počítače. V Nastavení → Začít je odkaz na něj.",
       "v3_6_0": "Interaktivní formuláře vás nyní provedou vytvářením a úpravami záznamů tréninku, sérií, grafů, časovačů a přehledů, jakož i vytvářením stránek cvičení.\n\nRozcvičovací série se evidují odděleně od pracovních sérií. Nyní můžete seskupit více cviků do supersetu, nastavit počet kol a odpočinek mezi nimi a sledovat superset při tréninku s průvodcem s aktualizovaným odhadem doby trvání.",
       "v3_5_0": "**Vyberte si, kde budou vaše šablony.** V Nastavení → Šablony je nová volba „Cesta k adresáři šablon“, takže šablona stránky cvičení (`exercise-page.md`) už nemusí být ve složce `Workout Templates`. Pokud chcete zachovat výchozí složku, nechte ji prázdnou.\n\n**Názvy cvičení jsou odkazy.** Nadpis bloku `workout-sets` nyní odkazuje na stránku cvičení, jako `[[Squat]]`: kliknutím nebo Mod/prostředním tlačítkem myši ji otevřete v nové záložce a najetím myší zobrazíte náhled stránky.\n\n**Podpořte plugin.** Okno Co je nového má tlačítko „Kup mi kávu“, pokud chcete poděkovat.",
       "v3_4_0": "**Stejné cvičení dvakrát v jednom tréninku.** Když poznámka tréninku obsahuje dva bloky `workout-sets` stejného cviku (například leg extensions v supersetu a potom znovu jako drop sety), každý blok si nyní drží vlastní série: série odškrtnuté v jednom se už v druhém neobjeví, nápovědy z minulého tréninku pocházejí z tohoto bloku a vedená relace počítá každou sérii u správného cviku. Záznam dostal nový sloupec `blockId`; série zapsané před aktualizací nebo z formuláře záznamu se dál zobrazují ve všech blocích cviku.",
@@ -1337,7 +1337,7 @@
   },
   "unmatchedExercise": {
     "title": "Neznámý název cvičení",
-    "intro": "Žádná stránka cvičení se nejmenuje \"{name}\". Jak má být tento název zapsán?",
+    "intro": "Žádná stránka cvičení nemá název \"{name}\". Jak má být tento název zapsán?",
     "aliasIntro": "Série se zapisují jako \"{name}\", ale žádná stránka cvičení takto nemá. Vyberte stránku, jejímž je tento název dalším označením: série si ponechají svůj název a počítají se k dané stránce.",
     "similar": "Podobné stránky",
     "page": "Stránka cvičení",
@@ -1350,7 +1350,7 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "Postupné zatížení se vztahuje pouze k jedné konkrétní cvičení. Vyberte si konkrétní cvičení nebo sadu cvičení a trénink, abyste je nastavili."
+      "planUnavailable": "Cíle postupného zatížení se vztahují jen na tabulku jednoho cvičení. Vyberte konkrétní cvičení, nebo cvičení a trénink, aby je bylo možné nastavit."
     },
     "chart": {
       "steps": {
@@ -1392,38 +1392,38 @@
   "programs": {
     "messages": {
       "noFolder": "Nejprve nastavte složku pro aktuální program v Nastavení → Programy.",
-      "folderMissing": "Soubor s aktuálním programem {folder} neexistuje.",
-      "done": "Uložené {count} poznámky jsou uloženy v {folder}.",
-      "stale": "Seznam adresářů se změnil od předchozí verze. Zkontrolujte aktualizovaný plán a znovu ho potvrďte.",
+      "folderMissing": "Složka aktuálního programu {folder} neexistuje.",
+      "done": "Archivováno poznámek: {count}, do {folder}.",
+      "stale": "Složka se od náhledu změnila. Zkontrolujte aktualizovaný plán a potvrďte znovu.",
       "nothing": "Neexistuje nic, co by bylo třeba archivovat.",
       "failed": "Archivace zastavena na {note}: {error}",
       "noteMissing": "Poznámka {path} již není k dispozici.",
-      "error": "Nemožno číst složku aktuálního programu: {error}",
+      "error": "Složku aktuálního programu nelze načíst: {error}",
       "created": "Vytvořeno {count} poznámek v {folder}.",
       "createdOne": "Vytvořeno 1 poznámka v {folder}.",
-      "invalid": "Některé dny nelze vytvořit s jejich názvy. Vraťte se do seznamu dn a opravte je."
+      "invalid": "Některé dny s těmito názvy nelze vytvořit. Vraťte se ke dnům a opravte je."
     },
     "settings": {
       "currentFolder": {
-        "name": "Soubor s aktuálně spuštěným programem",
-        "desc": "Složka s poznámkami k tréninku programu, který právě používáte. Vytvořte nový archiv a uložte do něj poznámky."
+        "name": "Složka aktuálního programu",
+        "desc": "Složka s poznámkami k tréninku programu, který právě absolvujete. Spuštění nového programu poznámky z ní archivuje."
       },
       "archiveFolder": {
-        "name": "Seznam pro archiv",
-        "desc": "Kde jsou uloženy programy, každý ve svém vlastním adresáři. Nechte prázdné pro kořenový adresář úložiště."
+        "name": "Složka pro archiv",
+        "desc": "Kam se ukládají archivované programy, každý ve vlastní složce. Nechte prázdné pro kořen trezoru."
       },
       "namePattern": {
         "name": "Název archivu",
-        "desc": "Název nového archivačního složkového. {date} se stává dnem, kdy je archivováno, ve formátu YYYY-MM-DD."
+        "desc": "Název nové složky archivu. {date} se nahradí dnem archivace ve formátu YYYY-MM-DD."
       },
       "indexNote": {
         "name": "Současná poznámka v indexu",
-        "desc": "Poznámka, která obsahuje poznámky k tréninku pro aktuální program. Začátek nového programu ho přepíše. Nechte prázdné pro žádné poznámky.",
+        "desc": "Poznámka se seznamem poznámek k tréninku aktuálního programu. Spuštění nového programu ji přepíše. Nechte prázdné, pokud index nechcete.",
         "placeholder": "např. Tréninky/Program.md"
       },
       "writeIndex": {
         "name": "Vytvořit index v archivu",
-        "desc": "Při spuštění nového programu vytvořte záznam v archivačním složku, ve kterém bude uveden seznam všech archivovaných záznamů spolu s jejich cvičeními, a poté přepište aktuální záznam."
+        "desc": "Při spuštění nového programu vytvořte v archivní složce poznámku s přehledem každé archivované poznámky a jejích cvičení a přepište aktuální poznámku s indexem."
       }
     },
     "index": {
@@ -1436,13 +1436,13 @@
       "destination": "Uložit do archivu",
       "notes": "Poznámky pro archiv ({count})",
       "noNotes": "Neexistují žádné poznámky k tréninku, které je třeba uložit v {folder}.",
-      "legacySets": "{count} sady, které byly zaznamenány předtím, než byly vytvořeny poznámky k tréninku, obdrží ID svých poznámek. Nejprve je provede záznam tréninku.",
-      "legacySetOne": "Pokud je 1 záznam zaznamenán před přidáním poznámek k tréninku, získá záznam ID. Nejprve se provede záloha záznamu o tréninku.",
+      "legacySets": "{count} sérií zapsaných dříve, než poznámky tréninku dostaly id, obdrží id svých poznámek. Nejprve se zazálohuje záznam tréninku.",
+      "legacySetOne": "1 série zapsaná dříve, než poznámky tréninku dostaly id, obdrží id své poznámky. Nejprve se zazálohuje záznam tréninku.",
       "idAssigned": "ID bylo přiřazeno",
       "id": "ID {id}",
       "counts": "{sessions} · {exercises}",
-      "sessions": "{count} sezení",
-      "sessionOne": "1 sezení",
+      "sessions": "{count} relací",
+      "sessionOne": "1 relace",
       "exercises": "{count} cvičení",
       "exerciseOne": "1 cvičení",
       "noteDetail": "{id} · {counts}",
@@ -1458,22 +1458,22 @@
       "writeIndex": "Zapisovat poznámky k indexu",
       "indexNotes": "Poznámky k indexu ({count})",
       "indexCreate": "Vytvoř",
-      "indexRewrite": "Znovu napsat",
+      "indexRewrite": "Přepsat",
       "confirm": "Uložit a spustit",
       "moved": "Už přesunuto: {notes}"
     },
     "blocks": {
       "errors": {
-        "secondSession": "Jediný blok sezení může trvat jeden den.",
-        "secondDuration": "Jediný blok trvání může mít jeden den."
+        "secondSession": "Jeden den může mít jen jeden blok relace.",
+        "secondDuration": "Jeden den může mít jen jeden blok doby trvání."
       },
       "warnings": {
-        "noPage": "{exercise} nemá stránku s cvičeními.",
-        "nameConflict": "Více než jedna odpověď na stránce s cvičením pro {exercise}.",
-        "missingPreset": "Přednastavený časovač {preset} již neexistuje: časovač běží se standardními hodnotami."
+        "noPage": "{exercise} nemá stránku cvičení.",
+        "nameConflict": "Názvu {exercise} odpovídá více stránek cvičení.",
+        "missingPreset": "Předvolba časovače {preset} už neexistuje: časovač běží se standardními hodnotami."
       },
-      "intro": "Vyplňte každý den sadou úkolů. Jsou uspořádány v tomto pořadí; každý cvičení začíná novou sekcí.",
-      "noDays": "Pokud není vyčerpán počet dní: přidejte dny v předchoćem kroku, nebo přejděte pouze k archivaci.",
+      "intro": "Vyplňte každý den bloky. Zapisují se v tomto pořadí; každé cvičení začíná vlastní sekcí.",
+      "noDays": "Žádné dny k vyplnění: přidejte dny v předchozím kroku, nebo pokračujte jen k archivaci.",
       "unnamed": "Den bez názvu",
       "empty": "Zatím nejsou žádné bloky.",
       "addExercise": "+ Přidat cvičení",
@@ -1486,14 +1486,14 @@
       "move": "Přesun bloků",
       "moveHint": "Přetáhněte blok pomocí jeho držáku, nebo jej vyberte a stiskněte šipky nahoru nebo dolů, abyste jej přesunuli v rámci jeho dne.",
       "superset": "Superset",
-      "sets": "{count} sady",
+      "sets": "{count} sérií",
       "times": "{count} × {value}",
       "lastDays": "posledních {count} dní",
       "kinds": {
         "workout-sets": "Cvičení",
         "workout-chart": "Graf",
         "workout-timer": "Časovač",
-        "workout-session": "Tréninková jednotka",
+        "workout-session": "Vedená relace",
         "workout-duration": "Délka"
       }
     },
@@ -1511,17 +1511,17 @@
       "summary": "Souhrn"
     },
     "days": {
-      "intro": "Označte dny nového plánu. Každý den se stane poznámkou v {folder} s blokem sezení.",
+      "intro": "Označte dny nového plánu. Každý den se stane poznámkou v {folder} s blokem relace.",
       "none": "Dosud nebyly přidány žádné dny: pouze aktuální poznámky jsou uloženy.",
       "add": "Přidat den",
       "name": "Název dne",
       "placeholder": "např. Horní A",
       "remove": "Odstranit den",
       "errors": {
-        "emptyName": "Přiřaďte dni jméno.",
+        "emptyName": "Zadejte název dne.",
         "invalidName": "Název poznámky nesmí obsahovat znaky: \\ / : * ? \" < > | # ^ [ ] nebo začínat nebo končit tečkou.",
-        "duplicateName": "Tento název již používá i jiný den.",
-        "nameTaken": "Poznámka s tímto názvem zůstává v {folder}."
+        "duplicateName": "Jiný den už má tento název.",
+        "nameTaken": "V {folder} už poznámka s tímto názvem je."
       }
     }
   }

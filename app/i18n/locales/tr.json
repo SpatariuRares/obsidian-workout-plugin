@@ -418,8 +418,8 @@
       "setsTitle": "Telefonunuzdaki kayıtları yönetme",
       "setsIntro": "`workout-sets` bloğu, bugünkü setleri satır satır gösterir. Gri sayılar aynı setin geçen seferki değeridir: Bir satırı işaretleyerek değerleri olduğu gibi kaydedin ya da yaptığınızı yazın. Protokol ve notlar için oka, kaydedilmiş bir seti düzenlemek için satırına dokunun.",
       "codeBlockWorkoutSets": "Bugünün setlerini satır satır kaydedin",
-      "thisWorkoutTitle": "Sadece bu notun ayarları",
-      "thisWorkoutIntro": "`thisWorkout: true` seçeneği kullanıldığında, tablo veya grafik yalnızca notta belirtilen setleri gösterir. Aynı isimdeki başka bir not (örneğin, arşivlenmiş bir programın \"1. Gün\") varsa, bu seçenek kullanılmaz ve egzersizin tüm antrenmanlardaki setleri gösterilir."
+      "thisWorkoutTitle": "Yalnızca bu notun setleri",
+      "thisWorkoutIntro": "`thisWorkout: true` seçeneğiyle bir tablo veya grafik, yalnızca yazıldığı nottan kaydedilen setleri gösterir; aynı ada sahip başka bir not olsa bile (örneğin arşivlenmiş bir programın \"1. Gün\"ü). Bu seçenek yoksa, egzersizin tüm antrenmanlardaki setleri gösterilir."
     },
     "fileNames": {
       "dashboard": "Gösterge paneli",
@@ -682,7 +682,7 @@
       "sound": "Ses",
       "useCurrentWorkout": "Geçerli antrenmanı kullan",
       "useCurrentWorkoutFile": "Geçerli antrenman dosyasını kullan",
-      "thisWorkout": "Sadece bu notun ayarları"
+      "thisWorkout": "Yalnızca bu notun setleri"
     },
     "confirmAction": "Eylemi onayla",
     "csvExercise": "CSV egzersizi",
@@ -910,11 +910,11 @@
       "warmupHelper": "Çalışma setlerinden ve dinlenme zamanlayıcısından hariç tutulmuştur.",
       "supersetTargetsNote": "Son değerler, egzersiz başına göre, bir superset içinde ipuçları sunar.",
       "restBetweenLabel": "Egzersizler arasında dinlenme",
-      "restRoundLabel": "Yuvarlak dinlenme",
-      "restRoundFallbackHelper": "Değer atanmadı: {duration} arasında bir egzersizden değer kullanır",
+      "restRoundLabel": "Tur dinlenmesi",
+      "restRoundFallbackHelper": "Değer atanmadı: egzersizler arasındaki {duration} kullanılır",
       "rhythmLabel": "Ritim döngüsü",
-      "rhythmNextRound": "son tur",
-      "rhythmNextRoundNoTimer": "son tur (zamanlayıcı yok)"
+      "rhythmNextRound": "sonraki tur",
+      "rhythmNextRoundNoTimer": "sonraki tur (zamanlayıcı yok)"
     }
   },
   "settings": {
@@ -964,7 +964,7 @@
       "presetRestDesc": "Her turun sonunda yapılan dinlenme süresi (0, dinlenme yok anlamına gelir).",
       "noCustomProtocols": "Henüz herhangi bir protokol tanımlanmamış. \"Protokol ekle\" düğmesine tıklayarak bir tane oluşturabilirsiniz.",
       "showWhatsNew": "Eklentinin her sürümünde neyin değiştiğini görün.",
-      "templateFolder": "Şablon dosyalarının bulunduğu klasörün yolu (örneğin, exercise-page.md). Boş bırakıldığında varsayılan değer \"Egzersiz Şablonları\"dır.",
+      "templateFolder": "Şablon dosyalarının bulunduğu klasörün yolu (örneğin, exercise-page.md). Boş bırakıldığında varsayılan değer \"Workout Templates\"dır.",
       "generateDefaultTemplates": "Yapılandırılmış şablon klasöründe varsayılan egzersiz sayfa şablonunu ve etiket referansını oluşturun. Bu dosyaları, dil ve yapıyı değiştirmek için özelleştirebilirsiniz.",
       "showProgramWeek": "Egzersiz programının set ve seans kartlarında \"N. Hafta\"yı görüntüle: Bu programda (Pazartesi'den Pazar'a) kaç hafta antrenman yaptığınızı gösterir. Atladığınız haftalar sayılmaz."
     },
@@ -1275,9 +1275,9 @@
     "rest": "Dinlenme",
     "done": "Antrenman tamamlandı. Bugün kaydedilen set: {sets}.",
     "empty": "Bu nota, bir egzersizle birlikte bir `workout-log` veya `workout-sets` bloğu ekleyin; böylece onu bir antrenman oturumu olarak takip edebilirsiniz.",
-    "roundOf": "Tur {round} - {rounds}",
+    "roundOf": "Tur {round} / {rounds}",
     "roundNumber": "Tur {round}",
-    "roundExerciseOf": "{current} numaralı egzersiz, {total} turunda"
+    "roundExerciseOf": "Turda egzersiz {current} / {total}"
   },
   "sets": {
     "addSet": "Set ekle",
@@ -1305,18 +1305,18 @@
       "planningFor": "Planlama {exercise}",
       "review": "Gözden geçirin",
       "restSectionTimer": "Bu bölümün zamanlayıcısı",
-      "restValue": "{seconds} aded sonra her bir set",
+      "restValue": "Her setten sonra {seconds} sn",
       "workoutDefault": "{note} (bu not)",
       "workoutDefaultPick": "Günlük not"
     },
     "supersetProgress": "{done}/{rounds} tur",
-    "round": "Daire {round}",
+    "round": "Tur {round}",
     "warmupRound": "Isınma {round}",
     "warmupNumber": "W{set}",
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
-    "addRound": "Ronda ekle",
-    "removeRound": "Rondunu kaldır",
+    "addRound": "Tur ekle",
+    "removeRound": "Turu kaldır",
     "workoutPlaceholderPick": "Boş: günün notu"
   },
   "whatsNew": {
@@ -1326,8 +1326,8 @@
     "buyMeACoffee": "Bana bir kahve ısmarla",
     "olderReleases": "GitHub'daki eski sürümler",
     "releases": {
-      "v3_8_0": "**Yeni programı tek seferde başlatın.** \"Yeni program başlat\" komutu artık bir sihirbaz: arşivlenecek notları kontrol edin, yeni planınızın günlerini adlandırın, her günü egzersizler, grafikler, zamanlayıcılar, oturum ve süre bloklarıyla doldurun, sonra bir kez onaylayın. Bir bloğu tutma çubuğundan sürükleyin (ya da seçip ↑ veya ↓ tuşuna basın); böylece onu antrenman yaptığınız yere, gününün içinde taşıyın. Eski notlar arşive taşınır ve yeni her gün, Hafta 1'den başlayan kendi notunu alır. Onaylamadan hiçbir şey yazılmaz.\n\n**Setler antrenman notunu bilir.** Bir antrenman notundan kaydedilen bir set artık o notun kimliğini kaydeder (not, frontmatter içinde bir `id` alır; kayıt ise bir `workoutId` sütunu), böylece aynı adı taşıyan iki antrenman (eski ve yeni programın \"1. Gün\"ü gibi) kendi setlerini, \"Son kez\"ini ve haftasını korur. Daha önce kaydedilen setler eskisi gibi çalışmaya devam eder ve notları arşivlendiğinde kimliklerini alır.\n\n**Yalnızca bu notun setleri.** `workout-log` ve `workout-chart` için yeni bir seçenek var: \"Sadece bu notun ayarları\" (`thisWorkout: true`). Bu seçenek, yalnızca bloğun yazıldığı nottan kaydedilen setleri gösterir.\n\n**Beta özellikleri açık.** Beta özellikleri artık bir güncellemeden sonra da açık; yalnızca yeni kurulumlarda değil. İstemediklerinizi Ayarlar → Beta özellikleri bölümünden kapatın.",
-      "v3_7_0": "**Programınızın haftası antrenman kartlarında.** `workout-sets` ve `workout-session` kartları \"Hafta N\" gösterir: bu antrenmanı, bu hafta dahil, Pazartesiden Pazara kaç hafta yaptığınızı kayıtlarınızdan okur. Atladığınız haftalar sayılmaz, bu yüzden bir aradan sonra kaldığınız yerden devam edersiniz. Kapatmak için Ayarlar → Antrenman kartlarında hafta seçeneğine gidin.\n\n**Egzersiz takma adları.** Bir egzersiz sayfasına `aliases` içinde başka adlar verin (örneğin Bench Press için \"BP\" ya da \"Göğüs presi\"). Bir takma adı yazmak sayfayı bulur, setler sayfanın adıyla kaydedilir ve takma adla adlandırılmış `workout-log` ve `workout-chart` blokları sayfanın setlerini gösterir. İki sayfanın da sahiplendiği bir ad rastgele seçilmek yerine bildirilir.\n\n**Sayfası olmayan adlar.** Egzersiz adları denetimi artık kayıtlarınızda olup hiçbir sayfa ya da takma adla eşleşmeyen adları da listeler; her birinde kaç set olduğunu gösterir ve birini takma ad olarak eklemenize izin verir. Ayarlar → Beta özellikleri bölümündeki \"Bilinmeyen egzersiz adlarını sor\" seçeneği, sayfası olmayan bir adı kaydettiğinizde ne yapılacağını sorar: takma ad olarak ekleyin, sayfa oluşturun ya da adı olduğu gibi tutun.\n\n**MCP sunucusu AI ajanları için.** Claude Code gibi AI ajanları, isteğe bağlı Workout Planner MCP sunucusu üzerinden kayıtlarınızı eklentinin kendi kurallarıyla okuyabilir. Bu sunucu bilgisayarlar için ayrı bir indirmedir. Ayarlar → Başlangıç bölümünde bunun bağlantısı var.",
+      "v3_8_0": "**Yeni programı tek seferde başlatın.** \"Yeni program başlat\" komutu artık bir sihirbaz: arşivlenecek notları kontrol edin, yeni planınızın günlerini adlandırın, her günü egzersizler, grafikler, zamanlayıcılar, oturum ve süre bloklarıyla doldurun, sonra bir kez onaylayın. Bir bloğu tutma çubuğundan sürükleyin (ya da seçip ↑ veya ↓ tuşuna basın); böylece onu antrenman yaptığınız yere, gününün içinde taşıyın. Eski notlar arşive taşınır ve yeni her gün, Hafta 1'den başlayan kendi notunu alır. Onaylamadan hiçbir şey yazılmaz.\n\n**Setler antrenman notunu bilir.** Bir antrenman notundan kaydedilen bir set artık o notun kimliğini kaydeder (not, frontmatter içinde bir `id` alır; kayıt ise bir `workoutId` sütunu), böylece aynı adı taşıyan iki antrenman (eski ve yeni programın \"1. Gün\"ü gibi) kendi setlerini, \"Son kez\"ini ve haftasını korur. Daha önce kaydedilen setler eskisi gibi çalışmaya devam eder ve notları arşivlendiğinde kimliklerini alır.\n\n**Yalnızca bu notun setleri.** `workout-log` ve `workout-chart` için yeni bir seçenek var: \"Yalnızca bu notun setleri\" (`thisWorkout: true`). Bu seçenek, yalnızca bloğun yazıldığı nottan kaydedilen setleri gösterir.\n\n**Beta özellikleri açık.** Beta özellikleri artık bir güncellemeden sonra da açık; yalnızca yeni kurulumlarda değil. İstemediklerinizi Ayarlar → Beta özellikleri bölümünden kapatın.",
+      "v3_7_0": "**Programınızın haftası antrenman kartlarında.** `workout-sets` ve `workout-session` kartları \"Hafta N\" gösterir: bu antrenmanı, bu hafta dahil, Pazartesi'den Pazar'a kaç hafta yaptığınızı kayıtlarınızdan okur. Atladığınız haftalar sayılmaz, bu yüzden bir aradan sonra kaldığınız yerden devam edersiniz. Kapatmak için Ayarlar → Antrenman kartlarında hafta seçeneğine gidin.\n\n**Egzersiz takma adları.** Bir egzersiz sayfasına `aliases` içinde başka adlar verin (örneğin Bench Press için \"BP\" ya da \"Göğüs presi\"). Bir takma adı yazmak sayfayı bulur, setler sayfanın adıyla kaydedilir ve takma adla adlandırılmış `workout-log` ve `workout-chart` blokları sayfanın setlerini gösterir. İki sayfanın da sahiplendiği bir ad rastgele seçilmek yerine bildirilir.\n\n**Sayfası olmayan adlar.** Egzersiz adları denetimi artık kayıtlarınızda olup hiçbir sayfa ya da takma adla eşleşmeyen adları da listeler; her birinde kaç set olduğunu gösterir ve birini takma ad olarak eklemenize izin verir. Ayarlar → Beta özellikleri bölümündeki \"Bilinmeyen egzersiz adlarını sor\" seçeneği, sayfası olmayan bir adı kaydettiğinizde ne yapılacağını sorar: takma ad olarak ekleyin, sayfa oluşturun ya da adı olduğu gibi tutun.\n\n**MCP sunucusu AI ajanları için.** Claude Code gibi AI ajanları, isteğe bağlı Workout Planner MCP sunucusu üzerinden kayıtlarınızı eklentinin kendi kurallarıyla okuyabilir. Bu sunucu bilgisayarlar için ayrı bir indirmedir. Ayarlar → Başlangıç bölümünde bunun bağlantısı var.",
       "v3_6_0": "Adım adım formlar artık antrenman kayıtlarını, setleri, grafikleri, zamanlayıcıları ve gösterge panellerini oluşturup düzenlemenizde, ayrıca egzersiz sayfaları oluşturmanızda size rehberlik eder.\n\nIsınma setleri, çalışma setlerinden ayrı olarak takip edilir. Artık birden fazla egzersizi bir süperset içinde gruplayabilir, turların sayısını ve aralarındaki dinlenme süresini belirleyebilir ve süperseti güncellenmiş bir süre tahminiyle rehberli bir antrenmanda takip edebilirsiniz.",
       "v3_5_0": "**Şablonların yerini siz seçin.** Ayarlar → Şablonlar bölümünde yeni bir \"Şablonlar klasör yolu\" seçeneği var; böylece egzersiz sayfası şablonu (`exercise-page.md`) artık `Workout Templates` içinde olmak zorunda değil. Varsayılan klasörü korumak için boş bırakın.\n\n**Egzersiz adları bağlantıdır.** Bir `workout-sets` bloğunun başlığı artık egzersizin sayfasına bağlanır, örneğin `[[Squat]]`: tıklayın ya da Mod/orta tıklama ile yeni sekmede açın, üzerine gelerek Sayfa Önizlemesi'ni görün.\n\n**Eklentiyi destekleyin.** Yenilikler penceresinde \"Bana bir kahve ısmarla\" düğmesi var, teşekkür etmek isterseniz.",
       "v3_4_0": "**Aynı egzersiz bir antrenmanda iki kez.** Bir antrenman notunda aynı egzersizin iki `workout-sets` bloğu olduğunda (örneğin bacak extension'ı bir süper sette, sonra yeniden drop set olarak), her blok kendi setlerini tutar: bir blokta işaretlediğiniz setler diğerinde görünmez, geçen seferki ipuçları o bloktan gelir ve rehberli antrenman her seti doğru egzersiz için sayar. Kayıt dosyasına bunun için yeni bir `blockId` sütunu eklendi; güncellemeden önce kaydedilen ya da kayıt formundan girilen setler, egzersizin her blokta görünmeye devam eder.",
@@ -1350,7 +1350,7 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "\"Aşamalı yüklenme\" özelliği yalnızca bir egzersiz için geçerlidir. Belirli bir egzersiz veya egzersiz ve antrenman seçerek bunları ayarlayın."
+      "planUnavailable": "\"Progresif yükleme\" hedefleri yalnızca tek bir egzersizin tablosunda geçerlidir. Belirli bir egzersiz veya egzersiz ve antrenman seçerek bunları ayarlayın."
     },
     "chart": {
       "steps": {
@@ -1369,7 +1369,7 @@
       "roundsInvalid": "En az 1 tur girin"
     },
     "back": "Geri",
-    "next": "Sonra",
+    "next": "İleri",
     "stepCounter": "Adım {current} / {total}",
     "stepperLabel": "Adımlar",
     "stepDone": "{step}, tamamlandı",
@@ -1393,24 +1393,24 @@
     "messages": {
       "noFolder": "Öncelikle, Ayarlar → Programlar bölümünde mevcut programın klasörünü ayarlayın.",
       "folderMissing": "Mevcut program klasörü {folder} mevcut değil.",
-      "done": "{count} notları {folder}'e arşivlendi.",
+      "done": "{count} not {folder}'e arşivlendi.",
       "stale": "Klasör, ön izleme ile değişiklik göstermiştir. Güncellenmiş planı kontrol edin ve tekrar onaylayın.",
       "nothing": "Arşivlenilecek bir şey yok.",
       "failed": "Arşivleme {note} noktasında durdu: {error}",
       "noteMissing": "{path} notu artık mevcut değil.",
       "error": "Mevcut program klasörünü okuyamadı: {error}",
-      "created": "{count} notu {folder}'de oluşturuldu.",
+      "created": "{count} not {folder}'de oluşturuldu.",
       "createdOne": "{folder} içinde 1 not oluşturuldu.",
       "invalid": "Bazı günler, isimleriyle oluşturulamaz. \"Günler\" bölümüne dönerek düzeltin."
     },
     "settings": {
       "currentFolder": {
         "name": "Mevcut program klasörü",
-        "desc": "Şu anda antrenman yaptığınız programın antrenman notlarının bulunduğu klasör. Yeni bir program oluştururken, notları bu klasöre kaydedin."
+        "desc": "Şu anda antrenman yaptığınız programın antrenman notlarının bulunduğu klasör. Yeni program başlatıldığında bu klasördeki notlar arşivlenir."
       },
       "archiveFolder": {
         "name": "Arşiv klasörü",
-        "desc": "Arşivlenen programların nereye gideceği, her birinin kendi klasöründe. Korumanın kökü için boş bırakın."
+        "desc": "Arşivlenen programların nereye gideceği, her birinin kendi klasöründe. Kasanın kökü için boş bırakın."
       },
       "namePattern": {
         "name": "Arşiv adı",
@@ -1423,7 +1423,7 @@
       },
       "writeIndex": {
         "name": "Arşivdeki indeksi oluştur",
-        "desc": "Yeni bir program başlatırken, arşiv klasöründe her bir arşivlenmiş notu egzersitleriyle birlikte listeleyen bir indeks notu oluşturun ve mevcut indeks notunu yeniden yazın."
+        "desc": "Yeni bir program başlatırken, arşiv klasöründe her bir arşivlenmiş notu egzersizleriyle birlikte listeleyen bir indeks notu oluşturun ve mevcut indeks notunu yeniden yazın."
       }
     },
     "index": {
@@ -1436,30 +1436,30 @@
       "destination": "Arşivle",
       "notes": "Arşivlemek için notlar ({count})",
       "noNotes": "{folder} içinde arşivlenecek herhangi bir antrenman notu bulunmamaktadır.",
-      "legacySets": "{count} numaralı setler, antrenman notlarının bir ID'si oluşturulmadan önce kaydedildiğinde, kendi notlarının ID'sini alacaklardır. Antrenman kaydı öncelikle yedeklenir.",
-      "legacySetOne": "Egzersiz notları bir ID edinmeden önce 1 set kaydedildiğinde, bu setin notunun ID'si alınacaktır. Egzersiz kaydı öncelikle yedeklenir.",
+      "legacySets": "Antrenman notlarına kimlik verilmeden önce kaydedilen {count} set, notunun kimliğini alacak. Antrenman kaydı önce yedeklenir.",
+      "legacySetOne": "Antrenman notlarına kimlik verilmeden önce kaydedilen 1 set, notunun kimliğini alacak. Antrenman kaydı önce yedeklenir.",
       "idAssigned": "Kimlik atandı",
       "id": "ID {id}",
       "counts": "{sessions} · {exercises}",
-      "sessions": "{count} oturumlar",
+      "sessions": "{count} oturum",
       "sessionOne": "1 oturum",
-      "exercises": "{count} egzersizler",
-      "exerciseOne": "1. egzersiz",
+      "exercises": "{count} egzersiz",
+      "exerciseOne": "1 egzersiz",
       "noteDetail": "{id} · {counts}",
       "noDestination": "—",
       "move": "Taşı",
-      "skipped": "{count} konumunda bırakıldı",
+      "skipped": "Yerinde bırakılanlar ({count})",
       "skipReasons": {
         "noBlocks": "Egzersiz blokları yok",
         "subfolder": "Alt klasör",
-        "notMarkdown": "Not a note"
+        "notMarkdown": "Not dosyası değil"
       },
       "archiveName": "Arşiv adı",
       "writeIndex": "İndeks notlarını kaydet",
       "indexNotes": "İndeks notları ({count})",
       "indexCreate": "Oluştur",
       "indexRewrite": "Yeniden yaz",
-      "confirm": "Kaydet ve başlat",
+      "confirm": "Arşivle ve başlat",
       "moved": "Zaten taşınmış: {notes}"
     },
     "blocks": {
@@ -1468,12 +1468,12 @@
         "secondDuration": "Bir gün için yalnızca bir süre bloğu olabilir."
       },
       "warnings": {
-        "noPage": "{exercise} sayfasında egzersiz bulunmamaktadır.",
-        "nameConflict": "Tek bir egzersiz sayfasının cevapları {exercise} ile eşleşebilir.",
-        "missingPreset": "\"{preset} adlı zamanlayıcı ön ayarı artık mevcut değil: zamanlayıcı varsayılan değerlerle çalışıyor."
+        "noPage": "{exercise} için egzersiz sayfası yok.",
+        "nameConflict": "{exercise} adı birden fazla egzersiz sayfasıyla eşleşiyor.",
+        "missingPreset": "{preset} adlı zamanlayıcı ön ayarı artık mevcut değil: zamanlayıcı varsayılan değerlerle çalışıyor."
       },
       "intro": "Her günü bloklarla doldurun. Bu bloklar aşağıdaki sırayla yazılmıştır; her egzersiz kendi bölümünün başlangıcına işaret eder.",
-      "noDays": "Boş günler: önceki adımda günleri ekleyin veya sadece arşivleme işlemine geçin.",
+      "noDays": "Doldurulacak gün yok: önceki adımda gün ekleyin veya yalnızca arşivlemeye geçin.",
       "unnamed": "Adlandırılmamış gün",
       "empty": "Henüz herhangi bir blok yok.",
       "addExercise": "+ Egzersiz",
@@ -1486,7 +1486,7 @@
       "move": "Bloku taşı",
       "moveHint": "Bir bloğu tutma çubuğuyla sürükleyin veya seçin ve ↑ veya ↓ tuşlarına basın, böylece gün içinde hareket ettirin.",
       "superset": "Superset",
-      "sets": "{count} blokları",
+      "sets": "{count} set",
       "times": "{count} × {value}",
       "lastDays": "son {count} gün",
       "kinds": {
@@ -1498,7 +1498,7 @@
       }
     },
     "summary": {
-      "create": "Aşağıdaki adımları izleyerek oluşturun ({count}):",
+      "create": "Oluşturulacak notlar ({count}):",
       "createTag": "Oluştur",
       "noDays": "Yeni notlar yok: sadece mevcut notlar arşivlendi.",
       "alreadyCreated": "Zaten oluşturuldu: {notes}",

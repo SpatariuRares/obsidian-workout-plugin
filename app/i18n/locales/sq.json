@@ -51,7 +51,7 @@
     "startTour": "Fillo turin",
     "importWorkouts": "Importo nga Strong ose Hevy",
     "showWhatsNew": "Shfaq çfarë është e re",
-    "startNewProgram": "Filloni një program të ri"
+    "startNewProgram": "Fillo një program të ri"
   },
   "common": {
     "bpm": "bpm",
@@ -82,7 +82,7 @@
       "addMapping": "Shto mapim fushash",
       "removeMapping": "Hiq mapimin",
       "title": "Mapimi i fushave",
-      "empty": "Endër tregonuar ende: shtryp njërin për të transmetuar vlerat e tij në tipin të ri.",
+      "empty": "Nuk është caktuar ende asnjë fushë: shtoni një për të transferuar vlerat e saj te tipi i ri.",
       "from": "Nga",
       "to": "Në"
     },
@@ -290,7 +290,7 @@
     },
     "wizard": {
       "stepGeneral": "Përgjithshëm",
-      "stepWidgets": "Komponentët",
+      "stepWidgets": "Elementet",
       "dateRangeInvalid": "Vendosni një numër të plotë të ditëve, 0 ose më shumë"
     }
   },
@@ -416,10 +416,10 @@
       "importTitle": "8. Importo nga Strong ose Hevy",
       "importIntro": "Ekzekuto **{command}** nga paleta e komandave dhe zgjidh CSV-në që aplikacioni eksportoi. Seritë që janë tashmë në regjistrin tënd kapërcehen, dhe regjistri kopjohet së pari.",
       "setsTitle": "Regjistrimi i serive në telefonin tuaj",
-      "setsIntro": "Një bllok `workout-sets` shfaq seritë e ditës si rreshta. Numrat gri janë e njëjta seri herën e fundit: shëno një rresht për ta regjistruar ashtu siç është, ose shkruaj çfarë ke bërë. Prek shigjetën për protokollin dhe shënimet e serisë, dhe një seri të regjistruar për ta redaktuar.",
+      "setsIntro": "Një bllok `workout-sets` shfaq seritë e ditës si rreshta. Numrat gri janë të njëjtat seri si herën e fundit: shëno një rresht për t'i regjistruar ashtu siç janë, ose shkruaj çfarë ke bërë. Prek shigjetën për protokollin dhe shënimet e serisë, dhe një seri të regjistruar për ta redaktuar.",
       "codeBlockWorkoutSets": "Regjistro seritë e ditës rresht për rresht",
-      "thisWorkoutTitle": "Vet për këto serit",
-      "thisWorkoutIntro": "Me `thisWorkout: true`, një tabelë ose diagram tregon vetëm serit që janë regjistruar nga nota, dhe gjithashtu, kur një tjetër notë ka të njëjtin emër (si \"Dita 1\" e një programi të arkivuar, për shembull), ai do të tregon serit e ushtrimit nga çdo stërdhime. Pa këtë, ai do të tregon serit e ushtrimit nga të gjitha stërdhimet."
+      "thisWorkoutTitle": "Vetëm serit e këtij shënimi",
+      "thisWorkoutIntro": "Me `thisWorkout: true`, një tabelë ose grafik shfaq vetëm serit e regjistruara nga shënimi ku është shkruar, edhe kur një shënim tjetër ka të njëjtin emër (p.sh. \"Dita 1\" e një programi të arkivuar). Pa këtë opsion, shfaq serit e ushtrimit nga të gjitha stërvitjet."
     },
     "fileNames": {
       "dashboard": "Paneli",
@@ -682,7 +682,7 @@
       "sound": "Tingulli",
       "useCurrentWorkout": "Përdor stërvitjen aktuale",
       "useCurrentWorkoutFile": "Përdor skedarin e stërvitjes aktuale",
-      "thisWorkout": "Vet për këto opsione"
+      "thisWorkout": "Vetëm serit e këtij shënimi"
     },
     "confirmAction": "Konfirmo veprimin",
     "csvExercise": "Ushtrim CSV",
@@ -893,28 +893,28 @@
     "work": "Punë",
     "workout": "Stërvitja (opsionale)",
     "wizard": {
-      "exercises": "Koreks",
-      "exerciseSlot": "Të gjymte {letter}",
-      "chooseExerciseSlot": "Pëzgjidh {letter}",
-      "moveExerciseUp": "Shifterë ushtrimin {letter} në lartësi",
-      "moveExerciseDown": "Migjojni التمرين {letter} më poshtë",
-      "removeExercise": "Fshrimi i ushtrimit {letter}",
-      "addExercise": "Shto ushtrimin",
+      "exercises": "Ushtrimet",
+      "exerciseSlot": "Ushtrimi {letter}",
+      "chooseExerciseSlot": "Zgjidh ushtrimin {letter}",
+      "moveExerciseUp": "Lëviz ushtrimin {letter} lart",
+      "moveExerciseDown": "Lëviz ushtrimin {letter} poshtë",
+      "removeExercise": "Hiq ushtrimin {letter}",
+      "addExercise": "Shto ushtrim",
       "groupLabel": {
         "superset": "Superset · {count}",
-        "triset": "Grupi · {count}",
-        "giantSet": "Grupi i madh · {count}"
+        "triset": "Triset · {count}",
+        "giantSet": "Seri gjigante · {count}"
       },
-      "warmupSets": "Seria e përzgjedhur për përmbledhjen",
-      "warmupRounds": "Rondat e përzgjedhur",
-      "warmupHelper": "Izhunuar nga set-et e punës dhe timeri i paqënderit.",
-      "supersetTargetsNote": "Vlerat e fundit për çdo veprim, ofrojnë ndihmë në një set të kompletuar.",
-      "restBetweenLabel": "Koha mes stilit",
-      "restRoundLabel": "Pëshpër",
-      "restRoundFallbackHelper": "Mos i vendos: përdor {duration} nga numri i ushtrimeve",
-      "rhythmLabel": "Ritmizohet kohës",
-      "rhythmNextRound": "ronda e ardhshme",
-      "rhythmNextRoundNoTimer": "ronda e ardhshme (pa kohëzim)"
+      "warmupSets": "Seritë e ngrohjes",
+      "warmupRounds": "Raundet e ngrohjes",
+      "warmupHelper": "Përjashtuar nga seritë e punës dhe timeri i pushimit.",
+      "supersetTargetsNote": "Vlerat e herës së fundit për çdo ushtrim shfaqen si sugjerime në superset.",
+      "restBetweenLabel": "Pushimi mes ushtrimeve",
+      "restRoundLabel": "Pushimi i raundit",
+      "restRoundFallbackHelper": "Pa vendosur: përdor {duration} nga pushimi mes ushtrimeve",
+      "rhythmLabel": "Ritmi i raundit",
+      "rhythmNextRound": "raundi i ardhshëm",
+      "rhythmNextRoundNoTimer": "raundi i ardhshëm (pa timer)"
     }
   },
   "settings": {
@@ -947,8 +947,8 @@
       "presetDurationDesc": "Kohëzgjatja në sekonda (p.sh., 90 për një timer prej 90 sekondash).",
       "presetNameDesc": "Emër unik për këtë paracaktim timeri (p.sh., 'Pushim 90s', 'HIIT 30/10').",
       "presetRoundsDesc": "Numri i raundeve me interval që duhet të kalojë përpara se të ndërprehet.",
-      "protocolAbbreviation": "Shkurtim që shfaqet në distinktiv (maksimumi 3 karaktere)",
-      "protocolColor": "Ngjyra e sfondit të distinktivit (format heksadecimal, p.sh., #FF5733)",
+      "protocolAbbreviation": "Shkurtimi që shfaqet në etiketë (maksimumi 3 karaktere)",
+      "protocolColor": "Ngjyra e sfondit të etiketës (format heksadecimal, p.sh., #FF5733)",
       "quickWeightIncrement": "Rritja e peshës që përdoret nga butonat +/- në dritaret e krijimit/redaktimit të regjistrimit të stërvitjes (p.sh., 2.5 për +2.5 / -2.5 njësi)",
       "repDuration": "Koha e vlerësuar për të kryer një përsëritje. Përdoret kur numri i përsëritjeve është i njohur (p.sh., 'x 10 përsëritje').",
       "runAllMaintenance": "Ekzekuto të gjitha detyrat e mirëmbajtjes njëra pas tjetrës. Mund të ekzekutohet disa herë pa rrezik.",
@@ -959,13 +959,13 @@
       "weightUnit": "Njësia për grafikët, totalet dhe regjistrimet e reja. Çdo regjistrim mban njësinë me të cilën u fut.",
       "welcomeWindow": "Shfaq përsëri dritaren e mirëseardhjes për të filluar me të dhëna shembull ose nga e para.",
       "weeklyGoal": "Ditët e stërvitjes në javë që e mbajnë seritën aktive, në përmbledhjen e panelit dhe te kalendari i stërvitjes.",
-      "keepScreenAwake": "Provo ta mbash ekranin të ndezur ndërsa ndonjë timer punon në plan. Konsumon më shumë bateri; disponueshmëria varet nga pajisja dhe cilësimet e sistemit.",
+      "keepScreenAwake": "Provo ta mbash ekranin të ndezur ndërsa ndonjë timer punon në plan të parë. Konsumon më shumë bateri; disponueshmëria varet nga pajisja dhe cilësimet e sistemit.",
       "vibrateOnCompletion": "Vibron shkurtimisht kur mbaron një timer, pavarësisht nga zëri. Kërkon një prekje në faqe dhe një pajisje të mbështetur (si Android). Nuk është i disponueshëm në iOS dhe nuk ka njoftime kur aplikacioni është në sfond.",
       "presetRestDesc": "Sekondat e pushimit pas punës së çdo raunde (0 për pa pushim).",
       "noCustomProtocols": "Aktualisht nuk ka protokole. Klikoni 'Shto protokol' për të krijuar një.",
       "showWhatsNew": "Shihni çfarë ka ndryshuar në çdo version të pluginit.",
-      "templateFolder": "Rruga tek dosja që përmban faillët e template-it (p.sh., exercise-page.md). Vlera e parë është 'Workout Templates' kur lëvizë bosh.",
-      "generateDefaultTemplates": "Krijo një temë e paracaktuar për faqën e stilit dhe referencë të etiketave në folderin e temave të konfiguruar. Ju mund të personalizoni këto faqe për të ndryshuar gjuhën dhe strukturën.",
+      "templateFolder": "Rruga tek dosja që përmban skedarët e shabllonit (p.sh., exercise-page.md). Parazgjedhja është 'Workout Templates' kur fusha lihet bosh.",
+      "generateDefaultTemplates": "Krijo shabllonin e parazgjedhur të faqes së ushtrimit dhe referencën e etiketave në dosjen e konfiguruar të shablloneve. Mund t'i personalizoni këto skedarë për të ndryshuar gjuhën dhe strukturën.",
       "showProgramWeek": "Shfaq \"Java N\" në kartat e serive dhe të seancës së një stërvitjeje: sa javë (nga e hëna te e diela) e ke stërvitur, përfshirë këtë. Javët që i kapërcen nuk numërohen."
     },
     "mcpServer": {
@@ -986,7 +986,7 @@
       "presetSound": "Tingulli",
       "presetType": "Lloji i timerit",
       "protocolAbbreviation": "Shkurtimi",
-      "protocolColor": "Ngjyra e distinktivit",
+      "protocolColor": "Ngjyra e etiketës",
       "protocolName": "Emri i protokollit",
       "repDuration": "Kohëzgjatja për përsëritje (sekonda)",
       "runAllMaintenance": "Ekzekuto të gjitha detyrat e mirëmbajtjes",
@@ -999,8 +999,8 @@
       "keepScreenAwake": "Mbaje ekranin aktiv ndërsa punon një timer",
       "vibrateOnCompletion": "Vibrim kur një timer përfundojë",
       "presetRest": "Pushim",
-      "templateFolder": "Rruga tek dosja me templat",
-      "showProgramWeek": "Shfaqja e javës në kartat e antrenimit"
+      "templateFolder": "Shtegu i dosjes së shablloneve",
+      "showProgramWeek": "Shfaqja e javës në kartat e stërvitjes"
     },
     "messages": {
       "confirmDeletePreset": "Jeni të sigurt që doni ta fshini këtë paracaktim?",
@@ -1077,7 +1077,7 @@
         "desc": "Kur regjistroni një seri me një emër që nuk përputhet me asnjë faqe ushtrimi, zgjidhni ta shtoni si alias të një faqeje, të krijoni një faqe të re, ose ta mbani siç u shkrua."
       },
       "startNewProgram": {
-        "name": "Filloni një program të ri",
+        "name": "Fillo një program të ri",
         "desc": "Një komandë që zhvendos notat e stërvitjes të dosjes së programit aktual në një dosje arkivi të re, dhe krijon notat e ditëve të planit tuaj të ri, pas një pamjeje paraprake."
       }
     },
@@ -1275,9 +1275,9 @@
     "rest": "Pushim",
     "done": "Stërvitja u përfundua. Seri të regjistruara sot: {sets}.",
     "empty": "Shto një bllok `workout-log` ose `workout-sets` me një ushtrim në këtë shënim, për ta ndjekur si seancë.",
-    "roundOf": "Runda {round} e {rounds}",
+    "roundOf": "Runda {round} nga {rounds}",
     "roundNumber": "Runda {round}",
-    "roundExerciseOf": "Kushtrimi {current} i {total} në raund"
+    "roundExerciseOf": "Ushtrimi {current} nga {total} në raund"
   },
   "sets": {
     "addSet": "Shto seri",
@@ -1302,22 +1302,22 @@
     "setRemoved": "Seria {set} u hoq",
     "valueOfSet": "{field}, seria {set}: {value}",
     "wizard": {
-      "planningFor": "Planifikimi {exercise}",
-      "review": "Përshkak",
+      "planningFor": "Planifikimi i {exercise}",
+      "review": "Rishikim",
       "restSectionTimer": "Timeri i seksionit",
-      "restValue": "{seconds} pas secilës serise",
+      "restValue": "{seconds}s pas çdo serie",
       "workoutDefault": "{note} (kjo notë)",
-      "workoutDefaultPick": "Notat e ditës"
+      "workoutDefaultPick": "Nota e ditës"
     },
     "supersetProgress": "{done}/{rounds} raunde",
-    "round": "Rondë {round}",
-    "warmupRound": "Rregullim {round}",
+    "round": "Runda {round}",
+    "warmupRound": "Ngrohja {round}",
     "warmupNumber": "W{set}",
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
     "addRound": "Shto runden",
-    "removeRound": "Fshrimi",
-    "workoutPlaceholderPick": "Vacant: nota e ditës"
+    "removeRound": "Hiq raundin",
+    "workoutPlaceholderPick": "Bosh: nota e ditës"
   },
   "whatsNew": {
     "title": "Çfarë është e re",
@@ -1326,10 +1326,10 @@
     "buyMeACoffee": "Më blini një kafe",
     "olderReleases": "Versionet e mëparshme në GitHub",
     "releases": {
-      "v3_8_0": "**Filloni një program të ri me një hap.** Komanda \"Filloni një program të ri\" është tani një magjistar: kontrolloni çfarë do të arkivohet, emëroni ditët e planit tuaj të ri, plotësoni çdo ditë me ushtrime, diagrame, timer, blloqet e seancës dhe të kohëzgjatjes, dhe konfirmoni një herë. Tërhiqni një bllok nga doreza e tij (ose zgjidhni dhe shtypni ↑ ose ↓) për ta vendosur aty ku stërvitni, brenda ditës së tij. Notat e vjetra zhvendosen në arkiv, dhe çdo ditë e re merr notën e vet, që fillon në Java 1. Asgjë nuk shkruhet para konfirmimit.\n\n**Seritë e dinë notën e stërvitjes.** Një set i regjistruar nga një notë stërvitjeje tani e regjistron ID-në e asaj note (nota merr një `id` në frontmatter, regjistri një kolonë `workoutId`), kështu që dy stërvitje me të njëjtin emër, si \"Dita 1\" e një programi të vjetër dhe e një programi të ri, mbajnë seritë, \"Herë e fundit\" dhe javën e tyre. Seritë e regjistruara më parë vazhdojnë të funksionojnë si më parë, dhe marrin ID-në e notës kur e arkivoni.\n\n**Vetëm seritë e kësaj note.** `workout-log` dhe `workout-chart` kanë një opsion të ri, \"Vetëm seritë e kësaj note\" (`thisWorkout: true`), që shfaq vetëm seritë e regjistruara nga nota ku shkruhet blloku.\n\n**Funksionet beta janë të aktivizuara.** Funksionet në beta janë tani të aktivizuara edhe pas një përditësimi, jo vetëm në një instalim të ri. Fikni ato që nuk dëshironi te Cilësimet → Funksionet beta.",
-      "v3_7_0": "**Java e programit në kartat e stërvitjes.** Kartat e `workout-sets` dhe `workout-session` shfaqin \"Java N\": sa javë (nga e hëna te e diela) e ke stërvitur atë stërvitje, duke përfshirë këtë, sipas regjistrit tënd. Javët që i kapërcen nuk numërohen, kështu që pas një pushimi vazhdon aty ku e le. Fikeni te Cilësimet → Shfaqja e javës në kartat e antrenimit.\n\n**Aliase të ushtrimeve.** Jepni faqes së një ushtrimi emra të tjerë te `aliases` (p.sh. \"BP\" ose \"Shtypje me shtangë\" për Bench Press). Kur shkruani një alias, gjendet faqja, seritë regjistrohen me emrin e faqes, dhe blloqet `workout-log` dhe `workout-chart` të emërtuara me një alias shfaqin serite e faqes. Një emër që dy faqe e pretendojnë raportohet në vend që të zgjidhet rastësisht.\n\n**Emra pa faqe.** Auditimi i emrave të ushtrimeve tani liston edhe emrat në regjistrin tënd që asnjë faqe ose alias nuk i gjen, me numrin e serive të secilit, dhe të lejon ta shtosh një si alias. Te Cilësimet → Funksionet beta, \"Pyet për emra ushtrimesh të panjohur\" pyet çfarë të bëhet kur regjistron një emër që nuk gjen asnjë faqe: ta shtosh si alias, të krijosh një faqe, ose ta mbash siç është.\n\n**Serveri MCP për agjentët e AI.** Agjentë AI si Claude Code mund ta lexojnë regjistrin tënd me rregullat e vetë pluginit përmes serverit opsional Workout Planner MCP, një shkarkim i veçantë për kompjuter. Cilësimet → Fillimi ka një lidhje për ta.",
+      "v3_8_0": "**Fillo një program të ri me një hap.** Komanda \"Fillo një program të ri\" është tani një magjistar: kontrolloni çfarë do të arkivohet, emëroni ditët e planit tuaj të ri, plotësoni çdo ditë me ushtrime, diagrame, timer, blloqet e seancës dhe të kohëzgjatjes, dhe konfirmoni një herë. Tërhiqni një bllok nga doreza e tij (ose zgjidhni dhe shtypni ↑ ose ↓) për ta vendosur aty ku stërvitni, brenda ditës së tij. Notat e vjetra zhvendosen në arkiv, dhe çdo ditë e re merr notën e vet, që fillon në Java 1. Asgjë nuk shkruhet para konfirmimit.\n\n**Seritë e dinë notën e stërvitjes.** Një set i regjistruar nga një notë stërvitjeje tani e regjistron ID-në e asaj note (nota merr një `id` në frontmatter, regjistri një kolonë `workoutId`), kështu që dy stërvitje me të njëjtin emër, si \"Dita 1\" e një programi të vjetër dhe e një programi të ri, mbajnë seritë, \"Herë e fundit\" dhe javën e tyre. Seritë e regjistruara më parë vazhdojnë të funksionojnë si më parë, dhe marrin ID-në e notës kur e arkivoni.\n\n**Vetëm seritë e kësaj note.** `workout-log` dhe `workout-chart` kanë një opsion të ri, \"Vetëm seritë e kësaj note\" (`thisWorkout: true`), që shfaq vetëm seritë e regjistruara nga nota ku shkruhet blloku.\n\n**Funksionet beta janë të aktivizuara.** Funksionet në beta janë tani të aktivizuara edhe pas një përditësimi, jo vetëm në një instalim të ri. Fikni ato që nuk dëshironi te Cilësimet → Funksionet beta.",
+      "v3_7_0": "**Java e programit në kartat e stërvitjes.** Kartat e `workout-sets` dhe `workout-session` shfaqin \"Java N\": sa javë (nga e hëna te e diela) e ke stërvitur atë stërvitje, duke përfshirë këtë, sipas regjistrit tënd. Javët që i kapërcen nuk numërohen, kështu që pas një pushimi vazhdon aty ku e le. Fikeni te Cilësimet → Shfaqja e javës në kartat e stërvitjes.\n\n**Aliase të ushtrimeve.** Jepni faqes së një ushtrimi emra të tjerë te `aliases` (p.sh. \"BP\" ose \"Shtypje me shtangë\" për Bench Press). Kur shkruani një alias, gjendet faqja, seritë regjistrohen me emrin e faqes, dhe blloqet `workout-log` dhe `workout-chart` të emërtuara me një alias shfaqin seritë e faqes. Një emër që dy faqe e pretendojnë raportohet në vend që të zgjidhet rastësisht.\n\n**Emra pa faqe.** Auditimi i emrave të ushtrimeve tani liston edhe emrat në regjistrin tënd që asnjë faqe ose alias nuk i gjen, me numrin e serive të secilit, dhe të lejon ta shtosh një si alias. Te Cilësimet → Funksionet beta, \"Pyet për emra ushtrimesh të panjohur\" pyet çfarë të bëhet kur regjistron një emër që nuk gjen asnjë faqe: ta shtosh si alias, të krijosh një faqe, ose ta mbash siç është.\n\n**Serveri MCP për agjentët e AI.** Agjentë AI si Claude Code mund ta lexojnë regjistrin tënd me rregullat e vetë pluginit përmes serverit opsional Workout Planner MCP, një shkarkim i veçantë për kompjuter. Cilësimet → Fillimi ka një lidhje për ta.",
       "v3_6_0": "Formularët ju udhëzojnë hap pas hapi gjatë krijimit dhe modifikimit të regjistrit të stërvitjes, serive, grafikëve, timerëve dhe paneleve, si dhe gjatë krijimit të faqeve të ushtrimeve.\n\nSeritë e ngrohjes gjurmohen veçmas nga seritë punuese. Tani mund të gruponi disa ushtrime në një superset, të caktoni numrin e raundeve dhe pushimin ndërmjet tyre, dhe ta ndiqni supersetin në një stërvitje të udhëzuar me një vlerësim të përditësuar të kohëzgjatjes.",
-      "v3_5_0": "**Zgjidhni ku ndodhen shabllonet tuaja.** Cilësimet → Shabllonet ka një opsion të ri, \"Rruga tek dosja me templat\", kështu që faqja e shabllonit të ushtrimit (`exercise-page.md`) nuk duhet më të jetë te `Workout Templates`. Lëreni bosh për të mbajtur dosjen e paracaktuar.\n\n**Emrat e ushtrimeve janë lidhje.** Titulli i një bloku `workout-sets` tani lidhet me faqen e ushtrimit, si `[[Squat]]`: kliko mbi të, ose Mod/klikim me butonin e mesit për ta hapur në një skedë të re, dhe qëndro me miun mbi të për Page Preview.\n\n**Mbështetni pluginin.** Dritarja \"Çfarë është e re\" ka një buton \"Më blini një kafe\", nëse dëshironi të na falënderoni.",
+      "v3_5_0": "**Zgjidhni ku ndodhen shabllonet tuaja.** Cilësimet → Shabllonet ka një opsion të ri, \"Shtegu i dosjes së shablloneve\", kështu që faqja e shabllonit të ushtrimit (`exercise-page.md`) nuk duhet më të jetë te `Workout Templates`. Lëreni bosh për të mbajtur dosjen e paracaktuar.\n\n**Emrat e ushtrimeve janë lidhje.** Titulli i një bloku `workout-sets` tani lidhet me faqen e ushtrimit, si `[[Squat]]`: kliko mbi të, ose Mod/klikim me butonin e mesit për ta hapur në një skedë të re, dhe qëndro me miun mbi të për Page Preview.\n\n**Mbështetni pluginin.** Dritarja \"Çfarë është e re\" ka një buton \"Më blini një kafe\", nëse dëshironi të na falënderoni.",
       "v3_4_0": "**I njëjti ushtrim dy herë në një stërvitje.** Kur një shënim stërvitjeje ka dy blloqe `workout-sets` të të njëjtit ushtrim (p.sh. zgjatjet e këmbëve në një superset, pastaj përsëri si drop set), secili bllok mban tani seritë e veta: seritë që shënon në njërin nuk shfaqen më në tjetrin, sugjerimet \"Herë e fundit\" vijnë nga ai bllok, dhe seanca e udhëzuar i numëron çdo set te ushtrimi i duhur. Regjistri merr një kolonë të re `blockId` për këtë; seritë e regjistruara para përditësimit, ose nga formulari i regjistrimit, shfaqen akoma në çdo bllok të ushtrimit.",
       "v3_3_2": "**Turi udhëzues zëvendësohet nga udhëzuesi i fillimit.** Komanda Fillo turin, si dhe çdo shkurtore që ke vendosur për të, tani hap udhëzuesin e fillimit. Mbivendosja e turit dhe shënimi i krijuar prej tij janë hequr; shënimet shembull dhe udhëzuesi mbulojnë të njëjtën gjë.",
       "v3_3_0": "**Llojet tuaja të ushtrimeve.** Cilësimet → Llojet e ushtrimeve të lejon të bësh një lloj me fushat që dëshiron të regjistrosh: ato të integruara si përsëritjet dhe pesha, ose të reja (numër, tekst ose po/jo), p.sh. Alpinizëm me notë, numrin e përpjekjeve dhe nëse i ke arritur. Zgjidhe kur krijon një ushtrim, ose krijoje menjëherë me \"Lloj i ri ushtrimi…\". Llojet e integruara nuk mund të ndryshohen, por Kopjo nis një lloj nga një i tillë. Fshirja e një lloj vetëm ndalon ofrimin e tij: ushtrimet që e përdorin mbajnë fushat dhe seritë e tyre të regjistruara.\n\n**Rreshtat e serive në telefon.** Ushtrimet me më shumë se dy fusha tani shfaqin dy për rresht, secila me etiketën e vet, në vend që të ngjeshen të gjitha në një kolonë të ngushtë. Fushat me tekst hapin tastierën e zakonshme."
@@ -1350,35 +1350,35 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "Programimi progresiv zëvendos vetëm një tabelë me një veprim. Përcaktoni një veprim ose një serije veprimeve dhe stilit të ushtrimit për t'i përdorur."
+      "planUnavailable": "Objektivat e mbingarkesës progresive vlejnë vetëm për një tabelë me një ushtrim. Zgjidhni një ushtrim të caktuar, ose ushtrimin dhe stërvitjen, për t'i vendosur ato."
     },
     "chart": {
       "steps": {
-        "chartType": "Lloj shart",
-        "data": "Detyra",
+        "chartType": "Lloji i grafikut",
+        "data": "Të dhënat",
         "display": "Shfaq"
       }
     },
     "timerSteps": {
       "timing": "Koha",
-      "options": "Zgjidhjet"
+      "options": "Opsionet"
     },
     "timer": {
-      "durationInvalid": "Vendosni një kohë të paktë 1 sekondë",
-      "restInvalid": "Vendosni një kohë pauze prej 0 sekondave ose më shumë.",
+      "durationInvalid": "Vendosni një kohëzgjatje prej të paktën 1 sekonde",
+      "restInvalid": "Vendosni një pushim prej 0 sekondash ose më shumë.",
       "roundsInvalid": "Vendosni të paktën 1 raund"
     },
-    "back": "Para",
-    "next": "Tjetër",
-    "stepCounter": "Hapit {current} nga {total}",
-    "stepperLabel": "Hape",
+    "back": "Prapa",
+    "next": "Tjetra",
+    "stepCounter": "Hapi {current} nga {total}",
+    "stepperLabel": "Hapat",
     "stepDone": "{step}, mbaruar",
     "steps": {
-      "exercise": "Tregimi",
-      "fields": "Vlera",
+      "exercise": "Ushtrimi",
+      "fields": "Vlerat",
       "details": "Detajet",
       "plan": "Plan",
-      "rest": "Përfundoj",
+      "rest": "Pushimi",
       "target": "Ç'të shfaq",
       "display": "Shfaq"
     }
@@ -1386,142 +1386,142 @@
   "createExercisePageWizard": {
     "steps": {
       "nameAndType": "Emër dhe tip",
-      "musclesAndFolder": "Zorrë dhe folder"
+      "musclesAndFolder": "Muskujt dhe dosja"
     }
   },
   "programs": {
     "messages": {
-      "noFolder": "Parakohë folderin e programit aktual, në menut \"Settings\" → \"Programs\".",
+      "noFolder": "Caktoni fillimisht dosjen e programit aktual te Cilësimet → Programat.",
       "folderMissing": "Dosja e programit aktual {folder} nuk ekziston.",
-      "done": "Arkivuar {count} notat në {folder}.",
-      "stale": "Kartela ka ndërruar që prej paraqitjes. Kontrolloni planin e ri dhe konfirmoni përsëri.",
-      "nothing": "S'ka asgjë për të arkivuar.",
-      "failed": "Arkivimi u ndërpre në {note}: {error}",
-      "noteMissing": "Noti {path} nuk është më prezent.",
+      "done": "U arkivuan {count} nota në {folder}.",
+      "stale": "Dosja ka ndryshuar që nga pamja paraprake. Kontrolloni planin e përditësuar dhe konfirmoni përsëri.",
+      "nothing": "Nuk ka asgjë për t'u arkivuar.",
+      "failed": "Arkivimi u ndal te {note}: {error}",
+      "noteMissing": "Nota {path} nuk ekziston më.",
       "error": "Nuk ishte e mundur të lexohej dosja e programit aktual: {error}",
-      "created": "Krijuar {count} notat në {folder}.",
-      "createdOne": "Kriju 1 notë në {folder}.",
-      "invalid": "Disa ditë nuk mund të krihen vetëm me emrat e tyre. Kthejuni në seksionin \"Ditë\" dhe korrigjojini."
+      "created": "U krijuan {count} nota në {folder}.",
+      "createdOne": "U krijua 1 notë në {folder}.",
+      "invalid": "Disa ditë nuk mund të krijohen me emrat e tyre. Kthehuni te hapi \"Ditët\" dhe korrigjojini."
     },
     "settings": {
       "currentFolder": {
         "name": "Dosja e programit aktual",
-        "desc": "Dosja me notat e stilit të programit të cilin po trajtoni. Filloni një arkivin të ri dhe ruani notat brenda tij."
+        "desc": "Dosja me notat e stërvitjes të programit që po ndiqni tani. Komanda \"Fillo një program të ri\" arkivon notat që ndodhen në të."
       },
       "archiveFolder": {
         "name": "Dosja për arkivin",
-        "desc": "Këtu, programet e arkivuara vendosen, secilën në një folder të vetëm. Lëshoni të boş për folderin kryesor."
+        "desc": "Ku shkojnë programet e arkivuara, secili në dosjen e vet. Lëreni bosh për dosjen kryesore të vault-it."
       },
       "namePattern": {
         "name": "Emri i arkivimit",
-        "desc": "Emri i një dosjeje të re të arkivimit. {date} do të jetë data kur arkivohet, në formatin YYYY-MM-DD."
+        "desc": "Emri i dosjes së re të arkivit. {date} bëhet data e arkivimit, në formatin YYYY-MM-DD."
       },
       "indexNote": {
-        "name": "Notat aktuale",
-        "desc": "Një notë që përmban notat e stilit të programit aktual. Fillimi i një programi të ri, e riformeton. Lëshoni si bosh për të mos shfaqur indeks.",
-        "placeholder": "p.sh. Stabilitet/Program.md"
+        "name": "Nota indeksi aktuale",
+        "desc": "Një notë që liston notat e stërvitjes të programit aktual. Komanda \"Fillo një program të ri\" e rishkruan. Lëreni bosh nëse nuk dëshironi indeks.",
+        "placeholder": "p.sh. Stërvitje/Program.md"
       },
       "writeIndex": {
         "name": "Krijo indeks në arkivin",
-        "desc": "Kur filloni një program të re, krijoni një notë indeks në folderin e arkivin, ku përmbledhni çdo notë të arkivuar me veprimtoret e saj, dhe riformetoni notën e indeksit aktual."
+        "desc": "Kur filloni një program të ri, krijoni një notë indeksi në dosjen e arkivit që liston çdo notë të arkivuar me ushtrimet e saj, dhe rishkruani notën e indeksit aktual."
       }
     },
     "index": {
       "currentTitle": "Programi aktual",
-      "noNotes": "Endaj nuk ka nota stërtore.",
+      "noNotes": "Ende nuk ka nota stërvitjeje.",
       "noExercises": "Nuk ka ushtrime."
     },
     "preview": {
-      "title": "Filloni një program të re",
-      "destination": "Arkiv në",
-      "notes": "Shënime për arkivin ({count})",
-      "noNotes": "Nuk ka nota stëmbël për të arkivuar në {folder}.",
-      "legacySets": "{count} serit që janë regjistruar para se notat e stilit të ushtrimit të kishin një ID, do të marrin ID-n e notës së tyre. Fillimisht, registrohet stili i ushtrimit.",
-      "legacySetOne": "Nëse një set është regjistruar para se të krihen notat e stilit, ajo do të marrë ID-n e notës së saj. Fillimisht, registrohet lozi stili.",
-      "idAssigned": "ID është atribuuar tashmë",
+      "title": "Fillo një program të ri",
+      "destination": "Arkivo në",
+      "notes": "Nota për t'u arkivuar ({count})",
+      "noNotes": "Nuk ka nota stërvitjeje për t'u arkivuar në {folder}.",
+      "legacySets": "{count} seri të regjistruara para se notat e stërvitjes të kishin ID do të marrin ID-në e notës së tyre. Regjistri i stërvitjes ruhet së pari.",
+      "legacySetOne": "1 seri i regjistruar para se notat e stërvitjes të kishin ID do të marrë ID-në e notës së tij. Regjistri i stërvitjes ruhet së pari.",
+      "idAssigned": "ID e caktuar tani",
       "id": "ID {id}",
       "counts": "{sessions} · {exercises}",
-      "sessions": "{count} seancë",
+      "sessions": "{count} seanca",
       "sessionOne": "1 seancë",
-      "exercises": "{count} veçori",
-      "exerciseOne": "1 stërmor",
+      "exercises": "{count} ushtrime",
+      "exerciseOne": "1 ushtrim",
       "noteDetail": "{id} · {counts}",
       "noDestination": "—",
-      "move": "Migjoso",
+      "move": "Lëviz",
       "skipped": "Mbetur në vend ({count})",
       "skipReasons": {
-        "noBlocks": "Nuk ka bloke stërdhimi",
-        "subfolder": "Subfolder",
+        "noBlocks": "Nuk ka blloqe stërvitjeje",
+        "subfolder": "Nëndosje",
         "notMarkdown": "Jo një shënim"
       },
-      "archiveName": "Emri i arkivin",
-      "writeIndex": "Shërimi i notave",
-      "indexNotes": "Notat e indekse ({count})",
+      "archiveName": "Emri i arkivit",
+      "writeIndex": "Shkruaj notat e indeksit",
+      "indexNotes": "Notat e indeksit ({count})",
       "indexCreate": "Krijo",
-      "indexRewrite": "Ridisen",
-      "confirm": "Arkiv dhe fillo",
-      "moved": "Më veten: {notes}"
+      "indexRewrite": "Rishkruaj",
+      "confirm": "Arkivo dhe fillo",
+      "moved": "Tashmë të zhvendosura: {notes}"
     },
     "blocks": {
       "errors": {
-        "secondSession": "Një ditë mund të ketë vetëm një blok sesion.",
-        "secondDuration": "Një ditë mund të ketë vetëm një blok kohor."
+        "secondSession": "Një ditë mund të ketë vetëm një bllok seancë.",
+        "secondDuration": "Një ditë mund të ketë vetëm një bllok kohëzgjatjeje."
       },
       "warnings": {
-        "noPage": "{exercise} nuk ka faqe me veprime.",
-        "nameConflict": "Më se një faqe me përgjigje për një veprime, për {exercise}.",
-        "missingPreset": "Prankimi i timerit {preset} nuk ekziston më: timeri funksionon me vlerat e standardit."
+        "noPage": "{exercise} nuk ka faqe ushtrimi.",
+        "nameConflict": "Më shumë se një faqe ushtrimi përputhet me {exercise}.",
+        "missingPreset": "Paracaktimi i timerit {preset} nuk ekziston më: timeri funksionon me vlerat e parazgjedhura."
       },
-      "intro": "Fillojeni çdo ditë me blloqe. Ato janë shkruar në këtë rend; çdo veprim fillon një seksion të vetëm.",
-      "noDays": "Nuk ka ditë të kompletohen: shtrydh ditët në hapin e parë, ose vazhdo me arkivin vetëm.",
+      "intro": "Plotësoni çdo ditë me blloqe. Ato shkruhen në këtë renditje; çdo ushtrim fillon një seksion të vetin.",
+      "noDays": "Nuk ka ditë për t'u plotësuar: shtoni ditë te hapi i mëparshëm, ose vazhdoni vetëm me arkivimin.",
       "unnamed": "Dita pa emër",
-      "empty": "Endajas nuk ka.",
-      "addExercise": "+ Stëmbë",
-      "addChart": "+ Diagram",
+      "empty": "Ende nuk ka blloqe.",
+      "addExercise": "+ Ushtrim",
+      "addChart": "+ Grafik",
       "addTimer": "+ Timer",
-      "addSession": "+ Sesi",
-      "addDuration": "+ Koha",
-      "edit": "Redakto bloku",
-      "remove": "Fshrimi",
-      "move": "Bloku për hapje",
-      "moveHint": "Trgovi një blok me intermedi, ose zgjidhni atë dhe shtypni ▲ ose ▼, për të lëvizur atë brenda ditës së saj.",
+      "addSession": "+ Seancë",
+      "addDuration": "+ Kohëzgjatja",
+      "edit": "Redakto blokun",
+      "remove": "Hiq blokun",
+      "move": "Lëviz blokun",
+      "moveHint": "Tërhiqni një bllok nga doreza, ose zgjidhni atë dhe shtypni ↑ ose ↓, për ta lëvizur brenda ditës së tij.",
       "superset": "Superset",
-      "sets": "{count} grupmasa",
+      "sets": "{count} seri",
       "times": "{count} × {value}",
-      "lastDays": "dita e fundit {count}",
+      "lastDays": "{count} ditët e fundit",
       "kinds": {
-        "workout-sets": "Tregime",
-        "workout-chart": "Diagram",
-        "workout-timer": "Trajtim",
-        "workout-session": "Sesion",
-        "workout-duration": "Trajtës"
+        "workout-sets": "Ushtrim",
+        "workout-chart": "Grafik",
+        "workout-timer": "Timer",
+        "workout-session": "Seancë",
+        "workout-duration": "Kohëzgjatja"
       }
     },
     "summary": {
-      "create": "Sider për krijimin ({count})",
+      "create": "Nota për t'u krijuar ({count})",
       "createTag": "Krijo",
-      "noDays": "Nuk ka notat të reja: vetëm notat ekzistuese ruhen.",
-      "alreadyCreated": "Më vjen: {notes}",
-      "loading": "Lexo planin…"
+      "noDays": "Nuk ka nota të reja: arkivohen vetëm notat aktuale.",
+      "alreadyCreated": "Tashmë të krijuara: {notes}",
+      "loading": "Po lexohet plani…"
     },
     "wizard": {
-      "archive": "Arkivim",
-      "days": "Ditëve",
-      "blocks": "Blloqe",
-      "summary": "Rezumat"
+      "archive": "Arkivimi",
+      "days": "Ditët",
+      "blocks": "Blloqet",
+      "summary": "Përmbledhje"
     },
     "days": {
-      "intro": "Emëro ditët e planit të ri. Secili ditë bëhet një notë në {folder} me një seksion.",
-      "none": "Endaj nuk ka ditë: vetëm notat ekzistuese janë arkivuar.",
+      "intro": "Emëroni ditët e planit të ri. Secila ditë bëhet një notë në {folder} me një bllok seancë.",
+      "none": "Ende nuk ka ditë: arkivohen vetëm notat aktuale.",
       "add": "Shto ditë",
       "name": "Emri i ditës",
-      "placeholder": "p.sh. E si",
-      "remove": "Fshij ditën",
+      "placeholder": "p.sh. Trupi i sipërm A",
+      "remove": "Hiq ditën",
       "errors": {
-        "emptyName": "Dhuro ditës një emër.",
-        "invalidName": "Emri i notës nuk mund të përmbushë karakteret: \\ / : * ? \" < > | # ^ [ ] ose të fillojë ose të përfundojë me një pikë.",
-        "duplicateName": "Një ditë tjetër tashmë ka këtë emër.",
-        "nameTaken": "Një notë me këtë emër qëndron në {folder}."
+        "emptyName": "Jepni ditës një emër.",
+        "invalidName": "Emri i notës nuk mund të përmbajë karakteret: \\ / : * ? \" < > | # ^ [ ] ose të fillojë ose të mbarojë me pikë.",
+        "duplicateName": "Një ditë tjetër ka tashmë këtë emër.",
+        "nameTaken": "Një notë me këtë emër ekziston tashmë në {folder}."
       }
     }
   }

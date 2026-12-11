@@ -418,7 +418,7 @@
       "setsTitle": "Series registreren op je telefoon",
       "setsIntro": "Een blok met `workout-sets` toont de series van vandaag als rijen. De grijze getallen zijn dezelfde serie de vorige keer: vink een rij aan om deze te registreren zoals ze zijn, of typ wat je hebt gedaan. Tik op de pijl voor het protocol en de notities van de serie, en op een geregistreerde serie om die te bewerken.",
       "codeBlockWorkoutSets": "Registreer de series van vandaag rij voor rij",
-      "thisWorkoutTitle": "Alleen de oefeningen in deze notering",
+      "thisWorkoutTitle": "Alleen de series van deze notitie",
       "thisWorkoutIntro": "Met `thisWorkout: true` toont een tabel of grafiek alleen de sets die zijn vastgelegd in de notitie, ook als een andere notitie dezelfde naam heeft (bijvoorbeeld het \"Dag 1\" van een archiefprogramma). Zonder deze instelling toont het de sets van de oefening uit elke training."
     },
     "fileNames": {
@@ -551,7 +551,7 @@
   },
   "general": {
     "avgReps": "Gem. herhalingen",
-    "back": "Achterkant",
+    "back": "Terug",
     "currentFile": "Huidig bestand",
     "dashboard": "Dashboard",
     "delete": "Verwijderen",
@@ -682,7 +682,7 @@
       "sound": "Geluid",
       "useCurrentWorkout": "Huidige training gebruiken",
       "useCurrentWorkoutFile": "Huidig trainingsbestand gebruiken",
-      "thisWorkout": "Alleen de instellingen van deze notitie"
+      "thisWorkout": "Alleen de series van deze notitie"
     },
     "confirmAction": "Actie bevestigen",
     "csvExercise": "Oefening met CSV",
@@ -905,7 +905,7 @@
         "triset": "Triset · {count}",
         "giantSet": "Grote set · {count}"
       },
-      "warmupSets": "Sets voor het opwarmen",
+      "warmupSets": "Series voor het opwarmen",
       "warmupRounds": "Voorbereidingsrondes",
       "warmupHelper": "Uitsluit van werksets en rusttimer.",
       "supersetTargetsNote": "De waarden uit de vorige keer, per oefening, geven aanwijzingen in een superset.",
@@ -965,8 +965,8 @@
       "noCustomProtocols": "Er zijn nog geen protocollen. Klik op 'Protocol toevoegen' om er een aan te maken.",
       "showWhatsNew": "Bekijk wat er per versie van de plugin is veranderd.",
       "templateFolder": "Pad naar de map met de templatebestanden (bijvoorbeeld: exercise-page.md). Standaardwaarde is 'Workout Templates' als deze leeg wordt gelaten.",
-      "generateDefaultTemplates": "Genereer een standaard sjabloon voor de oefenpagina en een referentie voor tags in de geconfigureerde map met sjablonen. U kunt deze bestanden aanpassen om de taal en structuur te wijzigen.",
-      "showProgramWeek": "Toon \"Week N\" op de set- en sessiekaarten van een workout: hoeveel weken (maandag tot en met zondag) je die hebt getraind, deze week meegerekend. Overgeslagen weken tellen niet mee."
+      "generateDefaultTemplates": "Genereer een standaard sjabloon voor de oefenpagina en een referentie voor tags in de geconfigureerde map met sjablonen. Je kunt deze bestanden aanpassen om de taal en structuur te wijzigen.",
+      "showProgramWeek": "Toon \"Week N\" op de serie- en sessiekaarten van een training: hoeveel weken (maandag tot en met zondag) je die hebt getraind, deze week meegerekend. Overgeslagen weken tellen niet mee."
     },
     "mcpServer": {
       "name": "MCP-server voor AI-agents",
@@ -1305,8 +1305,8 @@
       "planningFor": "Planning {exercise}",
       "review": "Bekijk",
       "restSectionTimer": "Timer van deze sectie",
-      "restValue": "{seconds} na elke set",
-      "workoutDefault": "{note} (dit bericht)",
+      "restValue": "{seconds}s na elke serie",
+      "workoutDefault": "{note} (deze notitie)",
       "workoutDefaultPick": "Notitie voor de dag"
     },
     "supersetProgress": "{done}/{rounds} ronden",
@@ -1326,7 +1326,7 @@
     "buyMeACoffee": "Koop me een koffie",
     "olderReleases": "Oudere versies op GitHub",
     "releases": {
-      "v3_8_0": "**Een nieuw programma in één keer starten.** Het commando \"Nieuw programma starten\" is nu een wizard: controleer wat er wordt gearchiveerd, geef de dagen van je nieuwe plan een naam, vul elke dag met oefeningen, grafieken, timers, het sessieblok en het duurblok, en bevestig één keer. Sleep een blok aan zijn handgreep (of selecteer het en druk op ↑ of ↓) om het te zetten waar je het traint, binnen zijn dag. De oude notities gaan naar het archief en elke nieuwe dag krijgt een eigen notitie die bij Week 1 begint. Er wordt niets geschreven voordat je bevestigt.\n\n**Sets weten hun trainingsnotitie.** Een set die vanuit een trainingsnotitie is vastgelegd, krijgt het id van die notitie (de notitie krijgt een `id` in zijn frontmatter, het log een `workoutId`-kolom). Zo houden twee trainingen met dezelfde naam, zoals de \"Dag 1\" van een oud en van een nieuw programma, hun eigen sets, \"Laatste keer\" en week. Sets die eerder zijn vastgelegd blijven werken zoals ze deden, en krijgen het id van hun notitie wanneer je die archiveert.\n\n**Alleen de sets van deze notitie.** `workout-log` en `workout-chart` hebben een nieuwe optie, \"Alleen de instellingen van deze notitie\" (`thisWorkout: true`), die alleen de sets toont die zijn vastgelegd vanuit de notitie waarin het blok staat.\n\n**Bètafuncties staan aan.** Functies in bèta staan nu ook aan na een update, niet alleen bij een nieuwe installatie. Zet de functies die je niet wilt uit via Instellingen → Bètafuncties.",
+      "v3_8_0": "**Een nieuw programma in één keer starten.** Het commando \"Nieuw programma starten\" is nu een wizard: controleer wat er wordt gearchiveerd, geef de dagen van je nieuwe plan een naam, vul elke dag met oefeningen, grafieken, timers, het sessieblok en het duurblok, en bevestig één keer. Sleep een blok aan zijn handgreep (of selecteer het en druk op ↑ of ↓) om het te zetten waar je het traint, binnen zijn dag. De oude notities gaan naar het archief en elke nieuwe dag krijgt een eigen notitie die bij Week 1 begint. Er wordt niets geschreven voordat je bevestigt.\n\n**Series weten hun trainingsnotitie.** Een set die vanuit een trainingsnotitie is vastgelegd, krijgt het id van die notitie (de notitie krijgt een `id` in zijn frontmatter, het log een `workoutId`-kolom). Zo houden twee trainingen met dezelfde naam, zoals de \"Dag 1\" van een oud en van een nieuw programma, hun eigen sets, \"Laatste keer\" en week. Series die eerder zijn vastgelegd blijven werken zoals ze deden, en krijgen het id van hun notitie wanneer je die archiveert.\n\n**Alleen de sets van deze notitie.** `workout-log` en `workout-chart` hebben een nieuwe optie, \"Alleen de series van deze notitie\" (`thisWorkout: true`), die alleen de sets toont die zijn vastgelegd vanuit de notitie waarin het blok staat.\n\n**Bètafuncties staan aan.** Functies in bèta staan nu ook aan na een update, niet alleen bij een nieuwe installatie. Zet de functies die je niet wilt uit via Instellingen → Bètafuncties.",
       "v3_7_0": "**De week van je training op trainingskaarten.** De kaarten `workout-sets` en `workout-session` tonen \"Week N\": in hoeveel weken (maandag tot zondag) je die training hebt gedaan, inclusief deze week, gelezen uit je log. Weken die je overslaat tellen niet mee, dus na een pauze pak je het weer op waar je gebleven was. Zet het uit via Instellingen → Week op trainingskaarten.\n\n**Oefeningsaliassen.** Geef een oefeningspagina andere namen in de `aliases` (bijvoorbeeld \"BP\" of \"Panca piana\" voor Bench Press). Een alias typen vindt de pagina, series worden geregistreerd onder de naam van de pagina, en `workout-log`- en `workout-chart`-blokken die op een alias verwijzen tonen de series van de pagina. Een naam die twee pagina's allebei claimen wordt gemeld in plaats van willekeurig gekozen.\n\n**Namen zonder pagina.** De controle van oefeningsnamen toont nu ook namen in je log die geen pagina of alias vinden, met het aantal series van elke naam, en laat je er een als alias toevoegen. In Instellingen → Bètafuncties vraagt \"Vragen bij onbekende oefeningsnamen\" wat je wilt doen wanneer je een naam logt die geen pagina vindt: toevoegen als alias, een pagina maken, of de naam behouden.\n\n**MCP-server voor AI-agenten.** AI-agenten zoals Claude Code kunnen je log lezen met de regels van de plugin via de optionele Workout Planner MCP-server, een aparte download voor computers. Instellingen → Beginnen heeft een link ernaar.",
       "v3_6_0": "Stap-voor-stapformulieren begeleiden je nu bij het maken en bewerken van trainingslogs, series, grafieken, timers en dashboards, en bij het maken van oefeningspagina's.\n\nWarming-upseries worden apart bijgehouden van de werkseries. Je kunt nu meerdere oefeningen groeperen in een superset, het aantal rondes en de rust ertussen instellen, en de superset volgen in een begeleide training met een bijgewerkte duurschatting.",
       "v3_5_0": "**Kies waar je templates staan.** Instellingen → Templates heeft een nieuwe optie \"Pad naar de map met sjablonen\", zodat de sjabloon voor de oefenpagina (`exercise-page.md`) niet meer in `Workout Templates` hoeft te staan. Laat die leeg om de standaardmap te houden.\n\n**Oefeningnamen zijn links.** De titel van een `workout-sets`-blok linkt nu naar de pagina van de oefening, zoals `[[Squat]]`: klik erop, of Mod/middelklik om die in een nieuw tabblad te openen, en houd de muis erop voor het paginavoorbeeld.\n\n**Steun de plugin.** Het venster Wat is er nieuw heeft een knop \"Koop me een koffie\", als je wilt bedanken.",
@@ -1392,29 +1392,29 @@
   "programs": {
     "messages": {
       "noFolder": "Stel eerst de map voor het huidige programma in, via Instellingen → Programma's.",
-      "folderMissing": "The current-program folder {folder} does not exist.",
+      "folderMissing": "De huidige programmamap {folder} bestaat niet.",
       "done": "Archieverde {count} notities naar {folder}.",
       "stale": "De map is veranderd sinds de preview. Controleer de bijgewerkte planning en bevestig dit opnieuw.",
       "nothing": "Er is niets om te archiveren.",
       "failed": "Het archiveren is gestopt op {note}: {error}",
-      "noteMissing": "De notatie {path} is niet meer aanwezig.",
+      "noteMissing": "De notitie {path} is niet meer aanwezig.",
       "error": "Kon de huidige programma-map niet openen: {error}",
-      "created": "Aangemaakt {count} notities in {folder}.",
-      "createdOne": "1 notatie gemaakt in {folder}.",
+      "created": "{count} notities aangemaakt in {folder}.",
+      "createdOne": "1 notitie aangemaakt in {folder}.",
       "invalid": "Sommige dagen kunnen niet worden aangemaakt met hun naam. Ga terug naar de dagen en corrigeer ze."
     },
     "settings": {
       "currentFolder": {
         "name": "Huidige programma-map",
-        "desc": "De map met de trainingsnotities van het programma dat u momenteel volgt. Start een nieuw archief en sla de notities daarop op."
+        "desc": "De map met de trainingsnotities van het programma dat je nu volgt. Start een nieuw archief en sla de notities daarop op."
       },
       "archiveFolder": {
-        "name": "Mappen voor archivering",
-        "desc": "Waar de opgeslagen programma's naartoe gaan, elk in hun eigen map. Laat dit veld leeg, zodat het de root van de opslagruimte is."
+        "name": "Archiefmap",
+        "desc": "Waar de opgeslagen programma's naartoe gaan, elk in hun eigen map. Laat dit veld leeg voor de hoofdmap van de kluis."
       },
       "namePattern": {
         "name": "Naam archief",
-        "desc": "De naam van een nieuw archiefmap. {date} wordt dan de datum waarop u het archiveert, in het formaat YYYY-MM-DD."
+        "desc": "De naam van een nieuwe archiefmap. {date} wordt dan de datum waarop je het archiveert, in het formaat YYYY-MM-DD."
       },
       "indexNote": {
         "name": "Huidige notitie",
@@ -1423,7 +1423,7 @@
       },
       "writeIndex": {
         "name": "Index opslaan op archief",
-        "desc": "Wanneer u een nieuw programma start, noteer dan een index in de archiefmap, waarin u alle archievereeksten met hun bijbehorende oefeningen vermeldt, en herschrijf de huidige index."
+        "desc": "Wanneer je een nieuw programma start, schrijf dan een indexnotitie in de archiefmap met elke gearchiveerde notitie en de bijbehorende oefeningen, en herschrijf de huidige indexnotitie."
       }
     },
     "index": {
@@ -1436,8 +1436,8 @@
       "destination": "Opslaan in",
       "notes": "Opmerkingen voor archivering ({count})",
       "noNotes": "Geen trainingsnotities om op te slaan in {folder}.",
-      "legacySets": "{count} sets die zijn vastgelegd voordat de trainingsnotities een ID hebben, krijgen een ID voor hun notitie. Eerst wordt de trainingslogie geback-upt.",
-      "legacySetOne": "Als een set is vastgelegd voordat de trainingsnotities een ID hebben, ontvangt deze de ID van de notities. Eerst wordt de trainingslog opgeslagen.",
+      "legacySets": "{count} series die zijn vastgelegd voordat de trainingsnotities een ID hebben, krijgen een ID voor hun notitie. Eerst wordt er een back-up van de trainingslog gemaakt.",
+      "legacySetOne": "Als een serie is vastgelegd voordat de trainingsnotities een ID hebben, ontvangt deze de ID van de notitie. Eerst wordt er een back-up van de trainingslog gemaakt.",
       "idAssigned": "ID is nu toegewezen",
       "id": "ID {id}",
       "counts": "{sessions} · {exercises}",
@@ -1455,7 +1455,7 @@
         "notMarkdown": "Geen notitie"
       },
       "archiveName": "Naam archief",
-      "writeIndex": "Notities voor het schrijven van index",
+      "writeIndex": "Indexnotities schrijven",
       "indexNotes": "Notities voor de index ({count})",
       "indexCreate": "Maak",
       "indexRewrite": "Herzien",
@@ -1469,8 +1469,8 @@
       },
       "warnings": {
         "noPage": "{exercise} heeft geen oefenpagina.",
-        "nameConflict": "Er zijn meer dan één antwoorden op de oefenpagina's voor {exercise}.",
-        "missingPreset": "De timer-instelling {preset} bestaat niet meer: de timer werkt met de standaardwaarden."
+        "nameConflict": "Meer dan één oefeningspagina heeft de naam {exercise}.",
+        "missingPreset": "De timervoorinstelling {preset} bestaat niet meer: de timer werkt met de standaardwaarden."
       },
       "intro": "Vul elke dag met blokken. Ze zijn in deze volgorde geschreven; elke oefening begint met een eigen sectie.",
       "noDays": "Geen dagen meer te vullen: voeg dagen toe in de vorige stap, of ga verder met alleen archiveren.",
@@ -1486,14 +1486,14 @@
       "move": "Blok verplaatsen",
       "moveHint": "Sleep een blok naar de gewenste positie door er op de handgreep te klikken, of selecteer het blok en druk op de pijltjestoetsen ↑ of ↓ om het binnen zijn dag te verplaatsen.",
       "superset": "superset",
-      "sets": "{count} sets",
+      "sets": "{count} series",
       "times": "{count} × {value}",
       "lastDays": "de laatste {count} dagen",
       "kinds": {
         "workout-sets": "Oefening",
         "workout-chart": "Grafiek",
         "workout-timer": "Timer",
-        "workout-session": "Training",
+        "workout-session": "Sessie",
         "workout-duration": "Duur"
       }
     },
@@ -1511,7 +1511,7 @@
       "summary": "Samenvatting"
     },
     "days": {
-      "intro": "Geef de dagen van het nieuwe plan een naam. Elke dag wordt een notatie in {folder} met een sessieblok.",
+      "intro": "Geef de dagen van het nieuwe plan een naam. Elke dag wordt een notitie in {folder} met een sessieblok.",
       "none": "Nog geen dagen: alleen de huidige notities zijn bewaard.",
       "add": "Dag toevoegen",
       "name": "Naam van de dag",
@@ -1519,7 +1519,7 @@
       "remove": "Verwijder dag",
       "errors": {
         "emptyName": "Geef de dag een naam.",
-        "invalidName": "De naam van een notatie mag geen volgende tekens bevatten: \\ / : * ? \" < > | # ^ [ ] of beginnen of eindigen met een punt.",
+        "invalidName": "De naam van een notitie mag geen volgende tekens bevatten: \\ / : * ? \" < > | # ^ [ ] of beginnen of eindigen met een punt.",
         "duplicateName": "Deze naam wordt al voor een andere dag gebruikt.",
         "nameTaken": "Een notitie met deze naam blijft in {folder}."
       }

@@ -419,7 +419,7 @@
       "setsIntro": "En `workout-sets`-blokk viser dagens sett som rader. De grå tallene er samme sett sist: kryss av en rad for å logge den slik den er, eller skriv inn det du gjorde. Trykk på pilen for protokoll og notater for settet, og på et logget sett for å redigere det.",
       "codeBlockWorkoutSets": "Logg treningssettet for i dag, rad for rad.",
       "thisWorkoutTitle": "Kun disse settene til noten",
-      "thisWorkoutIntro": "Med `thisWorkout: true` vil en tabell eller et diagram kun vise øktene som er registrert fra notatet det er skrevet i, selv om et annet notat har samme navn (f.eks. et arkivert program sitt \"Dag 1\"). Uten dette vil det vise øktens sett fra hver økt."
+      "thisWorkoutIntro": "Med `thisWorkout: true` vil en tabell eller et diagram kun vise øktene som er registrert fra notatet det er skrevet i, selv om et annet notat har samme navn (f.eks. et arkivert program sitt \"Dag 1\"). Uten dette vises øvelsens sett fra alle økter."
     },
     "fileNames": {
       "dashboard": "Dashboard",
@@ -495,7 +495,7 @@
       "dashboardTitle": "Dashboard",
       "chartIntro": "Diagrammet viser hvordan en øvelse utvikler seg over tid, med en trendlinje og statistikk.",
       "dashboardIntro": "Totaler, volumtrender og nylige treningsøkter, alt samlet på ett sted.",
-      "timerIntro": "Trykk på \"Start\" for å starte en nedtelling mellom settene.",
+      "timerIntro": "Trykk på «Start» for å starte en nedtelling mellom settene.",
       "back": "Tilbake",
       "next": "Neste",
       "done": "Fullført"
@@ -682,7 +682,7 @@
       "sound": "Lyd",
       "useCurrentWorkout": "Bruk gjeldende økt",
       "useCurrentWorkoutFile": "Bruk gjeldende øktfil",
-      "thisWorkout": "Kun disse notene"
+      "thisWorkout": "Kun settene fra dette notatet"
     },
     "confirmAction": "Bekreft handling",
     "csvExercise": "CSV-øvelse",
@@ -893,9 +893,9 @@
     "work": "Arbeid",
     "workout": "Trening (valgfri)",
     "wizard": {
-      "exercises": "Oppgaver",
+      "exercises": "Øvelser",
       "exerciseSlot": "Øvelse {letter}",
-      "chooseExerciseSlot": "Velg treningsøkt {letter}",
+      "chooseExerciseSlot": "Velg øvelse {letter}",
       "moveExerciseUp": "Flytt øvelsen {letter} opp",
       "moveExerciseDown": "Flytt øvelsen {letter} ned",
       "removeExercise": "Fjern øvelse {letter}",
@@ -907,11 +907,11 @@
       },
       "warmupSets": "Oppvarmingssett",
       "warmupRounds": "Oppvarmingsrunder",
-      "warmupHelper": "Uutelatt fra arbeidssett og hviletimer.",
-      "supersetTargetsNote": "De siste verdiene per øvelse gir veiledning i en supersett.",
+      "warmupHelper": "Holdes utenfor arbeidssettene og hviletimeren.",
+      "supersetTargetsNote": "De siste verdiene per øvelse gir veiledning i et supersett.",
       "restBetweenLabel": "Hvile mellom øvelser",
       "restRoundLabel": "Pause for hvile",
-      "restRoundFallbackHelper": "Ukjent: bruker {duration} fra listen over øvelser",
+      "restRoundFallbackHelper": "Ikke satt: bruker {duration} fra hvile mellom øvelser",
       "rhythmLabel": "Tempo for hver runde",
       "rhythmNextRound": "neste runde",
       "rhythmNextRoundNoTimer": "neste runde (uten tidstopp)"
@@ -964,7 +964,7 @@
       "presetRestDesc": "Antall sekunder med hvile etter arbeidsdelen i hver runde (0 for ingen hvile).",
       "noCustomProtocols": "Ingen protokoller er opprettet ennå. Klikk på «Legg til protokoll» for å opprette en.",
       "showWhatsNew": "Se hva som er endret i hver versjon av pluginen.",
-      "templateFolder": "Sti til mappen som inneholder malfilene (f.eks. exercise-page.md). Standardverdien er 'Treningsmaler' når feltet er tomt.",
+      "templateFolder": "Sti til mappen som inneholder malfilene (f.eks. exercise-page.md). Standardverdien er 'Workout Templates' når feltet er tomt.",
       "generateDefaultTemplates": "Generer mal for standard treningsside og referanse for tagger i den konfigurerte malmappen. Du kan tilpasse disse filene for å endre språk og struktur.",
       "showProgramWeek": "Vis «Uke N» på sett- og øktkortene til en treningsøkt: hvor mange uker (mandag til søndag) du har trent den, denne uken medregnet. Uker du hopper over, telles ikke."
     },
@@ -1153,7 +1153,7 @@
       "target": "Mål:"
     },
     "noData": "Ingen data",
-    "notAvailable": "I/T",
+    "notAvailable": "N/A",
     "refreshSuccess": "Tabellen er oppdatert",
     "target": {
       "noSetsYet": "Ingen sett på {weight} ennå",
@@ -1304,8 +1304,8 @@
     "wizard": {
       "planningFor": "Planlegging {exercise}",
       "review": "Gjennomgå",
-      "restSectionTimer": "Tidsbruken for denne seksjonen",
-      "restValue": "{seconds} etter hver runde",
+      "restSectionTimer": "Seksjonens timer",
+      "restValue": "{seconds}s etter hvert sett",
       "workoutDefault": "{note} (dette notatet)",
       "workoutDefaultPick": "Notatet for dagen"
     },
@@ -1337,11 +1337,11 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "Progressiv belastning gjelder kun for en enkelt øvelse. Velg en spesifikk øvelse eller en øvelse og treningsprogram for å sette dem opp."
+      "planUnavailable": "Progressiv belastning gjelder kun for en enkelt øvelse. Velg en spesifikk øvelse eller en øvelse og økt for å sette dem opp."
     },
     "chart": {
       "steps": {
-        "chartType": "Type av diagram",
+        "chartType": "Diagramtype",
         "data": "Data",
         "display": "Vis"
       }
@@ -1352,7 +1352,7 @@
     },
     "timer": {
       "durationInvalid": "Angi en varighet på minst 1 sekund",
-      "restInvalid": "Skriv inn en rest på 0 sekunder eller mer.",
+      "restInvalid": "Angi en hviletid på 0 sekunder eller mer",
       "roundsInvalid": "Angi minst 1 runde"
     },
     "back": "Tilbake",
@@ -1392,21 +1392,21 @@
   "programs": {
     "messages": {
       "noFolder": "Sett mappen for det gjeldende programmet først, i Innstillinger → Programmer.",
-      "folderMissing": "Den nåværende programma-mappen {folder} finnes ikke.",
+      "folderMissing": "Mappen for gjeldende program {folder} finnes ikke.",
       "done": "Arkiverte {count} notater til {folder}.",
       "stale": "Mappen har endret seg siden forhåndsvisningen. Sjekk den oppdaterte planen og bekreft igjen.",
       "nothing": "Det er ingenting å arkivere.",
       "failed": "Arkivering stoppet ved {note}: {error}",
       "noteMissing": "Noten {path} finnes ikke lenger.",
-      "error": "Kunne ikke lese mappen for den gjeldende programmet: {error}",
+      "error": "Kunne ikke lese mappen for gjeldende program: {error}",
       "created": "Opprettet {count} notater i {folder}.",
       "createdOne": "Opprettet 1 notat i {folder}.",
       "invalid": "Noen dager kan ikke opprettes med deres navn. Gå tilbake til \"Dager\" og rett dem."
     },
     "settings": {
       "currentFolder": {
-        "name": "Nåværende programma-mappe",
-        "desc": "Mappen med treningsnotatene for programmet du trener på. Opprett et nytt arkiv og lagre notatene der."
+        "name": "Mappe for gjeldende program",
+        "desc": "Mappen med treningsnotatene for programmet du trener nå. Start et nytt program arkiverer notatene i den."
       },
       "archiveFolder": {
         "name": "Arkivmappe",
@@ -1414,16 +1414,16 @@
       },
       "namePattern": {
         "name": "Arkivnavn",
-        "desc": "Navnet på en ny arkivmappe. {date} vil bli dag du arkiverer, i formatet YYYY-MM-DD."
+        "desc": "Navnet på en ny arkivmappe. {date} blir dagen du arkiverer, i formatet YYYY-MM-DD."
       },
       "indexNote": {
-        "name": "Nåværende notat",
-        "desc": "En not som lister treningsnotatene for det gjeldende programmet. Start et nytt program, og det vil bli oppdatert. La feltet stå tomt for å indikere at det ikke finnes noen notater.",
+        "name": "Gjeldende indeksnotat",
+        "desc": "Et notat som lister opp treningsnotatene i gjeldende program. Start et nytt program oppdaterer det. La feltet stå tomt for ingen indeks.",
         "placeholder": "f.eks. Treningsplaner/Program.md"
       },
       "writeIndex": {
         "name": "Lag arkivindeks",
-        "desc": "Når du starter et nytt program, skriv en indeksnotat i arkivmappen som lister opp alle arkiverte notater med tilhørende øvelser, og skriv deretter om det nåværende indeksnotatet."
+        "desc": "Når du starter et nytt program, skriv et indeksnotat i arkivmappen som lister opp alle arkiverte notater med tilhørende øvelser, og skriv deretter om det gjeldende indeksnotatet."
       }
     },
     "index": {
@@ -1434,10 +1434,10 @@
     "preview": {
       "title": "Start et nytt program",
       "destination": "Arkiver til",
-      "notes": "Merknader for arkivering ({count})",
+      "notes": "Notater som skal arkiveres ({count})",
       "noNotes": "Ingen treningsnotater å arkivere i {folder}.",
-      "legacySets": "{count} sett vil få sin egen ID etter at treningsnotatene har fått en ID. Treningsloggen sikkerhetskopieres først.",
-      "legacySetOne": "1 sett logges før treningsnotatene har en ID, og vil da motta sitt eget notat-ID. Treningsloggen sikkerhetskopieres først.",
+      "legacySets": "{count} sett som ble logget før treningsnotatene hadde ID, får notatets ID. Treningsloggen sikkerhetskopieres først.",
+      "legacySetOne": "1 sett som ble logget før treningsnotatene hadde ID, får notatets ID. Treningsloggen sikkerhetskopieres først.",
       "idAssigned": "ID er nå tildelt",
       "id": "ID {id}",
       "counts": "{sessions} · {exercises}",
@@ -1450,9 +1450,9 @@
       "move": "Flytt",
       "skipped": "La stå ({count})",
       "skipReasons": {
-        "noBlocks": "Ingen treningsøkter blokkert",
+        "noBlocks": "Ingen treningsblokker",
         "subfolder": "Undermappe",
-        "notMarkdown": "Ikke en notat"
+        "notMarkdown": "Ikke et notat"
       },
       "archiveName": "Arkivnavn",
       "writeIndex": "Skriv notater for indeksen",
@@ -1460,48 +1460,48 @@
       "indexCreate": "Opprett",
       "indexRewrite": "Omskriv",
       "confirm": "Arkiver og start",
-      "moved": "Reddet: {notes}"
+      "moved": "Allerede flyttet: {notes}"
     },
     "blocks": {
       "errors": {
-        "secondSession": "En dag kan kun ha én sesjonsblokk.",
-        "secondDuration": "En dag kan kun ha ett tidsintervall."
+        "secondSession": "En dag kan kun ha én øktblokk.",
+        "secondDuration": "En dag kan kun ha én varighetsblokk."
       },
       "warnings": {
-        "noPage": "{exercise} har ingen treningsside.",
-        "nameConflict": "Det finnes mer enn én svar side for {exercise}.",
-        "missingPreset": "Tidsinnstillingen {preset} finnes ikke lenger: timeren kjører med standardinnstillingene."
+        "noPage": "{exercise} har ingen øvelsesside.",
+        "nameConflict": "Mer enn én øvelsesside svarer til {exercise}.",
+        "missingPreset": "Forhåndsinnstillingen for timer {preset} finnes ikke lenger: timeren kjører med standardverdiene."
       },
-      "intro": "Fyll hver dag med øvelser. De er skrevet i denne rekkefølgen; hver øvelse starter en egen seksjon.",
+      "intro": "Fyll hver dag med blokker. De skrives i denne rekkefølgen; hver øvelse starter en egen seksjon.",
       "noDays": "Ingen dager igjen: legg til dager i forrige trinn, eller gå videre til kun arkivering.",
-      "unnamed": "Unavnet dag",
+      "unnamed": "Dag uten navn",
       "empty": "Ingen blokker ennå.",
       "addExercise": "+ Øvelse",
       "addChart": "+ Diagram",
       "addTimer": "+ Timer",
-      "addSession": "+ Opprett sesjon",
+      "addSession": "+ Økt",
       "addDuration": "+ Varighet",
       "edit": "Rediger blokk",
       "remove": "Fjern blokk",
       "move": "Flytt blokk",
-      "moveHint": "Dra et blokk ved å bruke håndtaket, eller velg det og trykk på ▲ eller ▼, for å flytte det innenfor sin dag.",
+      "moveHint": "Dra en blokk etter håndtaket, eller velg den og trykk på ↑ eller ↓, for å flytte den innenfor sin dag.",
       "superset": "Superset",
-      "sets": "{count} definerer blokker",
+      "sets": "{count} sett",
       "times": "{count} × {value}",
       "lastDays": "De siste {count} dagene",
       "kinds": {
-        "workout-sets": "Trening",
+        "workout-sets": "Øvelse",
         "workout-chart": "Diagram",
         "workout-timer": "Timer",
-        "workout-session": "Øvelse",
+        "workout-session": "Økt",
         "workout-duration": "Varighet"
       }
     },
     "summary": {
-      "create": "Merknader for å opprette ({count})",
+      "create": "Notater som skal opprettes ({count})",
       "createTag": "Opprett",
       "noDays": "Ingen nye notater: kun de gjeldende notatene arkiveres.",
-      "alreadyCreated": "Redden opprettet: {notes}",
+      "alreadyCreated": "Allerede opprettet: {notes}",
       "loading": "Leser planen…"
     },
     "wizard": {
@@ -1511,7 +1511,7 @@
       "summary": "Oppsummering"
     },
     "days": {
-      "intro": "Gi navn til dagene i den nye planen. Hver dag blir en notat i {folder} med en tidsblokk.",
+      "intro": "Gi navn til dagene i den nye planen. Hver dag blir et notat i {folder} med en øktblokk.",
       "none": "Ingen dager registrert: kun gjeldende notater er arkivert.",
       "add": "Legg til dag",
       "name": "Dagsnavn",
@@ -1521,7 +1521,7 @@
         "emptyName": "Gi dagen et navn.",
         "invalidName": "Et notenavn kan ikke inneholde: \\ / : * ? \" < > | # ^ [ ] eller begynne eller slutte med et punktum.",
         "duplicateName": "En annen dag har allerede dette navnet.",
-        "nameTaken": "En not med dette navnet lagres i {folder}."
+        "nameTaken": "Et notat med dette navnet blir liggende i {folder}."
       }
     }
   }

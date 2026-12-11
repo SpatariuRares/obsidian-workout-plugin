@@ -51,7 +51,7 @@
     "startTour": "開始導覽",
     "showWhatsNew": "顯示更新內容",
     "importWorkouts": "從 Strong 或 Hevy 匯入",
-    "startNewProgram": "開始新的程式"
+    "startNewProgram": "開始新的訓練計畫"
   },
   "common": {
     "bpm": "bpm",
@@ -84,7 +84,7 @@
       "title": "欄位對應",
       "empty": "尚未建立欄位對應：請新增一個，以便將其值傳遞到新的類型。",
       "from": "從",
-      "to": "為了"
+      "to": "到"
     },
     "preview": {
       "noEntries": "未找到與此動作相關的任何紀錄",
@@ -419,7 +419,7 @@
       "setsIntro": "`workout-sets` 區塊會以列的形式顯示今日的組。灰色數字是上次做同一組的數值：勾選該列即可照原樣紀錄，或直接輸入您實際做的數字。點擊箭頭可查看該組的訓練法與備註，點擊已紀錄的組則可編輯。",
       "codeBlockWorkoutSets": "逐列紀錄今日的訓練組",
       "thisWorkoutTitle": "僅限此筆記中的訓練組",
-      "thisWorkoutIntro": "如果設定 `thisWorkout: true`，則表格或圖表只會顯示來自該筆記記錄的訓練組數，即使另一個筆記也使用了相同的名稱（例如，已存档的「第一天」），也會顯示。如果沒有設定，則會顯示所有訓練的訓練組數。"
+      "thisWorkoutIntro": "設定 `thisWorkout: true` 後，表格或圖表只會顯示在該筆記中紀錄的訓練組，即使其他筆記使用相同名稱（例如已封存的「第一天」）也不受影響。未設定時，會顯示該動作在所有運動中的訓練組。"
     },
     "fileNames": {
       "dashboard": "儀表板",
@@ -682,7 +682,7 @@
       "sound": "音效",
       "useCurrentWorkout": "使用目前的運動",
       "useCurrentWorkoutFile": "使用目前的運動檔案",
-      "thisWorkout": "僅限此筆記中的設定"
+      "thisWorkout": "僅限此筆記中的訓練組"
     },
     "confirmAction": "確認操作",
     "csvExercise": "CSV 動作",
@@ -893,26 +893,26 @@
     "rest": "休息",
     "rounds": "輪數",
     "wizard": {
-      "exercises": "練習",
-      "exerciseSlot": "運動 {letter}",
-      "chooseExerciseSlot": "選擇運動 {letter}",
-      "moveExerciseUp": "將運動 {letter} 移至上方",
-      "moveExerciseDown": "將運動 {letter} 移至下方",
-      "removeExercise": "移除運動 {letter}",
-      "addExercise": "新增運動",
+      "exercises": "動作",
+      "exerciseSlot": "動作 {letter}",
+      "chooseExerciseSlot": "選擇動作 {letter}",
+      "moveExerciseUp": "將動作 {letter} 上移",
+      "moveExerciseDown": "將動作 {letter} 下移",
+      "removeExercise": "移除動作 {letter}",
+      "addExercise": "新增動作",
       "groupLabel": {
-        "superset": "超集 · {count}",
-        "triset": "三組 · {count}",
+        "superset": "超級組 · {count}",
+        "triset": "三連組 · {count}",
         "giantSet": "巨型組 · {count}"
       },
-      "warmupSets": "暖機組",
-      "warmupRounds": "暖機階段",
-      "warmupHelper": "排除後，將不會包含在工作集和休息計時器中。",
-      "supersetTargetsNote": "上次的結果，針對每個訓練項目，提供在超集中的參考資訊。",
-      "restBetweenLabel": "運動之間休息",
-      "restRoundLabel": "休息時間",
-      "restRoundFallbackHelper": "取消：使用 {duration} 從運動列表中",
-      "rhythmLabel": "調整節奏頻率",
+      "warmupSets": "熱身組",
+      "warmupRounds": "熱身輪數",
+      "warmupHelper": "不計入正式組，也不使用休息計時器。",
+      "supersetTargetsNote": "在超級組中，每個動作上次的數值會作為提示。",
+      "restBetweenLabel": "動作之間休息",
+      "restRoundLabel": "每輪休息",
+      "restRoundFallbackHelper": "未設定：使用動作之間的 {duration}",
+      "rhythmLabel": "輪次節奏",
       "rhythmNextRound": "下一個階段",
       "rhythmNextRoundNoTimer": "下一個階段 (無計時)"
     }
@@ -964,9 +964,9 @@
       "presetRestDesc": "每輪運動後的休息秒數（0 表示不休息）。",
       "noCustomProtocols": "目前還沒有訓練法。點擊「新增訓練法」即可建立。",
       "showWhatsNew": "查看外掛每個版本的變更內容。",
-      "templateFolder": "指定包含範本檔案的資料夾路徑 (例如：exercise-page.md)。若欄位留空，則預設為「運動範本」。",
+      "templateFolder": "指定包含範本檔案的資料夾路徑 (例如：exercise-page.md)。若欄位留空，則預設為「Workout Templates」。",
       "generateDefaultTemplates": "在設定的範本資料夾中，產生預設的運動頁面範本和標籤參考。您可以自訂這些檔案，以更改語言和結構。",
-      "showProgramWeek": "在訓練的組數卡片和引導訓練卡片上顯示「第 N 週」：你已訓練這項訓練幾週（週一至週日），包含本週。跳過的週不計入。"
+      "showProgramWeek": "在運動的組卡片與引導訓練卡片上顯示「第 N 週」：您訓練該運動的週數（週一至週日，含本週）。跳過的週不計入。"
     },
     "mcpServer": {
       "name": "供 AI 代理程式使用的 MCP 伺服器",
@@ -1043,7 +1043,7 @@
       "timerDeviceCues": "計時器裝置提示",
       "customProtocols": "訓練法",
       "beta": "β 版本功能",
-      "programs": "程式"
+      "programs": "訓練計畫"
     },
     "tooltips": {
       "deletePreset": "刪除預設",
@@ -1077,8 +1077,8 @@
         "desc": "當您以不符合任何動作頁面的名稱紀錄組時，可以選擇將它新增為某個頁面的別名、建立新的頁面，或保留您輸入的名稱。"
       },
       "startNewProgram": {
-        "name": "開始新的程式",
-        "desc": "一個命令：在預覽後，將目前程式資料夾中的運動筆記移至新的歸檔資料夾，並建立新計畫各天的筆記。"
+        "name": "開始新的訓練計畫",
+        "desc": "一個指令：在預覽後，將目前訓練計畫資料夾中的運動筆記移至新的封存資料夾，並建立新計畫各天的筆記。"
       }
     },
     "exerciseTypes": {
@@ -1275,9 +1275,9 @@
     "rest": "休息",
     "done": "訓練完成：今天已紀錄 {sets} 組。",
     "empty": "在此筆記中加入含有動作的 `workout-log` 或 `workout-sets` 區塊，即可依此筆記的計畫進行訓練。",
-    "roundOf": "第 {round} 輪的 {rounds}",
+    "roundOf": "第 {round} / {rounds} 輪",
     "roundNumber": "第 {round} 輪",
-    "roundExerciseOf": "{current} 輪的 {total} 練習"
+    "roundExerciseOf": "本輪第 {current} / {total} 個動作"
   },
   "sets": {
     "addSet": "新增組",
@@ -1304,19 +1304,19 @@
     "wizard": {
       "planningFor": "規劃 {exercise}",
       "review": "確認",
-      "restSectionTimer": "此頁面的計時器",
-      "restValue": "{seconds}個，在每個組中",
-      "workoutDefault": "{note} (此說明)",
-      "workoutDefaultPick": "今日記錄"
+      "restSectionTimer": "此區段的計時器",
+      "restValue": "每組後 {seconds} 秒",
+      "workoutDefault": "{note}（此筆記）",
+      "workoutDefaultPick": "今日筆記"
     },
     "supersetProgress": "{done}/{rounds} 輪",
-    "round": "圓形 {round}",
-    "warmupRound": "暖機 {round}",
+    "round": "第 {round} 輪",
+    "warmupRound": "熱身 {round}",
     "warmupNumber": "W{set}",
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
-    "addRound": "新增一局",
-    "removeRound": "移除圓",
+    "addRound": "新增一輪",
+    "removeRound": "移除輪",
     "workoutPlaceholderPick": "空白：今日的筆記"
   },
   "whatsNew": {
@@ -1326,9 +1326,9 @@
     "buyMeACoffee": "請我喝杯咖啡",
     "olderReleases": "GitHub 上的舊版本",
     "releases": {
-      "v3_8_0": "**一次完成開始新的程式。** 「開始新的程式」現在是一個步驟式表單：您可以先確認將被歸檔的內容、為新計畫的各天命名，為每一天填入動作、圖表、計時器、引導訓練與運動時長區塊，然後一次確認。拖曳方塊的把手（或選取方塊後按 ↑ 或 ↓），即可將它移到您訓練的位置，並保持在同一天之內。舊的筆記會移入歸檔，每個新的日子則有自己的筆記，從第 1 週開始計算。確認之前，不會寫入任何內容。\n\n**紀錄知道自己的運動筆記。** 從運動筆記紀錄的組，現在會記下該筆記的 id（筆記的屬性（frontmatter）中會有 `id`，紀錄中則有 `workoutId` 欄位），因此兩個同名的運動，例如舊程式與新程式的「Day 1」，會各自保有自己的組、「上次」與週次。更新前紀錄的組仍照常運作，並會在您歸檔其筆記時取得該筆記的 id。\n\n**只顯示此筆記的組。** `workout-log` 與 `workout-chart` 新增了一個選項「只顯示此筆記的組」（`thisWorkout: true`），只顯示從區塊所在筆記紀錄的組。\n\n**β 版本功能已開啟。** 測試中的功能現在在更新後也會開啟，不再只限於全新安裝。您可以在「設定 → β 版本功能」中關閉不需要的功能。",
-      "v3_7_0": "**訓練卡片上的訓練週次。** `workout-sets` 與 `workout-session` 卡片會顯示「第 N 週」：也就是你訓練該項訓練的週數（週一至週日），包含本週，資料取自你的紀錄。跳過的週不計入，因此休息一段時間後，會從停下的地方接續計算。可在「設定 → 在訓練卡片上顯示週次」中關閉。\n\n**動作別名。** 你可以在動作頁面的 `aliases` 中為它加上其他名稱（例如 Bench Press 可加上「BP」或「Panca piana」）。輸入別名即可找到該頁面，組會以頁面的名稱紀錄，以別名命名的 `workout-log` 與 `workout-chart` 區塊也會顯示該頁面的組。若兩個頁面都宣告同一個名稱，外掛會回報此衝突，而不是隨機挑選一個。\n\n**找不到頁面的名稱。** 「檢查動作名稱」現在也會列出紀錄中沒有任何頁面或別名能找到的名稱，顯示每個名稱各有多少組，並可將其中一個新增為別名。在「設定 → β 版本功能」中，「詢問未知的動作名稱」會在你紀錄一個找不到頁面的名稱時詢問如何處理：新增為別名、建立頁面，或保留此名稱。\n\n**供 AI 代理程式使用的 MCP 伺服器。** Claude Code 等 AI 代理程式可以透過選用的 Workout Planner MCP 伺服器，依照外掛本身的規則讀取你的紀錄。這是獨立的電腦版下載。「設定 → 開始使用」中有它的連結。",
-      "v3_6_0": "步驟式表單現在能引導你建立與編輯運動紀錄、組、圖表、計時器和儀表板，也能建立動作頁面。\n\n熱身組與正式組分開追蹤。你現在可以把多個動作組成一個超級組，設定其間的輪數與休息時間，並在引導式運動中依照超級組進行，時長估計也已同步更新。",
+      "v3_8_0": "**一次完成開始新的訓練計畫。** 「開始新的訓練計畫」現在是一個步驟式表單：您可以先確認將被封存的內容、為新計畫的各天命名，為每一天填入動作、圖表、計時器、引導訓練與運動時長區塊，然後一次確認。拖曳方塊的把手（或選取方塊後按 ↑ 或 ↓），即可將它移到您訓練的位置，並保持在同一天之內。舊的筆記會移入封存，每個新的訓練日則有自己的筆記，從第 1 週開始計算。確認之前，不會寫入任何內容。\n\n**紀錄會記住自己的運動筆記。** 從運動筆記紀錄的組，現在會記下該筆記的 id（筆記的屬性（frontmatter）中會有 `id`，紀錄中則有 `workoutId` 欄位），因此兩個同名的運動，例如舊計畫與新計畫的「Day 1」，會各自保有自己的組、「上次」與週次。更新前紀錄的組仍照常運作，並會在您封存其筆記時取得該筆記的 id。\n\n**只顯示此筆記的組。** `workout-log` 與 `workout-chart` 新增了一個選項「只顯示此筆記的組」（`thisWorkout: true`），只顯示從區塊所在筆記紀錄的組。\n\n**β 版本功能已開啟。** 測試中的功能現在在更新後也會開啟，不再只限於全新安裝。您可以在「設定 → β 版本功能」中關閉不需要的功能。",
+      "v3_7_0": "**訓練卡片上的訓練週次。** `workout-sets` 與 `workout-session` 卡片會顯示「第 N 週」：也就是您訓練該運動的週數（週一至週日），包含本週，資料取自您的紀錄。跳過的週不計入，因此休息一段時間後，會從停下的地方接續計算。可在「設定 → 在訓練卡片上顯示週次」中關閉。\n\n**動作別名。** 您可以在動作頁面的 `aliases` 中為它加上其他名稱（例如 Bench Press 可加上「BP」或「Panca piana」）。輸入別名即可找到該頁面，組會以頁面的名稱紀錄，以別名命名的 `workout-log` 與 `workout-chart` 區塊也會顯示該頁面的組。若兩個頁面都宣告同一個名稱，外掛會回報此衝突，而不是隨機挑選一個。\n\n**找不到頁面的名稱。** 「檢查動作名稱」現在也會列出紀錄中沒有任何頁面或別名能找到的名稱，顯示每個名稱各有多少組，並可將其中一個新增為別名。在「設定 → β 版本功能」中，「詢問未知的動作名稱」會在您紀錄一個找不到頁面的名稱時詢問如何處理：新增為別名、建立頁面，或保留此名稱。\n\n**供 AI 代理程式使用的 MCP 伺服器。** Claude Code 等 AI 代理程式可以透過選用的 Workout Planner MCP 伺服器，依照外掛本身的規則讀取您的紀錄。這是獨立的電腦版下載。「設定 → 開始使用」中有它的連結。",
+      "v3_6_0": "步驟式表單現在能引導您建立與編輯運動紀錄、組、圖表、計時器和儀表板，也能建立動作頁面。\n\n熱身組與正式組分開追蹤。您現在可以把多個動作組成一個超級組，設定其間的輪數與休息時間，並在引導式運動中依照超級組進行，時長估計也已同步更新。",
       "v3_5_0": "**選擇範本的存放位置。** 「設定 → 範本」新增了「範本資料夾路徑」選項，因此運動頁面範本（`exercise-page.md`）不必再放在 `Workout Templates` 中。留空即可維持預設資料夾。\n\n**動作名稱可以點擊。** `workout-sets` 區塊的標題現在會連結到該動作的頁面，例如 `[[Squat]]`：點擊即可開啟，按住 Ctrl/Cmd 或滑鼠中鍵點擊則會在新分頁開啟，懸停即可預覽頁面。\n\n**支持外掛。** 「更新內容」視窗中有「請我喝杯咖啡」按鈕，若您想表達感謝，歡迎點擊。",
       "v3_4_0": "**同一動作在一次訓練中出現兩次。** 當訓練筆記中有兩個同一動作的 `workout-sets` 區塊（例如超級組中的腿伸展，之後又以遞減組再做一次），每個區塊現在都會保留自己的組：在某一區塊勾選的組不再出現在另一區塊，「上次」的提示來自該區塊，引導訓練也會把每一組計入正確的動作。紀錄新增了 `blockId` 欄位來處理這點；更新前紀錄的組，或由紀錄表單新增的組，仍會顯示在該動作的每個區塊中。",
       "v3_3_2": "**導覽已由入門指南取代。** 「開始導覽」指令以及您為它設定的任何快捷鍵，現在會開啟入門指南。導覽的覆蓋層與它產生的筆記都已移除；範例筆記與入門指南涵蓋的內容相同。",
@@ -1350,12 +1350,12 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "「漸進式負荷」只適用於單一運動的表格。請選擇特定的運動或運動組合，以便設定。"
+      "planUnavailable": "「漸進式超負荷」只適用於單一動作的表格。請選擇特定動作，或選擇動作與運動的組合來設定。"
     },
     "chart": {
       "steps": {
         "chartType": "圖表類型",
-        "data": "數據",
+        "data": "資料",
         "display": "顯示"
       }
     },
@@ -1366,15 +1366,15 @@
     "timer": {
       "durationInvalid": "請輸入至少 1 秒的時長",
       "restInvalid": "請輸入至少 0 秒的休息時間",
-      "roundsInvalid": "請輸入至少 1 局"
+      "roundsInvalid": "請輸入至少 1 輪"
     },
     "back": "返回",
-    "next": "下一",
-    "stepCounter": "步驟 {current} 中 {total}",
+    "next": "下一步",
+    "stepCounter": "步驟 {current} / {total}",
     "stepperLabel": "步驟",
-    "stepDone": "{step}, done",
+    "stepDone": "{step}，已完成",
     "steps": {
-      "exercise": "運動",
+      "exercise": "動作",
       "fields": "值",
       "details": "詳細",
       "plan": "計畫",
@@ -1391,137 +1391,137 @@
   },
   "programs": {
     "messages": {
-      "noFolder": "首先，在「設定」→「程式」中，設定目前使用的資料夾。",
-      "folderMissing": "目前使用的程式的資料夾 {folder} 尚不存在。",
-      "done": "將已歸檔的 {count} 記錄儲存至 {folder}。",
-      "stale": "此資料夾已更新。請檢查更新後的計畫，並再次確認。",
-      "nothing": "沒有任何需要歸檔的內容。",
-      "failed": "儲存已停止於 {note}：{error}",
-      "noteMissing": "這則備註 {path} 已經消失。",
-      "error": "無法讀取目前程式的資料夾：{error}",
-      "created": "已建立 {count} 筆筆記，位於 {folder}。",
-      "createdOne": "在 {folder} 中已建立 1 筆備註。",
-      "invalid": "有些日子無法透過名稱來建立。請返回「日期」選項，並進行修正。"
+      "noFolder": "請先在「設定 → 訓練計畫」中設定目前的訓練計畫資料夾。",
+      "folderMissing": "目前的訓練計畫資料夾 {folder} 不存在。",
+      "done": "已將 {count} 則筆記封存至 {folder}。",
+      "stale": "預覽後資料夾已變動。請檢查更新後的計畫，並重新確認。",
+      "nothing": "沒有任何需要封存的內容。",
+      "failed": "封存在 {note} 時中止：{error}",
+      "noteMissing": "筆記 {path} 已不存在。",
+      "error": "無法讀取目前訓練計畫的資料夾：{error}",
+      "created": "已在 {folder} 中建立 {count} 則筆記。",
+      "createdOne": "已在 {folder} 中建立 1 則筆記。",
+      "invalid": "有些訓練日的名稱無法使用。請返回「訓練日」步驟並修正。"
     },
     "settings": {
       "currentFolder": {
-        "name": "目前使用的程式資料夾",
-        "desc": "包含您目前正在使用的訓練計畫的運動記錄資料夾。開始建立新的訓練計畫，並將記錄資料儲存在此。"
+        "name": "目前訓練計畫資料夾",
+        "desc": "包含您目前訓練計畫之運動筆記的資料夾。「開始新的訓練計畫」會封存其中的筆記。"
       },
       "archiveFolder": {
-        "name": "歸檔資料夾",
-        "desc": "已歸檔的程式會儲存在各自的資料夾中。 留空則表示為根資料夾。"
+        "name": "封存資料夾",
+        "desc": "封存的訓練計畫會各自放在一個資料夾中。留空則使用保險庫根目錄。"
       },
       "namePattern": {
-        "name": "檔案名稱",
-        "desc": "新建立的檔案夾名稱。 {date} 代表您建立檔案夾的日期，格式為 YYYY-MM-DD。"
+        "name": "封存名稱",
+        "desc": "新封存資料夾的名稱。{date} 會替換為您封存當天的日期，格式為 YYYY-MM-DD。"
       },
       "indexNote": {
-        "name": "目前索引說明",
-        "desc": "一個記錄目前訓練計畫的訓練筆記。 重新建立新的訓練計畫。 若要移除索引，請留空。",
-        "placeholder": "例如：運動/課程.md"
+        "name": "目前的索引筆記",
+        "desc": "列出目前訓練計畫之運動筆記的筆記。「開始新的訓練計畫」會重寫此筆記。留空則不建立索引。",
+        "placeholder": "例如：運動/計畫.md"
       },
       "writeIndex": {
-        "name": "將索引儲存至檔案",
-        "desc": "當您開始一個新程式時，請在檔案夾中記錄一個索引，列出所有已歸檔的筆記及其練習，然後重新撰寫當前的索引筆記。"
+        "name": "封存時寫入索引筆記",
+        "desc": "開始新的訓練計畫時，在封存資料夾中寫入索引筆記，列出每則已封存筆記及其動作，並重寫目前的索引筆記。"
       }
     },
     "index": {
-      "currentTitle": "目前正在運行的程式",
-      "noNotes": "目前還沒有運動記錄。",
-      "noExercises": "沒有運動項目。"
+      "currentTitle": "目前的訓練計畫",
+      "noNotes": "目前還沒有運動筆記。",
+      "noExercises": "沒有動作。"
     },
     "preview": {
-      "title": "開始新的程式",
-      "destination": "歸檔至",
-      "notes": "備份說明：({count})",
-      "noNotes": "在 {folder} 中，沒有任何需要儲存的運動記錄。",
-      "legacySets": "{count} 預覽的舊式設定，在運動記錄建立之前，將會獲得其自身的 ID。 運動記錄會先進行備份。",
-      "legacySetOne": "如果在運動記錄中，在記錄筆記之前已經記錄過 1 份，則該筆記會獲得其筆記的 ID。 運動記錄會先進行備份。",
-      "idAssigned": "已分配 ID",
-      "id": "ID：{id}",
+      "title": "開始新的訓練計畫",
+      "destination": "封存至",
+      "notes": "要封存的筆記（{count}）",
+      "noNotes": "{folder} 中沒有可封存的運動筆記。",
+      "legacySets": "{count} 組是在運動筆記有 id 之前紀錄的，將會取得其筆記的 id。紀錄會先備份。",
+      "legacySetOne": "1 組是在運動筆記有 id 之前紀錄的，將會取得其筆記的 id。紀錄會先備份。",
+      "idAssigned": "現在指派 id",
+      "id": "id {id}",
       "counts": "{sessions} · {exercises}",
-      "sessions": "{count} 課程",
-      "sessionOne": "第一堂",
-      "exercises": "{count} 練習",
-      "exerciseOne": "1 練習",
+      "sessions": "{count} 次訓練",
+      "sessionOne": "1 次訓練",
+      "exercises": "{count} 個動作",
+      "exerciseOne": "1 個動作",
       "noteDetail": "{id} · {counts}",
       "noDestination": "—",
       "move": "移動",
-      "skipped": "保留原樣 ({count})",
+      "skipped": "保留原位（{count}）",
       "skipReasons": {
-        "noBlocks": "沒有運動計畫",
+        "noBlocks": "沒有運動區塊",
         "subfolder": "子資料夾",
-        "notMarkdown": "非備註"
+        "notMarkdown": "不是筆記"
       },
-      "archiveName": "檔案名稱",
-      "writeIndex": "記錄索引說明",
-      "indexNotes": "索引說明 ({count})",
+      "archiveName": "封存名稱",
+      "writeIndex": "寫入索引筆記",
+      "indexNotes": "索引筆記（{count}）",
       "indexCreate": "建立",
-      "indexRewrite": "重新整理",
-      "confirm": "歸檔並開始",
+      "indexRewrite": "重寫",
+      "confirm": "封存並開始",
       "moved": "已移動：{notes}"
     },
     "blocks": {
       "errors": {
-        "secondSession": "一天最多只能有一個會場。",
-        "secondDuration": "一天最多只能有一個時間區塊。"
+        "secondSession": "一個訓練日只能有一個引導訓練區塊。",
+        "secondDuration": "一個訓練日只能有一個時長區塊。"
       },
       "warnings": {
-        "noPage": "{exercise} 沒有運動頁面。",
-        "nameConflict": "超過一個練習頁的答案適用於 {exercise}。",
-        "missingPreset": "「計時預設 {preset} 已不存在：計時將使用預設值。」"
+        "noPage": "{exercise} 沒有動作頁面。",
+        "nameConflict": "有多個動作頁面都對應到 {exercise}。",
+        "missingPreset": "計時器預設 {preset} 已不存在：計時器將使用預設值。"
       },
-      "intro": "每天都安排使用不同的練習。這些練習按照以下順序排列；每個練習都會開始一個獨立的單元。",
-      "noDays": "沒有可填寫的日子：請在之前的步驟中新增日期，或直接進行歸檔。",
-      "unnamed": "未命名的日子",
-      "empty": "目前還沒有任何程式碼區塊。",
-      "addExercise": "+ 運動",
-      "addChart": "+ 繪圖",
-      "addTimer": "+ 倒數計時",
-      "addSession": "+ 建立新的會話",
-      "addDuration": "+ 期間",
+      "intro": "用區塊填滿每個訓練日。區塊會依此順序寫入；每個動作都會開始自己的段落。",
+      "noDays": "沒有可填入的訓練日：請在上一步新增訓練日，或直接只進行封存。",
+      "unnamed": "未命名的訓練日",
+      "empty": "目前還沒有任何區塊。",
+      "addExercise": "+ 動作",
+      "addChart": "+ 圖表",
+      "addTimer": "+ 計時器",
+      "addSession": "+ 引導訓練",
+      "addDuration": "+ 時長",
       "edit": "編輯區塊",
       "remove": "移除區塊",
       "move": "移動區塊",
-      "moveHint": "拖曳一個方塊，利用其手柄，或選擇該方塊，然後按下「↑」或「↓」鍵，即可在該方塊的「當天」內移動它。",
-      "superset": "超集",
-      "sets": "{count} 集合",
+      "moveHint": "拖曳區塊的把手，或選取區塊後按 ↑ 或 ↓，即可在其訓練日內移動它。",
+      "superset": "超級組",
+      "sets": "{count} 組",
       "times": "{count} × {value}",
       "lastDays": "最近 {count} 天",
       "kinds": {
-        "workout-sets": "運動",
+        "workout-sets": "動作",
         "workout-chart": "圖表",
         "workout-timer": "計時器",
-        "workout-session": "課程",
+        "workout-session": "引導訓練",
         "workout-duration": "時長"
       }
     },
     "summary": {
-      "create": "備註：建立 ({count})",
+      "create": "將建立的筆記（{count}）",
       "createTag": "建立",
-      "noDays": "沒有新增筆記：僅保留目前已有的筆記。",
+      "noDays": "沒有要新增的筆記：只會封存目前的筆記。",
       "alreadyCreated": "已建立：{notes}",
       "loading": "正在讀取計畫…"
     },
     "wizard": {
-      "archive": "歸檔",
-      "days": "天數",
+      "archive": "封存",
+      "days": "訓練日",
       "blocks": "區塊",
-      "summary": "總結"
+      "summary": "摘要"
     },
     "days": {
-      "intro": "命名新的計畫的每一天。 每一天將成為 {folder} 中的一個記錄，並附帶一個會議時段。",
-      "none": "尚未記錄任何日期：僅有目前的筆記已進行備份。",
-      "add": "新增日期",
-      "name": "日期名稱",
-      "placeholder": "例如：上部 A",
-      "remove": "移除某一天",
+      "intro": "為新計畫的每一天命名。每個訓練日會在 {folder} 中成為一則筆記，並附上引導訓練區塊。",
+      "none": "尚未新增任何訓練日：只會封存目前的筆記。",
+      "add": "新增訓練日",
+      "name": "訓練日名稱",
+      "placeholder": "例如：上半身 A",
+      "remove": "移除此訓練日",
       "errors": {
-        "emptyName": "為這天命名。",
-        "invalidName": "筆名不能包含以下字符：\\\\ / : * ? \" < > | # ^ [ ]，也不能以點號開始或結束。",
-        "duplicateName": "這個名稱已經被用於其他日期。",
-        "nameTaken": "如果使用這個名稱，則記錄將儲存在 {folder}。"
+        "emptyName": "請為此訓練日命名。",
+        "invalidName": "筆記名稱不能包含 \\ / : * ? \" < > | # ^ [ ]，也不能以點號開頭或結尾。",
+        "duplicateName": "其他訓練日已使用此名稱。",
+        "nameTaken": "已有同名筆記留在 {folder} 中。"
       }
     }
   }

@@ -913,7 +913,7 @@
       "restRoundLabel": "Istirahat per putaran",
       "restRoundFallbackHelper": "Tidak diatur: menggunakan {duration} dari antara latihan",
       "rhythmLabel": "Jadwal waktu untuk setiap putaran",
-      "rhythmNextRound": "bab berikutnya",
+      "rhythmNextRound": "putaran berikutnya",
       "rhythmNextRoundNoTimer": "putaran berikutnya (tanpa timer)"
     }
   },
@@ -964,7 +964,7 @@
       "noCustomProtocols": "Belum ada protokol. Klik 'Tambahkan protokol' untuk membuatnya.",
       "weeklyGoal": "Jumlah hari latihan per minggu agar streak Anda tetap berjalan, di ringkasan dasbor dan kalender latihan.",
       "showWhatsNew": "Lihat apa yang berubah di setiap versi plugin.",
-      "templateFolder": "Jalur ke folder yang berisi file templat (misalnya, exercise-page.md). Secara default, akan menggunakan 'Template Latihan' jika kolom ini dibiarkan kosong.",
+      "templateFolder": "Jalur ke folder yang berisi file templat (misalnya, exercise-page.md). Secara default, akan menggunakan 'Workout Templates' jika kolom ini dibiarkan kosong.",
       "generateDefaultTemplates": "Buat templat halaman latihan default dan referensi tag di folder templat yang telah dikonfigurasi. Anda dapat menyesuaikan file-file ini untuk mengubah bahasa dan struktur.",
       "showProgramWeek": "Tampilkan \"Minggu N\" pada kartu set dan sesi sebuah latihan: berapa minggu (Senin sampai Minggu) kamu melatihnya, termasuk minggu ini. Minggu yang terlewat tidak dihitung."
     },
@@ -1042,7 +1042,7 @@
       "gettingStarted": "Memulai",
       "timerDeviceCues": "Petunjuk perangkat timer",
       "customProtocols": "Protokol",
-      "beta": "Fitur Beta",
+      "beta": "Fitur beta",
       "programs": "Program"
     },
     "tooltips": {
@@ -1275,8 +1275,8 @@
     "rest": "Istirahat",
     "done": "Latihan selesai: {sets} set tercatat hari ini.",
     "empty": "Tambahkan blok `workout-log` atau `workout-sets` dengan latihan ke catatan ini untuk melacaknya sebagai bagian dari sesi.",
-    "roundOf": "Bab {round} dari {rounds}",
-    "roundNumber": "Bab {round}",
+    "roundOf": "Putaran {round} dari {rounds}",
+    "roundNumber": "Putaran {round}",
     "roundExerciseOf": "Latihan {current} dari {total} pada putaran"
   },
   "sets": {
@@ -1315,7 +1315,7 @@
     "warmupNumber": "W{set}",
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
-    "addRound": "Tambahkan ronde",
+    "addRound": "Tambahkan putaran",
     "removeRound": "Hapus putaran",
     "workoutPlaceholderPick": "Kosong: catatan hari ini"
   },
@@ -1327,7 +1327,7 @@
     "olderReleases": "Versi lama di GitHub",
     "releases": {
       "v3_8_0": "**Mulai program baru sekaligus.** Perintah \"Mulai program baru\" kini berupa wizard: periksa apa yang akan diarsipkan, beri nama hari-hari rencana baru Anda, isi setiap hari dengan latihan, grafik, timer, blok sesi dan durasi, lalu konfirmasi sekali. Seret blok dengan gagangnya (atau pilih lalu tekan ↑ atau ↓) untuk menempatkannya di tempat Anda berlatih, dalam harinya. Catatan lama dipindahkan ke arsip, dan setiap hari baru mendapat catatan sendiri yang dimulai di Minggu 1. Tidak ada yang ditulis sebelum Anda konfirmasi.\n\n**Set mengenali catatan latihannya.** Set yang dicatat dari catatan latihan kini menyimpan id catatan tersebut (catatan mendapat `id` di frontmatter-nya, log mendapat kolom `workoutId`), sehingga dua latihan dengan nama yang sama, misalnya \"Hari 1\" dari program lama dan program baru, tetap menyimpan set, \"Terakhir kali\", dan minggunya sendiri. Set yang dicatat sebelumnya tetap berfungsi seperti biasa, dan menerima id catatannya saat Anda mengarsipkannya.\n\n**Hanya set dari catatan ini.** `workout-log` dan `workout-chart` punya opsi baru, \"Hanya set dari catatan ini\" (`thisWorkout: true`), yang hanya menampilkan set yang dicatat dari catatan tempat blok ditulis.\n\n**Fitur beta kini aktif.** Fitur dalam beta kini juga aktif setelah pembaruan, tidak hanya pada instalasi baru. Matikan yang tidak Anda inginkan di Pengaturan → Fitur Beta.",
-      "v3_7_0": "**Minggu program pada kartu latihan.** Kartu `workout-sets` dan `workout-session` menampilkan \"Minggu N\": berapa minggu (Senin sampai Minggu) Anda berlatih sesi latihan itu, termasuk minggu ini, yang dibaca dari log Anda. Minggu yang terlewat tidak dihitung, jadi setelah jeda Anda melanjutkan dari tempat terakhir. Matikan di Pengaturan → Menampilkan minggu pada kartu latihan.\n\n**Alias latihan.** Beri halaman latihan nama lain di `aliases`-nya (misalnya \"BP\" atau \"Panca piana\" untuk Bench Press). Mengetik alias akan menemukan halaman tersebut, set dicatat dengan nama halaman, dan blok `workout-log` serta `workout-chart` yang memakai alias menampilkan set halaman itu. Nama yang diklaim oleh dua halaman dilaporkan, bukan dipilih secara acak.\n\n**Nama tanpa halaman.** Audit nama latihan kini juga mencantumkan nama di log Anda yang tidak ditemukan oleh halaman atau alias mana pun, beserta jumlah set masing-masing, dan memungkinkan Anda menambahkannya sebagai alias. Di Pengaturan → Fitur Beta, \"Tanyakan tentang nama latihan yang tidak dikenal\" menanyakan apa yang harus dilakukan saat Anda mencatat nama yang tidak menemukan halaman: menambahkannya sebagai alias, membuat halaman, atau menyimpannya.\n\n**Server MCP untuk agen AI.** Agen AI seperti Claude Code dapat membaca log Anda dengan aturan plugin itu sendiri melalui server MCP Workout Planner opsional, unduhan terpisah untuk komputer. Pengaturan → Memulai memiliki tautan ke sana.",
+      "v3_7_0": "**Minggu program pada kartu latihan.** Kartu `workout-sets` dan `workout-session` menampilkan \"Minggu N\": berapa minggu (Senin sampai Minggu) Anda berlatih sesi latihan itu, termasuk minggu ini, yang dibaca dari log Anda. Minggu yang terlewat tidak dihitung, jadi setelah jeda Anda melanjutkan dari tempat terakhir. Matikan di Pengaturan → Minggu pada kartu latihan.\n\n**Alias latihan.** Beri halaman latihan nama lain di `aliases`-nya (misalnya \"BP\" atau \"Panca piana\" untuk Bench Press). Mengetik alias akan menemukan halaman tersebut, set dicatat dengan nama halaman, dan blok `workout-log` serta `workout-chart` yang memakai alias menampilkan set halaman itu. Nama yang diklaim oleh dua halaman dilaporkan, bukan dipilih secara acak.\n\n**Nama tanpa halaman.** Audit nama latihan kini juga mencantumkan nama di log Anda yang tidak ditemukan oleh halaman atau alias mana pun, beserta jumlah set masing-masing, dan memungkinkan Anda menambahkannya sebagai alias. Di Pengaturan → Fitur Beta, \"Tanyakan tentang nama latihan yang tidak dikenal\" menanyakan apa yang harus dilakukan saat Anda mencatat nama yang tidak menemukan halaman: menambahkannya sebagai alias, membuat halaman, atau menyimpannya.\n\n**Server MCP untuk agen AI.** Agen AI seperti Claude Code dapat membaca log Anda dengan aturan plugin itu sendiri melalui server MCP Workout Planner opsional, unduhan terpisah untuk komputer. Pengaturan → Memulai memiliki tautan ke sana.",
       "v3_6_0": "Format langkah demi langkah sekarang memandu Anda dalam membuat dan mengedit catatan latihan, set, grafik, timer, dan dasbor, serta dalam membuat halaman latihan.\n\nSet pemanasan dicatat terpisah dari set kerja. Anda sekarang dapat mengelompokkan beberapa latihan ke dalam sebuah superset, mengatur jumlah putaran dan istirahat di antaranya, serta mengikuti superset dalam latihan terpandu dengan estimasi durasi yang diperbarui.",
       "v3_5_0": "**Pilih tempat templat Anda.** Pengaturan → Templat memiliki opsi baru \"Lokasi folder templat\", sehingga templat halaman latihan (`exercise-page.md`) tidak lagi harus berada di `Workout Templates`. Kosongkan kolom itu untuk tetap memakai folder standar.\n\n**Nama latihan kini berupa tautan.** Judul blok `workout-sets` sekarang menautkan ke halaman latihan, seperti `[[Squat]]`: klik, atau Mod/klik tengah untuk membukanya di tab baru, dan arahkan kursor untuk melihat Page Preview.\n\n**Dukung plugin ini.** Jendela Yang baru memiliki tombol \"Traktir kopi\", jika Anda ingin mengucapkan terima kasih.",
       "v3_4_0": "**Latihan yang sama dua kali dalam satu workout.** Jika catatan latihan memiliki dua blok `workout-sets` untuk latihan yang sama (misalnya leg extension dalam superset, lalu lagi sebagai drop set), setiap blok kini menyimpan set-nya sendiri: set yang Anda centang di satu blok tidak lagi muncul di blok lain, petunjuk terakhir kali berasal dari blok itu, dan sesi terpandu menghitung setiap set untuk latihan yang benar. Log mendapat kolom baru `blockId` untuk ini; set yang dicatat sebelum pembaruan, atau dari formulir log, tetap muncul di setiap blok latihan tersebut.",
@@ -1350,7 +1350,7 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "\"Progresif overload\" hanya berlaku untuk satu latihan dalam tabel. Pilih latihan atau rangkaian latihan tertentu untuk menjalankannya."
+      "planUnavailable": "Target progressive overload hanya berlaku untuk satu latihan dalam tabel. Pilih latihan tertentu, atau latihan dan sesi latihan, untuk menetapkannya."
     },
     "chart": {
       "steps": {
@@ -1366,10 +1366,10 @@
     "timer": {
       "durationInvalid": "Masukkan durasi minimal 1 detik",
       "restInvalid": "Masukkan waktu istirahat minimal 0 detik.",
-      "roundsInvalid": "Masukkan minimal 1 ronde"
+      "roundsInvalid": "Masukkan minimal 1 putaran"
     },
     "back": "Kembali",
-    "next": "Berikut",
+    "next": "Berikutnya",
     "stepCounter": "Langkah {current} dari {total}",
     "stepperLabel": "Langkah-langkah",
     "stepDone": "{step}, selesai",
@@ -1377,7 +1377,7 @@
       "exercise": "Latihan",
       "fields": "Nilai",
       "details": "Rincian",
-      "plan": "Rencanakan",
+      "plan": "Rencana",
       "rest": "Istirahat",
       "target": "Apa yang akan ditampilkan",
       "display": "Tampilkan"
@@ -1393,7 +1393,7 @@
     "messages": {
       "noFolder": "Atur folder program saat ini terlebih dahulu, di Pengaturan → Program.",
       "folderMissing": "Folder untuk program saat ini {folder} tidak ada.",
-      "done": "Simpan catatan {count} ke dalam {folder}.",
+      "done": "Diarsipkan {count} catatan ke {folder}.",
       "stale": "Folder ini telah berubah sejak tampilan pratinjau. Periksa rencana yang telah diperbarui dan konfirmasikan kembali.",
       "nothing": "Tidak ada yang perlu diarsipkan.",
       "failed": "Penyimpanan dihentikan pada {note}: {error}",
@@ -1406,7 +1406,7 @@
     "settings": {
       "currentFolder": {
         "name": "Folder program saat ini",
-        "desc": "Folder yang berisi catatan latihan dari program yang sedang Anda latih. Mulai arsipkan catatan baru."
+        "desc": "Folder yang berisi catatan latihan dari program yang sedang Anda jalani. Mulai program baru akan mengarsipkan catatan di dalamnya."
       },
       "archiveFolder": {
         "name": "Folder arsip",
@@ -1437,8 +1437,8 @@
       "notes": "Catatan untuk arsip ({count})",
       "noNotes": "Tidak ada catatan latihan yang perlu diarsipkan di {folder}.",
       "legacySets": "{count} set yang dicatat sebelum catatan latihan memiliki ID akan menerima ID untuk catatan mereka. Catatan latihan dicadangkan terlebih dahulu.",
-      "legacySetOne": "Jika 1 set catatan latihan dibuat sebelum catatan latihan memiliki ID, maka catatan tersebut akan menerima ID-nya. Catatan latihan disimpan terlebih dahulu.",
-      "idAssigned": "Sudah ditetapkan",
+      "legacySetOne": "1 set yang dicatat sebelum catatan latihan memiliki ID akan menerima ID catatannya. Log latihan dicadangkan terlebih dahulu.",
+      "idAssigned": "ID ditetapkan sekarang",
       "id": "id {id}",
       "counts": "{sessions} · {exercises}",
       "sessions": "{count} sesi",
@@ -1469,8 +1469,8 @@
       },
       "warnings": {
         "noPage": "{exercise} tidak memiliki halaman latihan.",
-        "nameConflict": "Lebih dari satu halaman jawaban latihan untuk {exercise}.",
-        "missingPreset": "Pengaturan timer {preset} tidak lagi tersedia: timer berjalan dengan nilai default."
+        "nameConflict": "Lebih dari satu halaman latihan cocok dengan {exercise}.",
+        "missingPreset": "Preset timer {preset} tidak lagi tersedia: timer berjalan dengan nilai default."
       },
       "intro": "Isi setiap hari dengan blok-blok latihan. Blok-blok ini disusun dalam urutan berikut; setiap latihan memulai bagian yang berbeda.",
       "noDays": "Tidak ada hari yang tersisa: tambahkan hari pada langkah sebelumnya, atau langsung arsipkan saja.",
@@ -1486,7 +1486,7 @@
       "move": "Pindahkan blok",
       "moveHint": "Seret blok dengan menggunakan pegangan, atau pilih blok tersebut dan tekan tombol ↑ atau ↓, untuk memindahkannya dalam hari yang sesuai.",
       "superset": "superset",
-      "sets": "{count} kumpulan",
+      "sets": "{count} set",
       "times": "{count} × {value}",
       "lastDays": "{count} hari terakhir",
       "kinds": {

@@ -418,8 +418,8 @@
       "setsTitle": "Registrare le serie dal telefono",
       "setsIntro": "Un blocco chiamato `workout-sets` mostra le serie di oggi sotto forma di righe. I numeri grigi sono le stesse serie dell'ultima volta: spunta una riga per registrarla così com'è, oppure digita cosa hai fatto. Tocca la freccia per il protocollo e le note della serie, e per modificare una serie già registrata.",
       "codeBlockWorkoutSets": "Registra ogni serie eseguita oggi, una alla volta.",
-      "thisWorkoutTitle": "Solo gli esercizi contenuti in questa nota",
-      "thisWorkoutIntro": "Con `thisWorkout: true`, una tabella o un grafico mostra solo gli allenamenti registrati nella nota in cui sono stati inseriti, anche quando un'altra nota ha lo stesso nome (ad esempio, il \"Giorno 1\" di un programma archiviato). In assenza di questa impostazione, mostra gli allenamenti per ogni workout."
+      "thisWorkoutTitle": "Solo le serie di questa nota",
+      "thisWorkoutIntro": "Con `thisWorkout: true`, una tabella o un grafico mostra solo le serie registrate dalla nota in cui sono inseriti, anche quando un'altra nota ha lo stesso nome (ad esempio, il \"Giorno 1\" di un programma archiviato). Senza questa impostazione, mostra le serie dell'esercizio da tutti gli allenamenti."
     },
     "fileNames": {
       "dashboard": "Dashboard",
@@ -895,8 +895,8 @@
     "wizard": {
       "exercises": "Esercizi",
       "exerciseSlot": "Esercizio {letter}",
-      "chooseExerciseSlot": "Seleziona l'allenamento {letter}",
-      "moveExerciseUp": "Sposta l'esercizio {letter} in avanti",
+      "chooseExerciseSlot": "Seleziona l'esercizio {letter}",
+      "moveExerciseUp": "Sposta l'esercizio {letter} su",
       "moveExerciseDown": "Sposta l'esercizio {letter} in basso",
       "removeExercise": "Rimuovi esercizio {letter}",
       "addExercise": "Aggiungi esercizio",
@@ -906,8 +906,8 @@
         "giantSet": "Set gigante · {count}"
       },
       "warmupSets": "Serie di riscaldamento",
-      "warmupRounds": "Rondi di riscaldamento",
-      "warmupHelper": "Escluso dall'utilizzo con set di lavoro e timer di riposo.",
+      "warmupRounds": "Round di riscaldamento",
+      "warmupHelper": "Escluso dalle serie di lavoro e dal timer di riposo.",
       "supersetTargetsNote": "L'ultima volta, i valori per ogni esercizio forniscono indicazioni all'interno di un superset.",
       "restBetweenLabel": "Tempo di riposo tra gli esercizi",
       "restRoundLabel": "Pausa di riposo",
@@ -964,7 +964,7 @@
       "presetRestDesc": "Secondi di riposo dopo il lavoro di ogni round (0 per nessun riposo).",
       "noCustomProtocols": "Nessun protocollo al momento. Clicca su «Aggiungi protocollo» per crearne uno.",
       "showWhatsNew": "Scopri cosa è cambiato in ogni versione del plugin.",
-      "templateFolder": "Percorso alla cartella contenente i file del modello (ad esempio, exercise-page.md). Di default, utilizza \"Modelli di allenamento\" se lasciato vuoto.",
+      "templateFolder": "Percorso alla cartella contenente i file del modello (ad esempio, exercise-page.md). Di default, utilizza \"Workout Templates\" se lasciato vuoto.",
       "generateDefaultTemplates": "Genera il modello predefinito per la pagina degli esercizi e la sezione di riferimento dei tag nella cartella dei modelli configurata. È possibile personalizzare questi file per modificare la lingua e la struttura.",
       "showProgramWeek": "Mostra \"Settimana N\" sulle schede degli allenamenti e delle sessioni: indica quante settimane (da lunedì a domenica) hai allenato, inclusa questa. Le settimane non svolte non vengono conteggiate."
     },
@@ -1277,7 +1277,7 @@
     "empty": "Aggiungi a questa nota un blocco `workout-log` o `workout-sets` con un esercizio per seguirla come sessione.",
     "roundOf": "Giro {round} del {rounds}",
     "roundNumber": "Giro {round}",
-    "roundExerciseOf": "Esercizio {current} del {total} nel round"
+    "roundExerciseOf": "Esercizio {current} di {total} nel round"
   },
   "sets": {
     "addSet": "Aggiungi serie",
@@ -1305,12 +1305,12 @@
       "planningFor": "Pianificazione {exercise}",
       "review": "Rivedi",
       "restSectionTimer": "Timer della sezione",
-      "restValue": "{seconds} dopo ogni set",
+      "restValue": "{seconds}s dopo ogni serie",
       "workoutDefault": "{note} (questa nota)",
       "workoutDefaultPick": "Appunti del giorno"
     },
     "supersetProgress": "{done}/{rounds} giri",
-    "round": "Rounds {round}",
+    "round": "Round {round}",
     "warmupRound": "Riscaldamento {round}",
     "warmupNumber": "W{set}",
     "warmupSlot": "W{round}.{slot}",
@@ -1393,20 +1393,20 @@
     "messages": {
       "noFolder": "Impostare prima la cartella del programma corrente, nelle impostazioni → Programmi.",
       "folderMissing": "La cartella del programma corrente {folder} non esiste.",
-      "done": "Archiviate le note {count} a {folder}.",
+      "done": "Archiviate {count} note in {folder}.",
       "stale": "La cartella è stata modificata rispetto alla versione precedente. Controlla il piano aggiornato e conferma nuovamente.",
       "nothing": "Non ci sono elementi da archiviare.",
       "failed": "L'archiviazione è stata interrotta a {note}: {error}",
       "noteMissing": "La nota {path} non è più presente.",
       "error": "Impossibile leggere la cartella del programma corrente: {error}",
-      "created": "Creati {count} note in {folder}.",
-      "createdOne": "Creato 1 nota in {folder}.",
-      "invalid": "Alcuni giorni non possono essere creati con i loro nomi. Tornate alla sezione \"Giorni\" e correggeteli."
+      "created": "Create {count} note in {folder}.",
+      "createdOne": "Creata 1 nota in {folder}.",
+      "invalid": "Alcuni giorni non possono essere creati con i loro nomi. Torna alla sezione «Giorni» e correggili."
     },
     "settings": {
       "currentFolder": {
         "name": "Cartella del programma corrente",
-        "desc": "La cartella contenente le note relative all'allenamento del programma che stai seguendo. Avvia un nuovo programma e salva le note al suo interno."
+        "desc": "La cartella con le note dell'allenamento del programma che stai seguendo. Avvia nuovo programma archivia le note al suo interno."
       },
       "archiveFolder": {
         "name": "Cartella di archiviazione",
@@ -1436,8 +1436,8 @@
       "destination": "Archivia in",
       "notes": "Note per l'archiviazione ({count})",
       "noNotes": "Non ci sono note di allenamento da archiviare in {folder}.",
-      "legacySets": "{count} insiemi vengono registrati prima che le note dell'allenamento abbiano un ID, e quindi ricevono l'ID della loro nota. Prima viene eseguita la copia di backup del registro dell'allenamento.",
-      "legacySetOne": "Se viene registrato un set prima che le note dell'allenamento abbiano un ID, riceverà l'ID delle note. Prima viene eseguita la copia di backup del registro dell'allenamento.",
+      "legacySets": "{count} serie registrate prima che le note dell'allenamento avessero un ID riceveranno l'ID della loro nota. Prima viene salvato un backup del registro.",
+      "legacySetOne": "1 serie registrata prima che le note dell'allenamento avessero un ID riceverà l'ID della sua nota. Prima viene salvato un backup del registro.",
       "idAssigned": "ID assegnato ora",
       "id": "ID {id}",
       "counts": "{sessions} · {exercises}",
@@ -1450,7 +1450,7 @@
       "move": "Sposta",
       "skipped": "Mantenuto in posizione ({count})",
       "skipReasons": {
-        "noBlocks": "Nessuna sessione di allenamento suddivisa",
+        "noBlocks": "Nessun blocco di allenamento",
         "subfolder": "Sottocartella",
         "notMarkdown": "Non è una nota"
       },
@@ -1464,15 +1464,15 @@
     },
     "blocks": {
       "errors": {
-        "secondSession": "Una sessione può avere un solo blocco.",
+        "secondSession": "Un giorno può avere un solo blocco sessione.",
         "secondDuration": "Un giorno può avere solo un blocco di durata."
       },
       "warnings": {
-        "noPage": "{exercise} non dispone di una pagina di esercizi.",
-        "nameConflict": "Esistono più pagine di esercizi con le relative risposte per {exercise}.",
-        "missingPreset": "La configurazione del timer {preset} non è più disponibile: il timer utilizza i valori predefiniti."
+        "noPage": "{exercise} non ha una pagina esercizio.",
+        "nameConflict": "Più di una pagina esercizio corrisponde a {exercise}.",
+        "missingPreset": "Il preset del timer {preset} non esiste più: il timer usa i valori predefiniti."
       },
-      "intro": "Riempi ogni giorno con esercizi. Sono organizzati in questo ordine; ogni esercizio inizia una sezione autonoma.",
+      "intro": "Riempi ogni giorno con dei blocchi. Vengono scritti in quest'ordine; ogni esercizio inizia una sezione a sé.",
       "noDays": "Nessun giorno da riempire: aggiungere giorni nel passaggio precedente, oppure procedere solo con l'archiviazione.",
       "unnamed": "Giorno senza nome",
       "empty": "Non ci sono blocchi ancora.",
@@ -1483,22 +1483,22 @@
       "addDuration": "+ Durata",
       "edit": "Modifica blocco",
       "remove": "Rimuovi blocco",
-      "move": "Blocco per spostamento",
+      "move": "Sposta blocco",
       "moveHint": "Trascina un blocco utilizzando la sua maniglia, oppure selezionalo e premi i tasti ↑ o ↓ per spostarlo all'interno della sua giornata.",
       "superset": "Superset",
-      "sets": "{count} gruppi",
+      "sets": "{count} serie",
       "times": "{count} × {value}",
       "lastDays": "ultimi {count} giorni",
       "kinds": {
         "workout-sets": "Esercizio",
         "workout-chart": "Grafico",
-        "workout-timer": "Cronometro",
+        "workout-timer": "Timer",
         "workout-session": "Sessione",
         "workout-duration": "Durata"
       }
     },
     "summary": {
-      "create": "Istruzioni per la creazione ({count})",
+      "create": "Note da creare ({count})",
       "createTag": "Crea",
       "noDays": "Non sono presenti nuove note: solo le note esistenti vengono archiviate.",
       "alreadyCreated": "Già creato: {notes}",
@@ -1521,7 +1521,7 @@
         "emptyName": "Assegna un nome al giorno.",
         "invalidName": "Un nome di nota non può contenere caratteri come: \\ / : * ? \" < > | # ^ [ ] o iniziare o terminare con un punto.",
         "duplicateName": "Un altro giorno ha già questo nome.",
-        "nameTaken": "Un messaggio con questo nome viene salvato in {folder}."
+        "nameTaken": "Una nota con questo nome viene salvata in {folder}."
       }
     }
   }

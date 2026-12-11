@@ -82,7 +82,7 @@
       "addMapping": "Añadir mapeo de campos",
       "removeMapping": "Eliminar mapeo",
       "title": "Mapeo de campos",
-      "empty": "Ningún campo ha sido asignado aún: añada uno para que pueda transportar sus valores al nuevo tipo.",
+      "empty": "Ningún campo ha sido asignado aún: añade uno para que pueda transportar sus valores al nuevo tipo.",
       "from": "De",
       "to": "Para"
     },
@@ -291,7 +291,7 @@
     "wizard": {
       "stepGeneral": "General",
       "stepWidgets": "Componentes",
-      "dateRangeInvalid": "Introduzca un número entero de días, 0 o más."
+      "dateRangeInvalid": "Introduce un número entero de días, 0 o más."
     }
   },
   "duration": {
@@ -418,8 +418,8 @@
       "setsTitle": "Registrar series desde el teléfono",
       "setsIntro": "Un bloque `workout-sets` muestra las series de hoy en filas. Los números en gris son la misma serie de la última vez: marca una fila para registrarla tal cual, o escribe lo que hiciste. Toca la flecha para ver el protocolo y las notas de la serie, y una serie registrada para editarla.",
       "codeBlockWorkoutSets": "Registra las series de hoy, una a una.",
-      "thisWorkoutTitle": "Solo los ejercicios incluidos en esta nota.",
-      "thisWorkoutIntro": "Con `thisWorkout: true`, una tabla o gráfico muestra solo los ejercicios registrados en la nota correspondiente, incluso cuando otra nota tenga el mismo nombre (por ejemplo, el \"Día 1\" de un programa archivado). Sin esta opción, muestra los ejercicios de cada entrenamiento."
+      "thisWorkoutTitle": "Solo las series de esta nota.",
+      "thisWorkoutIntro": "Con `thisWorkout: true`, una tabla o gráfico muestra solo las series registradas desde la nota en la que está escrito, incluso cuando otra nota tenga el mismo nombre (por ejemplo, el \"Día 1\" de un programa archivado). Sin esta opción, muestra las series del ejercicio de todos los entrenamientos."
     },
     "fileNames": {
       "dashboard": "Panel de control",
@@ -682,7 +682,7 @@
       "sound": "Sonido",
       "useCurrentWorkout": "Usar entrenamiento actual",
       "useCurrentWorkoutFile": "Usar archivo del entrenamiento actual",
-      "thisWorkout": "Solo los conjuntos de esta nota."
+      "thisWorkout": "Solo las series de esta nota."
     },
     "confirmAction": "Confirmar acción",
     "csvExercise": "Ejercicio CSV",
@@ -895,7 +895,7 @@
     "wizard": {
       "exercises": "Ejercicios",
       "exerciseSlot": "Ejercicio {letter}",
-      "chooseExerciseSlot": "Seleccione el ejercicio {letter}",
+      "chooseExerciseSlot": "Elige el ejercicio {letter}",
       "moveExerciseUp": "Mover ejercicio {letter} arriba",
       "moveExerciseDown": "Mover ejercicio {letter} hacia abajo",
       "removeExercise": "Eliminar ejercicio {letter}",
@@ -903,12 +903,12 @@
       "groupLabel": {
         "superset": "Superset · {count}",
         "triset": "Triset · {count}",
-        "giantSet": "Conjunto grande · {count}"
+        "giantSet": "Giant set · {count}"
       },
       "warmupSets": "Series de calentamiento",
       "warmupRounds": "Rondas de calentamiento",
-      "warmupHelper": "Excluido de los conjuntos de trabajo y del temporizador de descanso.",
-      "supersetTargetsNote": "Los valores anteriores, por ejercicio, proporcionan información útil en un conjunto de ejercicios.",
+      "warmupHelper": "Excluidas de las series de trabajo y del temporizador de descanso.",
+      "supersetTargetsNote": "Los valores de la última vez, por ejercicio, sirven de pista en una superserie.",
       "restBetweenLabel": "Descanso entre ejercicios",
       "restRoundLabel": "Descanso por ronda",
       "restRoundFallbackHelper": "Desactivado: utiliza {duration} entre los ejercicios.",
@@ -937,7 +937,7 @@
       "downloadMcpServer": "Descargar"
     },
     "descriptions": {
-      "confirmOverwriteMuscleTags": "Ya existe un archivo CSV de etiquetas musculares. ¿Desea sobrescribirlo con los valores predeterminados? Esto eliminará cualquier etiqueta personalizada.",
+      "confirmOverwriteMuscleTags": "Ya existe un archivo CSV de etiquetas musculares. ¿Quieres sobrescribirlo con los valores predeterminados? Esto eliminará cualquier etiqueta personalizada.",
       "csvFolder": "Carpeta donde se almacenarán los archivos CSV con los registros de entrenamiento y las etiquetas musculares.",
       "defaultExactMatch": "Cuando está activada, el filtro de ejercicios usa la coincidencia exacta del nombre por defecto. Desactívala para una coincidencia aproximada.",
       "defaultRepsPerSet": "Número de repeticiones asumido cuando no se especifica. Si es 0, se usa la 'Duración de serie alternativa'.",
@@ -964,9 +964,9 @@
       "presetRestDesc": "Segundos de descanso después del trabajo de cada ronda (0 para no hacer ninguna pausa).",
       "noCustomProtocols": "Aún no hay protocolos. Haz clic en «Añadir protocolo» para crear uno.",
       "showWhatsNew": "Consulta qué ha cambiado en cada versión del plugin.",
-      "templateFolder": "Ruta al directorio que contiene los archivos de plantilla (por ejemplo, exercise-page.md). Por defecto, se establece en 'Plantillas de Ejercicios' si se deja vacío.",
+      "templateFolder": "Ruta a la carpeta que contiene los archivos de plantilla (por ejemplo, exercise-page.md). Si se deja vacía, se usa 'Workout Templates'.",
       "generateDefaultTemplates": "Genera la plantilla predeterminada de página de ejercicios y la referencia de etiquetas en la carpeta de plantillas configurada. Puedes personalizar estos archivos para cambiar el idioma y la estructura.",
-      "showProgramWeek": "Mostrar \"Semana N\" en las tarjetas de entrenamiento y sesiones: indicar cuántas semanas (de lunes a domingo) has entrenado, incluyendo esta. Las semanas que no se hayan realizado no se cuentan."
+      "showProgramWeek": "Mostrar \"Semana N\" en las tarjetas de entrenamiento y sesiones: indicar cuántas semanas (de lunes a domingo) has entrenado, incluyendo esta. Las semanas en las que no entrenaste no se cuentan."
     },
     "mcpServer": {
       "name": "Servidor MCP para agentes de IA",
@@ -1305,7 +1305,7 @@
       "planningFor": "Planificación {exercise}",
       "review": "Revisar",
       "restSectionTimer": "Temporizador de la sección",
-      "restValue": "{seconds} después de cada conjunto",
+      "restValue": "{seconds}s después de cada serie",
       "workoutDefault": "{note} (esta nota)",
       "workoutDefaultPick": "La nota del día"
     },
@@ -1350,7 +1350,7 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "La aplicación de la sobrecarga progresiva solo se aplica a una tabla con un único ejercicio. Seleccione un ejercicio o una rutina específica para aplicarla."
+      "planUnavailable": "La sobrecarga progresiva solo se aplica a una tabla de un único ejercicio. Elige un ejercicio concreto, o un ejercicio y un entrenamiento, para definirla."
     },
     "chart": {
       "steps": {
@@ -1364,9 +1364,9 @@
       "options": "Opciones"
     },
     "timer": {
-      "durationInvalid": "Introduzca una duración de al menos 1 segundo",
-      "restInvalid": "Ingrese un tiempo de descanso de 0 segundos o más.",
-      "roundsInvalid": "Introduzca al menos 1 ronda"
+      "durationInvalid": "Introduce una duración de al menos 1 segundo",
+      "restInvalid": "Introduce un descanso de 0 segundos o más.",
+      "roundsInvalid": "Introduce al menos 1 ronda"
     },
     "back": "Volver",
     "next": "Siguiente",
@@ -1391,26 +1391,26 @@
   },
   "programs": {
     "messages": {
-      "noFolder": "Primero, configure la carpeta del programa actual en la sección \"Configuración\" → \"Programas\".",
+      "noFolder": "Primero configura la carpeta del programa actual en Configuración → Programas.",
       "folderMissing": "La carpeta del programa actual {folder} no existe.",
-      "done": "Archivado {count} notas en {folder}.",
-      "stale": "La carpeta ha cambiado desde la vista previa. Consulte el plan actualizado y confirme nuevamente.",
+      "done": "Archivadas {count} notas en {folder}.",
+      "stale": "La carpeta ha cambiado desde la vista previa. Revisa el plan actualizado y confirma de nuevo.",
       "nothing": "No hay nada que archivar.",
-      "failed": "La copia de seguridad se detuvo en: {note}. {error}",
+      "failed": "El archivado se detuvo en {note}: {error}",
       "noteMissing": "La nota {path} ya no está presente.",
-      "error": "No se pudo leer el directorio del programa actual: {error}",
+      "error": "No se pudo leer la carpeta del programa actual: {error}",
       "created": "Creadas {count} notas en {folder}.",
       "createdOne": "Se ha creado 1 nota en {folder}.",
-      "invalid": "Algunos días no pueden ser creados con sus nombres. Vuelva a la sección de \"Días\" y corríjalos."
+      "invalid": "Algunos días no se pueden crear con sus nombres. Vuelve a Días y corrígelos."
     },
     "settings": {
       "currentFolder": {
         "name": "Carpeta del programa actual",
-        "desc": "La carpeta que contiene las notas del entrenamiento del programa que estás utilizando actualmente. Crea un nuevo archivo y guarda las notas allí."
+        "desc": "La carpeta con las notas de entrenamiento del programa que sigues ahora. Iniciar nuevo programa archiva las notas que contiene."
       },
       "archiveFolder": {
         "name": "Carpeta de archivos",
-        "desc": "Dónde se guardan los programas archivados, cada uno en su propia carpeta. Dejar en blanco para la carpeta raíz del almacén."
+        "desc": "Dónde se guardan los programas archivados, cada uno en su propia carpeta. Déjalo vacío para usar la raíz de la bóveda."
       },
       "namePattern": {
         "name": "Nombre del archivo",
@@ -1418,12 +1418,12 @@
       },
       "indexNote": {
         "name": "Nota actual del índice",
-        "desc": "Una nota que enumera las notas del entrenamiento del programa actual. Para iniciar un nuevo programa, se debe reescribir. Dejar en blanco para indicar que no hay ninguna nota de índice.",
+        "desc": "Una nota que lista las notas de entrenamiento del programa actual. Iniciar un nuevo programa la reescribe. Déjalo vacío para no tener índice.",
         "placeholder": "ej. Entrenamientos/Programa.md"
       },
       "writeIndex": {
         "name": "Crear índice en archivo",
-        "desc": "Cuando inicie un nuevo programa, cree una nota de índice en la carpeta de archivos, listando cada nota archivada junto con sus ejercicios, y reescriba la nota de índice actual."
+        "desc": "Al iniciar un nuevo programa, crea en la carpeta de archivos una nota de índice con cada nota archivada y sus ejercicios, y reescribe la nota de índice actual."
       }
     },
     "index": {
@@ -1436,8 +1436,8 @@
       "destination": "Guardar en",
       "notes": "Notas para archivar ({count})",
       "noNotes": "No hay notas de entrenamiento para archivar en {folder}.",
-      "legacySets": "{count} conjuntos registrados antes de que las notas del entrenamiento tuvieran un ID, recibirán el ID de su nota. Primero se realiza una copia de seguridad del registro del entrenamiento.",
-      "legacySetOne": "Si se registra un conjunto antes de que las notas del ejercicio tengan un ID, recibirá el ID de la nota. Primero se realiza una copia de seguridad del registro del ejercicio.",
+      "legacySets": "{count} series registradas antes de que las notas de entrenamiento tuvieran un ID recibirán el ID de su nota. Primero se hace una copia de seguridad del registro de entrenamiento.",
+      "legacySetOne": "1 serie registrada antes de que las notas de entrenamiento tuvieran un ID recibirá el ID de su nota. Primero se hace una copia de seguridad del registro de entrenamiento.",
       "idAssigned": "ID asignado ahora",
       "id": "id {id}",
       "counts": "{sessions} · {exercises}",
@@ -1455,11 +1455,11 @@
         "notMarkdown": "No es una nota"
       },
       "archiveName": "Nombre del archivo",
-      "writeIndex": "Anotaciones del índice",
+      "writeIndex": "Escribir notas de índice",
       "indexNotes": "Notas del índice ({count})",
       "indexCreate": "Crear",
       "indexRewrite": "Reescribir",
-      "confirm": "Guardar y comenzar",
+      "confirm": "Archivar y empezar",
       "moved": "Ya movido: {notes}"
     },
     "blocks": {
@@ -1469,11 +1469,11 @@
       },
       "warnings": {
         "noPage": "{exercise} no tiene página de ejercicios.",
-        "nameConflict": "Más de una página de ejercicios con respuestas para {exercise}.",
-        "missingPreset": "La configuración del temporizador {preset} ya no está disponible: el temporizador funciona con los valores predeterminados."
+        "nameConflict": "Más de una página de ejercicio responde al nombre {exercise}.",
+        "missingPreset": "El preajuste de temporizador {preset} ya no existe: el temporizador usa los valores predeterminados."
       },
-      "intro": "Llena cada día con bloques. Están organizados de esta manera; cada ejercicio comienza una sección independiente.",
-      "noDays": "Sin días disponibles: agregue días en el paso anterior, o pase directamente a la opción de solo archivar.",
+      "intro": "Rellena cada día con bloques. Se escriben en este orden; cada ejercicio empieza una sección propia.",
+      "noDays": "No hay días que rellenar: añade días en el paso anterior, o pasa directamente a solo archivar.",
       "unnamed": "Día sin nombre",
       "empty": "Aún no hay bloques.",
       "addExercise": "+ Ejercicio",
@@ -1483,14 +1483,14 @@
       "addDuration": "+ Duración",
       "edit": "Editar bloque",
       "remove": "Eliminar bloque",
-      "move": "Bloque de movimiento",
-      "moveHint": "Arrastra un bloque arrastrando su agarre, o selecciónalo y pulsa las teclas ↑ o ↓, para moverlo dentro de su día.",
+      "move": "Mover bloque",
+      "moveHint": "Arrastra un bloque por su asa, o selecciónalo y pulsa ↑ o ↓, para moverlo dentro de su día.",
       "superset": "superset",
-      "sets": "{count} conjuntos",
+      "sets": "{count} series",
       "times": "{count} × {value}",
-      "lastDays": "Últimos {count} días",
+      "lastDays": "últimos {count} días",
       "kinds": {
-        "workout-sets": "Ejercicios",
+        "workout-sets": "Ejercicio",
         "workout-chart": "Gráfico",
         "workout-timer": "Temporizador",
         "workout-session": "Sesión",
@@ -1520,7 +1520,7 @@
       "errors": {
         "emptyName": "Asigna un nombre al día.",
         "invalidName": "Un nombre de nota no puede contener: \\ / : * ? \" < > | # ^ [ ] o comenzar o terminar con un punto.",
-        "duplicateName": "Ya existe un programa con este nombre.",
+        "duplicateName": "Ya existe un día con este nombre.",
         "nameTaken": "Una nota con este nombre permanece en {folder}."
       }
     }

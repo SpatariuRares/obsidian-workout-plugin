@@ -419,7 +419,7 @@
       "setsIntro": "Blok `workout-sets` wyświetla dzisiejsze serie jako wiersze. Szare liczby oznaczają tę samą serię z poprzedniej sesji: zaznacz wiersz, aby zapisać, co zrobiłeś, lub wpisz to. Dotknij strzałki, aby zobaczyć protokół i notatki dla danej serii, a także edytować zapisaną serię.",
       "codeBlockWorkoutSets": "Zapisz dzisiejsze serie wiersz po wierszu",
       "thisWorkoutTitle": "Tylko zestawy z tego notatnika",
-      "thisWorkoutIntro": "Przy ustawieniu `thisWorkout: true` tabela lub wykres wyświetla tylko serie, które zostały zarejestrowane w danym notatniku, nawet jeśli inny notatnik ma tę samą nazwę (np. \"Dzień 1\" z archiwizowanego programu). Bez tego, wyświetlane są serie ćwiczeń z każdego treningu."
+      "thisWorkoutIntro": "Przy ustawieniu `thisWorkout: true` tabela lub wykres wyświetla tylko serie, które zostały zarejestrowane w danej notatce, nawet jeśli inny notatnik ma tę samą nazwę (np. \"Dzień 1\" z archiwizowanego programu). Bez tego, wyświetlane są serie ćwiczeń z każdego treningu."
     },
     "fileNames": {
       "dashboard": "Panel kontrolny",
@@ -903,18 +903,18 @@
       "groupLabel": {
         "superset": "Superset · {count}",
         "triset": "Triset · {count}",
-        "giantSet": "Duża kolekcja · {count}"
+        "giantSet": "Giant set · {count}"
       },
       "warmupSets": "Zestawy rozgrzewkowe",
       "warmupRounds": "Rundy rozgrzewkowe",
       "warmupHelper": "Wyłączone dla zestawów pracy i timera odpoczynku.",
-      "supersetTargetsNote": "W poprzedniej iteracji wartości dla każdego ćwiczenia dostarczają wskazówek w ramach zestawu ćwiczeń.",
+      "supersetTargetsNote": "Wartości z poprzedniego razu dla każdego ćwiczenia podpowiadają w superserii.",
       "restBetweenLabel": "Przerwa między ćwiczeniami",
       "restRoundLabel": "Przerwa w cyklu",
-      "restRoundFallbackHelper": "Wyłączone: używa {duration} spośród ćwiczeń",
-      "rhythmLabel": "Rytm ćwiczeń",
-      "rhythmNextRound": "następny runda",
-      "rhythmNextRoundNoTimer": "następny runda (bez timera)"
+      "restRoundFallbackHelper": "Nieustawione: używa {duration} z przerwy między ćwiczeniami",
+      "rhythmLabel": "Rytm rund",
+      "rhythmNextRound": "następna runda",
+      "rhythmNextRoundNoTimer": "następna runda (bez timera)"
     }
   },
   "settings": {
@@ -964,7 +964,7 @@
       "presetRestDesc": "Sekundy odpoczynku po pracy w każdej rundzie (0 oznacza brak odpoczynku).",
       "noCustomProtocols": "Obecnie nie zdefiniowano żadnych protokołów. Kliknij przycisk „Dodaj protokół”, aby go utworzyć.",
       "showWhatsNew": "Zobacz, co zmieniło się w każdej wersji wtyczki.",
-      "templateFolder": "Ścieżka do folderu zawierającego pliki szablonów (np. exercise-page.md). Domyślnie ustawia się na 'Szablony treningowe', jeśli pozostawione puste.",
+      "templateFolder": "Ścieżka do folderu zawierającego pliki szablonów (np. exercise-page.md). Domyślnie ustawia się na 'Workout Templates', jeśli pozostawione puste.",
       "generateDefaultTemplates": "Utwórz domyślny szablon strony ćwiczeń i odwołanie do tagów w skonfigurowanym folderze szablonów. Możesz dostosować te pliki, aby zmienić język i strukturę.",
       "showProgramWeek": "Wyświetl \"Tydzień N\" na kartach treningowych i sesyjnych: ile tygodni (od poniedziałku do niedzieli) trenowałeś, w tym tygodniu. Tygodnie, które pominiłeś, nie są liczone."
     },
@@ -1350,7 +1350,7 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "\"Progresywne obciążenie\" dotyczy tylko jednej ćwiczenia. Wybierz konkretne ćwiczenie lub zestaw ćwiczeń i trening, aby je skonfigurować."
+      "planUnavailable": "Progresja obciążeń dotyczy tylko tabeli jednego ćwiczenia. Wybierz konkretne ćwiczenie albo ćwiczenie i trening, aby je ustawić."
     },
     "chart": {
       "steps": {
@@ -1386,15 +1386,15 @@
   "createExercisePageWizard": {
     "steps": {
       "nameAndType": "Nazwa i typ",
-      "musclesAndFolder": "Męśnie i folder"
+      "musclesAndFolder": "Mięśnie i folder"
     }
   },
   "programs": {
     "messages": {
       "noFolder": "Najpierw ustaw folder dla bieżącego programu, w ustawieniach → Programy.",
       "folderMissing": "Obecny folder dla programu {folder} nie istnieje.",
-      "done": "Zarchiwizowane notatki {count} zapisane w {folder}.",
-      "stale": "Katalog uległ zmianie od czasu wyświetlenia. Sprawdź zaktualizowany plan i potwierdź ponownie.",
+      "done": "Zarchiwizowano {count} notatek w {folder}.",
+      "stale": "Folder zmienił się od czasu podglądu. Sprawdź zaktualizowany plan i potwierdź ponownie.",
       "nothing": "Nie ma niczego do archiwizacji.",
       "failed": "Archiwizacja zatrzymana w {note}: {error}",
       "noteMissing": "Notatka {path} nie istnieje już.",
@@ -1406,11 +1406,11 @@
     "settings": {
       "currentFolder": {
         "name": "Obecny folder programu",
-        "desc": "Folder zawierający notatki dotyczące treningu programu, którego obecnie wykonujesz. Utwórz nową archiwum, w którym zostaną zapisane notatki."
+        "desc": "Folder z notatkami treningowymi programu, który trenujesz teraz. Polecenie „Rozpocznij nowy program” archiwizuje notatki z tego folderu."
       },
       "archiveFolder": {
         "name": "Folder archiwalny",
-        "desc": "Gdzie przechowuje się archiwizowane programy, każdy w oddzielnym folderze. Zostaw puste, aby wskazać główny folder repozytorium."
+        "desc": "Gdzie trafiają zarchiwizowane programy, każdy w osobnym folderze. Zostaw puste, aby użyć głównego folderu skarbca."
       },
       "namePattern": {
         "name": "Nazwa archiwum",
@@ -1418,12 +1418,12 @@
       },
       "indexNote": {
         "name": "Obecna notatka w indeksie",
-        "desc": "Informacja, która zawiera notatki dotyczące bieżącego programu treningowego. Rozpoczęcie nowego programu powoduje jego ponowne zapisanie. Zostaw puste, jeśli nie ma notatek.",
+        "desc": "Notatka, która wymienia notatki bieżącego programu treningowego. Rozpoczęcie nowego programu przepisuje ją. Zostaw puste, aby nie mieć indeksu.",
         "placeholder": "np. Treningi/Program.md"
       },
       "writeIndex": {
         "name": "Zapisz indeks w archiwum",
-        "desc": "Gdy rozpoczynasz nowy program, dodaj notę indeksową w folderze archiwum, w której wymienisz wszystkie archiwizowane noty wraz z ćwiczeniami, a następnie zaktualizuj aktualną notę indeksową."
+        "desc": "Po rozpoczęciu nowego programu dodaj w folderze archiwum notatkę indeksową, która wymienia każdą zarchiwizowaną notatkę wraz z jej ćwiczeniami, i przepisz bieżącą notatkę indeksową."
       }
     },
     "index": {
@@ -1434,10 +1434,10 @@
     "preview": {
       "title": "Rozpocznij nowy program",
       "destination": "Zapisz w archiwum",
-      "notes": "Uwagi dotyczące archiwizacji ({count})",
+      "notes": "Notatki do zarchiwizowania ({count})",
       "noNotes": "Brak notatek dotyczących treningu do zapisania w {folder}.",
-      "legacySets": "{count} zestawy zostaną oznaczone przed dodaniem notatek do treningu, a otrzymają wtedy identyfikator notatki. Najpierw tworzona jest kopia zapasowa dziennika treningowego.",
-      "legacySetOne": "Jeśli zostanie zarejestrowany 1 zestaw przed dodaniem notatek do treningu, otrzyma on identyfikator notat. Najpierw tworzona jest kopia zapasowa dziennika treningu.",
+      "legacySets": "Zestawy zapisane przed nadaniem notatkom treningowym identyfikatorów ({count}) otrzymają identyfikator swojej notatki. Najpierw tworzona jest kopia zapasowa dziennika treningowego.",
+      "legacySetOne": "1 zestaw zapisany przed nadaniem notatkom treningowym identyfikatorów otrzyma identyfikator swojej notatki. Najpierw tworzona jest kopia zapasowa dziennika treningowego.",
       "idAssigned": "ID przypisane",
       "id": "id {id}",
       "counts": "{sessions} · {exercises}",
@@ -1468,8 +1468,8 @@
         "secondDuration": "Dzień może mieć tylko jeden blok określający czas trwania."
       },
       "warnings": {
-        "noPage": "{exercise} nie posiada strony z ćwiczeniami.",
-        "nameConflict": "Więcej niż jedna odpowiedź na stronę ćwiczeń dla {exercise}.",
+        "noPage": "Nie ma strony ćwiczenia dla {exercise}.",
+        "nameConflict": "Więcej niż jedna strona ćwiczenia pasuje do {exercise}.",
         "missingPreset": "Ustawienie timera {preset} już nie istnieje: timer działa z domyślnymi wartościami."
       },
       "intro": "Wypełnij każdy dzień zestawami ćwiczeń. Są one ułożone w następującej kolejności; każde ćwiczenie rozpoczyna własny rozdział.",
@@ -1490,7 +1490,7 @@
       "times": "{count} × {value}",
       "lastDays": "ostatnie {count} dni",
       "kinds": {
-        "workout-sets": "Ćwiczenia",
+        "workout-sets": "Ćwiczenie",
         "workout-chart": "Wykres",
         "workout-timer": "Timer",
         "workout-session": "Sesja",
@@ -1498,9 +1498,9 @@
       }
     },
     "summary": {
-      "create": "Uwagi dotyczące tworzenia ({count})",
+      "create": "Notatki do utworzenia ({count})",
       "createTag": "Utwórz",
-      "noDays": "Brak nowych not: tylko obecne noty są archiwizowane.",
+      "noDays": "Brak nowych notatek: tylko obecne notatki są archiwizowane.",
       "alreadyCreated": "Już utworzone: {notes}",
       "loading": "Wczytywanie planu…"
     },
@@ -1520,8 +1520,8 @@
       "errors": {
         "emptyName": "Nadaj dniu nazwę.",
         "invalidName": "Nazwa notatki nie może zawierać znaków: \\ / : * ? \" < > | # ^ [ ] ani nie może zaczynać się ani kończyć kropką.",
-        "duplicateName": "Kolejny dzień już ma to nazewisko.",
-        "nameTaken": "Notatka z tym nazewaniem pozostaje w {folder}."
+        "duplicateName": "Inny dzień ma już tę nazwę.",
+        "nameTaken": "Notatka o tej nazwie już znajduje się w {folder}."
       }
     }
   }

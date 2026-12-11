@@ -418,7 +418,7 @@
       "setsTitle": "Registrar séries no celular",
       "setsIntro": "Um bloco `workout-sets` mostra as séries de hoje como linhas. Os números em cinza são a mesma série da última vez: marque uma linha para registrá-la como está, ou digite o que você fez. Toque na seta para ver o protocolo e as notas da série, e em uma série registrada para editá-la.",
       "codeBlockWorkoutSets": "Registre as séries de hoje, linha por linha",
-      "thisWorkoutTitle": "Apenas os conjuntos deste exemplo",
+      "thisWorkoutTitle": "Apenas as séries deste exemplo",
       "thisWorkoutIntro": "Com `thisWorkout: true`, uma tabela ou gráfico mostra apenas os exercícios registrados na anotação em que foram escritos, mesmo quando outra anotação tem o mesmo nome (por exemplo, o \"Dia 1\" de um programa arquivado). Sem isso, mostra os exercícios de todos os treinos."
     },
     "fileNames": {
@@ -682,7 +682,7 @@
       "sound": "Som",
       "useCurrentWorkout": "Usar treino atual",
       "useCurrentWorkoutFile": "Usar arquivo do treino atual",
-      "thisWorkout": "Apenas os conjuntos desta anotação"
+      "thisWorkout": "Apenas as séries desta anotação"
     },
     "confirmAction": "Confirmar ação",
     "csvExercise": "Exercício com CSV",
@@ -895,19 +895,19 @@
     "wizard": {
       "exercises": "Exercícios",
       "exerciseSlot": "Exercício {letter}",
-      "chooseExerciseSlot": "Selecione a atividade {letter}",
+      "chooseExerciseSlot": "Selecione o exercício {letter}",
       "moveExerciseUp": "Mover exercício {letter} para cima",
       "moveExerciseDown": "Mover exercício {letter} para baixo",
       "removeExercise": "Remover exercício {letter}",
       "addExercise": "Adicionar exercício",
       "groupLabel": {
         "superset": "Superset · {count}",
-        "triset": "Treino em séries · {count}",
+        "triset": "Triset · {count}",
         "giantSet": "Conjunto gigante · {count}"
       },
-      "warmupSets": "Conjuntos de aquecimento",
+      "warmupSets": "Séries de aquecimento",
       "warmupRounds": "Rodadas de aquecimento",
-      "warmupHelper": "Excluído de conjuntos de trabalho e temporizador de descanso.",
+      "warmupHelper": "Não conta nas séries de trabalho nem no temporizador de descanso.",
       "supersetTargetsNote": "Na última vez, os valores por exercício fornecem dicas em um superset.",
       "restBetweenLabel": "Tempo de descanso entre os exercícios",
       "restRoundLabel": "Descanso por rodada",
@@ -964,9 +964,9 @@
       "presetRestDesc": "Segundos de descanso após o trabalho de cada rodada (0 para nenhum descanso).",
       "noCustomProtocols": "Ainda não há protocolos. Clique em \"Adicionar protocolo\" para criar um.",
       "showWhatsNew": "Veja o que mudou em cada versão do plugin.",
-      "templateFolder": "Caminho para a pasta que contém os arquivos de modelo (por exemplo, exercise-page.md). O valor padrão é 'Modelos de Treino' quando deixado em branco.",
+      "templateFolder": "Caminho para a pasta que contém os arquivos de modelo (por exemplo, exercise-page.md). O valor padrão é 'Workout Templates' quando deixado em branco.",
       "generateDefaultTemplates": "Gere o modelo padrão da página de exercícios e a referência de tags na pasta de modelos configurada. Você pode personalizar esses arquivos para alterar o idioma e a estrutura.",
-      "showProgramWeek": "Exibir \"Semana N\" nas cartas de treino e sessões: o número de semanas (de segunda a domingo) em que você treinou, incluindo esta. As semanas em que você não treinou não são contadas."
+      "showProgramWeek": "Exibir \"Semana N\" nos cartões de treino e sessões: o número de semanas (de segunda a domingo) em que você treinou, incluindo esta. As semanas em que você não treinou não são contadas."
     },
     "mcpServer": {
       "name": "Servidor MCP para agentes de IA",
@@ -1305,7 +1305,7 @@
       "planningFor": "Planejamento {exercise}",
       "review": "Revisar",
       "restSectionTimer": "Temporizador da seção",
-      "restValue": "{seconds} após cada conjunto",
+      "restValue": "{seconds} após cada série",
       "workoutDefault": "{note} (esta nota)",
       "workoutDefaultPick": "Anotação do dia"
     },
@@ -1326,7 +1326,7 @@
     "buyMeACoffee": "Me pague um café",
     "olderReleases": "Versões anteriores no GitHub",
     "releases": {
-      "v3_8_0": "**Inicie um novo programa de uma vez.** O comando \"Iniciar novo programa\" agora é um assistente: confira o que será arquivado, dê nome aos dias do seu novo plano, preencha cada dia com exercícios, gráficos, timers, a sessão e os blocos de duração, e confirme uma vez. Arraste um bloco pela alça (ou selecione-o e pressione ↑ ou ↓) para colocá-lo onde você treina, dentro do seu dia. As anotações antigas vão para o arquivo, e cada novo dia ganha uma anotação própria que começa na Semana 1. Nada é gravado antes da sua confirmação.\n\n**As séries conhecem a anotação de treino delas.** Uma série registrada a partir de uma anotação de treino agora grava o id dessa anotação (a anotação ganha um `id` no frontmatter, e o registro, uma coluna `workoutId`), então dois treinos com o mesmo nome, como o \"Day 1\" de um programa antigo e o de um novo, mantêm as próprias séries, a \"Última vez\" e a semana. As séries registradas antes continuam funcionando como antes, e recebem o id da anotação quando você a arquivar.\n\n**Apenas as séries desta anotação.** `workout-log` e `workout-chart` têm uma nova opção, \"Apenas os conjuntos desta anotação\" (`thisWorkout: true`), que mostra só as séries registradas a partir da anotação em que o bloco está escrito.\n\n**Os recursos beta estão ativados.** Os recursos em beta agora também ficam ativados depois de uma atualização, e não só numa instalação nova. Desative os que você não quiser em Configurações → Recursos beta.",
+      "v3_8_0": "**Inicie um novo programa de uma vez.** O comando \"Iniciar novo programa\" agora é um assistente: confira o que será arquivado, dê nome aos dias do seu novo plano, preencha cada dia com exercícios, gráficos, timers, a sessão e os blocos de duração, e confirme uma vez. Arraste um bloco pela alça (ou selecione-o e pressione ↑ ou ↓) para colocá-lo onde você treina, dentro do seu dia. As anotações antigas vão para o arquivo, e cada novo dia ganha uma anotação própria que começa na Semana 1. Nada é gravado antes da sua confirmação.\n\n**As séries conhecem a anotação de treino delas.** Uma série registrada a partir de uma anotação de treino agora grava o id dessa anotação (a anotação ganha um `id` no frontmatter, e o registro, uma coluna `workoutId`), então dois treinos com o mesmo nome, como o \"Day 1\" de um programa antigo e o de um novo, mantêm as próprias séries, a \"Última vez\" e a semana. As séries registradas antes continuam funcionando como antes, e recebem o id da anotação quando você a arquivar.\n\n**Apenas as séries desta anotação.** `workout-log` e `workout-chart` têm uma nova opção, \"Apenas as séries desta anotação\" (`thisWorkout: true`), que mostra só as séries registradas a partir da anotação em que o bloco está escrito.\n\n**Os recursos beta estão ativados.** Os recursos em beta agora também ficam ativados depois de uma atualização, e não só numa instalação nova. Desative os que você não quiser em Configurações → Recursos beta.",
       "v3_7_0": "**A semana do seu programa nos cartões de treino.** Os cartões `workout-sets` e `workout-session` mostram \"Semana N\": quantas semanas (de segunda a domingo) você treinou aquele treino, contando esta, segundo o seu registro. As semanas que você pular não são contadas, então, depois de uma pausa, você retoma de onde parou. Desative em Configurações → Exibir a semana nos cartões de treino.\n\n**Apelidos de exercício.** Dê a uma página de exercício outros nomes no campo `aliases` dela (por exemplo, \"BP\" ou \"Panca piana\" para Supino). Digitar um apelido encontra a página, as séries são registradas com o nome da página, e os blocos `workout-log` e `workout-chart` que citam um apelido mostram as séries da página. Um nome que duas páginas reivindicam é sinalizado, em vez de ser escolhido ao acaso.\n\n**Nomes sem página.** A auditoria de nomes de exercício agora também lista os nomes do seu registro que nenhuma página ou apelido encontra, com quantas séries tem cada um, e permite adicionar um deles como apelido. Em Configurações → Recursos beta, \"Perguntar sobre nomes de exercício desconhecidos\" pergunta o que fazer quando você registra um nome que não encontra página: adicioná-lo como apelido, criar uma página ou mantê-lo.\n\n**Servidor MCP para agentes de IA.** Agentes de IA como o Claude Code podem ler seu registro com as regras próprias do plugin pelo servidor MCP opcional do Workout Planner, um download separado para computadores. Em Configurações → Como começar há um link para ele.",
       "v3_6_0": "Agora, formulários passo a passo guiam você na criação e edição de registros de treino, séries, gráficos, temporizadores e painéis de controle, além da criação de páginas de exercício.\n\nAs séries de aquecimento são registradas separadamente das séries de trabalho. Agora você pode agrupar vários exercícios em um superset, definir o número de rodadas e o descanso entre eles, e acompanhar o superset em um treino guiado, com uma estimativa de duração atualizada.",
       "v3_5_0": "**Escolha onde ficam os seus modelos.** Configurações → Modelos tem uma nova opção \"Caminho da pasta de modelos\", então o modelo da página de exercício (`exercise-page.md`) não precisa mais ficar em `Workout Templates`. Deixe-a vazia para manter a pasta padrão.\n\n**Os nomes dos exercícios são links.** O título de um bloco `workout-sets` agora leva à página do exercício, como `[[Squat]]`: clique nele, ou Mod/clique do meio para abrir em uma nova aba, e passe o mouse para ver a Pré-visualização da página.\n\n**Apoie o plugin.** A janela Novidades tem um botão \"Me pague um café\", se quiser agradecer.",
@@ -1350,7 +1350,7 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "O \"carrinho de treino progressivo\" se aplica apenas a uma tabela com um único exercício. Escolha um exercício ou um treino específico para configurá-lo."
+      "planUnavailable": "As metas de sobrecarga progressiva só se aplicam a uma tabela de um único exercício. Escolha um exercício, ou um exercício e um treino, para configurá-las."
     },
     "chart": {
       "steps": {
@@ -1378,7 +1378,7 @@
       "fields": "Valores",
       "details": "Detalhes",
       "plan": "Plano",
-      "rest": "Descansar",
+      "rest": "Descanso",
       "target": "O que exibir",
       "display": "Exibir"
     }
@@ -1393,14 +1393,14 @@
     "messages": {
       "noFolder": "Defina a pasta do programa atual primeiro, em Configurações → Programas.",
       "folderMissing": "A pasta do programa atual {folder} não existe.",
-      "done": "Arquivadas as notas {count} para {folder}.",
+      "done": "{count} notas arquivadas em {folder}.",
       "stale": "A pasta foi alterada desde a visualização. Verifique o plano atualizado e confirme novamente.",
       "nothing": "Não há nada para arquivar.",
       "failed": "O processo de arquivamento foi interrompido em {note}: {error}",
       "noteMissing": "A anotação {path} não está mais presente.",
       "error": "Não foi possível ler a pasta do programa atual: {error}",
       "created": "Criadas {count} notas em {folder}.",
-      "createdOne": "Criado 1 anotação em {folder}.",
+      "createdOne": "1 nota criada em {folder}.",
       "invalid": "Alguns dias não podem ser criados com seus nomes. Volte para a lista de dias e corrija-os."
     },
     "settings": {
@@ -1436,8 +1436,8 @@
       "destination": "Arquivar para",
       "notes": "Observações para arquivar ({count})",
       "noNotes": "Não há anotações de treino para arquivar em {folder}.",
-      "legacySets": "{count} conjuntos são registrados antes de as anotações do treino terem um ID, e receberão o ID da sua anotação. O registro do treino é feito primeiro.",
-      "legacySetOne": "Se um conjunto de anotações for registrado antes de as anotações do treino terem um ID, ele receberá o ID das anotações. O registro do treino é feito primeiro.",
+      "legacySets": "{count} séries registradas antes de as anotações do treino terem um ID receberão o ID da sua anotação. O registro do treino é feito primeiro.",
+      "legacySetOne": "1 série registrada antes de as anotações do treino terem um ID receberá o ID da sua anotação. O registro do treino é feito primeiro.",
       "idAssigned": "ID atribuído agora",
       "id": "ID {id}",
       "counts": "{sessions} · {exercises}",
@@ -1469,7 +1469,7 @@
       },
       "warnings": {
         "noPage": "{exercise} não possui uma página de exercícios.",
-        "nameConflict": "Existem mais de uma páginas de exercícios com respostas para {exercise}.",
+        "nameConflict": "Mais de uma página de exercício responde por {exercise}.",
         "missingPreset": "A configuração do temporizador {preset} não existe mais: o temporizador funciona com os valores padrão."
       },
       "intro": "Preencha cada dia com blocos. Eles estão organizados nesta ordem; cada exercício inicia uma seção própria.",
@@ -1486,13 +1486,13 @@
       "move": "Bloco de movimentação",
       "moveHint": "Arraste um bloco usando sua alça, ou selecione-o e pressione as teclas ↑ ou ↓, para movê-lo dentro do seu dia.",
       "superset": "Superset",
-      "sets": "{count} conjuntos",
+      "sets": "{count} séries",
       "times": "{count} × {value}",
       "lastDays": "últimos {count} dias",
       "kinds": {
         "workout-sets": "Exercício",
         "workout-chart": "Gráfico",
-        "workout-timer": "Cronômetro",
+        "workout-timer": "Temporizador",
         "workout-session": "Sessão",
         "workout-duration": "Duração"
       }

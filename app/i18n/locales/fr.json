@@ -682,7 +682,7 @@
       "sound": "Son",
       "useCurrentWorkout": "Utiliser l'entraînement actuel",
       "useCurrentWorkoutFile": "Utiliser le fichier d'entraînement actuel",
-      "thisWorkout": "Seulement les ensembles de cette note"
+      "thisWorkout": "Seulement les séries de cette note"
     },
     "confirmAction": "Confirmer l'action",
     "csvExercise": "Exercice CSV",
@@ -903,18 +903,18 @@
       "groupLabel": {
         "superset": "Superset · {count}",
         "triset": "Triset · {count}",
-        "giantSet": "Ensemble \"Giant Set\" · {count}"
+        "giantSet": "Giant set · {count}"
       },
-      "warmupSets": "Ensembles de préparation",
-      "warmupRounds": "Rondes d'échauffement",
-      "warmupHelper": "Exclu des ensembles de travail et de l'horloge de repos.",
-      "supersetTargetsNote": "Les valeurs précédentes, par exercice, fournissent des indications dans un ensemble de données.",
+      "warmupSets": "Séries d'échauffement",
+      "warmupRounds": "Tours d'échauffement",
+      "warmupHelper": "Exclu des séries de travail et du minuteur de repos.",
+      "supersetTargetsNote": "Les valeurs de la dernière fois, par exercice, donnent des indications dans un superset.",
       "restBetweenLabel": "Repos entre les exercices",
       "restRoundLabel": "Repos par tour",
-      "restRoundFallbackHelper": "Annulé : utilise {duration} parmi les exercices.",
-      "rhythmLabel": "Rythme de la répétition",
-      "rhythmNextRound": "prochaine manche",
-      "rhythmNextRoundNoTimer": "prochaine manche (sans minuteur)"
+      "restRoundFallbackHelper": "Non défini : utilise {duration} du repos entre exercices.",
+      "rhythmLabel": "Cadence des tours",
+      "rhythmNextRound": "tour suivant",
+      "rhythmNextRoundNoTimer": "tour suivant (sans minuteur)"
     }
   },
   "settings": {
@@ -964,9 +964,9 @@
       "noCustomProtocols": "Aucun protocole n'est défini pour le moment. Cliquez sur « Ajouter un protocole » pour en créer un.",
       "weeklyGoal": "Jours d'entraînement par semaine qui maintiennent votre série, dans le résumé du tableau de bord et le calendrier d'entraînement.",
       "showWhatsNew": "Voir ce qui a changé dans chaque version du plugin.",
-      "templateFolder": "Chemin vers le dossier contenant les fichiers de modèle (par exemple, exercise-page.md). Par défaut, il s'agit de « Modèles d'entraînement » lorsque ce champ est laissé vide.",
+      "templateFolder": "Chemin vers le dossier contenant les fichiers de modèle (par exemple, exercise-page.md). Par défaut, il s'agit de « Workout Templates » lorsque ce champ est laissé vide.",
       "generateDefaultTemplates": "Générez un modèle de page d'exercice par défaut et une référence de balises dans le dossier des modèles configuré. Vous pouvez personnaliser ces fichiers pour modifier la langue et la structure.",
-      "showProgramWeek": "Afficher \"Semaine N\" sur les cartes d'entraînement et les sessions : nombre de semaines (du lundi au dimanche) pendant lesquelles vous avez suivi cet entraînement. Les semaines non suivies ne sont pas comptabilisées."
+      "showProgramWeek": "Afficher \"Semaine N\" sur les cartes d'entraînement et les séances : nombre de semaines (du lundi au dimanche) pendant lesquelles vous avez suivi cet entraînement. Les semaines non suivies ne sont pas comptabilisées."
     },
     "mcpServer": {
       "name": "Serveur MCP pour agents IA",
@@ -1073,7 +1073,7 @@
       "intro": "Nouvelles fonctionnalités à essayer avant qu'elles soient prêtes pour tout le monde. Elles sont activées et peuvent encore changer : désactivez celles que vous ne voulez pas.",
       "disabledBlock": "{feature} est une fonctionnalité en version bêta. Activez-la dans Paramètres → Fonctionnalités bêta pour utiliser ce bloc.",
       "unmatchedExerciseNames": {
-        "name": "Demander pour les noms d'exercices inconnus",
+        "name": "Demander quoi faire des noms d'exercices inconnus",
         "desc": "Lorsque vous enregistrez une série sous un nom qui ne correspond à aucune page d'exercice, choisissez de l'ajouter comme alias d'une page, de créer une nouvelle page ou de le garder tel quel."
       },
       "startNewProgram": {
@@ -1305,7 +1305,7 @@
       "planningFor": "Planification {exercise}",
       "review": "Revoir",
       "restSectionTimer": "Le minuteur de la section",
-      "restValue": "{seconds} après chaque ensemble",
+      "restValue": "{seconds}s après chaque série",
       "workoutDefault": "{note} (cette note)",
       "workoutDefaultPick": "Note de la journée"
     },
@@ -1315,7 +1315,7 @@
     "warmupNumber": "W{set}",
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
-    "addRound": "Ajouter une manche",
+    "addRound": "Ajouter un tour",
     "removeRound": "Supprimer le tour",
     "workoutPlaceholderPick": "Vide : la note de la journée"
   },
@@ -1326,8 +1326,8 @@
     "buyMeACoffee": "Offrez-moi un café",
     "olderReleases": "Versions précédentes sur GitHub",
     "releases": {
-      "v3_8_0": "**Démarrer un nouveau programme en une fois.** La commande « Démarrer un nouveau programme » est désormais un assistant : vérifiez ce qui sera archivé, nommez les jours de votre nouveau plan, remplissez chaque jour avec des exercices, des graphiques, des minuteurs, les blocs de séance et de durée, puis confirmez une seule fois. Faites glisser un bloc par sa poignée (ou sélectionnez-le et appuyez sur ↑ ou ↓) pour le placer là où vous vous entraînez, dans son jour. Les anciennes notes sont déplacées dans l'archive, et chaque nouveau jour reçoit sa propre note, qui commence à la Semaine 1. Rien n'est écrit avant votre confirmation.\n\n**Les séries connaissent leur note d'entraînement.** Une série enregistrée depuis une note d'entraînement garde désormais l'id de cette note (la note reçoit un `id` dans son frontmatter, et le journal une colonne `workoutId`). Ainsi, deux entraînements portant le même nom, comme le « Jour 1 » d'un ancien et d'un nouveau programme, gardent chacun leurs propres séries, leur « Dernière fois » et leur semaine. Les séries enregistrées avant continuent de fonctionner comme avant, et reçoivent l'id de leur note lorsque vous l'archivez.\n\n**Seulement les séries de cette note.** `workout-log` et `workout-chart` ont une nouvelle option, « Seulement les ensembles de cette note » (`thisWorkout: true`), qui n'affiche que les séries enregistrées depuis la note dans laquelle le bloc est écrit.\n\n**Les fonctionnalités bêta sont activées.** Les fonctionnalités en bêta sont désormais activées aussi après une mise à jour, et pas seulement sur une nouvelle installation. Désactivez celles que vous ne voulez pas dans Paramètres → Fonctionnalités bêta.",
-      "v3_7_0": "**La semaine de votre programme sur les cartes d'entraînement.** Les cartes `workout-sets` et `workout-session` affichent « Semaine N » : le nombre de semaines (du lundi au dimanche) pendant lesquelles vous avez suivi cet entraînement, celle-ci comprise, d'après votre journal. Les semaines sautées ne sont pas comptées : après une pause, vous reprenez donc là où vous en étiez. Désactivez-le dans Paramètres → Afficher la semaine sur les cartes d'entraînement.\n\n**Alias d'exercices.** Donnez à une page d'exercice d'autres noms dans son `aliases` (par exemple « BP » ou « Panca piana » pour Bench Press). Taper un alias retrouve la page, les séries sont enregistrées sous le nom de la page, et les blocs `workout-log` et `workout-chart` désignés par un alias affichent les séries de la page. Un nom que deux pages revendiquent est signalé au lieu d'être choisi au hasard.\n\n**Noms sans page.** L'audit des noms d'exercices liste désormais aussi les noms de votre journal qu'aucune page ni aucun alias ne retrouve, avec le nombre de séries de chacun, et permet d'en ajouter un comme alias. Dans Paramètres → Fonctionnalités bêta, « Demander pour les noms d'exercices inconnus » demande quoi faire lorsque vous enregistrez un nom qui ne retrouve aucune page : l'ajouter comme alias, créer une page ou le garder.\n\n**Serveur MCP pour agents IA.** Les agents IA comme Claude Code peuvent lire votre journal avec les règles propres au plugin, grâce au serveur MCP Workout Planner facultatif, un téléchargement séparé pour ordinateurs. Paramètres → Premiers pas contient un lien vers celui-ci.",
+      "v3_8_0": "**Démarrer un nouveau programme en une fois.** La commande « Démarrer un nouveau programme » est désormais un assistant : vérifiez ce qui sera archivé, nommez les jours de votre nouveau plan, remplissez chaque jour avec des exercices, des graphiques, des minuteurs, les blocs de séance et de durée, puis confirmez une seule fois. Faites glisser un bloc par sa poignée (ou sélectionnez-le et appuyez sur ↑ ou ↓) pour le placer là où vous vous entraînez, dans son jour. Les anciennes notes sont déplacées dans l'archive, et chaque nouveau jour reçoit sa propre note, qui commence à la Semaine 1. Rien n'est écrit avant votre confirmation.\n\n**Les séries connaissent leur note d'entraînement.** Une série enregistrée depuis une note d'entraînement garde désormais l'id de cette note (la note reçoit un `id` dans son frontmatter, et le journal une colonne `workoutId`). Ainsi, deux entraînements portant le même nom, comme le « Jour 1 » d'un ancien et d'un nouveau programme, gardent chacun leurs propres séries, leur « Dernière fois » et leur semaine. Les séries enregistrées avant continuent de fonctionner comme avant, et reçoivent l'id de leur note lorsque vous l'archivez.\n\n**Seulement les séries de cette note.** `workout-log` et `workout-chart` ont une nouvelle option, « Seulement les séries de cette note » (`thisWorkout: true`), qui n'affiche que les séries enregistrées depuis la note dans laquelle le bloc est écrit.\n\n**Les fonctionnalités bêta sont activées.** Les fonctionnalités en bêta sont désormais activées aussi après une mise à jour, et pas seulement sur une nouvelle installation. Désactivez celles que vous ne voulez pas dans Paramètres → Fonctionnalités bêta.",
+      "v3_7_0": "**La semaine de votre programme sur les cartes d'entraînement.** Les cartes `workout-sets` et `workout-session` affichent « Semaine N » : le nombre de semaines (du lundi au dimanche) pendant lesquelles vous avez suivi cet entraînement, celle-ci comprise, d'après votre journal. Les semaines sautées ne sont pas comptées : après une pause, vous reprenez donc là où vous en étiez. Désactivez-le dans Paramètres → Afficher la semaine sur les cartes d'entraînement.\n\n**Alias d'exercices.** Donnez à une page d'exercice d'autres noms dans son `aliases` (par exemple « BP » ou « Panca piana » pour Bench Press). Taper un alias retrouve la page, les séries sont enregistrées sous le nom de la page, et les blocs `workout-log` et `workout-chart` désignés par un alias affichent les séries de la page. Un nom que deux pages revendiquent est signalé au lieu d'être choisi au hasard.\n\n**Noms sans page.** L'audit des noms d'exercices liste désormais aussi les noms de votre journal qu'aucune page ni aucun alias ne retrouve, avec le nombre de séries de chacun, et permet d'en ajouter un comme alias. Dans Paramètres → Fonctionnalités bêta, « Demander quoi faire des noms d'exercices inconnus » demande quoi faire lorsque vous enregistrez un nom qui ne retrouve aucune page : l'ajouter comme alias, créer une page ou le garder.\n\n**Serveur MCP pour agents IA.** Les agents IA comme Claude Code peuvent lire votre journal avec les règles propres au plugin, grâce au serveur MCP Workout Planner facultatif, un téléchargement séparé pour ordinateurs. Paramètres → Premiers pas contient un lien vers celui-ci.",
       "v3_6_0": "Des formulaires pas à pas vous guident désormais dans la création et la modification des journaux d'entraînement, des séries, des graphiques, des minuteurs et des tableaux de bord, ainsi que dans la création de pages d'exercice.\n\nLes séries d'échauffement sont suivies séparément des séries de travail. Vous pouvez désormais regrouper plusieurs exercices en un superset, définir le nombre de tours et le repos entre eux, et suivre le superset dans un entraînement guidé avec une estimation de durée mise à jour.",
       "v3_5_0": "**Choisissez où vivent vos modèles.** Paramètres → Modèles a une nouvelle option « Chemin du dossier des modèles », si bien que le modèle de page d'exercice (`exercise-page.md`) n'a plus besoin d'être dans `Workout Templates`. Laissez-la vide pour garder le dossier par défaut.\n\n**Les noms d'exercices sont des liens.** Le titre d'un bloc `workout-sets` renvoie désormais vers la page de l'exercice, comme `[[Squat]]` : cliquez dessus, ou Mod/clic molette pour l'ouvrir dans un nouvel onglet, et survolez-le pour l'aperçu de page.\n\n**Soutenez le plugin.** La fenêtre Nouveautés a un bouton « Offrez-moi un café », si vous souhaitez remercier l'auteur.",
       "v3_4_0": "**Le même exercice deux fois dans un entraînement.** Lorsqu'une note d'entraînement contient deux blocs `workout-sets` du même exercice (par exemple des extensions de jambes dans un superset, puis à nouveau en drop sets), chaque bloc garde désormais ses propres séries : les séries cochées dans l'un ne s'affichent plus dans l'autre, la dernière fois proposée vient de ce bloc, et la séance guidée compte chaque série pour le bon exercice. Le journal reçoit pour cela une nouvelle colonne `blockId` ; les séries enregistrées avant la mise à jour, ou depuis le formulaire du journal, restent affichées dans tous les blocs de l'exercice.",
@@ -1350,13 +1350,13 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "Les programmes d'entraînement progressif ne s'appliquent qu'à un seul exercice. Choisissez un exercice spécifique ou une combinaison d'exercices et de séances pour les mettre en place."
+      "planUnavailable": "Les objectifs de surcharge progressive ne s'appliquent qu'à un tableau d'un seul exercice. Choisissez un exercice spécifique, ou un exercice et un entraînement, pour les définir."
     },
     "chart": {
       "steps": {
         "chartType": "Type de graphique",
         "data": "Données",
-        "display": "Afficher"
+        "display": "Affichage"
       }
     },
     "timerSteps": {
@@ -1366,7 +1366,7 @@
     "timer": {
       "durationInvalid": "Indiquez une durée d'au moins 1 seconde.",
       "restInvalid": "Entrez une durée de repos de 0 secondes ou plus.",
-      "roundsInvalid": "Indiquez au moins 1 manche."
+      "roundsInvalid": "Indiquez au moins 1 tour."
     },
     "back": "Retour",
     "next": "Suivant",
@@ -1378,9 +1378,9 @@
       "fields": "Valeurs",
       "details": "Détails",
       "plan": "Plan",
-      "rest": "Repose",
+      "rest": "Repos",
       "target": "Que montrer",
-      "display": "Afficher"
+      "display": "Affichage"
     }
   },
   "createExercisePageWizard": {
@@ -1393,27 +1393,27 @@
     "messages": {
       "noFolder": "Définissez d'abord le dossier du programme actuel, dans les Paramètres → Programmes.",
       "folderMissing": "Le dossier correspondant au programme actuel {folder} n'existe pas.",
-      "done": "Notes archivées {count} vers {folder}.",
+      "done": "{count} notes archivées dans {folder}.",
       "stale": "Le dossier a été modifié depuis la prévisualisation. Vérifiez le plan mis à jour et confirmez à nouveau.",
       "nothing": "Il n'y a rien à archiver.",
       "failed": "L'archivage s'est arrêté à {note} : {error}",
       "noteMissing": "La note {path} n'est plus présente.",
       "error": "Impossible de lire le dossier du programme actuel : {error}",
-      "created": "Créé {count} notes dans {folder}.",
-      "createdOne": "Créé 1 note dans {folder}.",
+      "created": "{count} notes créées dans {folder}.",
+      "createdOne": "1 note créée dans {folder}.",
       "invalid": "Certains jours ne peuvent pas être créés avec leur nom. Retournez à la liste des jours et corrigez-les."
     },
     "settings": {
       "currentFolder": {
         "name": "Dossier du programme actuel",
-        "desc": "Le dossier contenant les notes de l'entraînement du programme que vous suivez actuellement. Créez un nouvel archiv pour les notes."
+        "desc": "Le dossier contenant les notes de l'entraînement du programme que vous suivez actuellement. Démarrer un nouveau programme y archive ces notes."
       },
       "archiveFolder": {
         "name": "Dossier d'archives",
-        "desc": "Où sont stockées les applications archivées, chacune dans son propre dossier. Laisser vide pour le dossier racine du coffre-fort."
+        "desc": "Où sont rangés les programmes archivés, chacun dans son propre dossier. Laisser vide pour la racine du coffre."
       },
       "namePattern": {
-        "name": "Nom du fichier archivé",
+        "name": "Nom de l'archive",
         "desc": "Le nom d'un nouveau dossier d'archive. {date} correspond à la date d'archivage, au format AAAA-MM-JJ."
       },
       "indexNote": {
@@ -1436,13 +1436,13 @@
       "destination": "Archiver vers",
       "notes": "Notes pour l'archivage ({count})",
       "noNotes": "Aucune note d'entraînement à archiver dans {folder}.",
-      "legacySets": "{count} ensembles seront enregistrés avant que les notes d'entraînement n'aient un identifiant, et recevront l'identifiant de leur note. Les notes d'entraînement sont sauvegardées en premier.",
-      "legacySetOne": "Si un ensemble est enregistré avant que les notes d'entraînement n'aient un ID, il recevra l'ID de ses notes. Les notes d'entraînement sont sauvegardées en premier.",
+      "legacySets": "{count} séries enregistrées avant que les notes d'entraînement aient un identifiant recevront celui de leur note. Le journal d'entraînement est sauvegardé en premier.",
+      "legacySetOne": "1 série enregistrée avant que les notes d'entraînement aient un identifiant recevra celui de sa note. Le journal d'entraînement est sauvegardé en premier.",
       "idAssigned": "Identifiant attribué",
       "id": "id {id}",
       "counts": "{sessions} · {exercises}",
-      "sessions": "{count} sessions",
-      "sessionOne": "1 session",
+      "sessions": "{count} séances",
+      "sessionOne": "1 séance",
       "exercises": "{count} exercices",
       "exerciseOne": "1 exercice",
       "noteDetail": "{id} · {counts}",
@@ -1458,7 +1458,7 @@
       "writeIndex": "Notes sur la création de l'index",
       "indexNotes": "Notes de l'index ({count})",
       "indexCreate": "Créer",
-      "indexRewrite": "Réécriture",
+      "indexRewrite": "Réécrire",
       "confirm": "Archiver et démarrer",
       "moved": "Déjà déplacé : {notes}"
     },
@@ -1469,24 +1469,24 @@
       },
       "warnings": {
         "noPage": "{exercise} n'a pas de page d'exercices.",
-        "nameConflict": "Plusieurs pages de réponses à l'exercice correspondent à {exercise}.",
-        "missingPreset": "La configuration de minuterie {preset} n'existe plus : la minuterie fonctionne avec les valeurs par défaut."
+        "nameConflict": "Plusieurs pages d'exercices correspondent à {exercise}.",
+        "missingPreset": "Le préréglage de minuteur {preset} n'existe plus : le minuteur utilise les valeurs par défaut."
       },
-      "intro": "Remplissez chaque jour avec des exercices. Ils sont présentés dans cet ordre ; chaque exercice commence une section distincte.",
+      "intro": "Remplissez chaque jour avec des blocs. Ils sont présentés dans cet ordre ; chaque exercice commence une section distincte.",
       "noDays": "Aucun jour à remplir : ajoutez des jours dans l'étape précédente, ou passez directement à l'archivage.",
       "unnamed": "Jour non nommé",
       "empty": "Aucun bloc créé pour le moment.",
       "addExercise": "+ Exercice",
-      "addChart": "+ Ajouter un graphique",
-      "addTimer": "+ Définir un minuteur",
-      "addSession": "+ Session",
+      "addChart": "+ Graphique",
+      "addTimer": "+ Minuteur",
+      "addSession": "+ Séance",
       "addDuration": "+ Durée",
       "edit": "Modifier",
       "remove": "Supprimer",
-      "move": "Bloc de déplacement",
+      "move": "Déplacer le bloc",
       "moveHint": "Faites glisser un bloc en utilisant sa poignée, ou sélectionnez-le et appuyez sur les flèches ↑ ou ↓ pour le déplacer dans sa journée.",
       "superset": "superset",
-      "sets": "{count} ensembles",
+      "sets": "{count} séries",
       "times": "{count} × {value}",
       "lastDays": "derniers {count} jours",
       "kinds": {
@@ -1498,7 +1498,7 @@
       }
     },
     "summary": {
-      "create": "Conseils pour la création ({count})",
+      "create": "Notes à créer ({count})",
       "createTag": "Créer",
       "noDays": "Aucune nouvelle note n'est enregistrée : seules les notes existantes sont archivées.",
       "alreadyCreated": "Déjà créé : {notes}",

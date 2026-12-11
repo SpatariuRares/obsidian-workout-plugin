@@ -84,7 +84,7 @@
       "title": "字段映射",
       "empty": "尚未进行任何字段映射：请添加一个，以便将其值导入到新的类型中。",
       "from": "从",
-      "to": "为了"
+      "to": "到"
     },
     "preview": {
       "noEntries": "未找到此训练动作的记录",
@@ -419,7 +419,7 @@
       "setsIntro": "一个 `workout-sets` 代码块以行的形式显示今天的组。灰色数字是上次同一组的数值：勾选一行即可按原样记录，也可以输入您实际完成的数值。点击箭头可查看该组的训练方案和备注，点击已记录的组即可编辑。",
       "codeBlockWorkoutSets": "逐行记录今天的组",
       "thisWorkoutTitle": "仅限此笔记中的训练计划",
-      "thisWorkoutIntro": "如果 `thisWorkout: true`，则表格或图表只会显示来自该笔记中记录的训练组，即使另一个笔记也使用了相同的名称（例如，已存档的“第一天”），也会显示相同的训练组。如果没有这个选项，则会显示所有训练中的训练组。"
+      "thisWorkoutIntro": "设置 `thisWorkout: true` 后，表格或图表只显示在该笔记中记录的训练组；即使另一篇同名笔记（例如已归档程序中的“第一天”）存在，也是如此。不设置时，则显示该训练动作在所有训练中的组。"
     },
     "fileNames": {
       "dashboard": "仪表盘",
@@ -682,7 +682,7 @@
       "sound": "声音",
       "useCurrentWorkout": "使用当前训练",
       "useCurrentWorkoutFile": "使用当前训练文件",
-      "thisWorkout": "仅限此笔记中的设置"
+      "thisWorkout": "仅限此笔记中的组"
     },
     "confirmAction": "确认操作",
     "csvExercise": "CSV 训练动作",
@@ -893,26 +893,26 @@
     "work": "工作",
     "workout": "训练（可选）",
     "wizard": {
-      "exercises": "练习",
-      "exerciseSlot": "锻炼 {letter}",
-      "chooseExerciseSlot": "选择锻炼 {letter}",
-      "moveExerciseUp": "将 {letter} 移动到上方",
-      "moveExerciseDown": "将 {letter} 移动到下方",
-      "removeExercise": "移除练习 {letter}",
-      "addExercise": "添加练习",
+      "exercises": "训练动作",
+      "exerciseSlot": "训练动作 {letter}",
+      "chooseExerciseSlot": "选择训练动作 {letter}",
+      "moveExerciseUp": "将训练动作 {letter} 上移",
+      "moveExerciseDown": "将训练动作 {letter} 下移",
+      "removeExercise": "移除训练动作 {letter}",
+      "addExercise": "添加训练动作",
       "groupLabel": {
-        "superset": "超集 · {count}",
-        "triset": "三组 · {count}",
+        "superset": "超级组 · {count}",
+        "triset": "三联组 · {count}",
         "giantSet": "巨型套装 · {count}"
       },
       "warmupSets": "热身组",
       "warmupRounds": "热身轮",
-      "warmupHelper": "排除在工作集和休息计时器之外。",
-      "supersetTargetsNote": "上次的值，针对每个练习，提供了一个超集中的提示。",
-      "restBetweenLabel": "锻炼之间的休息时间",
-      "restRoundLabel": "休息时间",
-      "restRoundFallbackHelper": "未设置：使用 {duration} 中的某个练习",
-      "rhythmLabel": "节奏间隔",
+      "warmupHelper": "不计入正式组，也不计入休息计时器。",
+      "supersetTargetsNote": "超级组中，每个训练动作上次的数值会作为提示。",
+      "restBetweenLabel": "训练动作之间的休息时间",
+      "restRoundLabel": "每轮休息",
+      "restRoundFallbackHelper": "未设置：使用训练动作之间的 {duration}",
+      "rhythmLabel": "每轮节奏",
       "rhythmNextRound": "下一轮",
       "rhythmNextRoundNoTimer": "下一轮（不计时）"
     }
@@ -964,9 +964,9 @@
       "presetRestDesc": "每轮工作后，休息的时间（0 表示不休息）。",
       "noCustomProtocols": "还没有训练方案。点击“添加方案”即可创建一个。",
       "showWhatsNew": "了解插件每个版本的更改内容。",
-      "templateFolder": "指定包含模板文件的文件夹路径（例如：exercise-page.md）。如果留空，则默认为“锻炼模板”。",
-      "generateDefaultTemplates": "在配置的模板文件夹中，生成默认的锻炼页面模板和标签参考。您可以自定义这些文件，以更改语言和结构。",
-      "showProgramWeek": "在训练的组数卡片和引导训练卡片上显示“第 N 周”：你已训练该训练多少周（周一至周日），包括本周。跳过的周不计入。"
+      "templateFolder": "指定包含模板文件的文件夹路径（例如：exercise-page.md）。如果留空，则默认为“Workout Templates”。",
+      "generateDefaultTemplates": "在配置的模板文件夹中，生成默认的训练动作页面模板和标签参考。您可以自定义这些文件，以更改语言和结构。",
+      "showProgramWeek": "在训练的组卡片和引导训练卡片上显示“第 N 周”：即您按周一至周日训练该训练的周数（包括本周）。跳过的周不计入。"
     },
     "mcpServer": {
       "name": "供 AI 智能体使用的 MCP 服务器",
@@ -1000,7 +1000,7 @@
       "vibrateOnCompletion": "当计时器完成时，振动",
       "presetRest": "休息",
       "templateFolder": "模板文件夹路径",
-      "showProgramWeek": "在锻炼卡片上显示周次"
+      "showProgramWeek": "在训练卡片上显示周次"
     },
     "messages": {
       "confirmDeletePreset": "确定要删除此预设吗？",
@@ -1275,9 +1275,9 @@
     "rest": "休息",
     "done": "训练完成：今天已记录 {sets} 组。",
     "empty": "在此笔记中添加带有训练动作的 `workout-log` 或 `workout-sets` 代码块，即可将其作为引导训练来跟随。",
-    "roundOf": "第 {round} 轮 {rounds}",
+    "roundOf": "第 {round} / {rounds} 轮",
     "roundNumber": "第 {round} 轮",
-    "roundExerciseOf": "练习 {current} 轮中的 {total}"
+    "roundExerciseOf": "本轮第 {current} / {total} 个训练动作"
   },
   "sets": {
     "addSet": "添加组",
@@ -1305,19 +1305,19 @@
       "planningFor": "规划 {exercise}",
       "review": "审核",
       "restSectionTimer": "该部分的计时器",
-      "restValue": "{seconds}个，在每个集合后",
-      "workoutDefault": "{note} (请注意)",
-      "workoutDefaultPick": "当日记录"
+      "restValue": "每组之后 {seconds} 秒",
+      "workoutDefault": "{note}（本笔记）",
+      "workoutDefaultPick": "当天的笔记"
     },
     "supersetProgress": "{done}/{rounds} 轮",
-    "round": "圆 {round}",
-    "warmupRound": "预热 {round}",
+    "round": "第 {round} 轮",
+    "warmupRound": "热身 {round}",
     "warmupNumber": "W{set}",
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
-    "addRound": "添加回合",
-    "removeRound": "移除回合",
-    "workoutPlaceholderPick": "无内容：今天的记录"
+    "addRound": "添加轮",
+    "removeRound": "移除轮",
+    "workoutPlaceholderPick": "为空：当天的笔记"
   },
   "whatsNew": {
     "title": "新功能",
@@ -1327,12 +1327,12 @@
     "olderReleases": "GitHub 上的旧版本",
     "releases": {
       "v3_8_0": "**分步开始新程序。** “开始新程序”命令现在是一个向导：检查将被归档的内容，为新计划的各天命名，用训练动作、图表、计时器、引导训练和时长块填充每一天，然后一次确认。拖动块的把手（或选中块后按 ↑ 或 ↓）即可将其移动到您训练的位置，并限定在所在的那一天之内。旧笔记会移入归档，每个新的训练日都有自己的笔记，并从第 1 周开始。在您确认之前，不会写入任何内容。\n\n**组会记住自己的训练笔记。** 从训练笔记中记录的组，现在会记下该笔记的 ID（笔记的属性中会有一个 `id`，记录中则有一列 `workoutId`），因此两个同名的训练（例如旧程序与新程序中的“第 1 天”）各自保留自己的组、“上次训练”和周次。此前记录的组照常工作，并会在您归档其笔记时获得该笔记的 ID。\n\n**仅此笔记的组。** `workout-log` 和 `workout-chart` 新增了选项“仅此笔记的组”（`thisWorkout: true`），只显示从该代码块所在笔记记录的组。\n\n**测试版功能已开启。** 测试版功能现在在更新后也会保持开启，而不再只在全新安装时开启。如不需要，请在 设置 → 测试版功能 中关闭。",
-      "v3_7_0": "**训练卡片上的训练周次。** `workout-sets` 和 `workout-session` 卡片会显示“第 N 周”：即您在该训练中已训练的周数（周一至周日），包括本周，数据取自您的训练记录。跳过的周不计入，因此中断一段时间后，可以接着之前的进度继续。在 设置 → 在锻炼卡片上显示周次 中可以关闭此功能。\n\n**训练动作别名。** 可以在训练动作页面的 `aliases` 中为它设置其他名称（例如卧推的“BP”或“平板卧推”）。输入别名即可找到该页面，组会以页面的名称记录，而以别名命名的 `workout-log` 和 `workout-chart` 代码块会显示该页面的组。若两个页面声明了同一名称，插件会将其报告出来，而不是随机选择一个。\n\n**没有对应页面的名称。** “检查训练动作名称”现在还会列出记录中与任何页面或别名都不匹配的名称，并显示每个名称有多少组，同时可以将其添加为别名。在 设置 → 测试版功能 中，“询问未知的训练动作名称”会在您以找不到页面的名称记录组时，询问如何处理：添加为别名、创建页面，或保持原样。\n\n**供 AI 智能体使用的 MCP 服务器。** Claude Code 等 AI 智能体可以通过可选的 Workout Planner MCP 服务器，按照插件自身的规则读取您的训练记录。该服务器是单独下载的程序，仅适用于电脑。设置 → 入门 中有它的链接。",
+      "v3_7_0": "**训练卡片上的训练周次。** `workout-sets` 和 `workout-session` 卡片会显示“第 N 周”：即您在该训练中已训练的周数（周一至周日），包括本周，数据取自您的训练记录。跳过的周不计入，因此中断一段时间后，可以接着之前的进度继续。在 设置 → 在训练卡片上显示周次 中可以关闭此功能。\n\n**训练动作别名。** 可以在训练动作页面的 `aliases` 中为它设置其他名称（例如卧推的“BP”或“平板卧推”）。输入别名即可找到该页面，组会以页面的名称记录，而以别名命名的 `workout-log` 和 `workout-chart` 代码块会显示该页面的组。若两个页面声明了同一名称，插件会将其报告出来，而不是随机选择一个。\n\n**没有对应页面的名称。** “检查训练动作名称”现在还会列出记录中与任何页面或别名都不匹配的名称，并显示每个名称有多少组，同时可以将其添加为别名。在 设置 → 测试版功能 中，“询问未知的训练动作名称”会在您以找不到页面的名称记录组时，询问如何处理：添加为别名、创建页面，或保持原样。\n\n**供 AI 智能体使用的 MCP 服务器。** Claude Code 等 AI 智能体可以通过可选的 Workout Planner MCP 服务器，按照插件自身的规则读取您的训练记录。该服务器是单独下载的程序，仅适用于电脑。设置 → 入门 中有它的链接。",
       "v3_6_0": "使用分步表单，您现在可以引导式地创建和编辑训练记录、组、图表、计时器和仪表盘，以及创建训练动作页面。\n\n热身组与正式组分开记录。您现在可以将多个训练动作组合为一个超级组，设置其轮数以及各动作之间的休息时间，并在引导式训练中按照更新后的时长估算来执行该超级组。",
-      "v3_5_0": "**选择模板的存放位置。** 设置 → 模板 中新增了“模板文件夹路径”选项，因此训练动作页面模板（`exercise-page.md`）不必再放在 `Workout Templates` 中。留空则使用默认文件夹。\n\n**训练动作名称可以点击。** `workout-sets` 代码块的标题现在会链接到该训练动作的页面，例如 `[[Squat]]`：点击即可打开，按 Mod 键或鼠标中键点击可在新标签页中打开，鼠标悬停则显示页面预览。\n\n**支持插件。** “新功能”窗口中有一个“请我喝杯咖啡”按钮，如果你愿意，可以借此表示感谢。",
+      "v3_5_0": "**选择模板的存放位置。** 设置 → 模板 中新增了“模板文件夹路径”选项，因此训练动作页面模板（`exercise-page.md`）不必再放在 `Workout Templates` 中。留空则使用默认文件夹。\n\n**训练动作名称可以点击。** `workout-sets` 代码块的标题现在会链接到该训练动作的页面，例如 `[[Squat]]`：点击即可打开，按 Mod 键或鼠标中键点击可在新标签页中打开，鼠标悬停则显示页面预览。\n\n**支持插件。** “新功能”窗口中有一个“请我喝杯咖啡”按钮，如果您愿意，可以借此表示感谢。",
       "v3_4_0": "**同一训练动作在一次训练中出现两次。** 当一篇训练笔记中有两个 `workout-sets` 代码块记录同一训练动作（例如先把腿伸展作为超级组做一轮，再以递减组的形式再做一次）时，每个代码块现在各自保留自己的组：在一个代码块里勾选的组不再显示在另一个代码块里，“上次训练”的提示取自该代码块本身，引导训练也会把每一组计入正确的训练动作。日志新增了 `blockId` 列用于此；更新前记录的组，或从训练记录表单添加的组，仍会显示在该训练动作的每个代码块中。",
-      "v3_3_2": "**导览已由入门指南取代。** “开始导览”命令（以及你为它设置的快捷键）现在会打开入门指南。导览的浮层和它生成的笔记已移除；示例笔记和入门指南涵盖的内容相同。",
-      "v3_3_0": "**你自己的训练动作类型。** 在“设置 → 训练动作类型”中，可以创建一种类型并选择要记录的字段：既可以用内置字段（如次数和重量），也可以新建字段（数字、文本或是/否），例如“攀岩”记录难度、尝试次数和是否成功。创建训练动作时选择它，或点击“新建训练动作类型…”直接创建。内置类型无法修改，但“复制”可以基于它开始一个新类型。删除一个类型只会停止提供它：使用它的训练动作会保留其字段和已记录的组。\n\n**手机上的组行。** 字段超过两个的训练动作，现在每行显示两个字段，每个字段都带标签，不再把所有字段挤在狭窄的列里。文本字段会打开普通键盘。"
+      "v3_3_2": "**导览已由入门指南取代。** “开始导览”命令（以及您为它设置的快捷键）现在会打开入门指南。导览的浮层和它生成的笔记已移除；示例笔记和入门指南涵盖的内容相同。",
+      "v3_3_0": "**您自己的训练动作类型。** 在“设置 → 训练动作类型”中，可以创建一种类型并选择要记录的字段：既可以用内置字段（如次数和重量），也可以新建字段（数字、文本或是/否），例如“攀岩”记录难度、尝试次数和是否成功。创建训练动作时选择它，或点击“新建训练动作类型…”直接创建。内置类型无法修改，但“复制”可以基于它开始一个新类型。删除一个类型只会停止提供它：使用它的训练动作会保留其字段和已记录的组。\n\n**手机上的组行。** 字段超过两个的训练动作，现在每行显示两个字段，每个字段都带标签，不再把所有字段挤在狭窄的列里。文本字段会打开普通键盘。"
     }
   },
   "unmatchedExercise": {
@@ -1350,7 +1350,7 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "“渐进式负荷”只适用于一个练习的表格。请选择特定的练习或练习和训练计划来设置它们。"
+      "planUnavailable": "“渐进式超负荷”只适用于单个训练动作的表格。请选择特定的训练动作，或训练动作和训练计划，再来设置它们。"
     },
     "chart": {
       "steps": {
@@ -1365,17 +1365,17 @@
     },
     "timer": {
       "durationInvalid": "请输入至少 1 秒的持续时间",
-      "restInvalid": "请输入至少 0 秒的休息时间",
+      "restInvalid": "请输入 0 秒或以上的休息时间",
       "roundsInvalid": "请输入至少 1 轮"
     },
     "back": "返回",
     "next": "下一步",
-    "stepCounter": "步骤 {current} 中的 {total}",
+    "stepCounter": "第 {current} 步，共 {total} 步",
     "stepperLabel": "步骤",
-    "stepDone": "{step}，完成",
+    "stepDone": "{step}，已完成",
     "steps": {
-      "exercise": "锻炼",
-      "fields": "值",
+      "exercise": "训练动作",
+      "fields": "数值",
       "details": "详细信息",
       "plan": "计划",
       "rest": "休息",
@@ -1385,77 +1385,77 @@
   },
   "createExercisePageWizard": {
     "steps": {
-      "nameAndType": "姓名和类型",
+      "nameAndType": "名称和类型",
       "musclesAndFolder": "肌肉和文件夹"
     }
   },
   "programs": {
     "messages": {
-      "noFolder": "首先，在“设置”→“程序”中，设置当前程序的文件夹。",
+      "noFolder": "请先在 设置 → 程序 中设置当前程序文件夹。",
       "folderMissing": "当前程序文件夹 {folder} 不存在。",
-      "done": "已归档 {count} 笔记，保存至 {folder}。",
+      "done": "已将 {count} 篇笔记归档至 {folder}。",
       "stale": "该文件夹在预览之后已经更改。请检查更新后的计划，并再次确认。",
       "nothing": "没有需要存档的内容。",
-      "failed": "归档已停止于：{note}：{error}",
-      "noteMissing": "该备注 {path} 已经消失了。",
+      "failed": "归档在 {note} 处中止：{error}",
+      "noteMissing": "笔记 {path} 已不存在。",
       "error": "无法读取当前程序文件夹：{error}",
-      "created": "创建了 {count} 个笔记，在 {folder} 中。",
-      "createdOne": "在 {folder} 中创建了 1 条笔记。",
-      "invalid": "有些日子无法通过名称来创建。请返回“日期”部分，并进行修复。"
+      "created": "已在 {folder} 中创建 {count} 篇笔记。",
+      "createdOne": "已在 {folder} 中创建 1 篇笔记。",
+      "invalid": "有些训练日的名称无法用于创建笔记。请返回“训练日”步骤进行修正。"
     },
     "settings": {
       "currentFolder": {
         "name": "当前程序文件夹",
-        "desc": "包含您当前正在使用的训练计划的锻炼笔记的文件夹。开始创建新计划，并将笔记保存到该文件夹中。"
+        "desc": "包含当前训练计划训练笔记的文件夹。开始新程序时，其中的笔记会被归档。"
       },
       "archiveFolder": {
         "name": "归档文件夹",
-        "desc": "已归档的程序将存储在各自的文件夹中。请留空以指定存储根目录。"
+        "desc": "已归档的程序将存储在各自的文件夹中。留空则使用库的根目录。"
       },
       "namePattern": {
         "name": "归档名称",
-        "desc": "新存档文件夹的名称。 {date} 将显示您存档的日期，格式为 YYYY-MM-DD。"
+        "desc": "新归档文件夹的名称。{date} 会替换为您归档当天的日期，格式为 YYYY-MM-DD。"
       },
       "indexNote": {
         "name": "当前索引笔记",
-        "desc": "一个记录当前训练计划训练笔记的列表。\n启动新计划时，会重写该计划。\n如果需要，可以留空，表示没有索引。",
-        "placeholder": "例如：锻炼/程序.md"
+        "desc": "列出当前训练计划训练笔记的索引笔记。开始新程序时会重写它。留空则不使用索引。",
+        "placeholder": "例如：训练/程序.md"
       },
       "writeIndex": {
         "name": "将索引保存到存档",
-        "desc": "当您启动一个新的程序时，请在存档文件夹中创建一个索引，列出每个存档的笔记及其练习，并重新编写当前的索引笔记。"
+        "desc": "当您开始新程序时，请在归档文件夹中创建索引笔记，列出每篇归档笔记及其训练动作，并重写当前的索引笔记。"
       }
     },
     "index": {
       "currentTitle": "当前程序",
-      "noNotes": "目前还没有记录任何锻炼内容。",
-      "noExercises": "没有练习。"
+      "noNotes": "还没有训练笔记。",
+      "noExercises": "没有训练动作。"
     },
     "preview": {
       "title": "开始新程序",
       "destination": "归档到",
-      "notes": "存档说明 ({count})",
-      "noNotes": "在 {folder} 中，没有需要存档的锻炼记录。",
-      "legacySets": "{count} 类型的记录，在锻炼笔记没有 ID 之前创建，将获得笔记的 ID。 首先备份锻炼记录。",
-      "legacySetOne": "在锻炼记录之前，如果已记录了 1 组，则会获得该记录的 ID。 锻炼记录会首先进行备份。",
-      "idAssigned": "已分配ID",
+      "notes": "待归档笔记（{count}）",
+      "noNotes": "{folder} 中没有可归档的训练笔记。",
+      "legacySets": "{count} 组在训练笔记还没有 ID 时记录，它们将获得笔记的 ID。训练记录会先备份。",
+      "legacySetOne": "1 组在训练笔记还没有 ID 时记录，它将获得笔记的 ID。训练记录会先备份。",
+      "idAssigned": "现在分配 ID",
       "id": "ID：{id}",
       "counts": "{sessions} · {exercises}",
-      "sessions": "{count} 会议",
-      "sessionOne": "1 节",
-      "exercises": "{count} 练习",
-      "exerciseOne": "1 练习",
+      "sessions": "{count} 次训练",
+      "sessionOne": "1 次训练",
+      "exercises": "{count} 个训练动作",
+      "exerciseOne": "1 个训练动作",
       "noteDetail": "{id} · {counts}",
       "noDestination": "—",
       "move": "移动",
       "skipped": "保留原样 ({count})",
       "skipReasons": {
-        "noBlocks": "没有锻炼计划",
+        "noBlocks": "没有训练代码块",
         "subfolder": "子文件夹",
         "notMarkdown": "不是笔记"
       },
       "archiveName": "归档名称",
-      "writeIndex": "记录索引笔记",
+      "writeIndex": "写入索引笔记",
       "indexNotes": "索引笔记 ({count})",
       "indexCreate": "创建",
       "indexRewrite": "重写",
@@ -1464,41 +1464,41 @@
     },
     "blocks": {
       "errors": {
-        "secondSession": "一天只能有一个会场。",
-        "secondDuration": "一天只能有一个时长块。"
+        "secondSession": "一个训练日只能有一个引导训练块。",
+        "secondDuration": "一个训练日只能有一个时长块。"
       },
       "warnings": {
-        "noPage": "{exercise} 没有运动页面。",
-        "nameConflict": "超过一个练习页的答案对应于 {exercise}。",
-        "missingPreset": "预设计时器 {preset} 已经不存在：计时器将使用默认值运行。"
+        "noPage": "{exercise} 没有训练动作页面。",
+        "nameConflict": "有多个训练动作页面对应 {exercise}。",
+        "missingPreset": "计时器预设 {preset} 已不存在：计时器将使用默认值运行。"
       },
-      "intro": "每天都用这些练习块来填充。这些练习块按照以下顺序排列；每个练习都开始一个独立的章节。",
-      "noDays": "没有可填充的日子：请在之前的步骤中添加日期，或者直接进行归档。",
-      "unnamed": "未命名的一天",
-      "empty": "目前还没有添加任何模块。",
-      "addExercise": "+ 练习",
+      "intro": "用代码块填充每一天。它们按以下顺序排列；每个训练动作都会开始一个独立的章节。",
+      "noDays": "没有可填充的训练日：请先在上一步添加训练日，或直接归档。",
+      "unnamed": "未命名的训练日",
+      "empty": "还没有代码块。",
+      "addExercise": "+ 训练动作",
       "addChart": "+ 图表",
       "addTimer": "+ 计时器",
-      "addSession": "+ 会话",
-      "addDuration": "+ 持续时间",
-      "edit": "编辑块",
-      "remove": "移除块",
-      "move": "移动块",
-      "moveHint": "通过拖动块的边缘，或选择该块并按下↑或↓键，即可将其移动到该天的指定位置。",
-      "superset": "超集",
-      "sets": "{count} 集合",
+      "addSession": "+ 引导训练",
+      "addDuration": "+ 时长",
+      "edit": "编辑代码块",
+      "remove": "移除代码块",
+      "move": "移动代码块",
+      "moveHint": "拖动代码块的把手，或选中它后按 ↑ 或 ↓ 键，即可将其在该训练日内移动。",
+      "superset": "超级组",
+      "sets": "{count} 组",
       "times": "{count} × {value}",
       "lastDays": "最近 {count} 天",
       "kinds": {
-        "workout-sets": "锻炼",
+        "workout-sets": "训练动作",
         "workout-chart": "图表",
         "workout-timer": "计时器",
-        "workout-session": "课程",
+        "workout-session": "引导训练",
         "workout-duration": "时长"
       }
     },
     "summary": {
-      "create": "创建说明：({count})",
+      "create": "待创建笔记（{count}）",
       "createTag": "创建",
       "noDays": "没有新增笔记：只有当前笔记会被存档。",
       "alreadyCreated": "已创建：{notes}",
@@ -1506,22 +1506,22 @@
     },
     "wizard": {
       "archive": "归档",
-      "days": "天数",
-      "blocks": "模块",
+      "days": "训练日",
+      "blocks": "代码块",
       "summary": "总结"
     },
     "days": {
-      "intro": "为新的计划命名每一天。 每一天都将成为 {folder} 中的一个条目，并包含一个会话时间段。",
-      "none": "尚未设置日期：仅保留当前笔记。",
-      "add": "添加天",
-      "name": "日期名称",
-      "placeholder": "例如：上部 A",
-      "remove": "移除该日",
+      "intro": "为新计划的每一天命名。每一天都会在 {folder} 中生成一篇笔记，并包含一个引导训练块。",
+      "none": "尚未添加训练日：只会归档当前笔记。",
+      "add": "添加训练日",
+      "name": "训练日名称",
+      "placeholder": "例如：上肢 A",
+      "remove": "移除该训练日",
       "errors": {
-        "emptyName": "为这一天起一个名称。",
+        "emptyName": "请为该训练日填写名称。",
         "invalidName": "一个笔记名称不能包含以下字符：\\\\ / : * ? \" < > | # ^ [ ]，也不能以点号开头或结尾。",
-        "duplicateName": "这个名称已经被另一个日期使用了。",
-        "nameTaken": "带有此名称的备注将保存在 {folder} 中。"
+        "duplicateName": "另一个训练日已使用此名称。",
+        "nameTaken": "{folder} 中已有同名笔记，它将保持不变。"
       }
     }
   }

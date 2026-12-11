@@ -22,7 +22,7 @@
       "e1rm": "1RM estimat"
     },
     "defaultTitle": "Tendință {type}",
-    "noTypesAvailable": "niciunul",
+    "noTypesAvailable": "niciun tip de grafic disponibil",
     "noEligibleE1rm": "Nu există serii eligibile pentru estimarea 1RM. Înregistrează o greutate pozitivă cu 1–12 repetări, excluzând seriile de încălzire și de scădere.",
     "editChart": "Modifică graficul",
     "stats": {
@@ -82,9 +82,9 @@
       "addMapping": "Adaugă mapare de câmpuri",
       "removeMapping": "Elimină maparea",
       "title": "Maparea câmpurilor",
-      "empty": "Niciun câmp nu a fost încă mapat: adăugați unul pentru a transfera valorile sale în noul tip.",
+      "empty": "Niciun câmp nu a fost încă mapat: adaugă unul ca să transferi valorile lui în noul tip.",
       "from": "De la",
-      "to": "Pentru"
+      "to": "Către"
     },
     "preview": {
       "noEntries": "Nu au fost găsite înregistrări în jurnal pentru acest exercițiu.",
@@ -129,7 +129,7 @@
       "totalCount": "Total: {count} etichete disponibile"
     },
     "protocol": {
-      "clickToFilter": "Click pentru filtrare",
+      "clickToFilter": "Fă clic pentru a filtra",
       "tooltip": "{label}: {count} serii ({percentage}%)"
     },
     "protocolDistribution": {
@@ -261,7 +261,7 @@
       "durationRecentCount": "Antrenamente comparate",
       "durationRestSeconds": "Pauza dintre serii în estimare",
       "summaryMetrics": "Carduri afișate",
-      "calendarShowStats": "Arată seriile și progresul din această săptămână",
+      "calendarShowStats": "Arată seriile de antrenament și progresul din această săptămână",
       "heatMapShowImbalance": "Arată panoul de dezechilibru",
       "volumeShowBreakdown": "Arată top exerciții după volum",
       "protocolChartType": "Stilul graficului",
@@ -271,7 +271,7 @@
       "durationShowTrend": "Arată tendința preciziei estimării",
       "quickActionsShown": "Butoane afișate",
       "fileErrorsMaxItems": "Pagini listate",
-      "fileErrorsMaxTags": "Cel mai mare număr de etichete de grupe musculare pe pagină",
+      "fileErrorsMaxTags": "Cel mai mare număr de etichete pentru mușchi pe pagină",
       "fileErrorsCheckSharedNames": "Semnalează paginile care au același nume de exercițiu",
       "muscleTagsGroupByMuscle": "Grupează etichetele după mușchi",
       "volumeTrendDays": "Zile în graficul volumului",
@@ -290,8 +290,8 @@
     },
     "wizard": {
       "stepGeneral": "General",
-      "stepWidgets": "Elemente de interfață",
-      "dateRangeInvalid": "Introduceți un număr întreg de zile, 0 sau mai mult"
+      "stepWidgets": "Widgeturi",
+      "dateRangeInvalid": "Introdu un număr întreg de zile, 0 sau mai mult"
     }
   },
   "duration": {
@@ -418,7 +418,7 @@
       "setsTitle": "Înregistrarea seriilor de pe telefon",
       "setsIntro": "Un bloc `workout-sets` afișează seriile de azi sub formă de rânduri. Numerele gri sunt aceeași serie de data trecută: bifează un rând ca s-o înregistrezi așa cum este sau scrie ce ai făcut. Atinge săgeata pentru protocolul și notele seriei, ori pentru a edita o serie deja înregistrată.",
       "codeBlockWorkoutSets": "Înregistrează fiecare serie din ziua de azi, pas cu pas.",
-      "thisWorkoutTitle": "Numai seturile din această notă",
+      "thisWorkoutTitle": "Numai seriile din această notă",
       "thisWorkoutIntro": "Cu `thisWorkout: true`, o tabelă sau un grafic afișează doar seturile înregistrate din nota în care este scris, chiar și atunci când o altă notă are același nume (de exemplu, \"Ziua 1\" a unui program arhivat). În absența acestei opțiuni, afișează seturile exercițiului din fiecare antrenament."
     },
     "fileNames": {
@@ -682,7 +682,7 @@
       "sound": "Sunet",
       "useCurrentWorkout": "Folosește antrenamentul curent",
       "useCurrentWorkoutFile": "Folosește fișierul antrenamentului curent",
-      "thisWorkout": "Numai seturile acestui not"
+      "thisWorkout": "Numai seriile acestei notițe"
     },
     "confirmAction": "Confirmă acțiunea",
     "csvExercise": "Exercițiu din CSV",
@@ -851,7 +851,7 @@
     "similarity": "Similaritate",
     "status": "Stare",
     "tag": "Etichetă",
-    "tagsSelector": "Etichete de grupe musculare",
+    "tagsSelector": "Etichete pentru mușchi",
     "timerType": "Tip de cronometru",
     "titles": {
       "addExerciseBlock": "Adaugă bloc de exercițiu",
@@ -903,18 +903,18 @@
       "groupLabel": {
         "superset": "Superset · {count}",
         "triset": "Triset · {count}",
-        "giantSet": "Set mare · {count}"
+        "giantSet": "Giant set · {count}"
       },
-      "warmupSets": "Seturi de încălzire",
+      "warmupSets": "Serii de încălzire",
       "warmupRounds": "Ronde de încălzire",
-      "warmupHelper": "Exclusează din seturile de lucru și din temporizatorul de pauză.",
-      "supersetTargetsNote": "Valorile anterioare, specifici pentru fiecare exercițiu, oferă indicații într-un superset.",
+      "warmupHelper": "Excluse din seriile de lucru și din temporizatorul de pauză.",
+      "supersetTargetsNote": "Valorile anterioare, specifice fiecărui exercițiu, oferă indicații într-un superset.",
       "restBetweenLabel": "Pauză între exerciții",
       "restRoundLabel": "Pauză pe rundă",
-      "restRoundFallbackHelper": "Anulat: utilizează {duration} dintr-o listă de exerciții",
-      "rhythmLabel": "Ritmul de execuție",
-      "rhythmNextRound": "următorul tur",
-      "rhythmNextRoundNoTimer": "următorul tur (fără cronometru)"
+      "restRoundFallbackHelper": "Necompletat: folosește {duration} din pauza între exerciții",
+      "rhythmLabel": "Cadența rundelor",
+      "rhythmNextRound": "runda următoare",
+      "rhythmNextRoundNoTimer": "runda următoare (fără cronometru)"
     }
   },
   "settings": {
@@ -947,8 +947,8 @@
       "presetDurationDesc": "Durata în secunde (de exemplu, 90 pentru un temporizator de 90 de secunde).",
       "presetNameDesc": "Nume unic pentru acest preset de temporizator (de exemplu, 'Pauză 90s', 'HIIT 30/10').",
       "presetRoundsDesc": "Numărul de runde de intervale parcurse înainte de oprire.",
-      "protocolAbbreviation": "Abrevierea scurtă afișată pe badge (max 3 caractere)",
-      "protocolColor": "Culoarea de fundal a badge-ului (în format hex, de exemplu, #FF5733)",
+      "protocolAbbreviation": "Abrevierea scurtă afișată pe insignă (cel mult 3 caractere)",
+      "protocolColor": "Culoarea de fundal a insignei (în format hex, de exemplu, #FF5733)",
       "quickWeightIncrement": "Creșterea greutății utilizată de butoanele +/- în modalele de creare/editare a jurnalului de antrenament (de exemplu, 2,5 pentru adăugarea a 2,5 unități / scăderea cu 2,5 unități)",
       "repDuration": "Timpul estimat pentru efectuarea unei repetiții. Utilizat atunci când numărul de repetiții este cunoscut (de exemplu, 'x 10 repetări').",
       "runAllMaintenance": "Execută toate sarcinile de întreținere în mod secvențial. Este sigur să le execuți de mai multe ori.",
@@ -964,7 +964,7 @@
       "presetRestDesc": "Secunde de pauză după fiecare rundă de lucru (0 pentru fără pauză).",
       "noCustomProtocols": "Nu există protocoale definite. Apasă pe „Adaugă protocol” ca să creezi unul.",
       "showWhatsNew": "Vezi ce s-a schimbat în fiecare versiune a pluginului.",
-      "templateFolder": "Calea către folderul care conține fișierele șabloanelor (de exemplu, exercise-page.md). Implicit, este setat la 'Șabloane de antrenament' atunci când este lăsat gol.",
+      "templateFolder": "Calea către folderul care conține fișierele șabloanelor (de exemplu, exercise-page.md). Implicit, este setat la 'Workout Templates' atunci când este lăsat gol.",
       "generateDefaultTemplates": "Generează șablonul implicit pentru pagina de exerciții și referința pentru etichete în folderul de șabloane configurat. Puteți personaliza aceste fișiere pentru a modifica limba și structura.",
       "showProgramWeek": "Afișează „Săptămâna N” pe cardurile de serii și de sesiune ale unui antrenament: câte săptămâni (de luni până duminică) l-ai făcut, inclusiv cea curentă. Săptămânile sărite nu se numără."
     },
@@ -986,7 +986,7 @@
       "presetSound": "Sunet",
       "presetType": "Tip de temporizator",
       "protocolAbbreviation": "Abreviere",
-      "protocolColor": "Culoarea badge-ului",
+      "protocolColor": "Culoarea insignei",
       "protocolName": "Nume protocol",
       "repDuration": "Durata pentru fiecare repetiție (secunde)",
       "runAllMaintenance": "Execută toate sarcinile de întreținere",
@@ -1010,7 +1010,7 @@
       "presetNameExists": "Există deja un preset cu acest nume.",
       "presetNameRequired": "Numele presetului este obligatoriu",
       "presetSaved": "Preset salvat",
-      "protocolAbbreviationRequired": "Abrevierea este obligatorie (maximum 3 caractere)",
+      "protocolAbbreviationRequired": "Abrevierea este obligatorie (cel mult 3 caractere)",
       "protocolColorRequired": "Introdu o culoare hex validă (de exemplu, #FF5733)",
       "protocolDeleted": "Protocolul a fost șters",
       "protocolNameExists": "Un protocol cu acest nume există deja.",
@@ -1275,9 +1275,9 @@
     "rest": "Pauză",
     "done": "Antrenament finalizat. Serii înregistrate azi: {sets}.",
     "empty": "Adaugă un bloc `workout-log` sau `workout-sets` cu un exercițiu la această notă, ca s-o folosești ca sesiune.",
-    "roundOf": "Runda [{round}] din [{rounds}]",
+    "roundOf": "Runda {round} din {rounds}",
     "roundNumber": "Runda {round}",
-    "roundExerciseOf": "Exercițiul {current} din {total}, al [VAR_2]-lea tur"
+    "roundExerciseOf": "Exercițiul {current} din {total} din această rundă"
   },
   "sets": {
     "addSet": "Adaugă serie",
@@ -1305,7 +1305,7 @@
       "planningFor": "Planificare {exercise}",
       "review": "Revizuiește",
       "restSectionTimer": "Cronometrul secțiunii",
-      "restValue": "{seconds} după fiecare set",
+      "restValue": "{seconds}s după fiecare serie",
       "workoutDefault": "{note} (această notă)",
       "workoutDefaultPick": "Notița zilei"
     },
@@ -1350,7 +1350,7 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "Aplicarea progresivă a sarcinii se aplică doar pentru un singur exercițiu. Alegeți un exercițiu specific sau un set de exerciții și antrenament pentru a le configura."
+      "planUnavailable": "Supraîncărcarea progresivă se aplică doar unui tabel cu un singur exercițiu. Alege un exercițiu specific sau un exercițiu și un antrenament ca să le setezi."
     },
     "chart": {
       "steps": {
@@ -1364,9 +1364,9 @@
       "options": "Opțiuni"
     },
     "timer": {
-      "durationInvalid": "Introduceți o durată de cel puțin 1 secundă",
-      "restInvalid": "Introduceți o durată de odihnă de 0 secunde sau mai mult.",
-      "roundsInvalid": "Introduceți cel puțin 1 rundă"
+      "durationInvalid": "Introdu o durată de cel puțin 1 secundă",
+      "restInvalid": "Introdu o pauză de 0 secunde sau mai mult.",
+      "roundsInvalid": "Introdu cel puțin 1 rundă"
     },
     "back": "Înapoi",
     "next": "Următor",
@@ -1378,7 +1378,7 @@
       "fields": "Valori",
       "details": "Detalii",
       "plan": "Plan",
-      "rest": "Repaus",
+      "rest": "Pauză",
       "target": "Ce să afișeze",
       "display": "Afișează"
     }
@@ -1391,39 +1391,39 @@
   },
   "programs": {
     "messages": {
-      "noFolder": "Înainte de a începe, setați folderul pentru programul curent, în meniul Setări → Programe.",
-      "folderMissing": "Folderul asociat programului curent {folder} nu există.",
-      "done": "Arhivează {count} note pentru {folder}.",
-      "stale": "Folderul s-a modificat față de versiunea de prezentare. Verificați planul actualizat și confirmați din nou.",
+      "noFolder": "Setează mai întâi folderul programului curent, în Setări → Programe.",
+      "folderMissing": "Folderul programului curent {folder} nu există.",
+      "done": "Au fost arhivate {count} note în {folder}.",
+      "stale": "Folderul s-a schimbat după previzualizare. Verifică planul actualizat și confirmă din nou.",
       "nothing": "Nu există nimic de arhivat.",
       "failed": "Arhivarea a fost întreruptă la {note}: {error}",
-      "noteMissing": "Notăa {path} nu mai este prezentă.",
-      "error": "Nu a putut citi folderul curent al programului: {error}",
-      "created": "Creat {count} note(uri) în {folder}.",
-      "createdOne": "Creat 1 notă în {folder}.",
-      "invalid": "Unele zile nu pot fi create folosind numele lor. Reveniți la secțiunea \"Zile\" și corectați-le."
+      "noteMissing": "Nota {path} nu mai există.",
+      "error": "Nu s-a putut citi folderul programului curent: {error}",
+      "created": "Au fost create {count} note în {folder}.",
+      "createdOne": "A fost creată 1 notă în {folder}.",
+      "invalid": "Unele zile nu pot fi create cu numele lor. Revino la pasul „Zile” și corectează-le."
     },
     "settings": {
       "currentFolder": {
         "name": "Folderul curent al programului",
-        "desc": "Dosarul cu notele de antrenament ale programului pe care îl executați în prezent. Salvați nou program, arhivați notele în acesta."
+        "desc": "Folderul cu notele de antrenament ale programului pe care îl faci acum. Începe un nou program arhivează notele din el."
       },
       "archiveFolder": {
-        "name": "Dosar de arhivare",
-        "desc": "Unde sunt stocate programele, fiecare într-un folder separat. Lăsați acest câmp gol pentru folderul principal al arhivei."
+        "name": "Folder de arhivă",
+        "desc": "Unde ajung programele arhivate, fiecare în folderul lui. Lasă gol pentru rădăcina vault-ului."
       },
       "namePattern": {
         "name": "Numele arhivei",
-        "desc": "Numele unui nou folder de arhivă. {date} reprezintă ziua în care se face arhivarea, în formatul YYYY-MM-DD."
+        "desc": "Numele unui nou folder de arhivă. {date} devine ziua arhivării, în formatul YYYY-MM-DD."
       },
       "indexNote": {
-        "name": "Notă curentă",
-        "desc": "O notă care listează notele pentru antrenamentul curent al programului. Redenumirea unui nou program îl rescrie. Lăsați gol pentru a indica lipsa unei note.",
+        "name": "Notă index curentă",
+        "desc": "O notă care listează notele programului curent. Începe un nou program o rescrie. Lasă gol dacă nu vrei index.",
         "placeholder": "de exemplu, Antrenamente/Program.md"
       },
       "writeIndex": {
         "name": "Creează un index pentru arhivă",
-        "desc": "Când începeți un nou program, creați o notă de index în folderul de arhivă, enumerând fiecare notă arhivată împreună cu exercițiile aferente, și rescrieți nota de index actuală."
+        "desc": "Când începi un nou program, creează o notă de index în folderul de arhivă, cu fiecare notă arhivată și exercițiile ei, și rescrie nota de index curentă."
       }
     },
     "index": {
@@ -1436,8 +1436,8 @@
       "destination": "Arhivă către",
       "notes": "Note pentru arhivare ({count})",
       "noNotes": "Nu există note de antrenament de arhivat în {folder}.",
-      "legacySets": "{count} seturile vor primi un ID pentru notă, chiar dacă acestea au fost înregistrate înainte ca notele de antrenament să aibă un ID. Înregistrarea antrenamentului este făcută prima.",
-      "legacySetOne": "Dacă se înregistrează un set înainte ca notele de antrenament să aibă un ID, acesta va primi ID-ul notei sale. Înregistrarea antrenamentului este făcută prima.",
+      "legacySets": "{count} serii înregistrate înainte ca notele de antrenament să aibă un ID vor primi ID-ul notei lor. Jurnalul de antrenament se salvează întâi.",
+      "legacySetOne": "1 serie înregistrată înainte ca notele de antrenament să aibă un ID va primi ID-ul notei sale. Jurnalul de antrenament se salvează întâi.",
       "idAssigned": "ID atribuit acum",
       "id": "ID: {id}",
       "counts": "{sessions} · {exercises}",
@@ -1450,15 +1450,15 @@
       "move": "Mută",
       "skipped": "Lăsat în loc ({count})",
       "skipReasons": {
-        "noBlocks": "Nu există blocări de exerciții.",
+        "noBlocks": "Nu există blocuri de antrenament.",
         "subfolder": "Subfolder",
         "notMarkdown": "Nu este o notă"
       },
       "archiveName": "Numele arhivei",
-      "writeIndex": "Notează indexul",
+      "writeIndex": "Scrie notele de index",
       "indexNotes": "Note de index ({count})",
       "indexCreate": "Creează",
-      "indexRewrite": "Re-scriere",
+      "indexRewrite": "Rescriere",
       "confirm": "Arhivează și începe",
       "moved": "Deja mutat: {notes}"
     },
@@ -1468,41 +1468,41 @@
         "secondDuration": "O zi poate avea doar un singur bloc de durată."
       },
       "warnings": {
-        "noPage": "{exercise} nu are o pagină cu exerciții.",
-        "nameConflict": "Mai multe pagini cu exerciții pot avea răspunsuri pentru {exercise}.",
-        "missingPreset": "Prezenta setare pentru temporizator [{preset}] nu mai este activă: temporizatorul rulează cu valorile implicite."
+        "noPage": "{exercise} nu are pagină de exerciții.",
+        "nameConflict": "Mai multe pagini de exerciții corespund numelui {exercise}.",
+        "missingPreset": "Presetul de temporizator {preset} nu mai există: temporizatorul rulează cu valorile implicite."
       },
       "intro": "Umple fiecare zi cu blocuri. Sunt scrise în această ordine; fiecare exercițiu începe o secțiune proprie.",
-      "noDays": "Nu există zile disponibile: adăugați zile în pasul anterior, sau treceți direct la arhivare.",
+      "noDays": "Nu există zile de completat: adaugă zile la pasul anterior sau treci direct la arhivare.",
       "unnamed": "Zi fără nume",
       "empty": "Nu există blocuri încă.",
       "addExercise": "+ Exercițiu",
       "addChart": "+ Grafic",
-      "addTimer": "+ Adaugă temporizator",
+      "addTimer": "+ Temporizator",
       "addSession": "+ Sesiune",
       "addDuration": "+ Durată",
       "edit": "Modifică blocul",
       "remove": "Șterge blocul",
-      "move": "Bloc de mutare",
-      "moveHint": "Trageți blocul folosind maneta, sau selectați-l și apăsați tastele ▲ sau ▼ pentru a-l muta în cadrul zilei.",
+      "move": "Mută blocul",
+      "moveHint": "Trage blocul de mâner sau selectează-l și apasă ↑ sau ↓ ca să-l muți în cadrul zilei.",
       "superset": "superset",
-      "sets": "{count} grupuri",
+      "sets": "{count} serii",
       "times": "{count} × {value}",
       "lastDays": "ultimele {count} zile",
       "kinds": {
-        "workout-sets": "Exerciții",
+        "workout-sets": "Exercițiu",
         "workout-chart": "Grafic",
-        "workout-timer": "Cronometru",
+        "workout-timer": "Temporizator",
         "workout-session": "Sesiune",
         "workout-duration": "Durată"
       }
     },
     "summary": {
-      "create": "Instrucțiuni pentru crearea ({count})",
+      "create": "Note de creat ({count})",
       "createTag": "Creează",
       "noDays": "Nu există note noi: doar notele existente sunt arhivate.",
       "alreadyCreated": "Deja creat: {notes}",
-      "loading": "Citirea planului…"
+      "loading": "Se citește planul…"
     },
     "wizard": {
       "archive": "Arhivă",
@@ -1511,16 +1511,16 @@
       "summary": "Rezumat"
     },
     "days": {
-      "intro": "Denumiți zilele noului plan. Fiecare zi devine o înregistrare în {folder}, cu o blocă de sesiune.",
+      "intro": "Denumește zilele noului plan. Fiecare zi devine o notă în {folder}, cu un bloc de sesiune.",
       "none": "Nu există zile programate: doar notele existente sunt arhivate.",
       "add": "Adaugă zi",
       "name": "Numele zilei",
       "placeholder": "de exemplu, A superioară",
       "remove": "Șterge ziua",
       "errors": {
-        "emptyName": "Atribuiți ziua un nume.",
+        "emptyName": "Dă zilei un nume.",
         "invalidName": "Un nume de notă nu poate conține caractere precum \\ / : * ? \" < > | # ^ [ ] sau poate începe sau termina cu un punct.",
-        "duplicateName": "Deja, această dată are deja acest nume.",
+        "duplicateName": "Altă zi are deja acest nume.",
         "nameTaken": "O notă cu acest nume va rămâne în {folder}."
       }
     }

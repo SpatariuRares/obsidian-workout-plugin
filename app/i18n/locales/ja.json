@@ -411,7 +411,7 @@
       "dashboardsIntro": "ダッシュボードには、すべてのウィジェット、または `widgets` に並べたものだけが、その順序で表示されます。ダッシュボードの右上のメニューから選択できます。",
       "dashboardWidgetsTitle": "選択したウィジェット",
       "dashboardGridTitle": "グリッドレイアウト",
-      "dashboardGridIntro": "`layout: grid` を使うと、各ウィジェットはその行のセルを占めます: 列、行、幅、高さ。幅の狭いノートでは、ウィジェットが読み順に並べ直されます。",
+      "dashboardGridIntro": "`layout: grid` を使うと、各ウィジェットは列、行、幅、高さで指定したセルに配置されます。幅の狭いノートでは、ウィジェットが読み順に並べ直されます。",
       "trainingCalendarIntro": "トレーニングカレンダーは 1 年分のトレーニング日と、週間目標を連続で達成した週数を表示します（設定 → 週間目標）。",
       "importTitle": "8. Strong または Hevy からインポート",
       "importIntro": "**{command}** をコマンドパレットから実行し、アプリがエクスポートした CSV を選びます。ログにすでにあるセットはスキップされ、ログは先にバックアップされます。",
@@ -419,7 +419,7 @@
       "setsIntro": "`workout-sets`ブロックは、今日のワークアウトを「セット」として表示します。灰色で表示されている数字は、以前のセットと同じです。行を選択して記録するか、行った内容を入力します。セットのプロトコルとメモを確認するには、矢印をタップします。また、記録されたセットを編集することも可能です。",
       "codeBlockWorkoutSets": "今日のセットを1行ずつ記録します",
       "thisWorkoutTitle": "このメモに記載されているエクササイズのセットのみ",
-      "thisWorkoutIntro": "`thisWorkout: true` を設定すると、テーブルまたはグラフには、記録されたセットのみが表示されます。これは、記録されたノートに記述されたセットのみを表示し、同じ名前の別のノート（例えば、アーカイブされたプログラムの「1日目」など）が存在する場合でも、そのセットは表示されません。そうでない場合、すべてのワークアウトの運動のセットが表示されます。"
+      "thisWorkoutIntro": "`thisWorkout: true` を設定すると、テーブルやグラフには、そのブロックを書いたメモから記録されたセットだけが表示されます。同じ名前の別のメモ（アーカイブしたプログラムの「1日目」など）があっても、そのセットは含まれません。設定しない場合は、すべてのワークアウトからそのエクササイズのセットが表示されます。"
     },
     "fileNames": {
       "dashboard": "ダッシュボード",
@@ -665,7 +665,7 @@
       "updateDashboard": "ダッシュボードを更新",
       "updateChart": "グラフを更新",
       "insertSets": "セットを挿入する",
-      "addToDay": "Add to day"
+      "addToDay": "曜日に追加"
     },
     "canvasLayout": "レイアウト",
     "canvasOptions": "オプション",
@@ -895,23 +895,23 @@
     "wizard": {
       "exercises": "エクササイズ",
       "exerciseSlot": "エクササイズ {letter}",
-      "chooseExerciseSlot": "エクササイズを選択してください {letter}",
+      "chooseExerciseSlot": "エクササイズ {letter} を選択",
       "moveExerciseUp": "エクササイズ {letter} を上に移動する",
-      "moveExerciseDown": "{letter} を下に移動する",
-      "removeExercise": "エクササイズを削除する {letter}",
+      "moveExerciseDown": "エクササイズ {letter} を下に移動する",
+      "removeExercise": "エクササイズ {letter} を削除する",
       "addExercise": "エクササイズを追加",
       "groupLabel": {
-        "superset": "Superset · {count}",
+        "superset": "スーパーセット · {count}",
         "triset": "トライセット · {count}",
         "giantSet": "巨大セット · {count}"
       },
       "warmupSets": "ウォーミングアップセット",
       "warmupRounds": "ウォーミングアップラウンド",
       "warmupHelper": "作業セットと休憩タイマーから除外。",
-      "supersetTargetsNote": "過去の値を1つのエクササイズで確認することで、関連する情報を把握できます。",
-      "restBetweenLabel": "運動間の休憩",
+      "supersetTargetsNote": "スーパーセットでは、各エクササイズの前回の値がヒントとして表示されます。",
+      "restBetweenLabel": "エクササイズ間の休憩",
       "restRoundLabel": "休憩時間",
-      "restRoundFallbackHelper": "未設定: 練習リストから {duration} を使用",
+      "restRoundFallbackHelper": "未設定: エクササイズ間の休憩 {duration} を使用します",
       "rhythmLabel": "ラウンドのタイミングパターン",
       "rhythmNextRound": "次のラウンド",
       "rhythmNextRoundNoTimer": "次のラウンド（タイマーなし）"
@@ -964,7 +964,7 @@
       "presetRestDesc": "各ラウンドの作業後の休憩時間（0は休憩なし）。",
       "noCustomProtocols": "まだプロトコルは設定されていません。「プロトコルを追加」をクリックして、新しいプロトコルを作成してください。",
       "showWhatsNew": "プラグインの各バージョンでの変更点を確認します。",
-      "templateFolder": "テンプレートファイルを含むフォルダへのパス (例: exercise-page.md)。 空欄の場合は、デフォルトで「ワークアウト テンプレート」に設定されます。",
+      "templateFolder": "テンプレートファイルを含むフォルダへのパス (例: exercise-page.md)。 空欄の場合は、デフォルトで「Workout Templates」に設定されます。",
       "generateDefaultTemplates": "設定されたテンプレートフォルダに、デフォルトのエクササイズページのテンプレートとタグの参照を作成します。これらのファイルは、言語と構造を変更するためにカスタマイズできます。",
       "showProgramWeek": "ワークアウトのセットカードとセッションカードに「第N週」を表示します：今週を含め、そのワークアウトを何週間（月曜日〜日曜日）行ったかを示します。休んだ週は数えません。"
     },
@@ -1277,7 +1277,7 @@
     "empty": "このノートにエクササイズを持つ `workout-log` ブロックまたは `workout-sets` ブロックを追加すると、セッションとして進められます。",
     "roundOf": "ラウンド {round} の {rounds}",
     "roundNumber": "ラウンド {round}",
-    "roundExerciseOf": "{current}回目における{total}のトレーニング"
+    "roundExerciseOf": "ラウンド内のエクササイズ {current}/{total}"
   },
   "sets": {
     "addSet": "セットを追加",
@@ -1305,7 +1305,7 @@
       "planningFor": "計画 {exercise}",
       "review": "確認",
       "restSectionTimer": "セクションのタイマー",
-      "restValue": "{seconds}個を、各セットごとに",
+      "restValue": "各セットの後 {seconds}秒",
       "workoutDefault": "{note} (このメモ)",
       "workoutDefaultPick": "今日のメモ"
     },
@@ -1401,7 +1401,7 @@
       "error": "現在のプログラムフォルダを読み取ることができません: {error}",
       "created": "{count} 件のメモを {folder} に作成しました。",
       "createdOne": "{folder} に 1 つのメモを作成しました。",
-      "invalid": "一部の日程は、名前で指定することができません。 「日」に戻って、それらを修正してください。"
+      "invalid": "一部の日は、この名前では作成できません。「日数」に戻って修正してください。"
     },
     "settings": {
       "currentFolder": {
@@ -1410,7 +1410,7 @@
       },
       "archiveFolder": {
         "name": "アーカイブフォルダ",
-        "desc": "保存されたプログラムが保存される場所。それぞれ、個別のフォルダに保存されます。保管場所のルートには、空欄としてください。"
+        "desc": "アーカイブしたプログラムの保存先。それぞれ専用のフォルダに入ります。保管庫のルートにする場合は空欄にしてください。"
       },
       "namePattern": {
         "name": "アーカイブ名",
@@ -1418,7 +1418,7 @@
       },
       "indexNote": {
         "name": "現在のインデックスノート",
-        "desc": "現在のプログラムのワークアウト記録をまとめたメモ。新しいプログラムを作成すると、このメモが書き換えられます。記録がない場合は、空欄のままにしておいてください。",
+        "desc": "現在のプログラムのワークアウトメモを一覧にするメモ。新しいプログラムを開始すると書き換えられます。インデックスを作らない場合は空欄のままにしてください。",
         "placeholder": "例：ワークアウト/プログラム.md"
       },
       "writeIndex": {
@@ -1433,24 +1433,24 @@
     },
     "preview": {
       "title": "新しいプログラムを開始する",
-      "destination": "Archive to",
-      "notes": "{count} をアーカイブする際のメモ",
+      "destination": "アーカイブ先",
+      "notes": "アーカイブするメモ（{count}）",
       "noNotes": "{folder} に保存するワークアウトのメモはありません。",
-      "legacySets": "{count} が、ワークアウトの記録を作成する前にIDを取得した場合は、その記録にIDが割り当てられます。まず、ワークアウトの記録がバックアップされます。",
-      "legacySetOne": "1つのセットがワークアウトのメモを作成する前に記録される場合、そのメモにIDが割り当てられます。ワークアウトの記録は最初にバックアップされます。",
-      "idAssigned": "IDが割り当てられました",
+      "legacySets": "{count} セットはワークアウトメモにIDが付く前に記録されたため、そのメモのIDを受け取ります。先にワークアウト記録がバックアップされます。",
+      "legacySetOne": "1 セットはワークアウトメモにIDが付く前に記録されたため、そのメモのIDを受け取ります。先にワークアウト記録がバックアップされます。",
+      "idAssigned": "今すぐ ID を割り当てます",
       "id": "ID {id}",
       "counts": "{sessions} · {exercises}",
       "sessions": "{count} セッション",
       "sessionOne": "1セッション",
-      "exercises": "{count} 演習",
-      "exerciseOne": "1 練習",
+      "exercises": "{count} エクササイズ",
+      "exerciseOne": "1 エクササイズ",
       "noteDetail": "{id} · {counts}",
       "noDestination": "—",
       "move": "移動",
-      "skipped": "{count} を残す",
+      "skipped": "そのまま残す（{count}）",
       "skipReasons": {
-        "noBlocks": "ワークアウトの分割をスキップしない",
+        "noBlocks": "ワークアウトのブロックがない",
         "subfolder": "サブフォルダ",
         "notMarkdown": "メモではありません"
       },
@@ -1472,11 +1472,11 @@
         "nameConflict": "複数のエクササイズページの回答が {exercise} に対応します。",
         "missingPreset": "設定されたタイマー {preset} は現在利用できません。タイマーはデフォルト設定で動作します。"
       },
-      "intro": "各日に、これらのブロックを使って練習をこなしてください。これらの練習は、この順番で進めてください。各練習は、独自のセクションから始まります。",
+      "intro": "各曜日をブロックで埋めてください。ブロックはこの順番で書き込まれ、各エクササイズは独自のセクションから始まります。",
       "noDays": "日付が入力されていません: 以前の手順で日付を追加するか、またはアーカイブのみに進んでください。",
       "unnamed": "名前のない日",
       "empty": "まだブロックは何もありません。",
-      "addExercise": "+ 運動",
+      "addExercise": "+ エクササイズ",
       "addChart": "+ グラフ",
       "addTimer": "+ タイマー",
       "addSession": "+ セッション",
@@ -1485,8 +1485,8 @@
       "remove": "ブロックを削除する",
       "move": "ブロックを移動する",
       "moveHint": "ブロックを、グリップ（掴む部分）を使ってドラッグするか、または選択して、↑または↓キーを押して、その日の範囲内で移動させます。",
-      "superset": "スーパースセット",
-      "sets": "{count} の設定",
+      "superset": "スーパーセット",
+      "sets": "{count} セット",
       "times": "{count} × {value}",
       "lastDays": "過去 {count} 日",
       "kinds": {
@@ -1498,9 +1498,9 @@
       }
     },
     "summary": {
-      "create": "作成に関するメモ ({count})",
+      "create": "作成するメモ ({count})",
       "createTag": "作成",
-      "noDays": "新規メモは保存されません。現在保存されているメモのみが保存されます。",
+      "noDays": "新しいメモは作成されません。現在のメモのみがアーカイブされます。",
       "alreadyCreated": "すでに作成済み: {notes}",
       "loading": "計画を読み込んでいます…"
     },
@@ -1512,11 +1512,11 @@
     },
     "days": {
       "intro": "新しい計画の曜日を名付けます。各曜日が、{folder} にセッションブロックを含むメモとして記録されます。",
-      "none": "まだ日数は設定されていません。現在の日記のみが保存されています。",
+      "none": "まだ曜日がありません。現在のメモのみがアーカイブされます。",
       "add": "1 日を追加",
-      "name": "日付の名前",
-      "placeholder": "例：上部 A",
-      "remove": "Remove day",
+      "name": "曜日の名前",
+      "placeholder": "例: Upper A",
+      "remove": "日を削除",
       "errors": {
         "emptyName": "この日に名前を付けてください。",
         "invalidName": "ノートの名前には、以下の文字を使用できません： \\\\ / : * ? \" < > | # ^ [ ] または、ドットで始めるか終わることはできません。",

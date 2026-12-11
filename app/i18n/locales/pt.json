@@ -291,7 +291,7 @@
     "wizard": {
       "stepGeneral": "Geral",
       "stepWidgets": "Componentes",
-      "dateRangeInvalid": "Insira um número inteiro de dias, 0 ou mais"
+      "dateRangeInvalid": "Introduza um número inteiro de dias, 0 ou mais"
     }
   },
   "duration": {
@@ -418,8 +418,8 @@
       "setsTitle": "Registar séries no seu telemóvel",
       "setsIntro": "Um bloco `workout-sets` mostra as séries de hoje em linhas. Os números a cinzento são a mesma série da última vez: marque uma linha para a registar tal como está, ou escreva o que fez. Toque na seta para ver o protocolo e as notas da série, e numa série já registada para a editar.",
       "codeBlockWorkoutSets": "Registe as séries de hoje, linha a linha",
-      "thisWorkoutTitle": "Apenas os exercícios desta lista",
-      "thisWorkoutIntro": "Com `thisWorkout: true`, uma tabela ou gráfico mostra apenas os conjuntos registrados na anotação em que foram escritos, mesmo quando outra anotação tem o mesmo nome (por exemplo, o \"Dia 1\" de um programa arquivado). Sem essa configuração, mostra os conjuntos do exercício de todos os treinos."
+      "thisWorkoutTitle": "Apenas as séries desta nota",
+      "thisWorkoutIntro": "Com `thisWorkout: true`, uma tabela ou gráfico mostra apenas as séries registadas a partir da nota em que está escrito, mesmo quando outra nota tem o mesmo nome (por exemplo, o \"Dia 1\" de um programa arquivado). Sem essa opção, mostra as séries do exercício de todos os treinos."
     },
     "fileNames": {
       "dashboard": "Painel",
@@ -682,7 +682,7 @@
       "sound": "Som",
       "useCurrentWorkout": "Utilizar treino atual",
       "useCurrentWorkoutFile": "Utilizar ficheiro do treino atual",
-      "thisWorkout": "Apenas os conjuntos desta anotação"
+      "thisWorkout": "Apenas as séries desta nota"
     },
     "confirmAction": "Confirmar ação",
     "csvExercise": "Exercício com ficheiro CSV",
@@ -895,26 +895,26 @@
     "wizard": {
       "exercises": "Exercícios",
       "exerciseSlot": "Exercício {letter}",
-      "chooseExerciseSlot": "Selecione a atividade {letter}",
+      "chooseExerciseSlot": "Selecione o exercício {letter}",
       "moveExerciseUp": "Mover exercício {letter} para cima",
       "moveExerciseDown": "Mover exercício {letter} para baixo",
       "removeExercise": "Remover exercício {letter}",
       "addExercise": "Adicionar exercício",
       "groupLabel": {
         "superset": "Superset · {count}",
-        "triset": "Treino em séries · {count}",
+        "triset": "Triset · {count}",
         "giantSet": "Conjunto gigante · {count}"
       },
-      "warmupSets": "Conjuntos de aquecimento",
-      "warmupRounds": "Rodadas de aquecimento",
-      "warmupHelper": "Excluído de conjuntos de trabalho e temporizador de descanso.",
-      "supersetTargetsNote": "Na última vez, os valores por exercício fornecem informações adicionais em um conjunto de exercícios.",
+      "warmupSets": "Séries de aquecimento",
+      "warmupRounds": "Rondas de aquecimento",
+      "warmupHelper": "Excluídas das séries de trabalho e do temporizador de descanso.",
+      "supersetTargetsNote": "Os valores da última vez de cada exercício servem de sugestão num superset.",
       "restBetweenLabel": "Descanso entre os exercícios",
-      "restRoundLabel": "Descanso por rodada",
-      "restRoundFallbackHelper": "Desativado: utiliza {duration} entre os exercícios.",
-      "rhythmLabel": "Ritmo da sequência de tempos",
-      "rhythmNextRound": "próxima rodada",
-      "rhythmNextRoundNoTimer": "próxima rodada (sem cronômetro)"
+      "restRoundLabel": "Descanso por ronda",
+      "restRoundFallbackHelper": "Por definir: utiliza {duration} entre os exercícios",
+      "rhythmLabel": "Cadência dos tempos por ronda",
+      "rhythmNextRound": "próxima ronda",
+      "rhythmNextRoundNoTimer": "próxima ronda (sem temporizador)"
     }
   },
   "settings": {
@@ -964,9 +964,9 @@
       "presetRestDesc": "Segundos de descanso após o trabalho de cada ronda (0 para não haver descanso).",
       "noCustomProtocols": "Ainda não existem protocolos definidos. Clique em \"Adicionar protocolo\" para criar um.",
       "showWhatsNew": "Veja o que mudou em cada versão do plugin.",
-      "templateFolder": "Caminho para a pasta que contém os arquivos de modelo (por exemplo, exercise-page.md). O valor padrão é 'Modelos de Treino' quando deixado em branco.",
-      "generateDefaultTemplates": "Gere o modelo padrão da página de exercícios e a referência de etiquetas na pasta de modelos configurada. Você pode personalizar estes arquivos para alterar o idioma e a estrutura.",
-      "showProgramWeek": "Exibir \"Semana N\" nas cartas de treino e sessões: indique quantas semanas (de segunda a domingo) você treinou, incluindo esta. As semanas em que você não treinou não são contadas."
+      "templateFolder": "Caminho para a pasta que contém os ficheiros de modelo (por exemplo, exercise-page.md). O valor predefinido é 'Workout Templates' quando deixado em branco.",
+      "generateDefaultTemplates": "Gera o modelo predefinido da página de exercício e a referência de tags na pasta de modelos configurada. Pode personalizar estes ficheiros para alterar o idioma e a estrutura.",
+      "showProgramWeek": "Mostrar \"Semana N\" nos cartões de séries e de sessão de um treino: quantas semanas (de segunda a domingo) o treinou, incluindo esta. As semanas que salta não são contadas."
     },
     "mcpServer": {
       "name": "Servidor MCP para agentes de IA",
@@ -1275,9 +1275,9 @@
     "rest": "Descanso",
     "done": "Treino concluído. Séries registadas hoje: {sets}.",
     "empty": "Adicione um bloco `workout-log` ou `workout-sets` com um exercício a esta nota para a seguir como sessão.",
-    "roundOf": "Rodada {round} de {rounds}",
-    "roundNumber": "Rodada {round}",
-    "roundExerciseOf": "Exercício {current} de {total} na rodada"
+    "roundOf": "Ronda {round} de {rounds}",
+    "roundNumber": "Ronda {round}",
+    "roundExerciseOf": "Exercício {current} de {total} na ronda"
   },
   "sets": {
     "addSet": "Adicionar série",
@@ -1302,21 +1302,21 @@
     "setRemoved": "Série {set} removida",
     "valueOfSet": "{field}, série {set}: {value}",
     "wizard": {
-      "planningFor": "Planejamento {exercise}",
-      "review": "Revisar",
-      "restSectionTimer": "Temporizador da seção",
-      "restValue": "{seconds} após cada conjunto",
+      "planningFor": "Planeamento {exercise}",
+      "review": "Rever",
+      "restSectionTimer": "Temporizador da secção",
+      "restValue": "{seconds}s após cada série",
       "workoutDefault": "{note} (esta nota)",
       "workoutDefaultPick": "A anotação do dia"
     },
-    "supersetProgress": "{done}/{rounds} rodadas",
-    "round": "Rodada {round}",
+    "supersetProgress": "{done}/{rounds} rondas",
+    "round": "Ronda {round}",
     "warmupRound": "Aquecimento {round}",
     "warmupNumber": "W{set}",
     "warmupSlot": "W{round}.{slot}",
     "workingSlot": "{round}.{slot}",
-    "addRound": "Adicionar rodada",
-    "removeRound": "Remover rodada",
+    "addRound": "Adicionar ronda",
+    "removeRound": "Remover ronda",
     "workoutPlaceholderPick": "Vazio: a anotação do dia"
   },
   "whatsNew": {
@@ -1350,13 +1350,13 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "O princípio de sobrecarga progressiva se aplica apenas a uma tabela com um único exercício. Selecione um exercício específico ou uma série de exercícios e treinos para aplicá-lo."
+      "planUnavailable": "Os objetivos de sobrecarga progressiva só se aplicam a uma tabela de um único exercício. Escolha um exercício específico ou um exercício e um treino para os definir."
     },
     "chart": {
       "steps": {
         "chartType": "Tipo de gráfico",
         "data": "Dados",
-        "display": "Exibir"
+        "display": "Apresentação"
       }
     },
     "timerSteps": {
@@ -1364,12 +1364,12 @@
       "options": "Opções"
     },
     "timer": {
-      "durationInvalid": "Insira uma duração de pelo menos 1 segundo",
-      "restInvalid": "Insira um tempo de descanso de 0 segundos ou mais",
-      "roundsInvalid": "Insira pelo menos 1 rodada"
+      "durationInvalid": "Introduza uma duração de pelo menos 1 segundo",
+      "restInvalid": "Introduza um descanso de 0 segundos ou mais",
+      "roundsInvalid": "Introduza pelo menos 1 ronda"
     },
     "back": "Voltar",
-    "next": "Próximo",
+    "next": "Seguinte",
     "stepCounter": "Passo {current} de {total}",
     "stepperLabel": "Etapas",
     "stepDone": "{step}, concluído",
@@ -1378,9 +1378,9 @@
       "fields": "Valores",
       "details": "Detalhes",
       "plan": "Plano",
-      "rest": "Descansar",
-      "target": "O que exibir",
-      "display": "Exibir"
+      "rest": "Descanso",
+      "target": "O que apresentar",
+      "display": "Apresentação"
     }
   },
   "createExercisePageWizard": {
@@ -1391,17 +1391,17 @@
   },
   "programs": {
     "messages": {
-      "noFolder": "Defina a pasta do programa atual primeiro, em Configurações → Programas.",
+      "noFolder": "Defina primeiro a pasta do programa atual, em Definições → Programas.",
       "folderMissing": "A pasta do programa atual {folder} não existe.",
-      "done": "Arquivadas as notas {count} para {folder}.",
+      "done": "Arquivadas {count} anotações para {folder}.",
       "stale": "A pasta foi alterada desde a visualização. Verifique o plano atualizado e confirme novamente.",
       "nothing": "Não há nada para arquivar.",
       "failed": "O processo de arquivamento foi interrompido em {note}: {error}",
       "noteMissing": "A anotação {path} não está mais presente.",
       "error": "Não foi possível ler a pasta do programa atual: {error}",
       "created": "Criadas {count} notas em {folder}.",
-      "createdOne": "Criado 1 anotação em {folder}.",
-      "invalid": "Alguns dias não podem ser criados com seus nomes. Volte para a lista de dias e corrija-os."
+      "createdOne": "Criada 1 anotação em {folder}.",
+      "invalid": "Alguns dias não podem ser criados com estes nomes. Volte à lista de dias e corrija-os."
     },
     "settings": {
       "currentFolder": {
@@ -1410,20 +1410,20 @@
       },
       "archiveFolder": {
         "name": "Pasta de arquivos",
-        "desc": "Onde os programas arquivados são armazenados, cada um em sua própria pasta. Deixe em branco para a pasta raiz do cofre."
+        "desc": "Onde ficam os programas arquivados, cada um numa pasta própria. Deixe em branco para a pasta raiz do cofre."
       },
       "namePattern": {
         "name": "Nome do arquivo",
-        "desc": "O nome de uma nova pasta de arquivo. {date} representa o dia em que você arquiva, no formato AAAA-MM-DD."
+        "desc": "O nome de uma nova pasta de arquivo. {date} representa o dia em que arquiva, no formato AAAA-MM-DD."
       },
       "indexNote": {
         "name": "Nota atual do índice",
-        "desc": "Uma nota que lista as anotações do treino para o programa atual. Iniciar um novo programa o reescreve. Deixar em branco para não ter anotações.",
+        "desc": "Uma nota que lista as anotações do treino para o programa atual. Iniciar um novo programa reescreve-a. Deixe em branco para não criar índice.",
         "placeholder": "ex: Treinos/Programa.md"
       },
       "writeIndex": {
         "name": "Criar índice no arquivo",
-        "desc": "Ao iniciar um novo programa, crie uma anotação de índice na pasta de arquivos, listando cada anotação arquivada com seus exercícios, e reescreva a anotação de índice atual."
+        "desc": "Ao iniciar um novo programa, crie uma anotação de índice na pasta de arquivo, com a lista de cada anotação arquivada e os seus exercícios, e reescreva a anotação de índice atual."
       }
     },
     "index": {
@@ -1434,10 +1434,10 @@
     "preview": {
       "title": "Iniciar novo programa",
       "destination": "Arquivar para",
-      "notes": "Observações para arquivar ({count})",
+      "notes": "Anotações para arquivar ({count})",
       "noNotes": "Não há anotações de treino para arquivar em {folder}.",
-      "legacySets": "{count} conjuntos serão atribuídos um ID após a criação das anotações de treino, mesmo que estas não tenham um ID inicialmente. O registo de treino é feito primeiro.",
-      "legacySetOne": "Se uma série for registrada antes de as anotações do treino terem um ID, ela receberá o ID das suas anotações. O registo do treino é feito primeiro.",
+      "legacySets": "{count} séries registadas antes de as anotações de treino terem um id receberão o id da sua anotação. O registo de treino é guardado primeiro.",
+      "legacySetOne": "1 série registada antes de as anotações de treino terem um id receberá o id da sua anotação. O registo de treino é guardado primeiro.",
       "idAssigned": "ID atribuído agora",
       "id": "id {id}",
       "counts": "{sessions} · {exercises}",
@@ -1455,12 +1455,12 @@
         "notMarkdown": "Não é uma anotação"
       },
       "archiveName": "Nome do arquivo",
-      "writeIndex": "Adicionar notas ao índice",
+      "writeIndex": "Criar notas de índice",
       "indexNotes": "Notas do índice ({count})",
       "indexCreate": "Criar",
       "indexRewrite": "Reescrever",
       "confirm": "Arquivar e iniciar",
-      "moved": "Já foi movido: {notes}"
+      "moved": "Já movidas: {notes}"
     },
     "blocks": {
       "errors": {
@@ -1468,11 +1468,11 @@
         "secondDuration": "Um dia pode ter apenas um bloco de duração."
       },
       "warnings": {
-        "noPage": "{exercise} não possui uma página de exercícios.",
-        "nameConflict": "Existem mais de uma páginas de exercícios com respostas para {exercise}.",
-        "missingPreset": "A configuração do temporizador {preset} não está mais disponível: o temporizador funciona com os valores padrão."
+        "noPage": "{exercise} não tem página de exercício.",
+        "nameConflict": "Mais do que uma página de exercício corresponde a {exercise}.",
+        "missingPreset": "A predefinição de temporizador {preset} já não existe: o temporizador funciona com os valores predefinidos."
       },
-      "intro": "Preencha cada dia com blocos. Eles estão organizados nesta ordem; cada exercício inicia uma seção própria.",
+      "intro": "Preencha cada dia com blocos. São escritos por esta ordem; cada exercício inicia uma secção própria.",
       "noDays": "Sem dias disponíveis: adicione dias no passo anterior, ou avance apenas para a etapa de arquivamento.",
       "unnamed": "Dia sem nome",
       "empty": "Ainda não existem blocos.",
@@ -1483,10 +1483,10 @@
       "addDuration": "+ Duração",
       "edit": "Editar bloco",
       "remove": "Remover bloco",
-      "move": "Bloco de movimentação",
-      "moveHint": "Arraste um bloco usando sua alça, ou selecione-o e pressione as teclas ↑ ou ↓, para movê-lo dentro do seu dia.",
+      "move": "Mover bloco",
+      "moveHint": "Arraste um bloco pela pega, ou selecione-o e prima ↑ ou ↓, para o mover dentro do seu dia.",
       "superset": "Superset",
-      "sets": "{count} conjuntos",
+      "sets": "{count} séries",
       "times": "{count} × {value}",
       "lastDays": "últimos {count} dias",
       "kinds": {
@@ -1498,11 +1498,11 @@
       }
     },
     "summary": {
-      "create": "Observações para criar ({count})",
+      "create": "Anotações a criar ({count})",
       "createTag": "Criar",
       "noDays": "Sem anotações novas: apenas as anotações existentes são arquivadas.",
-      "alreadyCreated": "Já criado: {notes}",
-      "loading": "Carregando o plano…"
+      "alreadyCreated": "Já criadas: {notes}",
+      "loading": "A ler o plano…"
     },
     "wizard": {
       "archive": "Arquivar",
@@ -1511,16 +1511,16 @@
       "summary": "Resumo"
     },
     "days": {
-      "intro": "Defina os dias do novo plano. Cada dia se torna uma anotação em {folder} com um bloco de sessão.",
+      "intro": "Defina os dias do novo plano. Cada dia passa a ser uma anotação em {folder}, com um bloco de sessão.",
       "none": "Ainda não há dias: apenas as notas atuais estão arquivadas.",
       "add": "Adicionar dia",
       "name": "Nome do dia",
       "placeholder": "ex: Superior A",
       "remove": "Remover dia",
       "errors": {
-        "emptyName": "Atribua um nome ao dia.",
+        "emptyName": "Dê um nome ao dia.",
         "invalidName": "Um nome de anotação não pode conter \\ / : * ? \" < > | # ^ [ ] ou começar ou terminar com um ponto.",
-        "duplicateName": "Já existe um programa com este nome.",
+        "duplicateName": "Outro dia já tem este nome.",
         "nameTaken": "Uma nota com este nome permanece em {folder}."
       }
     }

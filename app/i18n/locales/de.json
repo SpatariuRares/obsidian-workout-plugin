@@ -82,7 +82,7 @@
       "addMapping": "Feldzuordnung hinzufügen",
       "removeMapping": "Zuordnung entfernen",
       "title": "Zuordnung von Feldern",
-      "empty": "Noch kein Feld wurde zugeordnet: fügen Sie eines hinzu, um seine Werte in den neuen Typ zu übertragen.",
+      "empty": "Noch kein Feld wurde zugeordnet: füge eines hinzu, um seine Werte in den neuen Typ zu übertragen.",
       "from": "Von",
       "to": "Um"
     },
@@ -291,7 +291,7 @@
     "wizard": {
       "stepGeneral": "Allgemein",
       "stepWidgets": "Widgets",
-      "dateRangeInvalid": "Bitte geben Sie eine ganze Zahl von Tagen ein, 0 oder mehr"
+      "dateRangeInvalid": "Gib eine ganze Zahl von Tagen ein, 0 oder mehr"
     }
   },
   "duration": {
@@ -418,8 +418,8 @@
       "setsTitle": "Sätze auf dem Handy protokollieren",
       "setsIntro": "Ein Block mit `workout-sets` zeigt die heutigen Sätze als Zeilen. Die grauen Zahlen sind derselbe Satz beim letzten Mal: Markiere eine Zeile, um ihn so zu protokollieren, oder gib ein, was du gemacht hast. Tippe auf den Pfeil für Protokoll und Notizen des Satzes und auf einen protokollierten Satz, um ihn zu bearbeiten.",
       "codeBlockWorkoutSets": "Erfasse heute deine Sätze, Zeile für Zeile",
-      "thisWorkoutTitle": "Nur die Übungen in diesem Set",
-      "thisWorkoutIntro": "Mit `thisWorkout: true` zeigt eine Tabelle oder ein Diagramm nur die Sätze an, die aus dem jeweiligen Notiz erfasst wurden, auch wenn ein anderes Notiz den gleichen Namen hat (z. B. das \"Tag 1\" eines archivierten Programms). Ohne diese Einstellung werden alle Sätze für die Übung aus allen Trainingseinheiten angezeigt."
+      "thisWorkoutTitle": "Nur die Sätze dieser Notiz",
+      "thisWorkoutIntro": "Mit `thisWorkout: true` zeigt eine Tabelle oder ein Diagramm nur die Sätze an, die aus der jeweiligen Notiz erfasst wurden, auch wenn eine andere Notiz den gleichen Namen hat (z. B. das \"Tag 1\" eines archivierten Programms). Ohne diese Einstellung werden alle Sätze für die Übung aus allen Trainingseinheiten angezeigt."
     },
     "fileNames": {
       "dashboard": "Dashboard",
@@ -682,7 +682,7 @@
       "sound": "Ton",
       "useCurrentWorkout": "Aktuelles Training verwenden",
       "useCurrentWorkoutFile": "Aktuelle Trainingsdatei verwenden",
-      "thisWorkout": "Nur die Einstellungen für diesen Notiz"
+      "thisWorkout": "Nur die Sätze dieser Notiz"
     },
     "confirmAction": "Aktion bestätigen",
     "csvExercise": "CSV-Übung",
@@ -895,23 +895,23 @@
     "wizard": {
       "exercises": "Übungen",
       "exerciseSlot": "Übung {letter}",
-      "chooseExerciseSlot": "Wählen Sie die Übung aus {letter}",
+      "chooseExerciseSlot": "Übung {letter} auswählen",
       "moveExerciseUp": "Übung {letter} nach oben verschieben",
       "moveExerciseDown": "Übung {letter} nach unten verschieben",
-      "removeExercise": "Übung entfernen {letter}",
+      "removeExercise": "Übung {letter} entfernen",
       "addExercise": "Übung hinzufügen",
       "groupLabel": {
         "superset": "Superset · {count}",
         "triset": "Triset · {count}",
-        "giantSet": "Große Menge · {count}"
+        "giantSet": "Riesensatz · {count}"
       },
-      "warmupSets": "Aufwärmübungen",
+      "warmupSets": "Aufwärmsätze",
       "warmupRounds": "Aufwärmrunden",
-      "warmupHelper": "Ausgeschlossen von Arbeitssets und Ruhezeit.",
+      "warmupHelper": "Ausgeschlossen von Arbeitssätzen und Pausentimer.",
       "supersetTargetsNote": "Die letzten Werte pro Übung geben Hinweise in einem Supersatz.",
       "restBetweenLabel": "Pause zwischen den Übungen",
-      "restRoundLabel": "Runden Ruhe",
-      "restRoundFallbackHelper": "Nicht verwendet: verwendet {duration} aus der Liste der Übungen",
+      "restRoundLabel": "Rundenpause",
+      "restRoundFallbackHelper": "Leer: verwendet {duration} aus der Pause zwischen den Übungen",
       "rhythmLabel": "Rhythmus des Trainings",
       "rhythmNextRound": "nächste Runde",
       "rhythmNextRoundNoTimer": "nächste Runde (ohne Timer)"
@@ -955,7 +955,7 @@
       "setDuration": "Wird verwendet, wenn keine Wiederholungen angegeben sind (Fallback). Typischer Bereich: 30-60 Sekunden.",
       "setupCSV": "Erstellt workout_logs.csv und muscle-tags.csv im konfigurierten Ordner.",
       "weightIncrement": "Standard-Gewichtsschritt für progressive Überlastung (z. B. 2,5 für Schritte von 2,5 Einheiten)",
-      "showRibbonIcon": "Hantelsymbol in der Seitenleiste anzeigen, das das Formular für das Trainingsprotokoll öffnet",
+      "showRibbonIcon": "Hantelsymbol in der Seitenleiste anzeigen, über das sich das Formular für das Trainingsprotokoll öffnet",
       "weightUnit": "Einheit für Diagramme, Gesamtsummen und neue Protokolle. Jedes Protokoll behält die Einheit bei, in der es erstellt wurde.",
       "welcomeWindow": "Zeige das Willkommensfenster erneut, um mit Beispieldaten oder von Grund auf zu beginnen.",
       "weeklyGoal": "Trainingstage pro Woche, die deine Serie am Laufen halten, in der Zusammenfassung des Dashboards und im Trainingskalender.",
@@ -966,7 +966,7 @@
       "showWhatsNew": "Sieh dir an, was sich in jeder Version des Plugins geändert hat.",
       "templateFolder": "Pfad zum Ordner, der die Vorlagen-Dateien enthält (z. B. exercise-page.md). Standardmäßig auf 'Workout Templates' gesetzt, wenn dieser leer gelassen wird.",
       "generateDefaultTemplates": "Generiere eine Standard-Übungsseite-Vorlage und eine Referenz für Tags im konfigurierten Ordner für Vorlagen. Du kannst diese Dateien anpassen, um die Sprache und Struktur zu ändern.",
-      "showProgramWeek": "Zeigt „Woche N“ auf den Satz- und Einheitskarten eines Workouts: wie viele Wochen (Montag bis Sonntag) du es trainiert hast, diese eingeschlossen. Ausgelassene Wochen werden nicht gezählt."
+      "showProgramWeek": "Zeigt „Woche N“ auf den Satz- und Einheitskarten eines Trainings: wie viele Wochen (Montag bis Sonntag) du es trainiert hast, diese eingeschlossen. Ausgelassene Wochen werden nicht gezählt."
     },
     "mcpServer": {
       "name": "MCP-Server für KI-Agenten",
@@ -1071,7 +1071,7 @@
     },
     "beta": {
       "intro": "Neue Funktionen zum Ausprobieren, bevor sie für alle fertig sind. Sie sind eingeschaltet und können sich noch ändern: Schalte die aus, die du nicht willst.",
-      "disabledBlock": "{feature} ist eine Beta-Funktion. Aktiviere sie unter „Einstellungen → Beta-Funktionen“, um diese Funktion zu nutzen.",
+      "disabledBlock": "{feature} ist eine Beta-Funktion. Aktiviere sie unter „Einstellungen → Funktionen für die Beta-Version“, um diese Funktion zu nutzen.",
       "unmatchedExerciseNames": {
         "name": "Nach unbekannten Übungsnamen fragen",
         "desc": "Wenn du einen Satz unter einem Namen protokollierst, zu dem keine Übungsseite passt, kannst du wählen, ob du ihn als Alias einer Seite hinzufügst, eine neue Übungsseite erstellst oder den Namen so behältst, wie er eingegeben wurde."
@@ -1305,9 +1305,9 @@
       "planningFor": "Planung {exercise}",
       "review": "Überprüfung",
       "restSectionTimer": "Timer für diesen Abschnitt",
-      "restValue": "{seconds} nach jedem Set",
-      "workoutDefault": "{note} (dieser Hinweis)",
-      "workoutDefaultPick": "Der Tagesnotiz"
+      "restValue": "{seconds}s nach jedem Satz",
+      "workoutDefault": "{note} (diese Notiz)",
+      "workoutDefaultPick": "Die Notiz des Tages"
     },
     "supersetProgress": "{done}/{rounds} Runden",
     "round": "Runde {round}",
@@ -1317,7 +1317,7 @@
     "workingSlot": "{round}.{slot}",
     "addRound": "Runde hinzufügen",
     "removeRound": "Runde entfernen",
-    "workoutPlaceholderPick": "Leer: der Tagesnotiz"
+    "workoutPlaceholderPick": "Leer: die Notiz des Tages"
   },
   "whatsNew": {
     "title": "Neuigkeiten",
@@ -1326,7 +1326,7 @@
     "buyMeACoffee": "Buy me a coffee",
     "olderReleases": "Ältere Versionen auf GitHub",
     "releases": {
-      "v3_8_0": "**Ein neues Programm in einem Schritt starten.** Der Befehl „Neues Programm starten“ ist jetzt ein Assistent: Prüfe, was archiviert wird, benenne die Tage deines neuen Plans, fülle jeden Tag mit Übungen, Diagrammen, Timern, dem Sitzungs- und dem Dauer-Block und bestätige einmal. Ziehe einen Block am Griff (oder wähle ihn aus und drücke ↑ oder ↓), um ihn dorthin zu setzen, wo du ihn trainierst, innerhalb seines Tages. Die alten Notizen wandern ins Archiv, und jeder neue Tag bekommt eine eigene Notiz, die bei Woche 1 beginnt. Vor deiner Bestätigung wird nichts geschrieben.\n\n**Sätze kennen ihre Trainingsnotiz.** Ein Satz, der aus einer Trainingsnotiz erfasst wird, speichert deren ID (die Notiz bekommt eine `id` im Frontmatter, das Protokoll eine Spalte `workoutId`). So behalten zwei Trainings mit demselben Namen, etwa der „Tag 1“ eines alten und eines neuen Programms, ihre eigenen Sätze, „Letztes Mal“ und Woche. Früher erfasste Sätze funktionieren wie bisher und bekommen die ID ihrer Notiz, wenn du sie archivierst.\n\n**Nur die Sätze dieser Notiz.** `workout-log` und `workout-chart` haben eine neue Option „Nur Sätze dieser Notiz“ (`thisWorkout: true`), die nur die Sätze zeigt, die aus der Notiz erfasst wurden, in der der Block steht.\n\n**Beta-Funktionen sind nach einem Update eingeschaltet.** Funktionen in der Beta sind jetzt auch nach einem Update eingeschaltet, nicht nur bei einer neuen Installation. Schalte die aus, die du nicht willst, unter Einstellungen → Funktionen für die Beta-Version.",
+      "v3_8_0": "**Ein neues Programm in einem Schritt starten.** Der Befehl „Neues Programm starten“ ist jetzt ein Assistent: Prüfe, was archiviert wird, benenne die Tage deines neuen Plans, fülle jeden Tag mit Übungen, Diagrammen, Timern, dem Einheiten- und dem Dauer-Block und bestätige einmal. Ziehe einen Block am Griff (oder wähle ihn aus und drücke ↑ oder ↓), um ihn dorthin zu setzen, wo du ihn trainierst, innerhalb seines Tages. Die alten Notizen wandern ins Archiv, und jeder neue Tag bekommt eine eigene Notiz, die bei Woche 1 beginnt. Vor deiner Bestätigung wird nichts geschrieben.\n\n**Sätze kennen ihre Trainingsnotiz.** Ein Satz, der aus einer Trainingsnotiz erfasst wird, speichert deren ID (die Notiz bekommt eine `id` im Frontmatter, das Protokoll eine Spalte `workoutId`). So behalten zwei Trainings mit demselben Namen, etwa der „Tag 1“ eines alten und eines neuen Programms, ihre eigenen Sätze, „Letztes Mal“ und Woche. Früher erfasste Sätze funktionieren wie bisher und bekommen die ID ihrer Notiz, wenn du sie archivierst.\n\n**Nur die Sätze dieser Notiz.** `workout-log` und `workout-chart` haben eine neue Option „Nur Sätze dieser Notiz“ (`thisWorkout: true`), die nur die Sätze zeigt, die aus der Notiz erfasst wurden, in der der Block steht.\n\n**Beta-Funktionen sind nach einem Update eingeschaltet.** Funktionen in der Beta sind jetzt auch nach einem Update eingeschaltet, nicht nur bei einer neuen Installation. Schalte die aus, die du nicht willst, unter Einstellungen → Funktionen für die Beta-Version.",
       "v3_7_0": "**Die Woche deines Programms auf den Trainingskarten.** Die Karten `workout-sets` und `workout-session` zeigen „Woche N“: wie viele Wochen (Montag bis Sonntag) du dieses Training absolviert hast, diese Woche eingerechnet, gelesen aus deinem Trainingsprotokoll. Wochen, die du auslässt, werden nicht gezählt, sodass du nach einer Pause dort weitermachst, wo du aufgehört hast. Du kannst es unter Einstellungen → Woche auf den Trainingskarten ausschalten.\n\n**Alternative Namen für Übungen.** Gib einer Übungsseite weitere Namen in ihrem `aliases`-Feld, zum Beispiel „BP“ oder „Panca piana“ für Bench Press. Wenn du einen Alias eingibst, wird die Seite gefunden, Sätze werden unter dem Namen der Seite protokolliert, und `workout-log`- und `workout-chart`-Blöcke, die über einen Alias benannt sind, zeigen die Sätze der Seite. Ein Name, den zwei Seiten beanspruchen, wird gemeldet, statt zufällig einer der beiden zugeordnet zu werden.\n\n**Namen ohne Übungsseite.** Die Prüfung der Übungsnamen listet jetzt auch Namen aus deinem Trainingsprotokoll auf, zu denen keine Seite und kein Alias passt, mit der Anzahl der Sätze für jeden, und lässt dich einen davon als Alias hinzufügen. Unter Einstellungen → Funktionen für die Beta-Version fragt „Nach unbekannten Übungsnamen fragen“, was passieren soll, wenn du einen Namen protokollierst, zu dem keine Übungsseite passt: als Alias hinzufügen, eine Übungsseite erstellen oder den Namen so behalten, wie er eingegeben wurde.\n\n**MCP-Server für KI-Agenten.** KI-Agenten wie Claude Code können dein Trainingsprotokoll mit den Regeln des Plugins über den optionalen MCP-Server von Workout Planner lesen. Er ist ein separater Download nur für Computer. Unter Einstellungen → Erste Schritte findest du einen Link dorthin.",
       "v3_6_0": "Schritt-für-Schritt-Formulare führen dich jetzt durch das Erstellen und Bearbeiten von Trainingsprotokollen, Sätzen, Diagrammen, Timern und Dashboards sowie durch das Erstellen von Übungsseiten.\n\nAufwärmsätze werden getrennt von den Arbeitssätzen erfasst. Du kannst jetzt mehrere Übungen zu einem Supersatz zusammenfassen, die Anzahl der Runden und die Pause dazwischen festlegen und den Supersatz in einem geführten Training mit einer aktualisierten Dauerschätzung verfolgen.",
       "v3_5_0": "**Wähle, wo deine Vorlagen liegen.** Unter Einstellungen → Vorlagen gibt es eine neue Option \"Pfad zum Ordner für Vorlagen\", sodass die Vorlage für die Übungsseite (`exercise-page.md`) nicht mehr in `Workout Templates` liegen muss. Lass das Feld leer, um den Standardordner zu behalten.\n\n**Übungsnamen sind Links.** Der Titel eines `workout-sets`-Blocks verlinkt jetzt auf die Seite der Übung, etwa `[[Squat]]`: Klick darauf oder Mod/Mittelklick, um sie in einem neuen Tab zu öffnen, und fahr mit der Maus darüber, um die Seitenvorschau zu sehen.\n\n**Unterstütze das Plugin.** Das Fenster Neuigkeiten hat einen Button \"Buy me a coffee\", falls du dich bedanken möchtest.",
@@ -1350,13 +1350,13 @@
   },
   "wizard": {
     "table": {
-      "planUnavailable": "Die Anwendung von progressiver Überlastung gilt nur für eine einzelne Übung. Wählen Sie eine bestimmte Übung oder eine Übungs- und Trainingsroutine aus, um diese zu definieren."
+      "planUnavailable": "Ziele für progressive Überlastung gelten nur für eine Tabelle mit einer Übung. Wähle eine bestimmte Übung oder eine Übung und ein Training, um sie festzulegen."
     },
     "chart": {
       "steps": {
         "chartType": "Diagrammtyp",
         "data": "Daten",
-        "display": "Anzeigen"
+        "display": "Anzeige"
       }
     },
     "timerSteps": {
@@ -1364,12 +1364,12 @@
       "options": "Optionen"
     },
     "timer": {
-      "durationInvalid": "Bitte geben Sie eine Dauer von mindestens 1 Sekunde ein.",
+      "durationInvalid": "Gib eine Dauer von mindestens 1 Sekunde ein.",
       "restInvalid": "Gib eine Ruhezeit von 0 Sekunden oder mehr ein.",
-      "roundsInvalid": "Bitte geben Sie mindestens 1 Runde ein"
+      "roundsInvalid": "Gib mindestens 1 Runde ein"
     },
     "back": "Zurück",
-    "next": "Nächster",
+    "next": "Weiter",
     "stepCounter": "Schritt {current} von {total}",
     "stepperLabel": "Schritte",
     "stepDone": "{step}, abgeschlossen",
@@ -1380,7 +1380,7 @@
       "plan": "Plan",
       "rest": "Ruhe",
       "target": "Was anzeigen",
-      "display": "Anzeigen"
+      "display": "Anzeige"
     }
   },
   "createExercisePageWizard": {
@@ -1391,39 +1391,39 @@
   },
   "programs": {
     "messages": {
-      "noFolder": "Richten Sie zuerst den Ordner für das aktuelle Programm in den Einstellungen → Programmen ein.",
-      "folderMissing": "Das aktuelle Programm-Ordner {folder} existiert nicht.",
-      "done": "Gespeicherte {count} Notizen in {folder}.",
-      "stale": "Der Ordner hat sich seit der Vorschau geändert. Überprüfen Sie den aktualisierten Plan und bestätigen Sie erneut.",
-      "nothing": "Es gibt keine Inhalte zum Archivieren.",
+      "noFolder": "Lege zuerst den Ordner für das aktuelle Programm in den Einstellungen unter Programme fest.",
+      "folderMissing": "Der aktuelle Programmordner {folder} existiert nicht.",
+      "done": "Archiviert: {count} Notizen in {folder}.",
+      "stale": "Der Ordner hat sich seit der Vorschau geändert. Prüfe den aktualisierten Plan und bestätige erneut.",
+      "nothing": "Es gibt nichts zu archivieren.",
       "failed": "Das Archivieren wurde bei {note} gestoppt: {error}",
       "noteMissing": "Die Notiz {path} ist nicht mehr vorhanden.",
-      "error": "Es konnte nicht auf das aktuelle Programmverzeichnis zugegriffen werden: {error}",
+      "error": "Der aktuelle Programmordner konnte nicht gelesen werden: {error}",
       "created": "Erstellt {count} Notizen in {folder}.",
-      "createdOne": "1 Not erstellt in {folder}.",
-      "invalid": "Einige Tage können nicht mit ihrem Namen erstellt werden. Gehen Sie zurück zu den Tagen und korrigieren Sie sie."
+      "createdOne": "1 Notiz erstellt in {folder}.",
+      "invalid": "Einige Tage können mit ihrem Namen nicht erstellt werden. Gehe zurück zu den Tagen und korrigiere sie."
     },
     "settings": {
       "currentFolder": {
         "name": "Aktuelles Programmordner",
-        "desc": "Der Ordner mit den Trainingsnotizen für das Programm, das Sie gerade ausführen. Starten Sie eine neue Archivierung und speichern Sie die Notizen darin."
+        "desc": "Der Ordner mit den Trainingsnotizen für das Programm, das du gerade trainierst. Neues Programm starten archiviert die Notizen darin."
       },
       "archiveFolder": {
         "name": "Ordner für archivierte Dateien",
-        "desc": "Wo die archivierten Programme gespeichert werden, jeweils in einem eigenen Ordner. Für das Stammverzeichnis des Archivs leer lassen."
+        "desc": "Wo die archivierten Programme landen, jeweils in einem eigenen Ordner. Leer lassen für das Stammverzeichnis des Vaults."
       },
       "namePattern": {
-        "name": "Name der Archivdatei",
-        "desc": "Der Name eines neuen Archivordners. {date} entspricht dem Tag, an dem Sie das Archiv erstellen, im Format YYYY-MM-DD."
+        "name": "Name des Archivs",
+        "desc": "Der Name eines neuen Archivordners. {date} steht für den Tag der Archivierung im Format YYYY-MM-DD."
       },
       "indexNote": {
-        "name": "Aktuelle Notiz",
-        "desc": "Eine Notiz, die die Trainingsnotizen des aktuellen Programms auflistet. Startet ein neues Programm, werden diese Notizen neu geschrieben. Für keine Notizen leer lassen.",
-        "placeholder": "z.B. Trainings/Programm.md"
+        "name": "Aktuelle Index-Notiz",
+        "desc": "Eine Notiz, die die Trainingsnotizen des aktuellen Programms auflistet. Neues Programm starten schreibt sie neu. Leer lassen, wenn kein Index gewünscht ist.",
+        "placeholder": "z. B. Trainings/Programm.md"
       },
       "writeIndex": {
-        "name": "Index erstellen für Archiv",
-        "desc": "Wenn Sie ein neues Programm starten, erstellen Sie eine Index-Notiz im Archivordner, in der Sie jede archivierte Notiz mit ihren Übungen auflisten und die aktuelle Index-Notiz neu schreiben."
+        "name": "Index beim Archivieren erstellen",
+        "desc": "Beim Start eines neuen Programms eine Index-Notiz im Archivordner anlegen, die jede archivierte Notiz mit ihren Übungen auflistet, und die aktuelle Index-Notiz neu schreiben."
       }
     },
     "index": {
@@ -1436,13 +1436,13 @@
       "destination": "Archivieren nach",
       "notes": "Hinweise für die Archivierung ({count})",
       "noNotes": "Keine Trainingsnotizen zum Archivieren in {folder}.",
-      "legacySets": "{count} Datensätze, die vor der Erstellung von Trainingsnotizen erstellt wurden und noch keine ID hatten, erhalten die ID ihrer zugehörigen Trainingsnotiz. Zuerst wird der Trainingsprotokoll gesichert.",
-      "legacySetOne": "1 Set wird vor dem Speichern der Trainingsnotizen erstellt und erhält dann die ID der Notiz. Zuerst wird der Trainingsverlauf gesichert.",
+      "legacySets": "{count} Sätze, die erfasst wurden, bevor Trainingsnotizen eine ID hatten, erhalten die ID ihrer Notiz. Das Trainingsprotokoll wird vorher gesichert.",
+      "legacySetOne": "1 Satz, der erfasst wurde, bevor Trainingsnotizen eine ID hatten, erhält die ID seiner Notiz. Das Trainingsprotokoll wird vorher gesichert.",
       "idAssigned": "ID wurde zugewiesen",
       "id": "ID {id}",
       "counts": "{sessions} · {exercises}",
-      "sessions": "{count} Sitzungen",
-      "sessionOne": "1 Sitzung",
+      "sessions": "{count} Einheiten",
+      "sessionOne": "1 Einheit",
       "exercises": "{count} Übungen",
       "exerciseOne": "1 Übung",
       "noteDetail": "{id} · {counts}",
@@ -1450,47 +1450,47 @@
       "move": "Verschieben",
       "skipped": "Beibehalten ({count})",
       "skipReasons": {
-        "noBlocks": "Keine Trainingsphasen",
+        "noBlocks": "Keine Trainingsblöcke",
         "subfolder": "Unterordner",
         "notMarkdown": "Keine Notiz"
       },
-      "archiveName": "Name der Archivdatei",
-      "writeIndex": "Notizen zum Erstellen des Index",
-      "indexNotes": "Anmerkungen zum Index ({count})",
+      "archiveName": "Name des Archivs",
+      "writeIndex": "Index-Notizen erstellen",
+      "indexNotes": "Index-Notizen ({count})",
       "indexCreate": "Erstellen",
-      "indexRewrite": "Neubearbeitung",
+      "indexRewrite": "Neu schreiben",
       "confirm": "Archivieren und starten",
       "moved": "Bereits verschoben: {notes}"
     },
     "blocks": {
       "errors": {
-        "secondSession": "Ein Tag kann nur eine Sitzungsblock haben.",
-        "secondDuration": "Ein Tag kann nur eine einzelne Dauerangabe haben."
+        "secondSession": "Ein Tag kann nur einen Einheiten-Block haben.",
+        "secondDuration": "Ein Tag kann nur einen Dauer-Block haben."
       },
       "warnings": {
-        "noPage": "{exercise} enthält keine Übungsseite.",
-        "nameConflict": "Es gibt mehr als eine Antwort auf die Übungsseite für {exercise}.",
+        "noPage": "{exercise} hat keine Übungsseite.",
+        "nameConflict": "Mehr als eine Übungsseite passt zu {exercise}.",
         "missingPreset": "Die Timer-Voreinstellung {preset} existiert nicht mehr: der Timer läuft mit den Standardwerten."
       },
-      "intro": "Füllen Sie jeden Tag mit Übungen. Sie sind in dieser Reihenfolge aufgebaut; jede Übung beginnt einen eigenen Abschnitt.",
-      "noDays": "Keine Tage verfügbar: fügen Sie die Tage im vorherigen Schritt hinzu, oder gehen Sie direkt zum Archivieren.",
+      "intro": "Fülle jeden Tag mit Blöcken. Sie werden in dieser Reihenfolge angelegt; jede Übung beginnt einen eigenen Abschnitt.",
+      "noDays": "Keine Tage vorhanden: Füge die Tage im vorherigen Schritt hinzu oder archiviere direkt.",
       "unnamed": "Unbenannter Tag",
       "empty": "Noch keine Blöcke vorhanden.",
       "addExercise": "+ Übung",
       "addChart": "+ Diagramm",
       "addTimer": "+ Timer",
-      "addSession": "+ Sitzung",
+      "addSession": "+ Einheit",
       "addDuration": "+ Dauer",
       "edit": "Block bearbeiten",
       "remove": "Block entfernen",
       "move": "Block verschieben",
-      "moveHint": "Ziehen Sie ein Block per Griff an, oder wählen Sie es aus und drücken Sie die Pfeiltasten ↑ oder ↓, um es innerhalb seines Tages zu verschieben.",
+      "moveHint": "Ziehe einen Block am Griff oder wähle ihn aus und drücke ↑ oder ↓, um ihn innerhalb seines Tages zu verschieben.",
       "superset": "Superset",
       "sets": "{count} Sätze",
       "times": "{count} × {value}",
       "lastDays": "letzte {count} Tage",
       "kinds": {
-        "workout-sets": "Training",
+        "workout-sets": "Übung",
         "workout-chart": "Diagramm",
         "workout-timer": "Timer",
         "workout-session": "Trainingseinheit",
@@ -1511,15 +1511,15 @@
       "summary": "Zusammenfassung"
     },
     "days": {
-      "intro": "Benennen Sie die Tage des neuen Plans. Jeder Tag wird zu einer Notiz in {folder} mit einem Sitzungsblock.",
+      "intro": "Benenne die Tage des neuen Plans. Jeder Tag wird zu einer Notiz in {folder} mit einem Einheiten-Block.",
       "none": "Noch keine Tage: nur die aktuellen Notizen werden archiviert.",
       "add": "Tag hinzufügen",
       "name": "Tagesname",
-      "placeholder": "z.B. Oberer A",
+      "placeholder": "z. B. Oberer A",
       "remove": "Tag entfernen",
       "errors": {
-        "emptyName": "Weisen dem Tag einen Namen zu.",
-        "invalidName": "Ein Notizzielname darf keine der folgenden Zeichen enthalten: \\ / : * ? \" < > | # ^ [ ] oder darf nicht mit einem Punkt beginnen oder enden.",
+        "emptyName": "Gib dem Tag einen Namen.",
+        "invalidName": "Ein Notizname darf nicht \\ / : * ? \" < > | # ^ [ ] enthalten und weder mit einem Punkt beginnen noch enden.",
         "duplicateName": "Ein anderer Tag hat bereits diesen Namen.",
         "nameTaken": "Eine Notiz mit diesem Namen wird in {folder} gespeichert."
       }

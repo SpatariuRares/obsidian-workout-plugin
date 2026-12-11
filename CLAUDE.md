@@ -447,11 +447,11 @@ workout: Leg Day
 
 See `app/features/settings/CLAUDE.md` (declarative settings tab, list editors, number fields).
 
-### Beta features (opt-in releases)
+### Beta features
 
-A new user-facing feature ships off, behind a toggle in Settings → Beta features, so an update never changes how someone trains until they opt in. Bug fixes and refactors are not gated.
+A new user-facing feature ships as a beta, on by default, behind a toggle in Settings → Beta features that turns it off. Bug fixes and refactors are not gated.
 
-- The list is `BETA_FEATURES` in `app/services/features/BetaFeatures.ts`; `settings.betaFeatures` (`Record<id, boolean>`, missing = off) holds the user's choice; a new install (`loadData()` null) starts with all on (`newInstallBetaFeatures`, in `loadSettings`), updates keep them off; `betaEnabled(settings, id)` is the only check.
+- The list is `BETA_FEATURES` in `app/services/features/BetaFeatures.ts`; `settings.betaFeatures` (`Record<id, boolean>`, missing = off) holds the user's choice, missing = on (new installs and updates alike; only a feature the user turned off is saved, as `false`); `betaEnabled(settings, id)` is the only check.
 - To add one: its id in `BETA_FEATURES`, `settings.beta.<id>.name`/`.desc` in `en.json` (the settings section draws a toggle per id), then gate where it shows up: its block draws `settings.beta.disabledBlock` (with its ⋮ menu) instead of its content, its commands use `checkCallback` returning false. The toggle emits `settings:changed` (`betaFeatures`), so blocks redraw at once through `EventAwareRenderChild`.
 - To release it for everyone: remove the id, its checks and its `settings.beta.<id>` keys (from every locale too).
 - Current: `startNewProgram` (the `start-new-program` command, Settings → Programs; see ProgramArchive) and `unmatchedExerciseNames` (constant `UNMATCHED_EXERCISE_NAMES`). The log form's save (`BaseLogModal.handleFormSubmit`) calls `confirmExerciseName` (`app/features/modals/exercise/UnmatchedExerciseModal.ts`): a typed name that finds no page asks, in `UnmatchedExerciseModal`, to add it as an alias, create a page or keep it. The rules are pure in `exercise/logic/unmatchedExerciseName.ts`: `isUnmatchedName(library, name)`, `similarPages(library, name, max?)` (closest first, any of a page's names), `resolveTypedExercise` and `orphanLogNames(library, logNames)` (log names no page or alias finds, once each with their set count; `AuditExerciseNamesModal` lists them, not gated, and adds one as an alias through `UnmatchedExerciseModal.ask(app, library, name, { aliasOnly: true })`, never renaming sets). With no feature in beta the settings section is not drawn.

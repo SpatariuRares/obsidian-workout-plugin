@@ -1070,15 +1070,13 @@
       "emom": "Každou minutu, vždy na jejím začátku: začněte sérii opakování a zbytek minuty odpočívejte. Celkem 10 kol."
     },
     "beta": {
-      "intro": "Nové funkce, které si můžete vyzkoušet, než budou dostupné všem. Jsou zatím nedostupné a mohou se ještě změnit.",
       "disabledBlock": "{feature} je funkce v beta verzi. Pro použití této funkce zapněte ji v Nastavení → Funkce pro testování (beta).",
       "unmatchedExerciseNames": {
         "name": "Ptát se na neznámé názvy cvičení",
         "desc": "Když zapíšete sérii pod názvem, který neodpovídá žádné stránce cvičení, můžete zvolit, zda ho přidat jako alternativní název stránky, vytvořit novou stránku, nebo ponechat tak, jak je zadán."
       },
       "startNewProgram": {
-        "name": "Spustit nový program",
-        "desc": "Příkaz, který přesune poznámky z vašeho aktuálního programu do nové archiva, po zobrazení náhledu, takže další program začne v prázdném složku."
+        "name": "Spustit nový program"
       }
     },
     "exerciseTypes": {
@@ -1332,8 +1330,7 @@
       "v3_4_0": "**Stejné cvičení dvakrát v jednom tréninku.** Když poznámka tréninku obsahuje dva bloky `workout-sets` stejného cviku (například leg extensions v supersetu a potom znovu jako drop sety), každý blok si nyní drží vlastní série: série odškrtnuté v jednom se už v druhém neobjeví, nápovědy z minulého tréninku pocházejí z tohoto bloku a vedená relace počítá každou sérii u správného cviku. Záznam dostal nový sloupec `blockId`; série zapsané před aktualizací nebo z formuláře záznamu se dál zobrazují ve všech blocích cviku.",
       "v3_3_2": "**Prohlídka je nahrazena návodem pro začátek.** Příkaz Spustit prohlídku a jakákoli klávesová zkratka, kterou jste mu nastavili, nyní otevřou návod pro začátek. Překryvná vrstva prohlídky a její vygenerovaná poznámka zmizely; ukázkové poznámky a návod pokrývají stejné téma.",
       "v3_3_0": "**Vlastní typy cvičení.** Nastavení → Typy cvičení vám umožní vytvořit typ s poli, která chcete zaznamenávat: vestavěnými, jako jsou opakování a hmotnost, nebo novými (číslo, text nebo ano/ne), např. lezení s obtížností, pokusy a výstupem. Vyberete ho při vytváření cvičení, nebo ho vytvoříte přímo tam přes „Nový typ cvičení…“. Vestavěné typy nelze změnit, ale Duplikovat vytvoří nový typ jako kopii některého z nich. Smazání typu ho jen přestane nabízet: cvičení, která ho používají, si ponechají svá pole i zaznamenané série.\n\n**Řádky sérií v telefonu.** Cvičení s více než dvěma poli nyní ukazují na řádku dvě pole, každé s popiskem, místo aby se všechna tlačila do úzkého sloupce. Textová pole otevřou běžnou klávesnici.",
-      "v3_2_1": "**Přidat blok cvičení** teď přidá cvik jako vlastní sekci s blokem sérií (plánované série a 90s odpočinek), tedy s rozvržením ukázkových poznámek. Nastavení šablony bloku cvičení zmizelo a spolu s ním i příkaz „Vytvořit sekci cvičení“, který dělal totéž se starým rozvržením: pokud jste měli na něj klávesovou zkratku, nastavte ji na „Přidat blok cvičení“.\n\nPři úpravě série nebo při začátku od poslední série se nyní doplňují pole, jejichž sloupec je v záznamu zapsán jinak (například `HR` nebo `Duration (s)`).\n\nVíce pluginu je ve vašem jazyce: zprávy o štítcích svalů, nadpisy chyb, analýza tréninku v tepelné mapě svalů a okno převodu cvičení. Referenční přehled štítků svalů je také napsán ve vašem jazyce.\n\n„Generovat výchozí šablony“ nyní oznámí, když selže.\n\nNedávná cvičení už neukazují stejné cvičení dvakrát, když bylo zadáno s jinými mezerami nebo velikostí písmen.",
-      "v3_8_0": "**Začněte s novým programem najednou.** Příkaz \"Spustit nový program\" (aktivujte v Nastavení → Beta funkce) je nyní asistent: zkontrolujte, co bude archivováno, pojmenujte dny vašeho nového plánu, vyplňte každý den cvičeními, grafy, časovači, sezení a časové bloky a potvrďte to jednou. Přetáhněte blok pomocí jeho držáku (nebo jej vyberte a stiskněte ↑ nebo ↓), abyste jej umístili tam, kde cvičíte, do jeho dne. Staré poznámky se přesunou do archivu a každý nový den získá vlastní poznámku, která začíná od Týdne 1. Nic se nezapisuje, dokud to nepotvrdíte."
+      "v3_2_1": "**Přidat blok cvičení** teď přidá cvik jako vlastní sekci s blokem sérií (plánované série a 90s odpočinek), tedy s rozvržením ukázkových poznámek. Nastavení šablony bloku cvičení zmizelo a spolu s ním i příkaz „Vytvořit sekci cvičení“, který dělal totéž se starým rozvržením: pokud jste měli na něj klávesovou zkratku, nastavte ji na „Přidat blok cvičení“.\n\nPři úpravě série nebo při začátku od poslední série se nyní doplňují pole, jejichž sloupec je v záznamu zapsán jinak (například `HR` nebo `Duration (s)`).\n\nVíce pluginu je ve vašem jazyce: zprávy o štítcích svalů, nadpisy chyb, analýza tréninku v tepelné mapě svalů a okno převodu cvičení. Referenční přehled štítků svalů je také napsán ve vašem jazyce.\n\n„Generovat výchozí šablony“ nyní oznámí, když selže.\n\nNedávná cvičení už neukazují stejné cvičení dvakrát, když bylo zadáno s jinými mezerami nebo velikostí písmen."
     }
   },
   "unmatchedExercise": {

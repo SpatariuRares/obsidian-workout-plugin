@@ -454,7 +454,7 @@ Set the CSV and exercise folders, the default weight unit, the weight step of th
 
 Changing the weight unit doesn't relabel old sets: each set keeps the unit it was logged in.
 
-**Start new program** (turn it on in Settings → Beta features) archives the program you just finished and creates the notes of the next one. Under Settings → Programs, set the current-program folder (the notes you train from), the archive folder and the archive name (`{date}` becomes today's date). The command is a wizard of four steps, and nothing is written before the last one; Cancel at any step changes nothing:
+**Start new program** (a beta feature: you can turn it off in Settings → Beta features) archives the program you just finished and creates the notes of the next one. Under Settings → Programs, set the current-program folder (the notes you train from), the archive folder and the archive name (`{date}` becomes today's date). The command is a wizard of four steps, and nothing is written before the last one; Cancel at any step changes nothing:
 
 1. **Archive**: the folder the notes go to, each workout note with its sessions and exercises, and the notes it leaves in place (notes without workout blocks, subfolders). You can rename the archive folder here.
 2. **Days**: name the days of the new plan ("Upper A", "Day 1"). A name that is empty, can't be a file name, is used twice or is the name of a note that stays in the folder stops you here. With no days, the command only archives.

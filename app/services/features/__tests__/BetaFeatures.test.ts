@@ -1,7 +1,6 @@
 import {
   BETA_FEATURES,
   betaEnabled,
-  newInstallBetaFeatures,
   type BetaFeature,
 } from "@app/services/features/BetaFeatures";
 import { DEFAULT_SETTINGS } from "@app/constants/defaults.constants";
@@ -11,21 +10,20 @@ import en from "@app/i18n/locales/en.json";
 const feature = "someFeature" as BetaFeature;
 
 describe("betaEnabled", () => {
-  it("is off by default and on only once turned on", () => {
-    expect(betaEnabled(DEFAULT_SETTINGS, feature)).toBe(false);
-    expect(betaEnabled({ betaFeatures: { someFeature: false } }, feature)).toBe(false);
+  it("is on unless the user turned it off", () => {
+    // A new install and an update alike: nothing saved for the feature yet
+    expect(betaEnabled(DEFAULT_SETTINGS, feature)).toBe(true);
     expect(betaEnabled({ betaFeatures: { someFeature: true } }, feature)).toBe(true);
+    expect(betaEnabled({ betaFeatures: { someFeature: false } }, feature)).toBe(false);
   });
 
-  it("treats settings saved before beta features existed as all off", () => {
-    expect(betaEnabled({} as never, feature)).toBe(false);
+  it("treats settings saved before beta features existed as all on", () => {
+    expect(betaEnabled({} as never, feature)).toBe(true);
   });
 
-  it("turns every beta feature on for a new install", () => {
-    const betaFeatures = newInstallBetaFeatures();
-    for (const id of BETA_FEATURES) {
-      expect(betaEnabled({ betaFeatures }, id)).toBe(true);
-    }
+  it("keeps a feature turned off on another one's change", () => {
+    const betaFeatures = { someFeature: false, otherFeature: true };
+    expect(betaEnabled({ betaFeatures }, feature)).toBe(false);
   });
 
   it("has a name and a description for every beta feature", () => {

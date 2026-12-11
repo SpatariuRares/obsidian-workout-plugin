@@ -26,7 +26,7 @@ function setup(betaFeatures: Record<string, boolean> = { startNewProgram: true }
 
 describe("ProgramsSettings", () => {
   it("draws nothing while the beta startNewProgram is off", () => {
-    const { container } = setup({});
+    const { container } = setup({ startNewProgram: false });
 
     expect(container.textContent).not.toContain(t("settings.sections.programs"));
   });

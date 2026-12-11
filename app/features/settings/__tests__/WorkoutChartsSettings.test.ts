@@ -232,6 +232,7 @@ describe("WorkoutChartsSettingTab Programs group (beta startNewProgram)", () => 
   it("is hidden while the beta is off, and shown once it is turned on", () => {
     const eventBus = new WorkoutEventBus();
     const plugin = { ...makePlugin(), eventBus } as unknown as ReturnType<typeof makePlugin>;
+    (plugin.settings as Record<string, unknown>).betaFeatures = { startNewProgram: false };
     const { tab } = makeTab(plugin);
     const update = jest.fn();
     (tab as unknown as { update: () => void }).update = update;

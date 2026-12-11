@@ -173,7 +173,7 @@ Estimates how long the note's workout takes from its plan, section by section: e
 
 ### Beta features
 
-New features ship as **beta features**: each has a toggle in Settings → Beta features, off after an update, so updating the plugin never changes how someone trains until they choose to try something. A new install (nothing saved by the plugin yet) starts with every beta feature on, since there is no habit to keep. A beta feature that is off shows nothing new (a block of it explains where to turn it on). When a feature is ready for everyone, its toggle goes away and it is simply on. In beta now: asking about an unmatched exercise name (see "Unmatched name").
+New features ship as **beta features**: each has a toggle in Settings → Beta features and is on, after a new install and after an update alike, until the user turns it off (only a feature turned off is saved as off). A beta feature that is off shows nothing new (a block of it explains where to turn it on). When a feature is ready for everyone, its toggle goes away and it is simply on. In beta now: asking about an unmatched exercise name (see "Unmatched name") and "Start new program".
 
 ---
 
@@ -477,7 +477,7 @@ Custom tags (any language) map to these canonical groups via `MuscleTagService` 
 7. **SVG heatmap**: Visual muscle activation - motivating and informative at a glance.
 8. **No Node.js APIs**: Full mobile compatibility is non-negotiable for a gym-use plugin.
 9. **One owner per concept**: training history, exercise pages, fields, note blocks, protocols, the log CSV each live in one module (see `CLAUDE.md`).
-10. **Opt-in releases**: new features ship as beta features, so an update never changes how someone trains.
+10. **Beta releases**: new features ship as beta features, on by default, each with a toggle to turn it off.
 11. **Public API**: Dataview integration means power users can build custom dashboards.
 12. **Every language**: the UI is in 24 languages; the tag system accommodates bilingual exercise naming.
 

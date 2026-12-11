@@ -1070,15 +1070,13 @@
       "emom": "Co minutę: zacznij serię na początku każdej minuty i odpoczywaj do końca tej minuty, 10 rund."
     },
     "beta": {
-      "intro": "Nowe funkcje, które można wypróbować przed ich oficjalnym udostępnieniem. Są one wyłączone domyślnie i mogą ulec zmianie.",
       "disabledBlock": "{feature} to funkcja beta. Włącz ją w ustawieniach → Funkcje beta, aby używać tego bloku.",
       "unmatchedExerciseNames": {
         "name": "Pytaj o nieznane nazwy ćwiczeń",
         "desc": "Gdy zapiszesz serię pod nazwą, która nie pasuje do żadnej strony ćwiczenia, możesz wybrać: dodać ją jako alias strony, utworzyć nową stronę albo zachować wpisaną nazwę."
       },
       "startNewProgram": {
-        "name": "Rozpocznij nowy program",
-        "desc": "Polecenie, które przenosi notatki z treningu z obecnego folderu programu do nowego folderu archiwum, po wyświetleniu próbki, dzięki czemu następny program rozpocznie się w pustym folderze."
+        "name": "Rozpocznij nowy program"
       }
     },
     "exerciseTypes": {
@@ -1332,8 +1330,7 @@
       "v3_4_0": "**To samo ćwiczenie dwa razy w jednym treningu.** Gdy notatka treningu ma dwa bloki `workout-sets` tego samego ćwiczenia (na przykład wyprost nóg w superserii, a potem znowu jako drop sety), każdy blok zachowuje teraz własne serie: zaznaczone serie w jednym nie pojawiają się już w drugim, podpowiedzi z ostatniego razu pochodzą z tego bloku, a sesja z przewodnikiem liczy każdą serię przy właściwym ćwiczeniu. Dziennik dostaje w tym celu nową kolumnę `blockId`; serie zapisane przed aktualizacją lub z formularza dziennika nadal pojawiają się we wszystkich blokach ćwiczenia.",
       "v3_3_2": "**Wycieczka z przewodnikiem została zastąpiona przewodnikiem „Jak zacząć”.** Polecenie Rozpocznij wycieczkę, podobnie jak skrót klawiszowy, który do niego przypisałeś, teraz otwiera przewodnik „Jak zacząć”. Nakładka wycieczki i wygenerowana dla niej notatka zniknęły; przykładowe notatki i przewodnik obejmują to samo.",
       "v3_3_0": "**Własne typy ćwiczeń.** Ustawienia → Typy ćwiczeń pozwalają stworzyć typ z polami, które chcesz zapisywać: wbudowanymi, jak powtórzenia i ciężar, albo nowymi (liczba, tekst lub tak/nie), np. Wspinaczka ze stopniem, próbami i przejściem. Wybierz go, gdy tworzysz ćwiczenie, albo utwórz go od razu przyciskiem „Nowy typ ćwiczenia…”. Wbudowanych typów nie da się zmienić, ale Duplikuj zaczyna nowy typ od istniejącego. Usunięcie typu tylko przestaje go proponować: ćwiczenia, które go używają, zachowują swoje pola i zapisane serie.\n\n**Wiersze serii na telefonie.** Ćwiczenia z więcej niż dwoma polami pokazują teraz po dwa w wierszu, każde z etykietą, zamiast ściskać wszystkie w wąskiej kolumnie. Pola tekstowe otwierają zwykłą klawiaturę.",
-      "v3_2_1": "**Dodaj blok ćwiczeń** dodaje teraz ćwiczenie jako osobną sekcję z blokiem serii (zaplanowane serie i odpoczynek 90 s), w układzie przykładowych notatek. Ustawienie szablonu bloku ćwiczeń zniknęło, podobnie jak polecenie Utwórz sekcję ćwiczenia, które robiło to samo w starym układzie: jeśli miałeś do niego skrót klawiszowy, przypisz go do polecenia Dodaj blok ćwiczeń.\n\nEdycja serii oraz start od ostatniej serii teraz uzupełniają pola, których kolumna w dzienniku jest zapisana inaczej (na przykład `HR` lub `Duration (s)`).\n\nWięcej wtyczki jest po polsku: komunikaty o tagach mięśni, tytuły błędów, analiza treningu na mapie cieplnej mięśni i okno konwersji ćwiczeń. Spis tagów mięśni też jest po polsku.\n\nGeneruj szablony teraz informuje, gdy się nie uda.\n\nOstatnie ćwiczenia nie pokazują już tego samego ćwiczenia dwa razy, gdy zostało wpisane z inną spacją lub wielkością liter.",
-      "v3_8_0": "**Rozpocznij nowy program od razu.** Polecenie \"Rozpocznij nowy program\" (włącz je w ustawieniach → Funkcje beta) teraz działa jako asystent: sprawdź, co zostanie zapisane, nadaj nazwy swoim dniom, wypełnij każdy dzień ćwiczeniami, wykresami, timerami, sesją i blokami czasu, a następnie potwierdź. Przeciągnij blok za pomocą uchwytu (lub wybierz go i naciśnij ↑ lub ↓), aby umieścić go w miejscu, w którym trenujesz, w ramach swojego dnia. Stare notatki zostaną przeniesione do archiwum, a każdy nowy dzień otrzyma własną notatkę, która rozpoczyna się od tygodnia 1. Nic nie zostanie zapisane, dopóki nie potwierdzisz."
+      "v3_2_1": "**Dodaj blok ćwiczeń** dodaje teraz ćwiczenie jako osobną sekcję z blokiem serii (zaplanowane serie i odpoczynek 90 s), w układzie przykładowych notatek. Ustawienie szablonu bloku ćwiczeń zniknęło, podobnie jak polecenie Utwórz sekcję ćwiczenia, które robiło to samo w starym układzie: jeśli miałeś do niego skrót klawiszowy, przypisz go do polecenia Dodaj blok ćwiczeń.\n\nEdycja serii oraz start od ostatniej serii teraz uzupełniają pola, których kolumna w dzienniku jest zapisana inaczej (na przykład `HR` lub `Duration (s)`).\n\nWięcej wtyczki jest po polsku: komunikaty o tagach mięśni, tytuły błędów, analiza treningu na mapie cieplnej mięśni i okno konwersji ćwiczeń. Spis tagów mięśni też jest po polsku.\n\nGeneruj szablony teraz informuje, gdy się nie uda.\n\nOstatnie ćwiczenia nie pokazują już tego samego ćwiczenia dwa razy, gdy zostało wpisane z inną spacją lub wielkością liter."
     }
   },
   "unmatchedExercise": {

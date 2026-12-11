@@ -38,7 +38,6 @@ import { WorkoutEventBus } from "@app/services/events/WorkoutEventBus";
 import type { LogBulkChangedPayload } from "@app/services/events/WorkoutEventTypes";
 import type { WeightUnit } from "@app/utils/WeightUnitUtils";
 import { withDefaultProtocols } from "@app/services/protocols/ProtocolCatalog";
-import { newInstallBetaFeatures } from "@app/services/features/BetaFeatures";
 import { withDefaultTimerPresets } from "@app/features/timer/business/timerPresets";
 
 // Extend Window interface for WorkoutPlannerAPI
@@ -302,8 +301,6 @@ export default class WorkoutChartsPlugin extends Plugin {
     const saved = (await this.loadData()) as Partial<WorkoutChartsSettings> | null;
     this.savedDataAtLoad = saved;
     this.settings = Object.assign({}, DEFAULT_SETTINGS, saved);
-    // Nothing saved yet: a new install, saved with the protocol defaults in onload()
-    if (!saved) this.settings.betaFeatures = newInstallBetaFeatures();
   }
 
   async saveSettings() {

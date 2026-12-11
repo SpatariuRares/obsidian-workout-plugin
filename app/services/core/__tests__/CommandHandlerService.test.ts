@@ -556,7 +556,7 @@ describe("CommandHandlerService", () => {
     }
 
     it("is hidden while the beta feature is off", () => {
-      mockPlugin.settings = { betaFeatures: {}, currentProgramFolder: "Workouts" };
+      mockPlugin.settings = { betaFeatures: { startNewProgram: false }, currentProgramFolder: "Workouts" };
 
       const cmd = command();
 

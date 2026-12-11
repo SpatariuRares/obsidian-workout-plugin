@@ -1,10 +1,9 @@
 import type { WorkoutChartsSettings } from "@app/types/WorkoutLogData";
 
 /**
- * Features still in beta. On an update each one is off until the user turns
- * it on in Settings → Beta features, so an update never changes how someone
- * trains without them asking; a new install starts with all of them on
- * (`newInstallBetaFeatures`). See "Beta features" in CONTEXT.md.
+ * Features still in beta. Each one is on, after a new install and after an
+ * update alike, until the user turns it off in Settings → Beta features
+ * (saved as `false`). See "Beta features" in CONTEXT.md.
  *
  * To add one: an id here, its `settings.beta.<id>` name and description in
  * en.json, and a `betaEnabled(settings, id)` check where it shows up (its
@@ -27,17 +26,10 @@ export const BETA_FEATURES = [UNMATCHED_EXERCISE_NAMES, START_NEW_PROGRAM] as co
 /** A listed beta id: a check can only name one of `BETA_FEATURES` */
 export type BetaFeature = (typeof BETA_FEATURES)[number];
 
-/** Whether the user turned the beta feature on */
+/** Whether the beta feature is on: always, unless the user turned it off */
 export function betaEnabled(
   settings: Pick<WorkoutChartsSettings, "betaFeatures">,
   feature: BetaFeature,
 ): boolean {
-  return settings.betaFeatures?.[feature] === true;
-}
-
-/** A new install has no habits to keep, so it starts with every beta on */
-export function newInstallBetaFeatures(): Record<string, boolean> {
-  return Object.fromEntries(
-    BETA_FEATURES.map((feature) => [feature, true]),
-  );
+  return settings.betaFeatures?.[feature] !== false;
 }
